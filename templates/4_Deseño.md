@@ -9,7 +9,6 @@
       - [3. Base de datos](#3-base-de-datos)
     - [🔷 Infraestrutura e despregue](#-infraestrutura-e-despregue)
   - [2- Casos de uso](#2--casos-de-uso)
-  - [A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os diferentes tipos de usuarios definidos anteriormente. Estes diagramas mostran como cada tipo de usuario interactúa co sistema.](#a-continuación-represéntanse-os-principais-casos-de-uso-da-aplicación-tendo-en-conta-os-diferentes-tipos-de-usuarios-definidos-anteriormente-estes-diagramas-mostran-como-cada-tipo-de-usuario-interactúa-co-sistema)
     - [🔷 Diagrama xeral de casos de uso](#-diagrama-xeral-de-casos-de-uso)
   - [3- Diagrama de Base de Datos](#3--diagrama-de-base-de-datos)
   - [4- Deseño de interface de usuarios](#4--deseño-de-interface-de-usuarios)
@@ -23,6 +22,7 @@ A continuación represéntase a arquitectura xeral da aplicación web de adopci�
 ---
 
 ### 🔷 Diagrama xeral da arquitectura
+```
             ┌───────────────────────────────┐
             │          USUARIO              │
             │ (Navegador web / Móbil)       │
@@ -59,7 +59,7 @@ A continuación represéntase a arquitectura xeral da aplicación web de adopci�
             │ - Refuxios                    │
             │ - Solicitudes de adopción     │
             └───────────────────────────────┘
-
+```
 
 ---
 
@@ -90,10 +90,9 @@ Utilízase **MySQL** para almacenar toda a información da aplicación:
 - Solicitudes de adopción.
 O backend comunícase coa base de datos mediante consultas SQL para gardar, modificar ou recuperar información.
 
----
-
 ### 🔷 Infraestrutura e despregue
 A aplicación estará aloxada nun **servidor web con Apache**, incluído nun hosting compatible con PHP e MySQL:
+```
 ┌─────────────────────────────────────────────┐
 │                HOSTING WEB                  │
 │                                             │
@@ -106,13 +105,13 @@ A aplicación estará aloxada nun **servidor web con Apache**, incluído nun hos
 │                                             │
 │  Dominio + SSL (HTTPS)                      │
 └─────────────────────────────────────────────┘
+```
 
 
 
 ## 2- Casos de uso
-
 A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os diferentes tipos de usuarios definidos anteriormente. Estes diagramas mostran como cada tipo de usuario interactúa co sistema.
----
+
 ### 🔷 Diagrama xeral de casos de uso
                 ┌──────────────────────┐
                 │   Usuario anónimo    │
@@ -201,8 +200,6 @@ A continuación represéntanse os principais casos de uso da aplicación, tendo 
     │  - Acceso restrinxido                         │
     │  - Sen permisos de interacción                │
     └───────────────────────────────────────────────┘
-
----
 
 
 
