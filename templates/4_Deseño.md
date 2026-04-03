@@ -2,7 +2,15 @@
 
 - [FASE DE DESEÑO](#fase-de-deseño)
   - [1- Diagrama da arquitectura](#1--diagrama-da-arquitectura)
+    - [🔷 Diagrama xeral da arquitectura](#-diagrama-xeral-da-arquitectura)
+    - [🔷 Explicación da arquitectura](#-explicación-da-arquitectura)
+      - [1. Frontend (Cliente)](#1-frontend-cliente)
+      - [2. Backend (Servidor)](#2-backend-servidor)
+      - [3. Base de datos](#3-base-de-datos)
+    - [🔷 Infraestrutura e despregue](#-infraestrutura-e-despregue)
   - [2- Casos de uso](#2--casos-de-uso)
+  - [A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os diferentes tipos de usuarios definidos anteriormente. Estes diagramas mostran como cada tipo de usuario interactúa co sistema.](#a-continuación-represéntanse-os-principais-casos-de-uso-da-aplicación-tendo-en-conta-os-diferentes-tipos-de-usuarios-definidos-anteriormente-estes-diagramas-mostran-como-cada-tipo-de-usuario-interactúa-co-sistema)
+    - [🔷 Diagrama xeral de casos de uso](#-diagrama-xeral-de-casos-de-uso)
   - [3- Diagrama de Base de Datos](#3--diagrama-de-base-de-datos)
   - [4- Deseño de interface de usuarios](#4--deseño-de-interface-de-usuarios)
 
@@ -10,13 +18,193 @@
 
 ## 1- Diagrama da arquitectura
 
-> *EXPLICACIÓN:* Incluír os diagramas de arquitectura que representen de forma gráfica a aplicación, os seus compoñentes e a súa interrelación: front-end, back-end, bases de datos, nube, microservizos, etc.
+A continuación represéntase a arquitectura xeral da aplicación web de adopción de animais, baseada nun modelo clásico cliente-servidor con separación entre **frontend**, **backend** e **base de datos**.
+
+---
+
+### 🔷 Diagrama xeral da arquitectura
+            ┌───────────────────────────────┐
+            │          USUARIO              │
+            │ (Navegador web / Móbil)       │
+            └───────────────┬───────────────┘
+                            │ HTTP/HTTPS
+                            ▼
+            ┌───────────────────────────────┐
+            │           FRONTEND            │
+            │  HTML5 + CSS3 + JavaScript    │
+            │                               │
+            │ - Interface de usuario        │
+            │ - Formularios                 │
+            │ - Visualización de animais    │
+            └───────────────┬───────────────┘
+                            │ Peticións HTTP
+                            ▼
+            ┌───────────────────────────────┐
+            │            BACKEND            │
+            │              PHP              │
+            │                               │
+            │ - Lóxica da aplicación        │
+            │ - Xestión de usuarios         │
+            │ - Procesamento de formularios │
+            │ - Control de sesións          │
+            └───────────────┬───────────────┘
+                            │ Consultas SQL
+                            ▼
+            ┌───────────────────────────────┐
+            │        BASE DE DATOS          │
+            │            MySQL              │
+            │                               │
+            │ - Usuarios                    │
+            │ - Animais                     │
+            │ - Refuxios                    │
+            │ - Solicitudes de adopción     │
+            └───────────────────────────────┘
+
+
+---
+
+### 🔷 Explicación da arquitectura
+A arquitectura da aplicación segue un modelo **cliente-servidor**, estruturado en tres capas principais:
+
+#### 1. Frontend (Cliente)
+É a parte visible da aplicación coa que interactúan os usuarios a través do navegador web. Está desenvolvida con **HTML5, CSS3 e JavaScript** e permite:
+- Consultar os animais dispoñibles para adopción.
+- Ver detalles de cada mascota.
+- Enviar formularios de contacto ou solicitude.
+- Navegar pola aplicación de forma intuitiva.
+
+#### 2. Backend (Servidor)
+Desenvolvido en **PHP**, encárgase de xestionar toda a lóxica da aplicación:
+- Procesa as peticións enviadas desde o frontend.
+- Xestiona usuarios (rexistro, inicio de sesión).
+- Administra os datos dos animais e refuxios.
+- Valida e procesa formularios.
+- Controla a seguridade e sesións.
+Segue unha estrutura baseada no patrón **MVC (Modelo-Vista-Controlador)** para mellorar a organización do código.
+
+#### 3. Base de datos
+Utilízase **MySQL** para almacenar toda a información da aplicación:
+- Datos dos usuarios.
+- Información dos animais.
+- Datos das protectoras/refuxios.
+- Solicitudes de adopción.
+O backend comunícase coa base de datos mediante consultas SQL para gardar, modificar ou recuperar información.
+
+---
+
+### 🔷 Infraestrutura e despregue
+A aplicación estará aloxada nun **servidor web con Apache**, incluído nun hosting compatible con PHP e MySQL:
+┌─────────────────────────────────────────────┐
+│                HOSTING WEB                  │
+│                                             │
+│  ┌───────────────┐   ┌───────────────────┐  │
+│  │ Servidor Web  │   │   Base de Datos   │  │
+│  │   (Apache)    │   │      MySQL        │  │
+│  │               │   │                   │  │
+│  │  PHP Backend  │   │   Datos App       │  │
+│  └───────────────┘   └───────────────────┘  │
+│                                             │
+│  Dominio + SSL (HTTPS)                      │
+└─────────────────────────────────────────────┘
+
+
 
 ## 2- Casos de uso
 
-> *EXPLICACIÓN:* Facer os diagramas de casos de uso que representen como as persoas usuarias interaccionan co sistema.
->
->Deben incluírse o(s) tipo(s) de usuario implicados en cada caso de uso.
+A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os diferentes tipos de usuarios definidos anteriormente. Estes diagramas mostran como cada tipo de usuario interactúa co sistema.
+---
+### 🔷 Diagrama xeral de casos de uso
+                ┌──────────────────────┐
+                │   Usuario anónimo    │
+                └──────────┬───────────┘
+                           │
+                           │
+                           ▼
+    ┌───────────────────────────────────────────────┐
+    │                SISTEMA WEB                    │
+    │                                               │
+    │  - Ver animais dispoñibles                    │
+    │  - Consultar información básica               │
+    └───────────────────────────────────────────────┘
+
+
+                ┌──────────────────────┐
+                │ Usuario rexistrado   │
+                └──────────┬───────────┘
+                           │
+                           ▼
+    ┌───────────────────────────────────────────────┐
+    │                SISTEMA WEB                    │
+    │                                               │
+    │  - Iniciar sesión / Rexistro                  │
+    │  - Ver animais                                │
+    │  - Gardar preferencias                        │
+    │  - Enviar solicitudes de adopción             │
+    │  - Contactar con refuxios                     │
+    │  - Xestionar perfil                           │
+    └───────────────────────────────────────────────┘
+
+
+    ┌───────────────────────────────────────────────┐
+    │      Refuxio / Protectora (Básico)            │
+    └──────────────────────┬────────────────────────┘
+                           │
+                           ▼
+    ┌───────────────────────────────────────────────┐
+    │                SISTEMA WEB                    │
+    │                                               │
+    │  - Xestionar animais (crear, editar, eliminar)│
+    │  - Ver solicitudes de adopción                │
+    │  - Xestionar solicitudes                      │
+    └───────────────────────────────────────────────┘
+
+
+    ┌───────────────────────────────────────────────┐
+    │   Refuxio / Protectora (Premium)              │
+    └──────────────────────┬────────────────────────┘
+                           │
+                           ▼
+    ┌───────────────────────────────────────────────┐
+    │                SISTEMA WEB                    │
+    │                                               │
+    │  - Todas as funcións do plan básico           │
+    │  - Solicitar promocións / anuncios            │
+    │  - Consultar estatísticas                     │
+    │  - Contactar con outros refuxios              │
+    └───────────────────────────────────────────────┘
+
+
+                ┌──────────────────────┐
+                │    Administrador     │
+                └──────────┬───────────┘
+                           │
+                           ▼
+    ┌───────────────────────────────────────────────┐
+    │                SISTEMA WEB                    │
+    │                                               │
+    │  - Xestionar usuarios                         │
+    │  - Xestionar refuxios                         │
+    │  - Moderar contidos                           │
+    │  - Resolver incidencias                       │
+    │  - Bloquear usuarios                          │
+    └───────────────────────────────────────────────┘
+
+
+                ┌──────────────────────┐
+                │  Usuario bloqueado   │
+                └──────────┬───────────┘
+                           │
+                           ▼
+    ┌───────────────────────────────────────────────┐
+    │                SISTEMA WEB                    │
+    │                                               │
+    │  - Acceso restrinxido                         │
+    │  - Sen permisos de interacción                │
+    └───────────────────────────────────────────────┘
+
+---
+
+
 
 ## 3- Diagrama de Base de Datos
 

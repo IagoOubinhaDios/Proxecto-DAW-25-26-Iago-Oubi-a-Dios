@@ -34,6 +34,8 @@ En resumo, preténdese aproveitar as vantaxes das tecnoloxías web e móbiles pa
 | Xestión de solicitudes | **Actor:** Refuxio. <br> **Entrada:** solicitudes de adopción recibidas. <br> **Proceso:** revisión e resposta ás solicitudes. <br> **Saída:** estado actualizado da solicitude (aceptada, rexeitada, en proceso). |
 | Alta de animais en adopción | **Actor:** Refuxio. <br> **Entrada:** Poñer a un animal ao seu coidado en disposición de ser adoptado e viceversa <br> (animais que contraen lesións ou enfermidades que requiren coidados, por exemplo) . <br> **Proceso:** modificación na base de datos. <br> **Saída:** Actualización dos datos do animal seleccionado. |
 
+
+
 ## 3- Tipos de usuarios
 
 - **Usuario anónimo**  
