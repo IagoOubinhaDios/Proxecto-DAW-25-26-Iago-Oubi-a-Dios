@@ -109,100 +109,206 @@ A aplicación estará aloxada nun **servidor web con Apache**, incluído nun hos
 
 
 ## 2- Casos de uso
-A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os diferentes tipos de usuarios definidos anteriormente. Estes diagramas mostran como cada tipo de usuario interactúa co sistema.
+A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os tipos de usuarios definidos no apartado de análise, mostrando como cada tipo de usuario interactúa co sistema.
 
 ### 🔷 Diagrama xeral de casos de uso
-                ┌──────────────────────┐
-                │   Usuario anónimo    │
-                └──────────┬───────────┘
-                           │
-                           │
-                           ▼
-    ┌───────────────────────────────────────────────┐
-    │                SISTEMA WEB                    │
-    │                                               │
-    │  - Ver animais dispoñibles                    │
-    │  - Consultar información básica               │
-    └───────────────────────────────────────────────┘
+```
+        [Usuario anónimo] ---> (Ver animais)
+                          ---> (Consultar información)
 
+        [Usuario rexistrado] ---> (Iniciar sesión / Rexistro)
+                             ---> (Ver animais)
+                             ---> (Gardar preferencias)
+                             ---> (Enviar solicitudes de adopción e mensaxes a refuxios)
+                             ---> (Escribir comentarios sobre os animais)
+                             ---> (Contactar con refuxios)
+                             ---> (Xestionar perfil)
 
-                ┌──────────────────────┐
-                │ Usuario rexistrado   │
-                └──────────┬───────────┘
-                           │
-                           ▼
-    ┌───────────────────────────────────────────────┐
-    │                SISTEMA WEB                    │
-    │                                               │
-    │  - Iniciar sesión / Rexistro                  │
-    │  - Ver animais                                │
-    │  - Gardar preferencias                        │
-    │  - Enviar solicitudes de adopción             │
-    │  - Contactar con refuxios                     │
-    │  - Xestionar perfil                           │
-    └───────────────────────────────────────────────┘
+        [Refuxio Básico] ---> (Iniciar sesión / Rexistro)
+                         ---> (Xestionar animais)
+                         ---> (Ver solicitudes de adopción)
+                         ---> (Ver mensaxes recibidsa e comentarios dos animais do refuxio)
+                         ---> (Xestionar solicitudes)
 
+        [Refuxio Premium] ---> (Todas funcións de Básico)
+                          ---> (Solicitar promocións / anuncios)
+                          ---> (Consultar estadísticas de animais adoptados, enfermos, etc.)
+                          ---> (Contactar con outros refuxios)
 
-    ┌───────────────────────────────────────────────┐
-    │      Refuxio / Protectora (Básico)            │
-    └──────────────────────┬────────────────────────┘
-                           │
-                           ▼
-    ┌───────────────────────────────────────────────┐
-    │                SISTEMA WEB                    │
-    │                                               │
-    │  - Xestionar animais (crear, editar, eliminar)│
-    │  - Ver solicitudes de adopción                │
-    │  - Xestionar solicitudes                      │
-    └───────────────────────────────────────────────┘
+        [Administrador] ---> (Xestionar usuarios)
+                        ---> (Xestionar refuxios)
+                        ---> (Moderar contidos)
+                        ---> (Resolver incidencias)
+                        ---> (Bloquear usuarios que rompan as normas)
 
-
-    ┌───────────────────────────────────────────────┐
-    │   Refuxio / Protectora (Premium)              │
-    └──────────────────────┬────────────────────────┘
-                           │
-                           ▼
-    ┌───────────────────────────────────────────────┐
-    │                SISTEMA WEB                    │
-    │                                               │
-    │  - Todas as funcións do plan básico           │
-    │  - Solicitar promocións / anuncios            │
-    │  - Consultar estatísticas                     │
-    │  - Contactar con outros refuxios              │
-    └───────────────────────────────────────────────┘
-
-
-                ┌──────────────────────┐
-                │    Administrador     │
-                └──────────┬───────────┘
-                           │
-                           ▼
-    ┌───────────────────────────────────────────────┐
-    │                SISTEMA WEB                    │
-    │                                               │
-    │  - Xestionar usuarios                         │
-    │  - Xestionar refuxios                         │
-    │  - Moderar contidos                           │
-    │  - Resolver incidencias                       │
-    │  - Bloquear usuarios                          │
-    └───────────────────────────────────────────────┘
-
-
-                ┌──────────────────────┐
-                │  Usuario bloqueado   │
-                └──────────┬───────────┘
-                           │
-                           ▼
-    ┌───────────────────────────────────────────────┐
-    │                SISTEMA WEB                    │
-    │                                               │
-    │  - Acceso restrinxido                         │
-    │  - Sen permisos de interacción                │
-    └───────────────────────────────────────────────┘
+        [Usuario bloqueado] ---> (Acceso restrinxido)
+```
 
 
 
 ## 3- Diagrama de Base de Datos
+
+Agora, detallaremos a información da base de datos inicial que usaremos para o desarrollo da aplicación.
+
+**SQL**
+```
+CREATE DATABASE adopcion_animales;
+USE adopcion_animales;
+
+CREATE TABLE USUARIOS (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    contrasena VARCHAR(255) NOT NULL,
+    telefono VARCHAR(20),
+    localizacion VARCHAR(150),
+    tipo_usuario VARCHAR(50) NOT NULL,
+    estado VARCHAR(50) NOT NULL,
+    fecha_registro DATETIME NOT NULL
+);
+
+CREATE TABLE REFUGIOS (
+    id_refugio INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL,
+    descripcion TEXT,
+    email VARCHAR(150) NOT NULL,
+    telefono VARCHAR(20),
+    direccion VARCHAR(255) NOT NULL,
+    ciudad VARCHAR(100) NOT NULL,
+    provincia VARCHAR(100) NOT NULL,
+    comunidad VARCHAR(100) NOT NULL,
+    tipo_plan VARCHAR(50) NOT NULL,
+    fecha_alta DATETIME NOT NULL
+);
+
+CREATE TABLE ANIMALES (
+    id_animal INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    especie VARCHAR(50) NOT NULL,
+    raza VARCHAR(100) NOT NULL,
+    sexo VARCHAR(20) NOT NULL,
+    edad INT NOT NULL,
+    tamano VARCHAR(50) NOT NULL,
+    peso DECIMAL(5,2) NOT NULL,
+    descripcion TEXT,
+    estado VARCHAR(50) NOT NULL,
+    fecha_publicacion DATETIME NOT NULL,
+    fotografia VARCHAR(255),
+    id_refugio INT NOT NULL,
+
+    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
+);
+
+CREATE TABLE SOLICITUDES (
+    id_solicitud INT AUTO_INCREMENT PRIMARY KEY,
+    fecha_solicitud DATETIME NOT NULL,
+    estado VARCHAR(50) NOT NULL,
+    mensaje TEXT,
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    telefono VARCHAR(20) NOT NULL,
+    direccion VARCHAR(255) NOT NULL,
+    codigo_postal VARCHAR(10) NOT NULL,
+    fecha_cita DATETIME NOT NULL,
+    id_usuario INT NOT NULL,
+    id_animal INT NOT NULL,
+    id_refugio INT NOT NULL,
+    
+    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
+    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
+    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
+);
+
+CREATE TABLE FAVORITOS (
+    id_favorito INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_animal INT NOT NULL,
+    fecha DATETIME NOT NULL,
+
+    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
+    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
+);
+
+CREATE TABLE MENSAJES (
+    id_mensaje INT AUTO_INCREMENT PRIMARY KEY,
+    contenido TEXT NOT NULL,
+    fecha_envio DATETIME NOT NULL,
+    id_usuario INT NOT NULL,
+    id_refugio INT NOT NULL,
+
+    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
+    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
+);
+
+CREATE TABLE COMENTARIOS (
+    id_comentario INT AUTO_INCREMENT PRIMARY KEY,
+    contenido TEXT NOT NULL,
+    puntuacion INT NOT NULL,
+    fecha DATETIME NOT NULL,
+    id_usuario INT NOT NULL,
+    id_animal INT NOT NULL,
+
+    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
+    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
+);
+
+CREATE TABLE HISTORIAL_ESTADOS (
+    id_historial INT AUTO_INCREMENT PRIMARY KEY,
+    estado VARCHAR(50) NOT NULL,
+    fecha_cambio DATETIME NOT NULL,
+    id_animal INT NOT NULL,
+
+    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
+);
+
+CREATE TABLE NOTIFICACIONES (
+    id_notificacion INT AUTO_INCREMENT PRIMARY KEY,
+    tipo VARCHAR(50) NOT NULL,
+    mensaje TEXT NOT NULL,
+    leida BOOLEAN NOT NULL,
+    fecha DATETIME NOT NULL,
+    id_usuario INT NOT NULL,
+
+    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario)
+);
+
+CREATE TABLE ENFERMEDADES (
+    id_enfermedad INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    tratamiento TEXT,
+    contagiosa BOOLEAN
+);
+
+CREATE TABLE ANIMAL_ENFERMEDAD (
+    id_animal INT NOT NULL,
+    id_enfermedad INT NOT NULL,
+    fecha_diagnostico DATE,
+    estado VARCHAR(50) NOT NULL,
+    observaciones TEXT,
+
+    PRIMARY KEY (id_animal, id_enfermedad),
+    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
+    FOREIGN KEY (id_enfermedad) REFERENCES ENFERMEDADES(id_enfermedad)
+);
+
+CREATE TABLE ADOPCIONES (
+    id_adopcion INT AUTO_INCREMENT PRIMARY KEY,
+    fecha_adopcion DATETIME NOT NULL,
+    observaciones TEXT,
+    id_usuario INT NOT NULL,
+    id_animal INT NOT NULL,
+    id_refugio INT NOT NULL,
+    id_solicitud INT NOT NULL,
+    
+    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
+    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
+    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio),
+    FOREIGN KEY (id_solicitud) REFERENCES SOLICITUDES(id_solicitud)
+);
+```
 
 **Modelo Entidad/Relación:**
 
@@ -366,13 +472,8 @@ SOLICITUDES -->|1:1| ADOPCIONES
 
 ## 4- Deseño de interface de usuarios
 
-> *EXPLICACIÓN:* Neste apartado deben incluírse unha mostra representativan dos mockups da aplicación. Estes mockups deben incluír todas as vistas da aplicación, é dicir, todas as páxinas diferentes que unha persoa usuaria (de calquera tipo) vai poder ver. Tamén se debe incluír información de como navegar dunha ventá a outra.
->
-> Os mockups axudan no deseño da aplicación. Poden facerse á man, cunha aplicación ou a través dunha web do estilo: diagrams Un mockup permite ver como se verá unha páxina concreta dunha aplicación web. O deseño de mockups axuda a:
->
-> - Avanzar moi rápido na parte frontend: ao ter os mockups realizados, permite saber que elementos vai ter cada vista e onde colocalos.
-> - Visualizar a información que vai a ser necesaria mostrar. Sabendo con que información imos traballar e sabendo a información que necesitamos mostrar, podemos organizar os datos dunha forma axeitada para gardalos na base de datos.
->
-> Se temos as ideas máis claras do noso proxecto podemos sustituir os mockups por prototipos.
->
+Finalmente, en el siguiente proyecto de Figma mostramos algunos mockups de como se verían las distintas páginas, además de como se navegaría por ellas.
+
+[**Mockups de usuario**](https://www.figma.com/design/Gj8wNKwD8QMWkCQejskb0f/Mockups-Proyecto?node-id=0-1&t=DFrxq5SxdXSLbUOL-1)
+
 [**<-Anterior**](../../README.md)
