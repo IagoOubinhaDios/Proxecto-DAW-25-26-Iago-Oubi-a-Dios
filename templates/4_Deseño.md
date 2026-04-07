@@ -13,7 +13,6 @@
   - [3- Diagrama de Base de Datos](#3--diagrama-de-base-de-datos)
   - [4- Deseño de interface de usuarios](#4--deseño-de-interface-de-usuarios)
 
-> *EXPLICACIÓN:* Este documento inclúe os diferentes diagramas, esquemas e deseños que axuden a describir mellor o [nome do proxecto] detallando os seus compoñentes, funcionalidades, bases de datos e interface.
 
 ## 1- Diagrama da arquitectura
 
@@ -205,12 +204,165 @@ A continuación represéntanse os principais casos de uso da aplicación, tendo 
 
 ## 3- Diagrama de Base de Datos
 
-> *EXPLICACIÓN:* Neste apartado incluiranse os diagramas relacionados coa Base de Datos:
->
-> - Modelo Entidade/relación
-> - Modelo relacional
->
-> Pódese entregar a captura do phpMyAdmin se se emprega MariaDB como Modelo relacional.
+**Modelo Entidad/Relación:**
+
+```mermaid
+graph TD
+%%------------------------------------
+%% Fila 1: Usuarios y Refugios
+subgraph fila1[" "]
+    USUARIOS["USUARIOS
+- id_usuario
+- nombre
+- apellidos
+- email
+- contrasena
+- telefono
+- localizacion
+- tipo_usuario
+- estado
+- fecha_registro"]
+
+    REFUGIOS["REFUGIOS
+- id_refugio
+- nombre
+- descripcion
+- email
+- telefono
+- direccion
+- ciudad
+- provincia
+- comunidad
+- tipo_plan
+- fecha_alta"]
+
+    NOTIFICACIONES["NOTIFICACIONES
+- id_notificacion
+- tipo
+- mensaje
+- leida
+- fecha
+- id_usuario"]
+end
+
+%% Fila 2: Animales
+subgraph fila2[" "]
+    ANIMALES["ANIMALES
+- id_animal
+- nombre
+- especie
+- raza
+- sexo
+- edad
+- tamano
+- peso
+- descripcion
+- estado
+- fecha_publicacion
+- fotografia
+- id_refugio"]
+
+    HISTORIAL_ESTADOS["HISTORIAL_ESTADOS
+- id_historial
+- estado
+- fecha_cambio
+- id_animal"]
+end
+
+%% Fila 3: Interacciones y Enfermedades
+subgraph fila3[" "]
+    MENSAJES["MENSAJES
+- id_mensaje
+- contenido
+- fecha_envio
+- id_usuario
+- id_refugio"]
+
+    COMENTARIOS["COMENTARIOS
+- id_comentario
+- contenido
+- puntuacion
+- fecha
+- id_usuario
+- id_animal"]
+
+    FAVORITOS["FAVORITOS
+- id_favorito
+- id_usuario
+- id_animal
+- fecha"]
+
+    ENFERMEDADES["ENFERMEDADES
+- id_enfermedad
+- nombre
+- descripcion
+- tratamiento
+- contagiosa"]
+
+    ANIMAL_ENFERMEDAD["ANIMAL_ENFERMEDAD
+- id_animal
+- id_enfermedad
+- fecha_diagnostico
+- estado
+- observaciones"]
+end
+
+%% Fila 4: Solicitudes y Adopciones
+subgraph fila4[" "]
+    SOLICITUDES["SOLICITUDES
+- id_solicitud
+- fecha_solicitud
+- estado
+- mensaje
+- nombre
+- apellidos
+- email
+- telefono
+- direccion
+- codigo_postal
+- fecha_cita
+- id_usuario
+- id_animal
+- id_refugio"]
+
+    ADOPCIONES["ADOPCIONES
+- id_adopcion
+- fecha_adopcion
+- observaciones
+- id_usuario
+- id_animal
+- id_refugio
+- id_solicitud"]
+end
+
+%%------------------------------------
+%% Relaciones con cardinalidad (solo entre filas adyacentes)
+USUARIOS -->|1:N| SOLICITUDES
+USUARIOS -->|1:N| NOTIFICACIONES
+USUARIOS -->|1:N| FAVORITOS
+USUARIOS -->|1:N| MENSAJES
+USUARIOS -->|1:N| COMENTARIOS
+USUARIOS -->|1:N| ADOPCIONES
+
+REFUGIOS -->|1:N| ANIMALES
+REFUGIOS -->|1:N| MENSAJES
+REFUGIOS -->|1:N| ADOPCIONES
+
+ANIMALES -->|1:N| HISTORIAL_ESTADOS
+ANIMALES -->|1:N| COMENTARIOS
+ANIMALES -->|1:N| FAVORITOS
+ANIMALES -->|N:N| ANIMAL_ENFERMEDAD
+ANIMALES -->|1:N| ADOPCIONES
+ANIMALES -->|1:N| SOLICITUDES
+
+ENFERMEDADES -->|N:N| ANIMAL_ENFERMEDAD
+
+SOLICITUDES -->|1:1| ADOPCIONES
+```
+
+**Modelo relacional:**
+
+![Modelo relacional](../doc/img/BaseDeDatos.PNG)
 
 ## 4- Deseño de interface de usuarios
 
