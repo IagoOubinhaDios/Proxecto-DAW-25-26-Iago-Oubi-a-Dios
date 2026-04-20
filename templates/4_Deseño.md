@@ -16,8 +16,6 @@
 
 ## 1- Diagrama da arquitectura
 
-A continuación represéntase a arquitectura xeral da aplicación web de adopción de animais, baseada nun modelo clásico cliente-servidor con separación entre **frontend**, **backend** e **base de datos**.
-
 ---
 
 ### 🔷 Diagrama xeral da arquitectura
@@ -109,7 +107,6 @@ A aplicación estará aloxada nun **servidor web con Apache**, incluído nun hos
 
 
 ## 2- Casos de uso
-A continuación represéntanse os principais casos de uso da aplicación, tendo en conta os tipos de usuarios definidos no apartado de análise, mostrando como cada tipo de usuario interactúa co sistema.
 
 ### 🔷 Diagrama xeral de casos de uso
 ```
@@ -147,8 +144,6 @@ A continuación represéntanse os principais casos de uso da aplicación, tendo 
 
 
 ## 3- Diagrama de Base de Datos
-
-Agora, detallaremos a información da base de datos inicial que usaremos para o desarrollo da aplicación.
 
 **SQL**
 ```
@@ -474,6 +469,6 @@ SOLICITUDES -->|1:1| ADOPCIONES
 
 Finalmente, en el siguiente proyecto de Figma mostramos algunos mockups de como se verían las distintas páginas, además de como se navegaría por ellas.
 
-[**Mockups de usuario**](https://www.figma.com/design/Gj8wNKwD8QMWkCQejskb0f/Mockups-Proyecto?node-id=0-1&t=DFrxq5SxdXSLbUOL-1)
+[**Prototipo de deseño**](https://www.figma.com/design/Gj8wNKwD8QMWkCQejskb0f/Mockups-Proyecto?node-id=0-1&t=DFrxq5SxdXSLbUOL-1)
 
 [**<-Anterior**](../../README.md)

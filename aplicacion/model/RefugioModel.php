@@ -1,0 +1,139 @@
+<?php
+
+namespace model;
+
+use model\vo\RefugioVo;
+use PDO;
+use PDOException;
+
+class RefugioModel extends Model
+{
+    public static function get(int $id): ?RefugioVo
+    {
+        $sql = 'SELECT * FROM REFUGIOS WHERE id_refugio = :id';
+        $db = null;
+        $result = null;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($data !== false) {
+                $result = RefugioVo::fromArray($data);
+            }
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally {
+            $db = null;
+        }
+        return $result;
+    }
+
+    public static function getById(int $id): ?RefugioVo
+    {
+        $sql = 'SELECT * FROM REFUGIOS WHERE id_refugio = :id';
+        $db = null;
+        $result = null;
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($data) $result = RefugioVo::fromArray($data);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally { $db = null; }
+        return $result;
+    }
+
+    public static function getFilter(): array
+    {
+        $sql = 'SELECT * FROM REFUGIOS';
+        $db = null;
+        $results = [];
+        try {
+            $db = self::getConnection();
+            $stmt = $db->query($sql);
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $results[] = RefugioVo::fromArray($row);
+            }
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally { $db = null; }
+        return $results;
+    }
+
+    public static function update(RefugioVo $refugio): bool
+    {
+        $sql = 'UPDATE REFUGIOS 
+                SET nombre = :nombre, descripcion = :descripcion, email = :email, 
+                    telefono = :telefono, direccion = :direccion 
+                WHERE id_refugio = :id';
+        $db = null;
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(':nombre', $refugio->getNombre(), PDO::PARAM_STR);
+            $stmt->bindValue(':descripcion', $refugio->getDescripcion(), PDO::PARAM_STR);
+            $stmt->bindValue(':email', $refugio->getEmail(), PDO::PARAM_STR);
+            $stmt->bindValue(':telefono', $refugio->getTelefono(), PDO::PARAM_STR);
+            $stmt->bindValue(':direccion', $refugio->getDireccion(), PDO::PARAM_STR);
+            $stmt->bindValue(':id', $refugio->getIdRefugio(), PDO::PARAM_INT);
+
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return false;
+        } finally {
+            $db = null;
+        }
+    }
+
+    /**
+     * Registra un nuevo refugio en la base de datos según la estructura de la tabla.
+     * * @param RefugioVo $refugio Objeto con los datos del nuevo refugio
+     * @return RefugioVo|null El objeto insertado con su ID asignado o null si falla
+     */
+    public static function add(RefugioVo $refugio): ?RefugioVo
+    {
+        $sql = 'INSERT INTO REFUGIOS 
+                (nombre, descripcion, email, telefono, direccion, ciudad, provincia, comunidad, tipo_plan, fecha_alta) 
+                VALUES 
+                (:nombre, :descripcion, :email, :telefono, :direccion, :ciudad, :provincia, :comunidad, :tipo_plan, NOW())';
+        
+        $db = null;
+        $result = null;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(':nombre', $refugio->getNombre(), PDO::PARAM_STR);
+            $stmt->bindValue(':descripcion', $refugio->getDescripcion(), PDO::PARAM_STR);
+            $stmt->bindValue(':email', $refugio->getEmail(), PDO::PARAM_STR);
+            $stmt->bindValue(':telefono', $refugio->getTelefono(), PDO::PARAM_STR);
+            $stmt->bindValue(':direccion', $refugio->getDireccion(), PDO::PARAM_STR);
+            $stmt->bindValue(':ciudad', $refugio->getCiudad(), PDO::PARAM_STR);
+            $stmt->bindValue(':provincia', $refugio->getProvincia(), PDO::PARAM_STR);
+            $stmt->bindValue(':comunidad', $refugio->getComunidad(), PDO::PARAM_STR);
+            $stmt->bindValue(':tipo_plan', $refugio->getTipoPlan(), PDO::PARAM_STR);
+
+            if ($stmt->execute()) {
+                $refugio->setIdRefugio((int)$db->lastInsertId());
+                $result = $refugio;
+            }
+            
+        } catch (PDOException $e) {
+            error_log("RefugioModel::add -> " . $e->getMessage());
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
+}

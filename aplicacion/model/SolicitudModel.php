@@ -1,0 +1,116 @@
+<?php
+
+namespace model;
+
+use model\vo\SolicitudVo;
+use PDO;
+use PDOException;
+
+class SolicitudModel extends Model
+{
+    public static function getById(int $id): ?SolicitudVo
+    {
+        $sql = 'SELECT * FROM SOLICITUDES WHERE id_solicitud = :id';
+        $db = null;
+        $result = null;
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($data) $result = SolicitudVo::fromArray($data);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally { $db = null; }
+        return $result;
+    }
+
+    /**
+     * Actualiza los datos de una solicitud existente (usualmente el estado o la cita).
+     * * @param SolicitudVo $solicitud Objeto con los datos actualizados
+     * @return bool True si la operación tuvo éxito
+     */
+    public static function update(SolicitudVo $solicitud): bool
+    {
+        $sql = 'UPDATE SOLICITUDES 
+                SET estado = :estado, 
+                    mensaje = :mensaje, 
+                    fecha_cita = :fecha_cita,
+                    telefono = :telefono,
+                    direccion = :direccion
+                WHERE id_solicitud = :id';
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(':estado', $solicitud->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':mensaje', $solicitud->getMensaje(), PDO::PARAM_STR);
+            $stmt->bindValue(':fecha_cita', $solicitud->getFechaCita(), PDO::PARAM_STR);
+            $stmt->bindValue(':telefono', $solicitud->getTelefono(), PDO::PARAM_STR);
+            $stmt->bindValue(':direccion', $solicitud->getDireccion(), PDO::PARAM_STR);
+            $stmt->bindValue(':id', $solicitud->getIdSolicitud(), PDO::PARAM_INT);
+
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log("SolicitudModel::update -> " . $e->getMessage());
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
+
+    public static function add(SolicitudVo $solicitud): ?SolicitudVo
+    {
+        $sql = 'INSERT INTO SOLICITUDES 
+                (fecha_solicitud, estado, mensaje, nombre, apellidos, email, telefono, id_usuario, id_animal, id_refugio) 
+                VALUES (NOW(), :estado, :mensaje, :nombre, :apellidos, :email, :telefono, :id_u, :id_a, :id_r)';
+        $db = null;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(':estado', $solicitud->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':mensaje', $solicitud->getMensaje(), PDO::PARAM_STR);
+            $stmt->bindValue(':nombre', $solicitud->getNombre(), PDO::PARAM_STR);
+            $stmt->bindValue(':apellidos', $solicitud->getApellidos(), PDO::PARAM_STR);
+            $stmt->bindValue(':email', $solicitud->getEmail(), PDO::PARAM_STR);
+            $stmt->bindValue(':telefono', $solicitud->getTelefono(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_u', $solicitud->getIdUsuario(), PDO::PARAM_INT);
+            $stmt->bindValue(':id_a', $solicitud->getIdAnimal(), PDO::PARAM_INT);
+            $stmt->bindValue(':id_r', $solicitud->getIdRefugio(), PDO::PARAM_INT);
+
+            $stmt->execute();
+            $solicitud->setIdSolicitud((int)$db->lastInsertId());
+            return $solicitud;
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return null;
+        } finally {
+            $db = null;
+        }
+    }
+
+    public static function updateEstado(int $id, string $nuevoEstado): bool
+    {
+        $sql = 'UPDATE SOLICITUDES SET estado = :estado WHERE id_solicitud = :id';
+        $db = null;
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':estado', $nuevoEstado, PDO::PARAM_STR);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return false;
+        } finally {
+            $db = null;
+        }
+    }
+}
