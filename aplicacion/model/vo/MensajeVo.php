@@ -9,7 +9,7 @@ class MensajeVo implements Vo
     private int $idUsuario;
     private int $idRefugio;
 
-    public function __construct(?int $idMensaje, string $contenido, string $fechaEnvio, int $idUsuario, int $idRefugio)
+    public function __construct(?int $idMensaje = null, ?string $contenido = null, ?string $fechaEnvio = null, ?int $idUsuario = null, ?int $idRefugio = null)
     {
         $this->idMensaje = $idMensaje; $this->contenido = $contenido;
         $this->fechaEnvio = $fechaEnvio; $this->idUsuario = $idUsuario; $this->idRefugio = $idRefugio;

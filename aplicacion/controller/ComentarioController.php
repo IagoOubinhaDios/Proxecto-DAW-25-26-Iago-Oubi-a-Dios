@@ -7,11 +7,12 @@ use model\ComentarioModel;
 use model\vo\ComentarioVo;
 use Exception;
 
-class ComentarioController
+class ComentarioController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 
@@ -24,6 +25,50 @@ class ComentarioController
             Response::serverError();
         }
     }
+
+    public function addComentario() {
+    $errores = [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        $contenido = trim($_POST['contenido'] ?? '');
+        $puntuacion = (int)($_POST['puntuacion'] ?? 0);
+        $id_usuario = (int)($_POST['id_usuario'] ?? 0);
+        $id_animal = (int)($_POST['id_animal'] ?? 0);
+
+        if ($contenido === '') $errores[] = 'Contenido vacío';
+
+        if ($puntuacion < 1 || $puntuacion > 10) {
+            $errores[] = 'Puntuación inválida (1-10)';
+        }
+
+        if ($id_usuario <= 0) $errores[] = 'Usuario inválido';
+        if ($id_animal <= 0) $errores[] = 'Animal inválido';
+
+        if (!empty($errores)) {
+            $this->vista->showView("formulario_add_comentario", $errores);
+            return;
+        }
+
+        $comentario = new ComentarioVo(
+            null,
+            $contenido,
+            $puntuacion,
+            date('Y-m-d H:i:s'),
+            $id_usuario,
+            $id_animal
+        );
+
+        if (!ComentarioModel::add($comentario)) {
+            $this->vista->showView("error_add");
+        } else {
+            $this->vista->showView("add_ok", ["Comentario"]);
+        }
+
+    } else {
+        $this->vista->showView("formulario_add_comentario", []);
+    }
+    }   
 
     public function store(int $idAnimal) {
         try {

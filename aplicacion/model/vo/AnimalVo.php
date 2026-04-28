@@ -4,23 +4,23 @@ namespace model\vo;
 class AnimalVo implements Vo
 {
     private ?int $idAnimal;
-    private string $nombre;
-    private string $especie;
-    private string $raza;
-    private string $sexo;
-    private int $edad;
-    private string $tamano;
-    private float $peso;
+    private ?string $nombre;
+    private ?string $especie;
+    private ?string $raza;
+    private ?string $sexo;
+    private ?int $edad;
+    private ?string $tamano;
+    private ?float $peso;
     private ?string $descripcion;
-    private string $estado;
-    private string $fechaPublicacion;
+    private ?string $estado;
+    private ?string $fechaPublicacion;
     private ?string $fotografia;
-    private int $idRefugio;
+    private ?int $idRefugio;
 
     public function __construct(
-        ?int $idAnimal, string $nombre, string $especie, string $raza, string $sexo, int $edad,
-        string $tamano, float $peso, ?string $descripcion, string $estado, string $fechaPublicacion,
-        ?string $fotografia, int $idRefugio
+        ?int $idAnimal = null, ?string $nombre = null, ?string $especie = null, ?string $raza = null, ?string $sexo = null, ?int $edad = null,
+        ?string $tamano = null, ?float $peso = null, ?string $descripcion = null, ?string $estado = null, ?string $fechaPublicacion = null,
+        ?string $fotografia = null, ?int $idRefugio = null
     ) {
         $this->idAnimal = $idAnimal; $this->nombre = $nombre; $this->especie = $especie;
         $this->raza = $raza; $this->sexo = $sexo; $this->edad = $edad;

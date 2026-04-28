@@ -6,11 +6,12 @@ use core\Response;
 use model\EnfermedadModel;
 use model\vo\EnfermedadVo;
 
-class EnfermedadController
+class EnfermedadController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 
@@ -21,6 +22,48 @@ class EnfermedadController
         } catch (\Throwable $th) {
             error_log("EnfermedadController->index() " . $th->getMessage());
             Response::serverError();
+        }
+    }
+
+    public function addEnfermedad() {
+        $errores = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $nombre = trim($_POST['nombre'] ?? '');
+            $descripcion = trim($_POST['descripcion'] ?? '');
+            $tratamiento = trim($_POST['tratamiento'] ?? '');
+            $contagiosa = isset($_POST['contagiosa']) ? (int)$_POST['contagiosa'] : null;
+
+            if ($nombre === '') {
+                $errores[] = 'Nombre vacío';
+            }
+
+            if ($contagiosa === null || ($contagiosa !== 0 && $contagiosa !== 1)) {
+                $errores[] = 'Valor de contagiosidad inválido';
+            }
+
+            if (!empty($errores)) {
+                $this->vista->showView("formulario_add_enfermedad", $errores);
+                return;
+            }
+
+            $enfermedad = new EnfermedadVo(
+            null,
+            $nombre,
+            $descripcion,
+            $tratamiento,
+            $contagiosa
+            );
+
+            if (!EnfermedadModel::add($enfermedad)) {
+                $this->vista->showView("error_add");
+            } else {
+                $this->vista->showView("add_ok", ["Enfermedad"]);
+            }
+
+        } else {
+            $this->vista->showView("formulario_add_enfermedad", []);
         }
     }
 

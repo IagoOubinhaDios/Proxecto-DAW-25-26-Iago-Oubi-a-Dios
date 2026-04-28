@@ -16,8 +16,8 @@ class RefugioVo implements Vo
     private string $fechaAlta;
 
     public function __construct(
-        ?int $idRefugio, string $nombre, ?string $descripcion, string $email, ?string $telefono,
-        string $direccion, string $ciudad, string $provincia, string $comunidad, string $tipoPlan, string $fechaAlta
+        ?int $idRefugio = null, ?string $nombre = null, ?string $descripcion = null, ?string $email = null, ?string $telefono = null, ?string $direccion = null,
+        ?string $ciudad = null, ?string $provincia = null, ?string $comunidad = null, ?string $tipoPlan = null, ?string $fechaAlta = null
     ) {
         $this->idRefugio = $idRefugio;
         $this->nombre = $nombre;

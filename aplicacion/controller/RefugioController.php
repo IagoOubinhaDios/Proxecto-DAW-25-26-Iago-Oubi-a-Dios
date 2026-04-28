@@ -7,18 +7,23 @@ use model\RefugioModel;
 use model\vo\RefugioVo;
 use Exception;
 
-class RefugioController
+class RefugioController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 
     public function index() {
         try {
             $refugios = RefugioModel::getFilter();
-            Response::json(array_map(fn($r) => $r->toArray(), $refugios), 200);
+            if (isset($refugios)){
+                $this->vista->showView("lista_refugios", $refugios);
+            } else {
+                $this->vista->showView("error_lista");
+            }
         } catch (\Throwable $th) {
             error_log("RefugioController->index() " . $th->getMessage());
             Response::serverError();
@@ -57,6 +62,61 @@ class RefugioController
         } catch (\Throwable $th) {
             error_log("RefugioController->update() " . $th->getMessage());
             Response::serverError();
+        }
+    }
+
+    public function addRefugio() {
+        $errores = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $nombre = trim($_POST['nombre'] ?? '');
+            $descripcion = trim($_POST['descripcion'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $telefono = trim($_POST['telefono'] ?? '');
+            $direccion = trim($_POST['direccion'] ?? '');
+            $ciudad = trim($_POST['ciudad'] ?? '');
+            $provincia = trim($_POST['provincia'] ?? '');
+            $comunidad = trim($_POST['comunidad'] ?? '');
+            $tipo_plan = trim($_POST['tipo_plan'] ?? '');
+
+            if ($nombre === '') $errores[] = 'Nombre vacío';
+            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $errores[] = 'Email inválido';
+            }
+            if ($direccion === '') $errores[] = 'Dirección vacía';
+            if ($ciudad === '') $errores[] = 'Ciudad vacía';
+            if ($provincia === '') $errores[] = 'Provincia vacía';
+            if ($comunidad === '') $errores[] = 'Comunidad vacía';
+            if ($tipo_plan === '') $errores[] = 'Tipo de plan vacío';
+
+            if (!empty($errores)) {
+                $this->vista->showView("formulario_add_refugio", $errores);
+                return;
+            }
+
+            $refugio = new RefugioVo(
+                null,
+                $nombre,
+                $descripcion,
+                $email,
+                $telefono,
+                $direccion,
+                $ciudad,
+                $provincia,
+                $comunidad,
+                $tipo_plan,
+                date('Y-m-d H:i:s')
+            );
+
+            if (!RefugioModel::add($refugio)) {
+                $this->vista->showView("error_add");
+            } else {
+                $this->vista->showView("add_ok", ["Refugio"]);
+            }
+
+        } else {
+            $this->vista->showView("formulario_add_refugio");
         }
     }
 }

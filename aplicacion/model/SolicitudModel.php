@@ -66,30 +66,39 @@ class SolicitudModel extends Model
 
     public static function add(SolicitudVo $solicitud): ?SolicitudVo
     {
-        $sql = 'INSERT INTO SOLICITUDES 
-                (fecha_solicitud, estado, mensaje, nombre, apellidos, email, telefono, id_usuario, id_animal, id_refugio) 
-                VALUES (NOW(), :estado, :mensaje, :nombre, :apellidos, :email, :telefono, :id_u, :id_a, :id_r)';
-        $db = null;
+        $sql = "INSERT INTO SOLICITUDES
+        (fecha_solicitud, estado, mensaje, nombre, apellidos, email, telefono, direccion, codigo_postal, fecha_cita, id_usuario, id_animal, id_refugio)
+        VALUES
+        (:fecha_solicitud, :estado, :mensaje, :nombre, :apellidos, :email, :telefono, :direccion, :codigo_postal, :fecha_cita, :id_usuario, :id_animal, :id_refugio)";
+
+        $db = self::getConnection();
 
         try {
-            $db = self::getConnection();
             $stmt = $db->prepare($sql);
 
+            $stmt->bindValue(':fecha_solicitud', $solicitud->getFechaSolicitud(), PDO::PARAM_STR);
             $stmt->bindValue(':estado', $solicitud->getEstado(), PDO::PARAM_STR);
             $stmt->bindValue(':mensaje', $solicitud->getMensaje(), PDO::PARAM_STR);
+
             $stmt->bindValue(':nombre', $solicitud->getNombre(), PDO::PARAM_STR);
             $stmt->bindValue(':apellidos', $solicitud->getApellidos(), PDO::PARAM_STR);
             $stmt->bindValue(':email', $solicitud->getEmail(), PDO::PARAM_STR);
             $stmt->bindValue(':telefono', $solicitud->getTelefono(), PDO::PARAM_STR);
-            $stmt->bindValue(':id_u', $solicitud->getIdUsuario(), PDO::PARAM_INT);
-            $stmt->bindValue(':id_a', $solicitud->getIdAnimal(), PDO::PARAM_INT);
-            $stmt->bindValue(':id_r', $solicitud->getIdRefugio(), PDO::PARAM_INT);
+            $stmt->bindValue(':direccion', $solicitud->getDireccion(), PDO::PARAM_STR);
+            $stmt->bindValue(':codigo_postal', $solicitud->getCodigoPostal(), PDO::PARAM_STR);
+
+            $stmt->bindValue(':fecha_cita', $solicitud->getFechaCita(), PDO::PARAM_STR);
+
+            $stmt->bindValue(':id_usuario', $solicitud->getIdUsuario(), PDO::PARAM_INT);
+            $stmt->bindValue(':id_animal', $solicitud->getIdAnimal(), PDO::PARAM_INT);
+            $stmt->bindValue(':id_refugio', $solicitud->getIdRefugio(), PDO::PARAM_INT);
 
             $stmt->execute();
             $solicitud->setIdSolicitud((int)$db->lastInsertId());
             return $solicitud;
+
         } catch (PDOException $e) {
-            error_log($e->getMessage());
+            error_log("SolicitudModel::addSolicitud -> " . $e->getMessage());
             return null;
         } finally {
             $db = null;

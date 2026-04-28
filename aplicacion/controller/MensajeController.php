@@ -7,11 +7,12 @@ use model\MensajeModel;
 use model\vo\MensajeVo;
 use Exception;
 
-class MensajeController
+class MensajeController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 
@@ -40,6 +41,43 @@ class MensajeController
         } catch (\Throwable $th) {
             error_log("MensajeController->store() " . $th->getMessage());
             Response::serverError();
+        }
+    }
+
+    public function addMensaje() {
+    $errores = [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        $contenido = trim($_POST['contenido'] ?? '');
+        $id_usuario = (int)($_POST['id_usuario'] ?? 0);
+        $id_refugio = (int)($_POST['id_refugio'] ?? 0);
+
+        if ($contenido === '') $errores[] = 'Contenido vacío';
+        if ($id_usuario <= 0) $errores[] = 'Usuario inválido';
+        if ($id_refugio <= 0) $errores[] = 'Refugio inválido';
+
+        if (!empty($errores)) {
+            $this->vista->showView("formulario_add_mensaje", $errores);
+            return;
+        }
+
+        $mensaje = new MensajeVo(
+            null,
+            $contenido,
+            date('Y-m-d H:i:s'),
+            $id_usuario,
+            $id_refugio
+        );
+
+        if (!MensajeModel::add($mensaje)) {
+            $this->vista->showView("error_add");
+        } else {
+            $this->vista->showView("add_ok", ["Mensaje"]);
+            }
+
+        } else {
+            $this->vista->showView("formulario_add_mensaje", []);
         }
     }
 }

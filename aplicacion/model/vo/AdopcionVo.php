@@ -11,7 +11,7 @@ class AdopcionVo implements Vo
     private int $idRefugio;
     private int $idSolicitud;
 
-    public function __construct(?int $idAdopcion, string $fechaAdopcion, ?string $observaciones, int $idUsuario, int $idAnimal, int $idRefugio, int $idSolicitud)
+    public function __construct(?int $idAdopcion, ?string $fechaAdopcion, ?string $observaciones, ?int $idUsuario, ?int $idAnimal, ?int $idRefugio, ?int $idSolicitud)
     {
         $this->idAdopcion = $idAdopcion; $this->fechaAdopcion = $fechaAdopcion;
         $this->observaciones = $observaciones; $this->idUsuario = $idUsuario;

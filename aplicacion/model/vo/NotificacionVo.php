@@ -10,7 +10,8 @@ class NotificacionVo implements Vo
     private string $fecha;
     private int $idUsuario;
 
-    public function __construct(?int $idNotificacion, string $tipo, string $mensaje, bool $leida, string $fecha, int $idUsuario)
+    public function __construct(?int $idNotificacion = null, ?string $tipo = null, ?string $mensaje = null, 
+        ?bool $leida = null, ?string $fecha = null, ?int $idUsuario = null)
     {
         $this->idNotificacion = $idNotificacion; $this->tipo = $tipo; $this->mensaje = $mensaje;
         $this->leida = $leida; $this->fecha = $fecha; $this->idUsuario = $idUsuario;

@@ -9,7 +9,7 @@ class EnfermedadVo implements Vo
     private ?string $tratamiento;
     private bool $contagiosa;
 
-    public function __construct(?int $idEnfermedad, string $nombre, ?string $descripcion, ?string $tratamiento, bool $contagiosa)
+    public function __construct(?int $idEnfermedad = null, ?string $nombre = null, ?string $descripcion = null, ?string $tratamiento = null, ?bool $contagiosa = null)
     {
         $this->idEnfermedad = $idEnfermedad; $this->nombre = $nombre;
         $this->descripcion = $descripcion; $this->tratamiento = $tratamiento; $this->contagiosa = $contagiosa;

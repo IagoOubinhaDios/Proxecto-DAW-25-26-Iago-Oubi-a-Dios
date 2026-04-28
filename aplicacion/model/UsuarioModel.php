@@ -52,9 +52,9 @@ class UsuarioModel extends Model
     public static function add(UsuarioVo $usuario): ?UsuarioVo
     {
         $sql = 'INSERT INTO USUARIOS
-                (nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado)
+                (nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado, fecha_registro)
                 VALUES
-                (:nombre, :apellidos, :email, :password, :telefono, :localizacion, :tipo_usuario, :estado)';
+                (:nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :tipo_usuario, :estado, NOW())';
         $db = null;
         $result = null;
 
@@ -66,11 +66,11 @@ class UsuarioModel extends Model
             $stmt->bindValue(':apellidos', $usuario->getApellidos(), PDO::PARAM_STR);
             $stmt->bindValue(':email', $usuario->getEmail(), PDO::PARAM_STR);
             $stmt->bindValue(
-                ':password',
+                ':contrasena',
                 password_hash($usuario->getContrasena(), PASSWORD_DEFAULT),
                 PDO::PARAM_STR
             );
-            $stmt->bindValue(':telefono ', $usuario->getTelefono(), PDO::PARAM_INT);
+            $stmt->bindValue(':telefono', $usuario->getTelefono(), PDO::PARAM_STR);
             $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
             $stmt->bindValue(':tipo_usuario', $usuario->getTipoUsuario(), PDO::PARAM_STR);
             $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);

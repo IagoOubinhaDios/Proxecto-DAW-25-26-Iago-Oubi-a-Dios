@@ -7,21 +7,25 @@ use model\AnimalModel;
 use model\vo\AnimalVo;
 use Exception;
 
-class AnimalController
+class AnimalController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 
     public function index() {
         try {
             $animales = AnimalModel::getFilter();
-            Response::json(array_map(fn($a) => $a->toArray(), $animales), 200);
+            if (isset($animales)) {
+                $this->vista->showView("lista_animales", $animales);
+            } else {
+                $this->vista->showView("error_lista", $animales);
+            }
         } catch (\Throwable $th) {
             error_log("AnimalController->index() " . $th->getMessage());
-            Response::serverError();
         }
     }
 
@@ -36,8 +40,67 @@ class AnimalController
         }
     }
 
+    public function addAnimal() {
+        $errores = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $nombre = trim($_POST['nombre'] ?? '');
+            $especie = trim($_POST['especie'] ?? '');
+            $raza = trim($_POST['raza'] ?? '');
+            $sexo = trim($_POST['sexo'] ?? '');
+            $edad = (int)($_POST['edad'] ?? 0);
+            $tamano = trim($_POST['tamano'] ?? '');
+            $peso = (float)($_POST['peso'] ?? 0);
+            $descripcion = trim($_POST['descripcion'] ?? '');
+            $estado = trim($_POST['estado'] ?? '');
+            $id_refugio = (int)($_POST['id_refugio'] ?? 0);
+
+            if ($nombre === '') $errores[] = 'Nombre vacío';
+            if ($especie === '') $errores[] = 'Especie vacía';
+            if ($raza === '') $errores[] = 'Raza vacía';
+            if ($sexo === '') $errores[] = 'Sexo vacío';
+            if ($edad <= 0) $errores[] = 'Edad inválida';
+            if ($tamano === '') $errores[] = 'Tamaño vacío';
+            if ($peso <= 0) $errores[] = 'Peso inválido';
+            if ($estado === '') $errores[] = 'Estado vacío';
+            if ($id_refugio <= 0) $errores[] = 'Refugio inválido';
+
+            if (!empty($errores)) {
+                $this->vista->showView("formulario_add_animal", $errores);
+                return;
+            }
+
+            $animal = new AnimalVo(
+            null,
+            $nombre,
+            $especie,
+            $raza,
+            $sexo,
+            $edad,
+            $tamano,
+            $peso,
+            $descripcion,
+            $estado,
+            date('Y-m-d H:i:s'),
+            null,
+            $id_refugio
+            );
+
+            if (!AnimalModel::add($animal)) {
+                $this->vista->showView("error_add");
+            } else {
+                $this->vista->showView("add_ok", ["Animal"]);
+            }
+
+        } else {
+            $this->vista->showView("formulario_add_animal");
+        }
+    }
+
     public function store(int $idRefugio) {
         try {
+            $this->vista->showView('formulario_add_animal');
             $this->request->validate([
                 'nombre' => 'required|string',
                 'especie' => 'required|string',

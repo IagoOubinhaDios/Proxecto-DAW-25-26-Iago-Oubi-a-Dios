@@ -6,11 +6,12 @@ use core\Response;
 use model\FavoritoModel;
 use model\vo\FavoritoVo;
 
-class FavoritoController
+class FavoritoController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 

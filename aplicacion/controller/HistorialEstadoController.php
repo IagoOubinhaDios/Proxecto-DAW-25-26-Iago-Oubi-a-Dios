@@ -1,11 +1,20 @@
 <?php
 namespace controller;
 
+use core\Request;
 use core\Response;
 use model\HistorialEstadoModel;
 
-class HistorialEstadoController
+class HistorialEstadoController extends Controller
 {
+
+    private Request $request;
+
+    public function __construct() {
+        parent::__construct();
+        $this->request = new Request();
+    }
+
     public function show_animal(int $idAnimal) {
         try {
             $historial = HistorialEstadoModel::getByAnimal($idAnimal);

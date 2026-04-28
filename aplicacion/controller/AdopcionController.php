@@ -6,11 +6,12 @@ use core\Response;
 use model\AdopcionModel;
 use model\vo\AdopcionVo;
 
-class AdopcionController
+class AdopcionController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 

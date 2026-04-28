@@ -7,11 +7,12 @@ use model\UsuarioModel;
 use model\vo\UsuarioVo;
 use Exception;
 
-class UsuarioController
+class UsuarioController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 
@@ -39,6 +40,63 @@ class UsuarioController
             Response::serverError();
         }
     }
+
+
+    public function addUsuario(){
+        $errores = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $nombre = trim($_POST['nombre'] ?? '');
+            $apellidos = trim($_POST['apellidos'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $contrasena = trim($_POST['contrasena'] ?? '');
+            $telefono = trim($_POST['telefono'] ?? '');
+            $localizacion = trim($_POST['localizacion'] ?? '');
+            $tipo_usuario = trim($_POST['tipo_usuario'] ?? '');
+            $estado = trim($_POST['estado'] ?? '');
+
+            if ($nombre === '') $errores[] = 'Nombre vacío';
+            if ($apellidos === '') $errores[] = 'Apellidos vacíos';
+
+            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $errores[] = 'Email inválido';
+            }
+
+            if ($contrasena === '') $errores[] = 'Contraseña vacía';
+            if ($tipo_usuario === '') $errores[] = 'Tipo usuario vacío';
+            if ($estado === '') $errores[] = 'Estado vacío';
+
+            if (!empty($errores)) {
+                $this->vista->showView("formulario_add_usuario", $errores);
+                return;
+            }
+
+            $contrasenaHash = password_hash($contrasena, PASSWORD_DEFAULT);
+
+            $usuario = new UsuarioVo(
+            null,
+            $nombre,
+            $apellidos,
+            $email,
+            $contrasenaHash,
+            $telefono,
+            $localizacion,
+            $tipo_usuario,
+            $estado,
+            date('Y-m-d H:i:s')
+            );
+
+            if (!UsuarioModel::add($usuario)) {
+                $this->vista->showView("error_add");
+            } else {
+                $this->vista->showView("add_ok", ["Usuario"]);
+            }
+
+        } else {
+            $this->vista->showView("formulario_add_usuario");
+        }
+    }   
 
     public function store() {
         try {

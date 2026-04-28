@@ -7,13 +7,83 @@ use model\SolicitudModel;
 use model\vo\SolicitudVo;
 use Exception;
 
-class SolicitudController
+class SolicitudController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
+
+    public function addSolicitud() {
+    $errores = [];
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        $estado = trim($_POST['estado'] ?? '');
+        $mensaje = trim($_POST['mensaje'] ?? '');
+
+        $nombre = trim($_POST['nombre'] ?? '');
+        $apellidos = trim($_POST['apellidos'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $telefono = trim($_POST['telefono'] ?? '');
+        $direccion = trim($_POST['direccion'] ?? '');
+        $codigo_postal = trim($_POST['codigo_postal'] ?? '');
+
+        $fecha_cita = $_POST['fecha_cita'] ?? null;
+
+        $id_usuario = (int)($_POST['id_usuario'] ?? 0);
+        $id_animal = (int)($_POST['id_animal'] ?? 0);
+        $id_refugio = (int)($_POST['id_refugio'] ?? 0);
+
+        if ($estado === '') $errores[] = 'Estado vacío';
+        if ($nombre === '') $errores[] = 'Nombre vacío';
+        if ($apellidos === '') $errores[] = 'Apellidos vacíos';
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errores[] = 'Email inválido';
+        }
+        if ($telefono === '') $errores[] = 'Teléfono vacío';
+        if ($direccion === '') $errores[] = 'Dirección vacía';
+        if ($codigo_postal === '') $errores[] = 'Código postal vacío';
+        if ($fecha_cita === null) $errores[] = 'Fecha de cita inválida';
+
+        if ($id_usuario <= 0) $errores[] = 'Usuario inválido';
+        if ($id_animal <= 0) $errores[] = 'Animal inválido';
+        if ($id_refugio <= 0) $errores[] = 'Refugio inválido';
+
+        if (!empty($errores)) {
+            $this->vista->showView("formulario_add_solicitud", $errores);
+            return;
+        }
+
+        $solicitud = new SolicitudVo(
+            null,
+            date('Y-m-d H:i:s'),
+            $estado,
+            $mensaje,
+            $nombre,
+            $apellidos,
+            $email,
+            $telefono,
+            $direccion,
+            $codigo_postal,
+            date('Y-m-d H:i:s', strtotime($fecha_cita)),
+            $id_usuario,
+            $id_animal,
+            $id_refugio
+        );
+
+        if (!SolicitudModel::add($solicitud)) {
+            $this->vista->showView("error_add");
+        } else {
+            $this->vista->showView("add_ok", ["Solicitud"]);
+        }
+
+    } else {
+        $this->vista->showView("formulario_add_solicitud", []);
+    }
+}
 
     public function store() {
         try {

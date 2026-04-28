@@ -6,11 +6,12 @@ use core\Response;
 use model\AnimalEnfermedadModel;
 use model\vo\AnimalEnfermedadVo;
 
-class AnimalEnfermedadController
+class AnimalEnfermedadController extends Controller
 {
     private Request $request;
 
     public function __construct() {
+        parent::__construct();
         $this->request = new Request();
     }
 

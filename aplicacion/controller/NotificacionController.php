@@ -2,11 +2,20 @@
 namespace controller;
 
 use core\Response;
+use core\Request;
 use model\NotificacionModel;
 use Exception;
 
-class NotificacionController
+class NotificacionController extends Controller
 {
+
+    private Request $request;
+
+    public function __construct() {
+        parent::__construct();
+        $this->request = new Request();
+    }
+
     public function index_usuario(int $idUsuario) {
         try {
             $notificaciones = NotificacionModel::getByUsuario($idUsuario);

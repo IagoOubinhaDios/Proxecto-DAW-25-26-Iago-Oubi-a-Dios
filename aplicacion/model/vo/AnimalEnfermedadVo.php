@@ -9,7 +9,7 @@ class AnimalEnfermedadVo implements Vo
     private string $estado;
     private ?string $observaciones;
 
-    public function __construct(int $idAnimal, int $idEnfermedad, ?string $fechaDiagnostico, string $estado, ?string $observaciones)
+    public function __construct(?int $idAnimal, ?int $idEnfermedad, ?string $fechaDiagnostico, ?string $estado, ?string $observaciones)
     {
         $this->idAnimal = $idAnimal; $this->idEnfermedad = $idEnfermedad;
         $this->fechaDiagnostico = $fechaDiagnostico; $this->estado = $estado; $this->observaciones = $observaciones;

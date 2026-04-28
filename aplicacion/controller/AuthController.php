@@ -8,7 +8,7 @@ use Exception;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 
-class AuthController{
+class AuthController extends Controller{
     private Request $request;
     private $secretKey = "sad98723hjnd0912.si237dh1209dhEHDFRJWI2d2..3";
 
