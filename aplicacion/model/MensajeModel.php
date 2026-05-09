@@ -54,4 +54,27 @@ class MensajeModel extends Model
             $db = null;
         }
     }
+
+    public static function delete(int $id): bool
+    {
+        $sql = 'DELETE FROM MENSAJES
+            WHERE id_mensaje = :id_mensaje';
+
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_mensaje', $id, PDO::PARAM_INT);
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $result = false;
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
 }

@@ -132,4 +132,29 @@ class AnimalController extends Controller
             Response::serverError();
         }
     }
+
+    public function deleteAnimal()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de animal inválido"]
+            );
+            return;
+        }
+
+        if (!AnimalModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar el animal"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Animal"]
+            );
+        }
+    }
 }

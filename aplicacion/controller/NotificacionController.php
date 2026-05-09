@@ -4,6 +4,7 @@ namespace controller;
 use core\Response;
 use core\Request;
 use model\NotificacionModel;
+use model\vo\NotificacionVo;
 use Exception;
 
 class NotificacionController extends Controller
@@ -23,6 +24,102 @@ class NotificacionController extends Controller
         } catch (\Throwable $th) {
             error_log("NotificacionController->index_usuario() " . $th->getMessage());
             Response::serverError();
+        }
+    }
+
+    public function addNotificacion()
+    {
+        $errores = [];
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $tipo = trim($_POST['tipo'] ?? '');
+            $mensaje = trim($_POST['mensaje'] ?? '');
+            $leida = $_POST['leida'] ?? null;
+            $fecha = trim($_POST['fecha'] ?? '');
+            $id_usuario = trim($_POST['id_usuario'] ?? '');
+
+            if ($tipo === '') {
+                $errores[] = 'Tipo vacío';
+            }
+
+            if ($mensaje === '') {
+                $errores[] = 'Mensaje vacío';
+            }
+
+            if ($leida=== '1') {
+                $leida = true;
+            } elseif ($leida === '0') {
+                $leida = false;
+            } else {
+                $errores[] = 'Valor de leída inválido';
+            }
+
+            if ($fecha === '') {
+                $errores[] = 'Fecha vacía';
+            }
+
+            if ($id_usuario === '' || !is_numeric($id_usuario)) {
+                $errores[] = 'ID usuario inválido';
+            }
+
+            // Añadir hora automática
+            if ($fecha !== '') {
+                $fecha .= ' 00:00:00';
+            }
+
+            if (!empty($errores)) {
+
+                $this->vista->showView("formulario_add_notificacion", $errores);
+                return;
+            }
+
+            $notificacion = new NotificacionVo(
+                null,
+                $tipo,
+                $mensaje,
+                $leida,
+                $fecha,
+                $id_usuario
+            );
+
+            if (!NotificacionModel::add($notificacion)) {
+
+                $this->vista->showView("error_add");
+
+            } else {
+
+                $this->vista->showView("add_ok", ["Notificación"]);
+            }
+
+        } else {
+
+            $this->vista->showView("formulario_add_notificacion");
+        }
+    }
+
+    public function deleteNotificacion()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de notificación inválido"]
+            );
+            return;
+        }
+
+        if (!NotificacionModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar la notificación"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Notificación"]
+            );
         }
     }
 

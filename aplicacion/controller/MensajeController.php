@@ -80,4 +80,29 @@ class MensajeController extends Controller
             $this->vista->showView("formulario_add_mensaje", []);
         }
     }
+
+    public function deleteMensaje()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de mensaje inválido"]
+            );
+            return;
+        }
+
+        if (!MensajeModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar la mensaje"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Mensaje"]
+            );
+        }
+    }
 }

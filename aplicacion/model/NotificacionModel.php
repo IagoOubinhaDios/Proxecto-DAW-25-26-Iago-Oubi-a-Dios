@@ -49,6 +49,48 @@ class NotificacionModel extends Model
         return $result;
     }
 
+    public static function add(NotificacionVo $notificacion): ?NotificacionVo
+    {
+        $sql = 'INSERT INTO NOTIFICACIONES
+                (tipo, mensaje, leida, fecha, id_usuario)
+                VALUES
+                (:tipo, :mensaje, :leida, :fecha, :id_usuario)';
+
+        $db = null;
+        $result = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(':tipo', $notificacion->getTipo(), PDO::PARAM_STR);
+            $stmt->bindValue(':mensaje', $notificacion->getMensaje(), PDO::PARAM_STR);
+            $stmt->bindValue(':leida', $notificacion->isLeida(), PDO::PARAM_BOOL);
+            $stmt->bindValue(':fecha', $notificacion->getFecha(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_usuario', $notificacion->getIdUsuario(), PDO::PARAM_INT);
+
+            $stmt->execute();
+
+            $notificacion->setIdNotificacion((int)$db->lastInsertId());
+
+            $result = $notificacion;
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            $result = null;
+
+        } finally {
+
+            $db = null;
+        }
+
+        return $result;
+    }
+
     public static function update(NotificacionVo $notif): bool
     {
         $sql = 'UPDATE NOTIFICACIONES SET leida = :leida WHERE id_notificacion = :id';
@@ -66,5 +108,28 @@ class NotificacionModel extends Model
         } finally {
             $db = null;
         }
+    }
+
+    public static function delete(int $id): bool
+    {
+        $sql = 'DELETE FROM NOTIFICACIONES
+            WHERE id_notificacion = :id_notificacion';
+
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_notificacion', $id, PDO::PARAM_INT);
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $result = false;
+        } finally {
+            $db = null;
+        }
+
+        return $result;
     }
 }

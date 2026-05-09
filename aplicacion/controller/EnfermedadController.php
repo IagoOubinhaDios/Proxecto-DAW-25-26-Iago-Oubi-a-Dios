@@ -77,4 +77,29 @@ class EnfermedadController extends Controller
             Response::serverError();
         }
     }
+
+    public function deleteEnfermedad()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de enfermedad inválido"]
+            );
+            return;
+        }
+
+        if (!EnfermedadModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar la enfermedad"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Enfermedad"]
+            );
+        }
+    }
 }

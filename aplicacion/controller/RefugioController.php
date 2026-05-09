@@ -119,4 +119,29 @@ class RefugioController extends Controller
             $this->vista->showView("formulario_add_refugio");
         }
     }
+
+    public function deleteRefugio()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de refugio inválido"]
+            );
+            return;
+        }
+
+        if (!RefugioModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar la refugio"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Refugio"]
+            );
+        }
+    }
 }

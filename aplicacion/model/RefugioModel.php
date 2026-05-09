@@ -136,4 +136,27 @@ class RefugioModel extends Model
 
         return $result;
     }
+
+    public static function delete(int $id): bool
+    {
+        $sql = 'DELETE FROM REFUGIOS
+            WHERE id_refugio = :id_refugio';
+
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_refugio', $id, PDO::PARAM_INT);
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $result = false;
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
 }

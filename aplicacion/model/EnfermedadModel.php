@@ -52,4 +52,27 @@ class EnfermedadModel extends Model
             $db = null;
         }
     }
+
+    public static function delete(int $id): bool
+    {
+        $sql = 'DELETE FROM ENFERMEDADES
+            WHERE id_enfermedad = :id_enfermedad';
+
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_enfermedad', $id, PDO::PARAM_INT);
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            $result = false;
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
 }

@@ -116,4 +116,29 @@ class UsuarioController extends Controller
             Response::serverError();
         }
     }
+
+    public function deleteUsuario()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de usuario inválido"]
+            );
+            return;
+        }
+
+        if (!UsuarioModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar la usuario"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Usuario"]
+            );
+        }
+    }
 }

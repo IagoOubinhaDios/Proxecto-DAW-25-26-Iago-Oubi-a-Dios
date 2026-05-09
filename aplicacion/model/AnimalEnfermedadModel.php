@@ -58,27 +58,21 @@ class AnimalEnfermedadModel extends Model
         }
     }
 
-    // public static function add(AnimalEnfermedadVo $rel): bool
-    // {
-    //     $sql = 'INSERT INTO ANIMAL_ENFERMEDAD (id_animal, id_enfermedad, fecha_diagnostico, estado, observaciones) 
-    //             VALUES (:id_a, :id_e, :fecha, :est, :obs)';
-    //     $db = null;
-
-    //     try {
-    //         $db = self::getConnection();
-    //         $stmt = $db->prepare($sql);
-    //         $stmt->bindValue(':id_a', $rel->getIdAnimal(), PDO::PARAM_INT);
-    //         $stmt->bindValue(':id_e', $rel->getIdEnfermedad(), PDO::PARAM_INT);
-    //         $stmt->bindValue(':fecha', $rel->getFechaDiagnostico(), PDO::PARAM_STR);
-    //         $stmt->bindValue(':est', $rel->getEstado(), PDO::PARAM_STR);
-    //         $stmt->bindValue(':obs', $rel->getObservaciones(), PDO::PARAM_STR);
-
-    //         return $stmt->execute();
-    //     } catch (PDOException $e) {
-    //         error_log($e->getMessage());
-    //         return false;
-    //     } finally {
-    //         $db = null;
-    //     }
-    // }
+    public static function delete(int $id_animal, int $id_enfermedad): bool
+    {
+        $sql = 'DELETE FROM ANIMAL_ENFERMEDAD WHERE id_animal = :id_animal AND id_enfermedad=:id_enfermedad';
+        $db = null;
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_animal', $id_animal, PDO::PARAM_INT);
+            $stmt->bindValue(':id_enfermedad', $id_enfermedad, PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return false;
+        } finally {
+            $db = null;
+        }
+    }
 }

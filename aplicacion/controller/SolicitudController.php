@@ -124,4 +124,29 @@ class SolicitudController extends Controller
             Response::serverError();
         }
     }
+
+    public function deleteSolicitud()
+    {
+        $id = $_GET['id'] ?? null;
+
+        if ($id === null || !is_numeric($id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["ID de solicitud inválido"]
+            );
+            return;
+        }
+
+        if (!SolicitudModel::delete((int)$id)) {
+            $this->vista->showView(
+                "error_delete",
+                ["No se pudo eliminar la solicitud"]
+            );
+        } else {
+            $this->vista->showView(
+                "delete_ok",
+                ["Solicitud"]
+            );
+        }
+    }
 }
