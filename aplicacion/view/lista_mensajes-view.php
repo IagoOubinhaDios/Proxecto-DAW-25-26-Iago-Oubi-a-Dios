@@ -8,28 +8,45 @@
 </head>
 
 <body>
+
     <h1>Listado de mensajes</h1>
 
     <table border="1">
+
         <tr>
+            <th>ID Mensaje</th>
             <th>Contenido</th>
             <th>Fecha envío</th>
             <th>ID Usuario</th>
-            <th>ID Refugio</th>
         </tr>
 
-        <?php
-        foreach ($data as $row) {
-            echo "<tr>";
+        <?php if (empty($data)) : ?>
 
-            echo "<td>" . $row->getContenido() . "</td>";
-            echo "<td>" . $row->getFechaEnvio() . "</td>";
-            echo "<td>" . $row->getIdUsuario() . "</td>";
-            echo "<td>" . $row->getIdRefugio() . "</td>";
+            <tr>
+                <td colspan="5" style="text-align:center;">
+                    No hay mensajes registrados
+                </td>
+            </tr>
 
-            echo "</tr>";
-        }
-        ?>
+        <?php else : ?>
+
+            <?php foreach ($data as $row) : ?>
+
+                <tr>
+
+                    <td><?= $row->getIdMensaje() ?></td>
+
+                    <td><?= $row->getContenido() ?></td>
+
+                    <td><?= $row->getFechaEnvio() ?></td>
+
+                    <td><?= $row->getIdUsuario() ?></td>
+
+                </tr>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
 
     </table>
 

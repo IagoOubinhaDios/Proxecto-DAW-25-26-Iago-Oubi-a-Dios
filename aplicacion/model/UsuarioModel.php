@@ -77,7 +77,7 @@ class UsuarioModel extends Model
 
             $stmt->execute();
 
-            $usuario->setIdUsuario((int)$db->lastInsertId());
+            $usuario->setIdUsuario((int) $db->lastInsertId());
             $result = $usuario;
         } catch (PDOException $e) {
             error_log($e->getMessage());
@@ -105,31 +105,131 @@ class UsuarioModel extends Model
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($data) $result = UsuarioVo::fromArray($data);
+            if ($data)
+                $result = UsuarioVo::fromArray($data);
         } catch (PDOException $e) {
             error_log($e->getMessage());
-        } finally { $db = null; }
+        } finally {
+            $db = null;
+        }
         return $result;
     }
 
     /**
      * Obtiene todos los usuarios (o filtrados por estado).
      */
-    public static function getFilter(): array
+    public static function getFilter(array $filters = []): ?array
     {
-        $sql = 'SELECT * FROM USUARIOS';
+        $sql = "SELECT * FROM USUARIOS WHERE 1=1";
+
+        $params = [];
+
+        // Filtro por ID
+        if (!empty($filters['id_usuario'])) {
+
+            $sql .= " AND id_usuario = :id_usuario";
+
+            $params[':id_usuario'] = $filters['id_usuario'];
+        }
+
+        // Filtro por nombre
+        if (!empty($filters['nombre'])) {
+
+            $sql .= " AND nombre LIKE :nombre";
+
+            $params[':nombre'] = "%" . $filters['nombre'] . "%";
+        }
+
+        // Filtro por apellidos
+        if (!empty($filters['apellidos'])) {
+
+            $sql .= " AND apellidos LIKE :apellidos";
+
+            $params[':apellidos'] = "%" . $filters['apellidos'] . "%";
+        }
+
+        // Filtro por email
+        if (!empty($filters['email'])) {
+
+            $sql .= " AND email LIKE :email";
+
+            $params[':email'] = "%" . $filters['email'] . "%";
+        }
+
+        // Filtro por teléfono
+        if (!empty($filters['telefono'])) {
+
+            $sql .= " AND telefono LIKE :telefono";
+
+            $params[':telefono'] = "%" . $filters['telefono'] . "%";
+        }
+
+        // Filtro por localización
+        if (!empty($filters['localizacion'])) {
+
+            $sql .= " AND localizacion LIKE :localizacion";
+
+            $params[':localizacion'] = "%" . $filters['localizacion'] . "%";
+        }
+
+        // Filtro por tipo de usuario
+        if (!empty($filters['tipo_usuario'])) {
+
+            $sql .= " AND tipo_usuario = :tipo_usuario";
+
+            $params[':tipo_usuario'] = $filters['tipo_usuario'];
+        }
+
+        // Filtro por estado
+        if (!empty($filters['estado'])) {
+
+            $sql .= " AND estado = :estado";
+
+            $params[':estado'] = $filters['estado'];
+        }
+
+        // Filtro por fecha de registro
+        if (!empty($filters['fecha_registro'])) {
+
+            $sql .= " AND DATE(fecha_registro) = :fecha_registro";
+
+            $params[':fecha_registro'] = $filters['fecha_registro'];
+        }
+
         $db = null;
+
         $results = [];
+
         try {
+
             $db = self::getConnection();
-            $stmt = $db->query($sql);
+
+            $stmt = $db->prepare($sql);
+
+            foreach ($params as $key => $value) {
+
+                $stmt->bindValue($key, $value);
+            }
+
+            $stmt->execute();
+
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+
                 $results[] = UsuarioVo::fromArray($row);
             }
+
+            return $results;
+
         } catch (PDOException $e) {
-            error_log($e->getMessage());
-        } finally { $db = null; }
-        return $results;
+
+            error_log("UsuarioModel::getFilter() -> " . $e->getMessage());
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
     }
 
     /**

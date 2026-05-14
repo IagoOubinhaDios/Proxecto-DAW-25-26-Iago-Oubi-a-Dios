@@ -26,6 +26,25 @@ class HistorialEstadoController extends Controller
         }
     }
 
+    public function listarHistorialEstado() {
+        try {
+            $idAnimal = $_GET['id_animal'] ?? null;
+            if (isset($idAnimal)) {
+                $registros = HistorialEstadoModel::getByAnimal($idAnimal);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_historial_animal', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("HistorialEstadoController->listarHistorialEstado() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
     public function addHistorialEstado()
     {
         $errores = [];

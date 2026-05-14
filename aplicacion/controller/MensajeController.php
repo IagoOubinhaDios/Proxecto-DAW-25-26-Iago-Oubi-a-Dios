@@ -27,6 +27,25 @@ class MensajeController extends Controller
         }
     }
 
+    public function listarMensajes(){
+        try {
+            $idRefugio = $_GET['id_refugio'] ?? null;
+            if (isset($idRefugio)) {
+                $registros = MensajeModel::getByRefugio($idRefugio);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_mensajes', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("MensajeController->listarMensajes() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
     public function store() {
         try {
             $this->request->validate([

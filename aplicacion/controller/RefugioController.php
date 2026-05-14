@@ -11,26 +11,36 @@ class RefugioController extends Controller
 {
     private Request $request;
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->request = new Request();
     }
 
-    public function index() {
+    public function index()
+    {
         try {
-            $refugios = RefugioModel::getFilter();
-            if (isset($refugios)){
+            $filters = [
+                'id_refugio' => $_GET['id'] ?? null,
+                'nombre' => $_GET['nombre'] ?? null,
+                'ciudad' => $_GET['ciudad'] ?? null,
+                'provincia' => $_GET['provincia'] ?? null,
+                'comunidad' => $_GET['comunidad'] ?? null
+            ];
+
+            $refugios = RefugioModel::getFilter($filters);
+            if ($refugios !== null) {
                 $this->vista->showView("lista_refugios", $refugios);
             } else {
-                $this->vista->showView("error_lista");
+                $this->vista->showView("error_lista", []);
             }
         } catch (\Throwable $th) {
             error_log("RefugioController->index() " . $th->getMessage());
-            Response::serverError();
         }
     }
 
-    public function show(int $id) {
+    public function show(int $id)
+    {
         try {
             $refugio = RefugioModel::getById($id);
             if (!$refugio) {
@@ -44,7 +54,8 @@ class RefugioController extends Controller
         }
     }
 
-    public function update(int $id) {
+    public function update(int $id)
+    {
         try {
             $refugio = RefugioModel::getById($id);
             if (!$refugio) {
@@ -56,8 +67,9 @@ class RefugioController extends Controller
                 'direccion' => 'required|string'
             ]);
             $refugio->updateVoParams(RefugioVo::fromArray($this->request->body()));
-            
-            if (!RefugioModel::update($refugio)) throw new Exception("Error al actualizar");
+
+            if (!RefugioModel::update($refugio))
+                throw new Exception("Error al actualizar");
             Response::json($refugio->toArray(), 200);
         } catch (\Throwable $th) {
             error_log("RefugioController->update() " . $th->getMessage());
@@ -65,7 +77,8 @@ class RefugioController extends Controller
         }
     }
 
-    public function addRefugio() {
+    public function addRefugio()
+    {
         $errores = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -80,15 +93,21 @@ class RefugioController extends Controller
             $comunidad = trim($_POST['comunidad'] ?? '');
             $tipo_plan = trim($_POST['tipo_plan'] ?? '');
 
-            if ($nombre === '') $errores[] = 'Nombre vacío';
+            if ($nombre === '')
+                $errores[] = 'Nombre vacío';
             if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errores[] = 'Email inválido';
             }
-            if ($direccion === '') $errores[] = 'Dirección vacía';
-            if ($ciudad === '') $errores[] = 'Ciudad vacía';
-            if ($provincia === '') $errores[] = 'Provincia vacía';
-            if ($comunidad === '') $errores[] = 'Comunidad vacía';
-            if ($tipo_plan === '') $errores[] = 'Tipo de plan vacío';
+            if ($direccion === '')
+                $errores[] = 'Dirección vacía';
+            if ($ciudad === '')
+                $errores[] = 'Ciudad vacía';
+            if ($provincia === '')
+                $errores[] = 'Provincia vacía';
+            if ($comunidad === '')
+                $errores[] = 'Comunidad vacía';
+            if ($tipo_plan === '')
+                $errores[] = 'Tipo de plan vacío';
 
             if (!empty($errores)) {
                 $this->vista->showView("formulario_add_refugio", $errores);
@@ -132,7 +151,7 @@ class RefugioController extends Controller
             return;
         }
 
-        if (!RefugioModel::delete((int)$id)) {
+        if (!RefugioModel::delete((int) $id)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar la refugio"]

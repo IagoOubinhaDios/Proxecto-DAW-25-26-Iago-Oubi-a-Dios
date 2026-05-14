@@ -26,6 +26,25 @@ class ComentarioController extends Controller
         }
     }
 
+    public function listarComentarios() {
+        try {
+            $idAnimal = $_GET['id_animal'] ?? null;
+            if (isset($idAnimal)) {
+                $registros = ComentarioModel::getByAnimal($idAnimal);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_comentarios', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("ComentarioController->listarComentarios() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
     public function addComentario() {
     $errores = [];
 

@@ -8,24 +8,70 @@ use PDOException;
 
 class EnfermedadModel extends Model
 {
-    public static function getFilter(): array
+    public static function getFilter(array $filters = []): ?array
     {
-        $sql = 'SELECT * FROM ENFERMEDADES';
+        $sql = "SELECT * FROM ENFERMEDADES WHERE 1=1";
+
+        $params = [];
+
+        // Filtro por nombre
+        if (!empty($filters['nombre'])) {
+
+            $sql .= " AND nombre LIKE :nombre";
+
+            $params[':nombre'] = "%" . $filters['nombre'] . "%";
+        }
+
+        // Filtro por tratamiento
+        if (!empty($filters['tratamiento'])) {
+
+            $sql .= " AND tratamiento LIKE :tratamiento";
+
+            $params[':tratamiento'] = "%" . $filters['tratamiento'] . "%";
+        }
+
+        // Filtro por contagiosa
+        if (isset($filters['contagiosa']) && $filters['contagiosa'] !== '') {
+
+            $sql .= " AND contagiosa = :contagiosa";
+
+            $params[':contagiosa'] = (int) $filters['contagiosa'];
+        }
+
         $db = null;
+
         $results = [];
 
         try {
+
             $db = self::getConnection();
-            $stmt = $db->query($sql);
+
+            $stmt = $db->prepare($sql);
+
+            foreach ($params as $key => $value) {
+
+                $stmt->bindValue($key, $value);
+            }
+
+            $stmt->execute();
+
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+
                 $results[] = EnfermedadVo::fromArray($row);
             }
+
+            return $results;
+
         } catch (PDOException $e) {
-            error_log($e->getMessage());
+
+            error_log("EnfermedadModel::getFilter() -> " . $e->getMessage());
+
+            return null;
+
         } finally {
+
             $db = null;
         }
-        return $results;
     }
 
     public static function add(EnfermedadVo $enf): ?EnfermedadVo
@@ -43,7 +89,7 @@ class EnfermedadModel extends Model
             $stmt->bindValue(':cont', $enf->isContagiosa(), PDO::PARAM_BOOL);
 
             $stmt->execute();
-            $enf->setIdEnfermedad((int)$db->lastInsertId());
+            $enf->setIdEnfermedad((int) $db->lastInsertId());
             return $enf;
         } catch (PDOException $e) {
             error_log($e->getMessage());

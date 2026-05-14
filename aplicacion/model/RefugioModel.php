@@ -43,28 +43,83 @@ class RefugioModel extends Model
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($data) $result = RefugioVo::fromArray($data);
+            if ($data)
+                $result = RefugioVo::fromArray($data);
         } catch (PDOException $e) {
             error_log($e->getMessage());
-        } finally { $db = null; }
+        } finally {
+            $db = null;
+        }
         return $result;
     }
 
-    public static function getFilter(): array
+    public static function getFilter(array $filters = []): ?array
     {
-        $sql = 'SELECT * FROM REFUGIOS';
+        $sql = "SELECT * FROM REFUGIOS WHERE 1=1";
+
+        $params = [];
+
+        // Filtro por id
+        if (!empty($filters['id_refugio'])) {
+            $sql .= " AND id_refugio = :id_refugio";
+            $params[':id_refugio'] = $filters['id_refugio'];
+        }
+
+        // Filtro por nombre
+        if (!empty($filters['nombre'])) {
+            $sql .= " AND nombre LIKE :nombre";
+            $params[':nombre'] = "%" . $filters['nombre'] . "%";
+        }
+
+        // Filtro por ciudad
+        if (!empty($filters['ciudad'])) {
+            $sql .= " AND ciudad LIKE :ciudad";
+            $params[':ciudad'] = "%" . $filters['ciudad'] . "%";
+        }
+
+        // Filtro por provincia
+        if (!empty($filters['provincia'])) {
+            $sql .= " AND provincia LIKE :provincia";
+            $params[':provincia'] = "%" . $filters['provincia'] . "%";
+        }
+
+        // Filtro por comunidad
+        if (!empty($filters['comunidad'])) {
+            $sql .= " AND comunidad LIKE :comunidad";
+            $params[':comunidad'] = "%" . $filters['comunidad'] . "%";
+        }
+
         $db = null;
         $results = [];
+
         try {
+
             $db = self::getConnection();
-            $stmt = $db->query($sql);
+
+            $stmt = $db->prepare($sql);
+
+            foreach ($params as $key => $value) {
+                $stmt->bindValue($key, $value);
+            }
+
+            $stmt->execute();
+
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $results[] = RefugioVo::fromArray($row);
             }
+
+            return $results;
+
         } catch (PDOException $e) {
-            error_log($e->getMessage());
-        } finally { $db = null; }
-        return $results;
+
+            error_log("RefugioModel::getFilter() -> " . $e->getMessage());
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
     }
 
     public static function update(RefugioVo $refugio): bool
@@ -105,7 +160,7 @@ class RefugioModel extends Model
                 (nombre, descripcion, email, telefono, direccion, ciudad, provincia, comunidad, tipo_plan, fecha_alta) 
                 VALUES 
                 (:nombre, :descripcion, :email, :telefono, :direccion, :ciudad, :provincia, :comunidad, :tipo_plan, NOW())';
-        
+
         $db = null;
         $result = null;
 
@@ -124,10 +179,10 @@ class RefugioModel extends Model
             $stmt->bindValue(':tipo_plan', $refugio->getTipoPlan(), PDO::PARAM_STR);
 
             if ($stmt->execute()) {
-                $refugio->setIdRefugio((int)$db->lastInsertId());
+                $refugio->setIdRefugio((int) $db->lastInsertId());
                 $result = $refugio;
             }
-            
+
         } catch (PDOException $e) {
             error_log("RefugioModel::add -> " . $e->getMessage());
         } finally {

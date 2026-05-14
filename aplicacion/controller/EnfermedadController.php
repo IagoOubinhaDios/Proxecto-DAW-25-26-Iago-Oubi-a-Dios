@@ -10,22 +10,49 @@ class EnfermedadController extends Controller
 {
     private Request $request;
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->request = new Request();
     }
 
-    public function index() {
+    // public function index()
+    // {
+    //     try {
+    //         $enfermedades = EnfermedadModel::getFilter();
+    //         Response::json(array_map(fn($e) => $e->toArray(), $enfermedades), 200);
+    //     } catch (\Throwable $th) {
+    //         error_log("EnfermedadController->index() " . $th->getMessage());
+    //         Response::serverError();
+    //     }
+    // }
+
+    public function index()
+    {
         try {
-            $enfermedades = EnfermedadModel::getFilter();
-            Response::json(array_map(fn($e) => $e->toArray(), $enfermedades), 200);
+
+            $filters = [
+                'nombre' => $_GET['nombre'] ?? null,
+                'tratamiento' => $_GET['tratamiento'] ?? null,
+                'contagiosa' => $_GET['contagiosa'] ?? null
+            ];
+
+            $enfermedades = EnfermedadModel::getFilter($filters);
+
+            if ($enfermedades !== null) {
+                $this->vista->showView("lista_enfermedades", $enfermedades);
+            } else {
+                $this->vista->showView("error_lista");
+            }
+
         } catch (\Throwable $th) {
+
             error_log("EnfermedadController->index() " . $th->getMessage());
-            Response::serverError();
         }
     }
 
-    public function addEnfermedad() {
+    public function addEnfermedad()
+    {
         $errores = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -33,7 +60,7 @@ class EnfermedadController extends Controller
             $nombre = trim($_POST['nombre'] ?? '');
             $descripcion = trim($_POST['descripcion'] ?? '');
             $tratamiento = trim($_POST['tratamiento'] ?? '');
-            $contagiosa = isset($_POST['contagiosa']) ? (int)$_POST['contagiosa'] : null;
+            $contagiosa = isset($_POST['contagiosa']) ? (int) $_POST['contagiosa'] : null;
 
             if ($nombre === '') {
                 $errores[] = 'Nombre vacío';
@@ -49,11 +76,11 @@ class EnfermedadController extends Controller
             }
 
             $enfermedad = new EnfermedadVo(
-            null,
-            $nombre,
-            $descripcion,
-            $tratamiento,
-            $contagiosa
+                null,
+                $nombre,
+                $descripcion,
+                $tratamiento,
+                $contagiosa
             );
 
             if (!EnfermedadModel::add($enfermedad)) {
@@ -67,7 +94,8 @@ class EnfermedadController extends Controller
         }
     }
 
-    public function store() {
+    public function store()
+    {
         try {
             $this->request->validate(['nombre' => 'required|string']);
             $enfermedad = EnfermedadModel::add(EnfermedadVo::fromArray($this->request->body()));
@@ -90,7 +118,7 @@ class EnfermedadController extends Controller
             return;
         }
 
-        if (!EnfermedadModel::delete((int)$id)) {
+        if (!EnfermedadModel::delete((int) $id)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar la enfermedad"]

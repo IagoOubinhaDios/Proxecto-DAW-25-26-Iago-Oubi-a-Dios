@@ -11,23 +11,50 @@ class UsuarioController extends Controller
 {
     private Request $request;
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->request = new Request();
     }
 
-    public function index() {
+    // public function index() {
+    //     try {
+    //         $usuarios = UsuarioModel::getFilter();
+    //         $json = array_map(fn($u) => $u->toArray(), $usuarios);
+    //         Response::json($json, 200);
+    //     } catch (\Throwable $th) {
+    //         error_log("UsuarioController->index() " . $th->getMessage());
+    //         Response::serverError();
+    //     }
+    // }
+
+    public function index()
+    {
         try {
-            $usuarios = UsuarioModel::getFilter();
-            $json = array_map(fn($u) => $u->toArray(), $usuarios);
-            Response::json($json, 200);
+            $filters = [
+                'id_usuario' => $_GET['id_usuario'] ?? null,
+                'nombre' => $_GET['nombre'] ?? null,
+                'apellidos' => $_GET['apellidos'] ?? null,
+                'email' => $_GET['email'] ?? null,
+                'telefono' => $_GET['telefono'] ?? null,
+                'localizacion' => $_GET['localizacion'] ?? null,
+                'tipo_usuario' => $_GET['tipo_usuario'] ?? null,
+                'estado' => $_GET['estado'] ?? null,
+                'fecha_registro' => $_GET['fecha_registro'] ?? null
+            ];
+            $usuarios = UsuarioModel::getFilter($filters);
+            if ($usuarios !== null) {
+                $this->vista->showView("lista_usuarios", $usuarios);
+            } else {
+                $this->vista->showView("error_lista");
+            }
         } catch (\Throwable $th) {
             error_log("UsuarioController->index() " . $th->getMessage());
-            Response::serverError();
         }
     }
 
-    public function show(int $id) {
+    public function show(int $id)
+    {
         try {
             $usuario = UsuarioModel::getById($id);
             if (!$usuario) {
@@ -42,7 +69,8 @@ class UsuarioController extends Controller
     }
 
 
-    public function addUsuario(){
+    public function addUsuario()
+    {
         $errores = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -56,16 +84,21 @@ class UsuarioController extends Controller
             $tipo_usuario = trim($_POST['tipo_usuario'] ?? '');
             $estado = trim($_POST['estado'] ?? '');
 
-            if ($nombre === '') $errores[] = 'Nombre vacío';
-            if ($apellidos === '') $errores[] = 'Apellidos vacíos';
+            if ($nombre === '')
+                $errores[] = 'Nombre vacío';
+            if ($apellidos === '')
+                $errores[] = 'Apellidos vacíos';
 
             if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errores[] = 'Email inválido';
             }
 
-            if ($contrasena === '') $errores[] = 'Contraseña vacía';
-            if ($tipo_usuario === '') $errores[] = 'Tipo usuario vacío';
-            if ($estado === '') $errores[] = 'Estado vacío';
+            if ($contrasena === '')
+                $errores[] = 'Contraseña vacía';
+            if ($tipo_usuario === '')
+                $errores[] = 'Tipo usuario vacío';
+            if ($estado === '')
+                $errores[] = 'Estado vacío';
 
             if (!empty($errores)) {
                 $this->vista->showView("formulario_add_usuario", $errores);
@@ -75,16 +108,16 @@ class UsuarioController extends Controller
             $contrasenaHash = password_hash($contrasena, PASSWORD_DEFAULT);
 
             $usuario = new UsuarioVo(
-            null,
-            $nombre,
-            $apellidos,
-            $email,
-            $contrasenaHash,
-            $telefono,
-            $localizacion,
-            $tipo_usuario,
-            $estado,
-            date('Y-m-d H:i:s')
+                null,
+                $nombre,
+                $apellidos,
+                $email,
+                $contrasenaHash,
+                $telefono,
+                $localizacion,
+                $tipo_usuario,
+                $estado,
+                date('Y-m-d H:i:s')
             );
 
             if (!UsuarioModel::add($usuario)) {
@@ -96,9 +129,10 @@ class UsuarioController extends Controller
         } else {
             $this->vista->showView("formulario_add_usuario");
         }
-    }   
+    }
 
-    public function store() {
+    public function store()
+    {
         try {
             $this->request->validate([
                 'nombre' => 'required|string|max:100',
@@ -108,8 +142,9 @@ class UsuarioController extends Controller
             $data = $this->request->body();
             $vo = UsuarioVo::fromArray($data);
             $nuevoUsuario = UsuarioModel::add($vo);
-            
-            if (!$nuevoUsuario) throw new Exception("Error al crear usuario");
+
+            if (!$nuevoUsuario)
+                throw new Exception("Error al crear usuario");
             Response::json($nuevoUsuario->toArray(), 201);
         } catch (\Throwable $th) {
             error_log("UsuarioController->store() " . $th->getMessage());
@@ -129,7 +164,7 @@ class UsuarioController extends Controller
             return;
         }
 
-        if (!UsuarioModel::delete((int)$id)) {
+        if (!UsuarioModel::delete((int) $id)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar la usuario"]

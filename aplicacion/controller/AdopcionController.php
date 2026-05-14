@@ -15,13 +15,27 @@ class AdopcionController extends Controller
         $this->request = new Request();
     }
 
-    public function index() {
+    public function index() 
+    {
         try {
-            $adopciones = AdopcionModel::getFilter();
-            Response::json(array_map(fn($a) => $a->toArray(), $adopciones), 200);
+
+            $filters = [
+                'id_animal' => $_GET['id_animal'] ?? null,
+                'id_refugio' => $_GET['id_refugio'] ?? null,
+                'id_usuario' => $_GET['id_usuario'] ?? null,
+                'fecha' => $_GET['fecha'] ?? null,
+            ];
+
+            $adopciones = AdopcionModel::getFilter($filters);
+
+            if ($adopciones !== null) {
+                $this->vista->showView("lista_adopciones", $adopciones);
+            } else {
+                $this->vista->showView("error_lista", $adopciones);
+            }
+
         } catch (\Throwable $th) {
             error_log("AdopcionController->index() " . $th->getMessage());
-            Response::serverError();
         }
     }
 

@@ -16,6 +16,25 @@ class SolicitudController extends Controller
         $this->request = new Request();
     }
 
+    public function listarSolicitudes(){
+        try {
+            $idRefugio = $_GET['id_refugio'] ?? null;
+            if (isset($idRefugio)) {
+                $registros = SolicitudModel::getByIdRefugio($idRefugio);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_solicitudes', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("SolicitudController->listarSolicitudes() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
     public function addSolicitud() {
     $errores = [];
 

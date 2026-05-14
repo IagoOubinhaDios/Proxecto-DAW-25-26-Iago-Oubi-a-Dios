@@ -18,12 +18,26 @@ class AnimalController extends Controller
 
     public function index() {
         try {
-            $animales = AnimalModel::getFilter();
-            if (isset($animales)) {
+
+            $filters = [
+                'id_animal' => $_GET['id'] ?? null,
+                'nombre' => $_GET['nombre'] ?? null,
+                'raza' => $_GET['raza'] ?? null,
+                'peso' => $_GET['peso'] ?? null,
+                'tamano' => $_GET['tamano'] ?? null,
+                'id_refugio' => $_GET['id_refugio'] ?? null,
+                'edad' => $_GET['edad'] ?? null,
+                'especie' => $_GET['especie'] ?? null,
+            ];
+
+            $animales = AnimalModel::getFilter($filters);
+
+            if ($animales !== null) {
                 $this->vista->showView("lista_animales", $animales);
             } else {
                 $this->vista->showView("error_lista", $animales);
             }
+
         } catch (\Throwable $th) {
             error_log("AnimalController->index() " . $th->getMessage());
         }
@@ -31,7 +45,6 @@ class AnimalController extends Controller
 
     public function show_refugio(int $idRefugio) {
         try {
-            // Siguiendo el ejemplo de discos de una banda
             $animales = AnimalModel::getByRefugioId($idRefugio);
             Response::json(array_map(fn($a) => $a->toArray(), $animales), 200);
         } catch (\Throwable $th) {
@@ -72,19 +85,19 @@ class AnimalController extends Controller
             }
 
             $animal = new AnimalVo(
-            null,
-            $nombre,
-            $especie,
-            $raza,
-            $sexo,
-            $edad,
-            $tamano,
-            $peso,
-            $descripcion,
-            $estado,
-            date('Y-m-d H:i:s'),
-            null,
-            $id_refugio
+                null,
+                $nombre,
+                $especie,
+                $raza,
+                $sexo,
+                $edad,
+                $tamano,
+                $peso,
+                $descripcion,
+                $estado,
+                date('Y-m-d H:i:s'),
+                null,
+                $id_refugio
             );
 
             if (!AnimalModel::add($animal)) {

@@ -10,12 +10,14 @@ class AnimalEnfermedadController extends Controller
 {
     private Request $request;
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->request = new Request();
     }
 
-    public function show_animal(int $idAnimal) {
+    public function show_animal(int $idAnimal)
+    {
         try {
             $registros = AnimalEnfermedadModel::getByAnimal($idAnimal);
             Response::json(array_map(fn($r) => $r->toArray(), $registros), 200);
@@ -25,16 +27,37 @@ class AnimalEnfermedadController extends Controller
         }
     }
 
-    public function store(int $idAnimal) {
+    public function listarEnfermedades()
+    {
+        try {
+            $idAnimal = $_GET['id_animal'] ?? null;
+            if (isset($idAnimal)) {
+                $registros = AnimalEnfermedadModel::getByAnimal($idAnimal);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_enfermedades_animal', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("AnimalEnfermedadController->listarEnfermedades() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
+    public function store(int $idAnimal)
+    {
         try {
             $this->request->validate([
                 'id_enfermedad' => 'required|numeric',
                 'estado' => 'required|string'
             ]);
-            
+
             $data = $this->request->body();
             $data['id_animal'] = $idAnimal;
-            
+
             $vo = AnimalEnfermedadVo::fromArray($data);
             $registro = AnimalEnfermedadModel::add($vo);
 
@@ -85,8 +108,8 @@ class AnimalEnfermedadController extends Controller
             }
 
             $animalEnfermedad = new AnimalEnfermedadVo(
-                (int)$id_animal,
-                (int)$id_enfermedad,
+                (int) $id_animal,
+                (int) $id_enfermedad,
                 $fecha_diagnostico !== '' ? $fecha_diagnostico : null,
                 $estado,
                 $observaciones
@@ -125,7 +148,7 @@ class AnimalEnfermedadController extends Controller
             return;
         }
 
-        if (!AnimalEnfermedadModel::delete((int)$id_animal, (int)$id_enfermedad)) {
+        if (!AnimalEnfermedadModel::delete((int) $id_animal, (int) $id_enfermedad)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar la enfermedad padecida por el animal"]

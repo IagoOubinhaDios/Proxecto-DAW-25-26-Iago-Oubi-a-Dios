@@ -25,6 +25,25 @@ class FavoritoController extends Controller
         }
     }
 
+    public function listarFavoritos() {
+        try {
+            $idUsuario = $_GET['id_usuario'] ?? null;
+            if (isset($idUsuario)) {
+                $registros = FavoritoModel::getByUsuarioId($idUsuario);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_favoritos', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("FavoritoController->listarFavoritos() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
     public function store(int $idUsuario) {
         try {
             $this->request->validate(['id_animal' => 'required|numeric']);

@@ -11,6 +11,13 @@
     <h1>Listado de refugios</h1>
 
     <table border="1">
+
+        <?php if (empty($data)): ?>
+
+            <h2>No hay refugios con los filtros seleccionados</h2>
+
+        <?php else: ?>
+
         <tr>
             <th>Nombre</th>
             <th>Descripción</th>
@@ -44,6 +51,8 @@
         ?>
 
     </table>
+
+    <?php endif; ?>
 
 </body>
 

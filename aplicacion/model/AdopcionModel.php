@@ -8,25 +8,73 @@ use PDOException;
 
 class AdopcionModel extends Model
 {
-    public static function getFilter(): array
+    public static function getFilter(array $filters = []): ?array
     {
-        $sql = 'SELECT * FROM ADOPCIONES';
+        $sql = "SELECT * FROM ADOPCIONES WHERE 1=1";
+
+        $params = [];
+
+        // Filtro por usuario
+        if (!empty($filters['id_usuario'])) {
+            $sql .= " AND id_usuario = :id_usuario";
+            $params[':id_usuario'] = $filters['id_usuario'];
+        }
+
+        // Filtro por animal
+        if (!empty($filters['id_animal'])) {
+            $sql .= " AND id_animal = :id_animal";
+            $params[':id_animal'] = $filters['id_animal'];
+        }
+
+        // Filtro por refugio
+        if (!empty($filters['id_refugio'])) {
+            $sql .= " AND id_refugio = :id_refugio";
+            $params[':id_refugio'] = $filters['id_refugio'];
+        }
+
+        // Filtro por solicitud
+        if (!empty($filters['id_solicitud'])) {
+            $sql .= " AND id_solicitud = :id_solicitud";
+            $params[':id_solicitud'] = $filters['id_solicitud'];
+        }
+
+        // Filtro por fecha exacta o aproximada
+        if (!empty($filters['fecha'])) {
+            $sql .= " AND DATE(fecha_adopcion) = :fecha";
+            $params[':fecha'] = $filters['fecha'];
+        }
+
         $db = null;
         $results = [];
 
         try {
+
             $db = self::getConnection();
-            $stmt = $db->query($sql);
+
+            $stmt = $db->prepare($sql);
+
+            foreach ($params as $key => $value) {
+                $stmt->bindValue($key, $value);
+            }
+
+            $stmt->execute();
+
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $results[] = AdopcionVo::fromArray($row);
             }
+
+            return $results;
+
         } catch (PDOException $e) {
-            error_log("AdopcionModel::getFilter -> " . $e->getMessage());
+
+            error_log("AdopcionModel::getFilter() -> " . $e->getMessage());
+
+            return null;
+
         } finally {
+
             $db = null;
         }
-
-        return $results;
     }
 
     public static function add(AdopcionVo $adopcion): ?AdopcionVo
@@ -52,7 +100,7 @@ class AdopcionModel extends Model
 
             $stmt->execute();
 
-            $adopcion->setIdAdopcion((int)$db->lastInsertId());
+            $adopcion->setIdAdopcion((int) $db->lastInsertId());
 
             $result = $adopcion;
 

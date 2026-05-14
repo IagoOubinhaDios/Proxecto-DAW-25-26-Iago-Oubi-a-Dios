@@ -26,6 +26,25 @@ class SolicitudModel extends Model
         return $result;
     }
 
+    public static function getByIdRefugio(int $idRefugio): ?array
+    {
+        $sql = 'SELECT * FROM SOLICITUDES WHERE id_refugio = :id';
+        $db = null;
+        $results = [];
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id', $idRefugio, PDO::PARAM_INT);
+            $stmt->execute();
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $results[] = SolicitudVo::fromArray($row);
+            }
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally { $db = null; }
+        return $results;
+    }
+
     /**
      * Actualiza los datos de una solicitud existente (usualmente el estado o la cita).
      * * @param SolicitudVo $solicitud Objeto con los datos actualizados

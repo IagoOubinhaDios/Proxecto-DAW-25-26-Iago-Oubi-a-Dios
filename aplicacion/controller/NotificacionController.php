@@ -27,6 +27,25 @@ class NotificacionController extends Controller
         }
     }
 
+    public function listarNotificaciones(){
+        try {
+            $idUsuario = $_GET['id_usuario'] ?? null;
+            if (isset($idUsuario)) {
+                $registros = NotificacionModel::getByUsuario($idUsuario);
+                if (isset($registros)) {
+                    $this->vista->showView('lista_notificaciones', $registros);
+                } else {
+                    $this->vista->showView('error_lista');
+                }
+            } else {
+                $this->vista->showView('error_lista');
+            }
+        } catch (\Throwable $th) {
+            error_log("NotificacionController->listarNotificaciones() " . $th->getMessage());
+            // Response::serverError();
+        }
+    }
+
     public function addNotificacion()
     {
         $errores = [];
