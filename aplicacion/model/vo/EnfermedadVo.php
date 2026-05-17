@@ -4,10 +4,10 @@ namespace model\vo;
 class EnfermedadVo implements Vo
 {
     private ?int $idEnfermedad;
-    private string $nombre;
+    private ?string $nombre;
     private ?string $descripcion;
     private ?string $tratamiento;
-    private bool $contagiosa;
+    private ?bool $contagiosa;
 
     public function __construct(?int $idEnfermedad = null, ?string $nombre = null, ?string $descripcion = null, ?string $tratamiento = null, ?bool $contagiosa = null)
     {

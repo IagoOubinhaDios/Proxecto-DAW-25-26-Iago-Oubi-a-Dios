@@ -4,12 +4,12 @@ namespace model\vo;
 class AdopcionVo implements Vo
 {
     private ?int $idAdopcion;
-    private string $fechaAdopcion;
+    private ?string $fechaAdopcion;
     private ?string $observaciones;
-    private int $idUsuario;
-    private int $idAnimal;
-    private int $idRefugio;
-    private int $idSolicitud;
+    private ?int $idUsuario;
+    private ?int $idAnimal;
+    private ?int $idRefugio;
+    private ?int $idSolicitud;
 
     public function __construct(?int $idAdopcion, ?string $fechaAdopcion, ?string $observaciones, ?int $idUsuario, ?int $idAnimal, ?int $idRefugio, ?int $idSolicitud)
     {

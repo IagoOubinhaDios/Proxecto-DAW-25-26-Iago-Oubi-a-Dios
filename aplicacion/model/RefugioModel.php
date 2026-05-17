@@ -32,25 +32,36 @@ class RefugioModel extends Model
         return $result;
     }
 
-    public static function getById(int $id): ?RefugioVo
+    public static function getById(int $id): ?array
     {
-        $sql = 'SELECT * FROM REFUGIOS WHERE id_refugio = :id';
-        $db = null;
-        $result = null;
+        $sql = "SELECT R.*, COUNT(A.id_animal) AS total_animales
+        FROM REFUGIOS R
+        LEFT JOIN ANIMALES A ON R.id_refugio = A.id_refugio
+        WHERE R.id_refugio = :id
+        GROUP BY R.id_refugio";
+
         try {
+
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
-            $data = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($data)
-                $result = RefugioVo::fromArray($data);
+
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$row)
+                return null;
+
+            return [
+                'refugio' => RefugioVo::fromArray($row),
+                'total_animales' => (int) $row['total_animales']
+            ];
+
         } catch (PDOException $e) {
+
             error_log($e->getMessage());
-        } finally {
-            $db = null;
+            return null;
         }
-        return $result;
     }
 
     public static function getFilter(array $filters = []): ?array
@@ -93,15 +104,11 @@ class RefugioModel extends Model
         $results = [];
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
-
             foreach ($params as $key => $value) {
                 $stmt->bindValue($key, $value);
             }
-
             $stmt->execute();
 
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -109,15 +116,10 @@ class RefugioModel extends Model
             }
 
             return $results;
-
         } catch (PDOException $e) {
-
             error_log("RefugioModel::getFilter() -> " . $e->getMessage());
-
             return null;
-
         } finally {
-
             $db = null;
         }
     }
@@ -126,7 +128,8 @@ class RefugioModel extends Model
     {
         $sql = 'UPDATE REFUGIOS 
                 SET nombre = :nombre, descripcion = :descripcion, email = :email, 
-                    telefono = :telefono, direccion = :direccion 
+                    telefono = :telefono, direccion = :direccion, ciudad = :ciudad,
+                    provincia = :provincia, comunidad = :comunidad, tipo_plan = :tipo_plan
                 WHERE id_refugio = :id';
         $db = null;
         try {
@@ -138,6 +141,10 @@ class RefugioModel extends Model
             $stmt->bindValue(':email', $refugio->getEmail(), PDO::PARAM_STR);
             $stmt->bindValue(':telefono', $refugio->getTelefono(), PDO::PARAM_STR);
             $stmt->bindValue(':direccion', $refugio->getDireccion(), PDO::PARAM_STR);
+            $stmt->bindValue(':ciudad', $refugio->getCiudad(), PDO::PARAM_STR);
+            $stmt->bindValue(':provincia', $refugio->getProvincia(), PDO::PARAM_STR);
+            $stmt->bindValue(':comunidad', $refugio->getComunidad(), PDO::PARAM_STR);
+            $stmt->bindValue(':tipo_plan', $refugio->getTipoPlan(), PDO::PARAM_STR);
             $stmt->bindValue(':id', $refugio->getIdRefugio(), PDO::PARAM_INT);
 
             return $stmt->execute();

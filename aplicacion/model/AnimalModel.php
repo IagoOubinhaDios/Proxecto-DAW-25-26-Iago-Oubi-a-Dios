@@ -64,7 +64,9 @@ class AnimalModel extends Model
 
     public static function getFilter(array $filters = []): ?array
     {
-        $sql = "SELECT * FROM ANIMALES WHERE estado = 'Disponible'";
+        $sql = "SELECT * FROM ANIMALES WHERE 1=1";
+
+        $params = [];
 
         // Filtro por id
         if (!empty($filters['id_animal'])) {
@@ -84,16 +86,22 @@ class AnimalModel extends Model
             $params[':raza'] = "%" . $filters['raza'] . "%";
         }
 
-        // Filtro por peso
-        if (!empty($filters['peso'])) {
-            $sql .= " AND peso <= :peso";
-            $params[':peso'] = $filters['peso'];
+        // Filtro por especie
+        if (!empty($filters['especie'])) {
+            $sql .= " AND especie LIKE :especie";
+            $params[':especie'] = "%" . $filters['especie'] . "%";
         }
 
-        // Filtro por tamaño
-        if (!empty($filters['tamano'])) {
-            $sql .= " AND tamano = :tamano";
-            $params[':tamano'] = $filters['tamano'];
+        // Filtro por sexo
+        if (!empty($filters['sexo'])) {
+            $sql .= " AND sexo = :sexo";
+            $params[':sexo'] = $filters['sexo'];
+        }
+
+        // Filtro por estado
+        if (!empty($filters['estado'])) {
+            $sql .= " AND estado = :estado";
+            $params[':estado'] = $filters['estado'];
         }
 
         // Filtro por refugio
@@ -102,22 +110,47 @@ class AnimalModel extends Model
             $params[':id_refugio'] = $filters['id_refugio'];
         }
 
-        // Filtro por edad
-        if (!empty($filters['edad'])) {
-            $sql .= " AND edad <= :edad";
-            $params[':edad'] = $filters['edad'];
+        // Edad mínima
+        if ($filters['edad_min'] !== null && $filters['edad_min'] !== '') {
+            $sql .= " AND edad >= :edad_min";
+            $params[':edad_min'] = $filters['edad_min'];
         }
 
-        // Filtro por especie
-        if (!empty($filters['especie'])) {
-            $sql .= " AND especie LIKE :especie";
-            $params[':especie'] = "%" . $filters['especie'] . "%";
+        // Edad máxima
+        if ($filters['edad_max'] !== null && $filters['edad_max'] !== '') {
+            $sql .= " AND edad <= :edad_max";
+            $params[':edad_max'] = $filters['edad_max'];
+        }
+
+        // Peso mínimo
+        if ($filters['peso_min'] !== null && $filters['peso_min'] !== '') {
+            $sql .= " AND peso >= :peso_min";
+            $params[':peso_min'] = $filters['peso_min'];
+        }
+
+        // Peso máximo
+        if ($filters['peso_max'] !== null && $filters['peso_max'] !== '') {
+            $sql .= " AND peso <= :peso_max";
+            $params[':peso_max'] = $filters['peso_max'];
+        }
+
+        // Tamaño mínimo
+        if ($filters['tamano_min'] !== null && $filters['tamano_min'] !== '') {
+            $sql .= " AND tamano >= :tamano_min";
+            $params[':tamano_min'] = $filters['tamano_min'];
+        }
+
+        // Tamaño máximo
+        if ($filters['tamano_max'] !== null && $filters['tamano_max'] !== '') {
+            $sql .= " AND tamano <= :tamano_max";
+            $params[':tamano_max'] = $filters['tamano_max'];
         }
 
         $db = null;
         $results = [];
 
         try {
+
             $db = self::getConnection();
 
             $stmt = $db->prepare($sql);
@@ -133,16 +166,48 @@ class AnimalModel extends Model
             }
 
         } catch (PDOException $e) {
+
             error_log($e->getMessage());
             return null;
+
         } finally {
+
             $db = null;
         }
 
         return $results;
     }
 
+    public static function getById(int $id): ?array
+    {
+        $sql = "SELECT A.*, R.nombre AS nombre_refugio
+        FROM ANIMALES A
+        INNER JOIN REFUGIOS R 
+        ON A.id_refugio = R.id_refugio
+        WHERE A.id_animal = :id";
 
+        try {
+
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$row)
+                return null;
+
+            return [
+                'animal' => AnimalVo::fromArray($row),
+                'nombre_refugio' => $row['nombre_refugio']
+            ];
+
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return null;
+        }
+    }
 
     public static function add(AnimalVo $animal): ?AnimalVo
     {

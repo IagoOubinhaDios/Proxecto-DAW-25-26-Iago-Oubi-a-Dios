@@ -32,7 +32,7 @@ class UsuarioController extends Controller
     {
         try {
             $filters = [
-                'id_usuario' => $_GET['id_usuario'] ?? null,
+                'id_usuario' => $_GET['id'] ?? null,
                 'nombre' => $_GET['nombre'] ?? null,
                 'apellidos' => $_GET['apellidos'] ?? null,
                 'email' => $_GET['email'] ?? null,

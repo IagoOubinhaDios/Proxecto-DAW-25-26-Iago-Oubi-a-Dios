@@ -4,10 +4,10 @@ namespace model\vo;
 class MensajeVo implements Vo
 {
     private ?int $idMensaje;
-    private string $contenido;
-    private string $fechaEnvio;
-    private int $idUsuario;
-    private int $idRefugio;
+    private ?string $contenido;
+    private ?string $fechaEnvio;
+    private ?int $idUsuario;
+    private ?int $idRefugio;
 
     public function __construct(?int $idMensaje = null, ?string $contenido = null, ?string $fechaEnvio = null, ?int $idUsuario = null, ?int $idRefugio = null)
     {

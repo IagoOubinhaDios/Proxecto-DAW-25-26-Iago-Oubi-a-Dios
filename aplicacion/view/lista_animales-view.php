@@ -8,60 +8,144 @@
 </head>
 
 <body>
+
     <h1>Listado de animales</h1>
+
+    <form method="GET">
+
+        <input type="hidden" name="controller" value="AnimalController">
+        <input type="hidden" name="action" value="index">
+
+        <!-- Nombre -->
+        <input type="text" name="nombre" placeholder="Nombre">
+
+        <!-- Raza -->
+        <input type="text" name="raza" placeholder="Raza">
+
+        <!-- Especie -->
+        <input type="text" name="especie" placeholder="Especie">
+
+        <!-- Sexo -->
+        <select name="sexo">
+            <option value="">Todos los sexos</option>
+            <option value="macho">Macho</option>
+            <option value="hembra">Hembra</option>
+        </select>
+
+        <!-- Edad mínima -->
+        <input type="number" name="edad_min" placeholder="Edad mínima" min="0">
+
+        <!-- Edad máxima -->
+        <input type="number" name="edad_max" placeholder="Edad máxima" min="0">
+
+        <!-- Tamaño mínimo -->
+        <input type="number" step="0.01" name="tamano_min" placeholder="Tamaño mínimo" min="0">
+
+        <!-- Tamaño máximo -->
+        <input type="number" step="0.01" name="tamano_max" placeholder="Tamaño máximo" min="0">
+
+        <!-- Peso mínimo -->
+        <input type="number" step="0.01" name="peso_min" placeholder="Peso mínimo" min="0">
+
+        <!-- Peso máximo -->
+        <input type="number" step="0.01" name="peso_max" placeholder="Peso máximo" min="0">
+
+        <!-- Estado -->
+        <select name="estado">
+            <option value="">Todos los estados</option>
+            <option value="Disponible">Disponible</option>
+            <option value="No disponible">No disponible</option>
+            <option value="Adoptado">Adoptado</option>
+        </select>
+
+        <!-- ID refugio -->
+        <input type="number" name="id_refugio" placeholder="ID refugio" min="1">
+
+        <button type="submit">Filtrar</button>
+
+    </form>
+
+    <br>
+
     <table border="1">
+
+        <tr>
+            <th>Nombre</th>
+            <th>Refugio</th>
+            <th>Especie</th>
+            <th>Raza</th>
+            <th>Sexo</th>
+            <th>Edad</th>
+            <th>Tamaño</th>
+            <th>Peso</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Fecha publicación</th>
+            <th>Fotografía</th>
+        </tr>
 
         <?php if (empty($data)): ?>
 
-            <h2>No hay animales con los filtros seleccionados</h2>
+            <tr>
+
+                <td colspan="12" style="text-align:center;">
+
+                    No hay animales con los filtros seleccionados
+
+                </td>
+
+            </tr>
 
         <?php else: ?>
 
-            <tr>
-                <th>Nombre</th>
-                <th>Refugio</th>
-                <th>Especie</th>
-                <th>Raza</th>
-                <th>Sexo</th>
-                <th>Edad</th>
-                <th>Tamaño</th>
-                <th>Peso</th>
-                <th>Descripción</th>
-                <th>Estado</th>
-                <th>Fecha publicación</th>
-                <th>Fotografía</th>
-            </tr>
+            <?php foreach ($data as $row): ?>
 
-            <?php
-            foreach ($data as $row) {
-                echo "<tr>";
-                echo "<td>" . $row->getNombre() . "</td>";
-                echo "<td>" . $row->getIdRefugio() . "</td>";
-                echo "<td>" . $row->getEspecie() . "</td>";
-                echo "<td>" . $row->getRaza() . "</td>";
-                echo "<td>" . $row->getSexo() . "</td>";
-                echo "<td>" . $row->getEdad() . "</td>";
-                echo "<td>" . $row->getTamano() . "</td>";
-                echo "<td>" . $row->getPeso() . "</td>";
-                echo "<td>" . $row->getDescripcion() . "</td>";
-                echo "<td>" . $row->getEstado() . "</td>";
-                echo "<td>" . $row->getFechaPublicacion() . "</td>";
+                <tr onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'"
+                    style="cursor:pointer;">
 
-                // Mostrar imagen si existe
-                echo "<td>";
-                if ($row->getFotografia()) {
-                    echo "<img src='" . $row->getFotografia() . "' width='100'>";
-                } else {
-                    echo "Sin imagen";
-                }
-                echo "</td>";
+                    <td><?= $row->getNombre() ?></td>
 
-                echo "</tr>";
-            }
-            ?>
-        </table>
+                    <td><?= $row->getIdRefugio() ?></td>
 
-    <?php endif; ?>
+                    <td><?= $row->getEspecie() ?></td>
+
+                    <td><?= $row->getRaza() ?></td>
+
+                    <td><?= $row->getSexo() ?></td>
+
+                    <td><?= $row->getEdad() ?></td>
+
+                    <td><?= $row->getTamano() ?></td>
+
+                    <td><?= $row->getPeso() ?></td>
+
+                    <td><?= $row->getDescripcion() ?></td>
+
+                    <td><?= $row->getEstado() ?></td>
+
+                    <td><?= $row->getFechaPublicacion() ?></td>
+
+                    <td>
+
+                        <?php if ($row->getFotografia()): ?>
+
+                            <img src="<?= $row->getFotografia() ?>" width="100">
+
+                        <?php else: ?>
+
+                            Sin imagen
+
+                        <?php endif; ?>
+
+                    </td>
+
+                </tr>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
+
+    </table>
 
 </body>
 

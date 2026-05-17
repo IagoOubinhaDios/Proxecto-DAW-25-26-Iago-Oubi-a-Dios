@@ -4,9 +4,9 @@ namespace model\vo;
 class HistorialEstadoVo implements Vo
 {
     private ?int $idHistorial;
-    private string $estado;
-    private string $fechaCambio;
-    private int $idAnimal;
+    private ?string $estado;
+    private ?string $fechaCambio;
+    private ?int $idAnimal;
 
     public function __construct(?int $idHistorial, string $estado, string $fechaCambio, int $idAnimal)
     {

@@ -12,47 +12,29 @@
     <h1>Listado de usuarios</h1>
 
     <form method="GET">
-
         <input type="hidden" name="controller" value="UsuarioController">
-
         <input type="hidden" name="action" value="index">
-
         <input type="text" name="nombre" placeholder="Nombre">
-
         <input type="text" name="apellidos" placeholder="Apellidos">
-
         <input type="text" name="email" placeholder="Email">
-
         <input type="text" name="telefono" placeholder="Teléfono">
-
         <input type="text" name="localizacion" placeholder="Localización">
 
         <select name="tipo_usuario">
-
             <option value="">Todos los tipos</option>
-
             <option value="usuario">Usuario</option>
-
             <option value="admin">Administrador</option>
-
             <option value="refugio">Refugio</option>
-
         </select>
 
         <select name="estado">
-
             <option value="">Todos los estados</option>
-
             <option value="activo">Activo</option>
-
             <option value="inactivo">Inactivo</option>
-
             <option value="bloqueado">Bloqueado</option>
-
         </select>
 
         <button type="submit">Filtrar</button>
-
     </form>
 
     <br>

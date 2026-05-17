@@ -3,10 +3,10 @@ namespace model\vo;
 
 class AnimalEnfermedadVo implements Vo
 {
-    private int $idAnimal;
-    private int $idEnfermedad;
+    private ?int $idAnimal;
+    private ?int $idEnfermedad;
     private ?string $fechaDiagnostico;
-    private string $estado;
+    private ?string $estado;
     private ?string $observaciones;
 
     public function __construct(?int $idAnimal, ?int $idEnfermedad, ?string $fechaDiagnostico, ?string $estado, ?string $observaciones)

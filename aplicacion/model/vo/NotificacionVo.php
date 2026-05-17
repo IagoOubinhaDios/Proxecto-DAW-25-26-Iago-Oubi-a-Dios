@@ -4,11 +4,11 @@ namespace model\vo;
 class NotificacionVo implements Vo
 {
     private ?int $idNotificacion;
-    private string $tipo;
-    private string $mensaje;
-    private bool $leida;
-    private string $fecha;
-    private int $idUsuario;
+    private ?string $tipo;
+    private ?string $mensaje;
+    private ?bool $leida;
+    private ?string $fecha;
+    private ?int $idUsuario;
 
     public function __construct(?int $idNotificacion = null, ?string $tipo = null, ?string $mensaje = null, 
         ?bool $leida = null, ?string $fecha = null, ?int $idUsuario = null)

@@ -43,35 +43,20 @@
             <?php foreach ($data as $row) : ?>
 
                 <tr>
-
                     <td><?= $row->getIdSolicitud() ?></td>
-
                     <td><?= $row->getFechaSolicitud() ?></td>
-
                     <td><?= $row->getEstado() ?></td>
-
                     <td><?= $row->getMensaje() ?></td>
-
                     <td><?= $row->getNombre() ?></td>
-
                     <td><?= $row->getApellidos() ?></td>
-
                     <td><?= $row->getEmail() ?></td>
-
                     <td><?= $row->getTelefono() ?></td>
-
                     <td><?= $row->getDireccion() ?></td>
-
                     <td><?= $row->getCodigoPostal() ?></td>
-
                     <td><?= $row->getFechaCita() ?></td>
-
                     <td><?= $row->getIdUsuario() ?></td>
-
                     <td><?= $row->getIdAnimal() ?></td>
-
                     <td><?= $row->getIdRefugio() ?></td>
-
                 </tr>
 
             <?php endforeach; ?>

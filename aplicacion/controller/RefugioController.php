@@ -39,41 +39,67 @@ class RefugioController extends Controller
         }
     }
 
-    public function show(int $id)
+    public function show()
     {
+
         try {
-            $refugio = RefugioModel::getById($id);
-            if (!$refugio) {
-                Response::notFound();
+
+            $id = $_GET['id'] ?? null;
+
+            if (!$id) {
+                $this->vista->showView("error");
                 return;
             }
-            Response::json($refugio->toArray(), 200);
+
+            $data = RefugioModel::getById((int) $id);
+
+            if ($data !== null) {
+                $this->vista->showView("refugio", [$data]);
+            } else {
+                $this->vista->showView("error");
+            }
+
         } catch (\Throwable $th) {
             error_log("RefugioController->show() " . $th->getMessage());
-            Response::serverError();
         }
     }
 
-    public function update(int $id)
+    public function update()
     {
         try {
-            $refugio = RefugioModel::getById($id);
-            if (!$refugio) {
-                Response::notFound();
-                return;
-            }
-            $this->request->validate([
-                'nombre' => 'required|string',
-                'direccion' => 'required|string'
-            ]);
-            $refugio->updateVoParams(RefugioVo::fromArray($this->request->body()));
+            $nombre = trim($_POST['nombre'] ?? '');
+            $descripcion = trim($_POST['descripcion'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $telefono = trim($_POST['telefono'] ?? '');
+            $direccion = trim($_POST['direccion'] ?? '');
+            $ciudad = trim($_POST['ciudad'] ?? '');
+            $provincia = trim($_POST['provincia'] ?? '');
+            $comunidad = trim($_POST['comunidad'] ?? '');
+            $tipo_plan = trim($_POST['tipo_plan'] ?? '');
 
-            if (!RefugioModel::update($refugio))
-                throw new Exception("Error al actualizar");
-            Response::json($refugio->toArray(), 200);
+            $refugio = new RefugioVo();
+            $refugio->setIdRefugio((int) $_POST['id_refugio'])
+                ->setNombre($nombre)
+                ->setDescripcion($descripcion)
+                ->setEmail($email)
+                ->setTelefono($telefono)
+                ->setDireccion($direccion)
+                ->setCiudad($ciudad)
+                ->setProvincia($provincia)
+                ->setComunidad($comunidad)
+                ->setTipoPlan($tipo_plan);
+
+            $ok = RefugioModel::update($refugio);
+
+            if ($ok) {
+                $refugio = RefugioModel::getById((int) $_POST['id_refugio']);
+                $this->vista->showView("refugio", [$refugio]);
+            } else {
+                $this->vista->showView("error");
+            }
+
         } catch (\Throwable $th) {
             error_log("RefugioController->update() " . $th->getMessage());
-            Response::serverError();
         }
     }
 

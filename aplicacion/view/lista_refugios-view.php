@@ -8,15 +8,24 @@
 </head>
 
 <body>
+
     <h1>Listado de refugios</h1>
 
+    <form method="GET">
+
+        <input type="hidden" name="controller" value="RefugioController">
+        <input type="hidden" name="action" value="index">
+        <input type="text" name="nombre" placeholder="Nombre">
+        <input type="text" name="ciudad" placeholder="Ciudad">
+        <input type="text" name="provincia" placeholder="Provincia">
+        <input type="text" name="comunidad" placeholder="Comunidad">
+        <button type="submit">Filtrar</button>
+
+    </form>
+
+    <br>
+
     <table border="1">
-
-        <?php if (empty($data)): ?>
-
-            <h2>No hay refugios con los filtros seleccionados</h2>
-
-        <?php else: ?>
 
         <tr>
             <th>Nombre</th>
@@ -31,28 +40,39 @@
             <th>Fecha alta</th>
         </tr>
 
-        <?php
-        foreach ($data as $row) {
-            echo "<tr>";
+        <?php if (empty($data)) : ?>
 
-            echo "<td>" . $row->getNombre() . "</td>";
-            echo "<td>" . $row->getDescripcion() . "</td>";
-            echo "<td>" . $row->getEmail() . "</td>";
-            echo "<td>" . $row->getTelefono() . "</td>";
-            echo "<td>" . $row->getDireccion() . "</td>";
-            echo "<td>" . $row->getCiudad() . "</td>";
-            echo "<td>" . $row->getProvincia() . "</td>";
-            echo "<td>" . $row->getComunidad() . "</td>";
-            echo "<td>" . $row->getTipoPlan() . "</td>";
-            echo "<td>" . $row->getFechaAlta() . "</td>";
+            <tr>
 
-            echo "</tr>";
-        }
-        ?>
+                <td colspan="11" style="text-align:center;">
+                    No hay refugios con los filtros seleccionados
+                </td>
+
+            </tr>
+
+        <?php else : ?>
+
+            <?php foreach ($data as $row) : ?>
+
+                <tr onclick="window.location.href='index.php?controller=RefugioController&action=show&id=<?= $row->getIdRefugio() ?>'"
+                    style="cursor:pointer;">
+                    <td><?= $row->getNombre() ?></td>
+                    <td><?= $row->getDescripcion() ?></td>
+                    <td><?= $row->getEmail() ?></td>
+                    <td><?= $row->getTelefono() ?></td>
+                    <td><?= $row->getDireccion() ?></td>
+                    <td><?= $row->getCiudad() ?></td>
+                    <td><?= $row->getProvincia() ?></td>
+                    <td><?= $row->getComunidad() ?></td>
+                    <td><?= $row->getTipoPlan() ?></td>
+                    <td><?= $row->getFechaAlta() ?></td>
+                </tr>
+
+            <?php endforeach; ?>
+
+        <?php endif; ?>
 
     </table>
-
-    <?php endif; ?>
 
 </body>
 

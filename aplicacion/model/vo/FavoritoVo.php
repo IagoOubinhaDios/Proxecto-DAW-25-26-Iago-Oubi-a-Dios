@@ -4,9 +4,9 @@ namespace model\vo;
 class FavoritoVo implements Vo
 {
     private ?int $idFavorito;
-    private int $idUsuario;
-    private int $idAnimal;
-    private string $fecha;
+    private ?int $idUsuario;
+    private ?int $idAnimal;
+    private ?string $fecha;
 
     public function __construct(?int $idFavorito, int $idUsuario, int $idAnimal, string $fecha)
     {

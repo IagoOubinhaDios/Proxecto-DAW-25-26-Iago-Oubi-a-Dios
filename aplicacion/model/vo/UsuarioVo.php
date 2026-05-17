@@ -4,15 +4,15 @@ namespace model\vo;
 class UsuarioVo implements Vo
 {
     private ?int $idUsuario;
-    private string $nombre;
-    private string $apellidos;
-    private string $email;
-    private string $contrasena;
+    private ?string $nombre;
+    private ?string $apellidos;
+    private ?string $email;
+    private ?string $contrasena;
     private ?string $telefono;
     private ?string $localizacion;
-    private string $tipoUsuario;
-    private string $estado;
-    private string $fechaRegistro;
+    private ?string $tipoUsuario;
+    private ?string $estado;
+    private ?string $fechaRegistro;
 
     public function __construct(
         ?int $idUsuario,

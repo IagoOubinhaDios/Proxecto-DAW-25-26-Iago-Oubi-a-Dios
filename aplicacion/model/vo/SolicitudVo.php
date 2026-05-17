@@ -4,19 +4,19 @@ namespace model\vo;
 class SolicitudVo implements Vo
 {
     private ?int $idSolicitud;
-    private string $fechaSolicitud;
-    private string $estado;
+    private ?string $fechaSolicitud;
+    private ?string $estado;
     private ?string $mensaje;
-    private string $nombre;
-    private string $apellidos;
-    private string $email;
-    private string $telefono;
-    private string $direccion;
-    private string $codigoPostal;
-    private string $fechaCita;
-    private int $idUsuario;
-    private int $idAnimal;
-    private int $idRefugio;
+    private ?string $nombre;
+    private ?string $apellidos;
+    private ?string $email;
+    private ?string $telefono;
+    private ?string $direccion;
+    private ?string $codigoPostal;
+    private ?string $fechaCita;
+    private ?int $idUsuario;
+    private ?int $idAnimal;
+    private ?int $idRefugio;
 
     public function __construct(
         ?int $idSolicitud, string $fechaSolicitud, string $estado, ?string $mensaje,

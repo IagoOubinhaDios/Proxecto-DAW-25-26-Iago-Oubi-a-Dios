@@ -11,23 +11,30 @@ class AnimalController extends Controller
 {
     private Request $request;
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->request = new Request();
     }
 
-    public function index() {
-        try {
+    public function index()
+    {
 
+        try {
             $filters = [
                 'id_animal' => $_GET['id'] ?? null,
                 'nombre' => $_GET['nombre'] ?? null,
                 'raza' => $_GET['raza'] ?? null,
-                'peso' => $_GET['peso'] ?? null,
-                'tamano' => $_GET['tamano'] ?? null,
+                'peso_min' => $_GET['peso_min'] ?? null,
+                'peso_max' => $_GET['peso_max'] ?? null,
+                'tamano_min' => $_GET['tamano_min'] ?? null,
+                'tamano_max' => $_GET['tamano_max'] ?? null,
+                'edad_min' => $_GET['edad_min'] ?? null,
+                'edad_max' => $_GET['edad_max'] ?? null,
+                'estado' => $_GET['estado'] ?? null,
                 'id_refugio' => $_GET['id_refugio'] ?? null,
-                'edad' => $_GET['edad'] ?? null,
                 'especie' => $_GET['especie'] ?? null,
+                'sexo' => $_GET['sexo'] ?? null,
             ];
 
             $animales = AnimalModel::getFilter($filters);
@@ -43,7 +50,33 @@ class AnimalController extends Controller
         }
     }
 
-    public function show_refugio(int $idRefugio) {
+    public function show()
+    {
+
+        try {
+
+            $id = $_GET['id'] ?? null;
+
+            if (!$id) {
+                $this->vista->showView("error");
+                return;
+            }
+
+            $data = AnimalModel::getById((int) $id);
+
+            if ($data !== null) {
+                $this->vista->showView("animal", [$data]);
+            } else {
+                $this->vista->showView("error");
+            }
+
+        } catch (\Throwable $th) {
+            error_log("AnimalController->show() " . $th->getMessage());
+        }
+    }
+
+    public function show_refugio(int $idRefugio)
+    {
         try {
             $animales = AnimalModel::getByRefugioId($idRefugio);
             Response::json(array_map(fn($a) => $a->toArray(), $animales), 200);
@@ -53,7 +86,8 @@ class AnimalController extends Controller
         }
     }
 
-    public function addAnimal() {
+    public function addAnimal()
+    {
         $errores = [];
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -62,22 +96,31 @@ class AnimalController extends Controller
             $especie = trim($_POST['especie'] ?? '');
             $raza = trim($_POST['raza'] ?? '');
             $sexo = trim($_POST['sexo'] ?? '');
-            $edad = (int)($_POST['edad'] ?? 0);
+            $edad = (int) ($_POST['edad'] ?? 0);
             $tamano = trim($_POST['tamano'] ?? '');
-            $peso = (float)($_POST['peso'] ?? 0);
+            $peso = (float) ($_POST['peso'] ?? 0);
             $descripcion = trim($_POST['descripcion'] ?? '');
             $estado = trim($_POST['estado'] ?? '');
-            $id_refugio = (int)($_POST['id_refugio'] ?? 0);
+            $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
 
-            if ($nombre === '') $errores[] = 'Nombre vacío';
-            if ($especie === '') $errores[] = 'Especie vacía';
-            if ($raza === '') $errores[] = 'Raza vacía';
-            if ($sexo === '') $errores[] = 'Sexo vacío';
-            if ($edad <= 0) $errores[] = 'Edad inválida';
-            if ($tamano === '') $errores[] = 'Tamaño vacío';
-            if ($peso <= 0) $errores[] = 'Peso inválido';
-            if ($estado === '') $errores[] = 'Estado vacío';
-            if ($id_refugio <= 0) $errores[] = 'Refugio inválido';
+            if ($nombre === '')
+                $errores[] = 'Nombre vacío';
+            if ($especie === '')
+                $errores[] = 'Especie vacía';
+            if ($raza === '')
+                $errores[] = 'Raza vacía';
+            if ($sexo === '')
+                $errores[] = 'Sexo vacío';
+            if ($edad <= 0)
+                $errores[] = 'Edad inválida';
+            if ($tamano === '')
+                $errores[] = 'Tamaño vacío';
+            if ($peso <= 0)
+                $errores[] = 'Peso inválido';
+            if ($estado === '')
+                $errores[] = 'Estado vacío';
+            if ($id_refugio <= 0)
+                $errores[] = 'Refugio inválido';
 
             if (!empty($errores)) {
                 $this->vista->showView("formulario_add_animal", $errores);
@@ -111,7 +154,8 @@ class AnimalController extends Controller
         }
     }
 
-    public function store(int $idRefugio) {
+    public function store(int $idRefugio)
+    {
         try {
             $this->vista->showView('formulario_add_animal');
             $this->request->validate([
@@ -121,11 +165,12 @@ class AnimalController extends Controller
             ]);
             $data = $this->request->body();
             $data['id_refugio'] = $idRefugio; // Forzar el ID del refugio de la URL
-            
+
             $animal = AnimalVo::fromArray($data);
             $animal = AnimalModel::add($animal);
-            
-            if (!$animal) throw new Exception("Error al insertar animal");
+
+            if (!$animal)
+                throw new Exception("Error al insertar animal");
             Response::json($animal->toArray(), 201);
         } catch (\Throwable $th) {
             error_log("AnimalController->store() " . $th->getMessage());
@@ -133,7 +178,8 @@ class AnimalController extends Controller
         }
     }
 
-    public function destroy(int $id) {
+    public function destroy(int $id)
+    {
         try {
             if (AnimalModel::delete($id)) {
                 Response::json(['mensaje' => "Animal $id eliminado"], 200);
@@ -158,7 +204,7 @@ class AnimalController extends Controller
             return;
         }
 
-        if (!AnimalModel::delete((int)$id)) {
+        if (!AnimalModel::delete((int) $id)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar el animal"]

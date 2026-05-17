@@ -4,11 +4,11 @@ namespace model\vo;
 class ComentarioVo implements Vo
 {
     private ?int $idComentario;
-    private string $contenido;
-    private int $puntuacion;
-    private string $fecha;
-    private int $idUsuario;
-    private int $idAnimal;
+    private ?string $contenido;
+    private ?int $puntuacion;
+    private ?string $fecha;
+    private ?int $idUsuario;
+    private ?int $idAnimal;
 
     public function __construct(?int $idComentario, string $contenido, int $puntuacion, string $fecha, int $idUsuario, int $idAnimal)
     {

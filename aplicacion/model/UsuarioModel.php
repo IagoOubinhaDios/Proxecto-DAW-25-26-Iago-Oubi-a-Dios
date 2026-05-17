@@ -201,33 +201,23 @@ class UsuarioModel extends Model
         $results = [];
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
-
             foreach ($params as $key => $value) {
-
                 $stmt->bindValue($key, $value);
             }
-
             $stmt->execute();
 
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-
                 $results[] = UsuarioVo::fromArray($row);
             }
 
             return $results;
 
         } catch (PDOException $e) {
-
             error_log("UsuarioModel::getFilter() -> " . $e->getMessage());
-
             return null;
-
         } finally {
-
             $db = null;
         }
     }
