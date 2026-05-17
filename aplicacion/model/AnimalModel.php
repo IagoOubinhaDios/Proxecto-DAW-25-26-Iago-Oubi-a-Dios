@@ -178,7 +178,7 @@ class AnimalModel extends Model
         return $results;
     }
 
-    public static function getById(int $id): ?array
+    public static function getById(int $id): ?AnimalVo
     {
         $sql = "SELECT A.*, R.nombre AS nombre_refugio
         FROM ANIMALES A
@@ -198,10 +198,12 @@ class AnimalModel extends Model
             if (!$row)
                 return null;
 
-            return [
-                'animal' => AnimalVo::fromArray($row),
-                'nombre_refugio' => $row['nombre_refugio']
-            ];
+            // return [
+            //     'animal' => AnimalVo::fromArray($row),
+            //     'nombre_refugio' => $row['nombre_refugio']
+            // ];
+
+            return AnimalVo::fromArray($row);
 
         } catch (PDOException $e) {
             error_log($e->getMessage());
@@ -238,6 +240,55 @@ class AnimalModel extends Model
         } catch (PDOException $e) {
             error_log("AnimalModel::add -> " . $e->getMessage());
             return null;
+        } finally {
+            $db = null;
+        }
+    }
+
+    public static function update(AnimalVo $animal): bool
+    {
+        $sql = 'UPDATE ANIMALES
+            SET nombre = :nombre,
+                especie = :especie,
+                raza = :raza,
+                sexo = :sexo,
+                edad = :edad,
+                tamano = :tamano,
+                peso = :peso,
+                descripcion = :descripcion,
+                estado = :estado,
+                fecha_publicacion = :fecha_publicacion,
+                fotografia = :fotografia,
+                id_refugio = :id_refugio
+            WHERE id_animal = :id';
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(':nombre', $animal->getNombre(), PDO::PARAM_STR);
+            $stmt->bindValue(':especie', $animal->getEspecie(), PDO::PARAM_STR);
+            $stmt->bindValue(':raza', $animal->getRaza(), PDO::PARAM_STR);
+            $stmt->bindValue(':sexo', $animal->getSexo(), PDO::PARAM_STR);
+            $stmt->bindValue(':edad', $animal->getEdad(), PDO::PARAM_INT);
+            $stmt->bindValue(':tamano', $animal->getTamano());
+            $stmt->bindValue(':peso', $animal->getPeso());
+            $stmt->bindValue(':descripcion', $animal->getDescripcion(), PDO::PARAM_STR);
+            $stmt->bindValue(':estado', $animal->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':fecha_publicacion', $animal->getFechaPublicacion(), PDO::PARAM_STR);
+            $stmt->bindValue(':fotografia', $animal->getFotografia(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_refugio', $animal->getIdRefugio(), PDO::PARAM_INT);
+            $stmt->bindValue(':id', $animal->getIdAnimal(), PDO::PARAM_INT);
+
+            return $stmt->execute();
+
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return false;
         } finally {
             $db = null;
         }

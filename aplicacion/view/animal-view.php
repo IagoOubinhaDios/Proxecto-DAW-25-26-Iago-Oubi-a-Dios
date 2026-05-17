@@ -1,7 +1,6 @@
 <?php
-$registro = $data[0];
-$animal = $registro['animal'];
-$nombreRefugio = $registro['nombre_refugio'];
+$animal = $data['animal'];
+$refugios = $data['refugios'];
 ?>
 
 <!DOCTYPE html>
@@ -9,41 +8,94 @@ $nombreRefugio = $registro['nombre_refugio'];
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $animal->getNombre() ?></title>
+    <title>Animal</title>
 </head>
 
 <body>
 
-    <h1><?= $animal->getNombre() ?></h1>
+    <h1>Animal</h1>
 
-    <?php if ($animal->getFotografia()) : ?>
+    <form method="POST" action="index.php?controller=AnimalController&action=update">
 
-        <img src="<?= $animal->getFotografia() ?>" width="300">
+        <input type="hidden" name="id_animal" value="<?= $animal->getIdAnimal() ?>">
 
-    <?php endif; ?>
+        <p>
+            <label>Nombre:</label><br>
+            <input type="text" name="nombre" value="<?= $animal->getNombre() ?>">
+        </p>
 
-    <p><strong>Refugio:</strong> <?= $nombreRefugio ?></p>
+        <p>
+            <label>Especie:</label><br>
+            <input type="text" name="especie" value="<?= $animal->getEspecie() ?>">
+        </p>
 
-    <p><strong>Especie:</strong> <?= $animal->getEspecie() ?></p>
+        <p>
+            <label>Raza:</label><br>
+            <input type="text" name="raza" value="<?= $animal->getRaza() ?>">
+        </p>
 
-    <p><strong>Raza:</strong> <?= $animal->getRaza() ?></p>
+        <p>
+            <label>Sexo:</label><br>
+            <input type="text" name="sexo" value="<?= $animal->getSexo() ?>">
+        </p>
 
-    <p><strong>Sexo:</strong> <?= $animal->getSexo() ?></p>
+        <p>
+            <label>Edad:</label><br>
+            <input type="number" name="edad" value="<?= $animal->getEdad() ?>">
+        </p>
 
-    <p><strong>Edad:</strong> <?= $animal->getEdad() ?></p>
+        <p>
+            <label>Tamaño:</label><br>
+            <input type="number" step="0.01" name="tamano" value="<?= $animal->getTamano() ?>">
+        </p>
 
-    <p><strong>Tamaño:</strong> <?= $animal->getTamano() ?></p>
+        <p>
+            <label>Peso:</label><br>
+            <input type="number" step="0.01" name="peso" value="<?= $animal->getPeso() ?>">
+        </p>
 
-    <p><strong>Peso:</strong> <?= $animal->getPeso() ?></p>
+        <p>
+            <label>Descripción:</label><br>
+            <textarea name="descripcion"><?= $animal->getDescripcion() ?></textarea>
+        </p>
 
-    <p><strong>Estado:</strong> <?= $animal->getEstado() ?></p>
+        <p>
+            <label>Estado:</label><br>
+            <input type="text" name="estado" value="<?= $animal->getEstado() ?>">
+        </p>
 
-    <p><strong>Fecha publicación:</strong> <?= $animal->getFechaPublicacion() ?></p>
+        <p>
+            <label>Fecha publicación:</label><br>
+            <input type="datetime-local" name="fecha_publicacion"
+                value="<?= date('Y-m-d\TH:i', strtotime($animal->getFechaPublicacion())) ?>">
+        </p>
 
-    <p><strong>Descripción:</strong></p>
+        <p>
+            <label>Fotografía (URL):</label><br>
+            <input type="text" name="fotografia" value="<?= $animal->getFotografia() ?>">
+        </p>
 
-    <p><?= $animal->getDescripcion() ?></p>
+        <p>
+            <label>Refugio:</label><br>
+
+            <select name="id_refugio">
+
+                <?php foreach ($refugios as $refugio): ?>
+                    <option value="<?= $refugio->getIdRefugio() ?>" <?= ($refugio->getIdRefugio() == $animal->getIdRefugio()) ? 'selected' : '' ?>>
+
+                        <?= $refugio->getNombre() ?>
+
+                    </option>
+                <?php endforeach; ?>
+
+            </select>
+        </p>
+
+        <button type="submit">Modificar</button>
+
+    </form>
+
+    <br>
 
     <a href="index.php?controller=AnimalController&action=index">
         Volver

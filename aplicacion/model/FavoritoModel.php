@@ -14,7 +14,7 @@ class FavoritoModel extends Model
      */
     public static function getByUsuarioId(int $idUsuario): array
     {
-        $sql = 'SELECT * FROM FAVORITOS WHERE id_usuario = :id_u';
+        $sql = 'SELECT * FROM FAVORITOS WHERE id_usuario = :id_u ORDER BY fecha DESC';
         $db = null;
         $results = [];
         try {

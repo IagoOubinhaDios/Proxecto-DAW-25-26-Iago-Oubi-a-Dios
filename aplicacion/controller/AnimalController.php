@@ -5,6 +5,7 @@ use core\Request;
 use core\Response;
 use model\AnimalModel;
 use model\vo\AnimalVo;
+use model\RefugioModel;
 use Exception;
 
 class AnimalController extends Controller
@@ -62,10 +63,11 @@ class AnimalController extends Controller
                 return;
             }
 
-            $data = AnimalModel::getById((int) $id);
+            $animal = AnimalModel::getById((int) $id);
+            $refugios = RefugioModel::getFilter();
 
-            if ($data !== null) {
-                $this->vista->showView("animal", [$data]);
+            if ($animal !== null && $refugios !== null) {
+                $this->vista->showView("animal", ['animal' => $animal, 'refugios' => $refugios]);
             } else {
                 $this->vista->showView("error");
             }
@@ -151,6 +153,70 @@ class AnimalController extends Controller
 
         } else {
             $this->vista->showView("formulario_add_animal");
+        }
+    }
+
+    public function update()
+    {
+        try {
+
+            $nombre = trim($_POST['nombre'] ?? '');
+            $especie = trim($_POST['especie'] ?? '');
+            $raza = trim($_POST['raza'] ?? '');
+            $sexo = trim($_POST['sexo'] ?? '');
+            $edad = (int) ($_POST['edad'] ?? 0);
+            $tamano = (float) ($_POST['tamano'] ?? 0);
+            $peso = (float) ($_POST['peso'] ?? 0);
+            $descripcion = trim($_POST['descripcion'] ?? '');
+            $estado = trim($_POST['estado'] ?? '');
+
+            $fecha_publicacion = date(
+                'Y-m-d H:i:s',
+                strtotime($_POST['fecha_publicacion'] ?? '')
+            );
+
+            $fotografia = trim($_POST['fotografia'] ?? '');
+            $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
+
+            $animal = new AnimalVo();
+
+            $animal->setIdAnimal((int) $_POST['id_animal'])
+                ->setNombre($nombre)
+                ->setEspecie($especie)
+                ->setRaza($raza)
+                ->setSexo($sexo)
+                ->setEdad($edad)
+                ->setTamano($tamano)
+                ->setPeso($peso)
+                ->setDescripcion($descripcion)
+                ->setEstado($estado)
+                ->setFechaPublicacion($fecha_publicacion)
+                ->setFotografia($fotografia)
+                ->setIdRefugio($id_refugio);
+
+            $ok = AnimalModel::update($animal);
+
+            if ($ok) {
+                $animal = AnimalModel::getById((int) $_POST['id_animal']);
+                $refugios = RefugioModel::getFilter();
+
+                if ($animal !== null && $refugios !== null) {
+                    $this->vista->showView("animal", ['animal' => $animal, 'refugios' => $refugios]);
+                } else {
+                    $this->vista->showView("error");
+                }
+            } else {
+                $this->vista->showView("error");
+            }
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "AnimalController->update() " .
+                $th->getMessage()
+            );
+
+            $this->vista->showView("error");
         }
     }
 

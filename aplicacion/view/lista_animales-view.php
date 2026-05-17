@@ -9,7 +9,7 @@
 
 <body>
 
-    <h1>Listado de animales</h1>
+    <h1>Listado de animales (modificar para que el filtro de refugio sea un select)</h1>
 
     <form method="GET">
 
