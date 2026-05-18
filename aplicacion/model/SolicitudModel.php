@@ -19,29 +19,43 @@ class SolicitudModel extends Model
             $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
-            if ($data) $result = SolicitudVo::fromArray($data);
+            if ($data)
+                $result = SolicitudVo::fromArray($data);
         } catch (PDOException $e) {
             error_log($e->getMessage());
-        } finally { $db = null; }
+        } finally {
+            $db = null;
+        }
         return $result;
     }
 
     public static function getByIdRefugio(int $idRefugio): ?array
     {
-        $sql = 'SELECT * FROM SOLICITUDES WHERE id_refugio = :id';
+        $sql = 'SELECT 
+            s.*,
+            u.nombre AS nombre_usuario,
+            a.nombre AS nombre_animal
+        FROM SOLICITUDES s
+        INNER JOIN USUARIOS u
+            ON s.id_usuario = u.id_usuario
+        INNER JOIN ANIMALES a
+            ON s.id_animal = a.id_animal
+        WHERE s.id_refugio = :id';
+
         $db = null;
         $results = [];
+
         try {
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
             $stmt->bindValue(':id', $idRefugio, PDO::PARAM_INT);
             $stmt->execute();
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $results[] = SolicitudVo::fromArray($row);
-            }
+            $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
             error_log($e->getMessage());
-        } finally { $db = null; }
+        } finally {
+            $db = null;
+        }
         return $results;
     }
 
@@ -88,7 +102,7 @@ class SolicitudModel extends Model
         $sql = "INSERT INTO SOLICITUDES
         (fecha_solicitud, estado, mensaje, nombre, apellidos, email, telefono, direccion, codigo_postal, fecha_cita, id_usuario, id_animal, id_refugio)
         VALUES
-        (:fecha_solicitud, :estado, :mensaje, :nombre, :apellidos, :email, :telefono, :direccion, :codigo_postal, :fecha_cita, :id_usuario, :id_animal, :id_refugio)";
+        (:fecha_solicitud, 'Pendiente', :mensaje, :nombre, :apellidos, :email, :telefono, :direccion, :codigo_postal, :fecha_cita, :id_usuario, :id_animal, :id_refugio)";
 
         $db = self::getConnection();
 
@@ -96,7 +110,6 @@ class SolicitudModel extends Model
             $stmt = $db->prepare($sql);
 
             $stmt->bindValue(':fecha_solicitud', $solicitud->getFechaSolicitud(), PDO::PARAM_STR);
-            $stmt->bindValue(':estado', $solicitud->getEstado(), PDO::PARAM_STR);
             $stmt->bindValue(':mensaje', $solicitud->getMensaje(), PDO::PARAM_STR);
 
             $stmt->bindValue(':nombre', $solicitud->getNombre(), PDO::PARAM_STR);
@@ -113,7 +126,7 @@ class SolicitudModel extends Model
             $stmt->bindValue(':id_refugio', $solicitud->getIdRefugio(), PDO::PARAM_INT);
 
             $stmt->execute();
-            $solicitud->setIdSolicitud((int)$db->lastInsertId());
+            $solicitud->setIdSolicitud((int) $db->lastInsertId());
             return $solicitud;
 
         } catch (PDOException $e) {

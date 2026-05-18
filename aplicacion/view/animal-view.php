@@ -95,11 +95,13 @@ $refugios = $data['refugios'];
 
     </form>
 
-    <br>
+    <p>
+        <a href="index.php?controller=SolicitudController&action=addSolicitud&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=1">Adoptar</a>
+    </p>
 
-    <a href="index.php?controller=AnimalController&action=index">
-        Volver
-    </a>
+    <p>
+        <a href="index.php?controller=AnimalController&action=index">Volver</a>
+    </p>
 
 </body>
 
