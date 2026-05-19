@@ -18,7 +18,6 @@
     <p>Ciudad: <input type="text" name="ciudad"></p>
     <p>Provincia: <input type="text" name="provincia"></p>
     <p>Comunidad: <input type="text" name="comunidad"></p>
-    <p>Tipo plan: <input type="text" name="tipo_plan"></p>
 
     <button type="submit">Enviar</button>
 </form>

@@ -9,6 +9,12 @@
 
 <body>
     <h1>Error al añadir</h1>
+
+    <p>
+        <a href="javascript:history.back()">
+            Volver atrás
+        </a>
+    </p>
 </body>
 
 </html>

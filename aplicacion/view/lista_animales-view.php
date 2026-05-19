@@ -121,7 +121,7 @@
 
                     <td><?= $row->getDescripcion() ?></td>
 
-                    <td><?= $row->getEstado() ?></td>
+                    <td><?= $row->getIdEstado() ?></td>
 
                     <td><?= $row->getFechaPublicacion() ?></td>
 

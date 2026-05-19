@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Error al actualizar</title>
+</head>
+
+<body>
+
+    <h1>Error al actualizar la adopción</h1>
+
+    <?php if (!empty($data)) : ?>
+
+        <ul>
+
+            <?php foreach ($data as $error) : ?>
+
+                <li style="color:red;">
+                    <?= $error ?>
+                </li>
+
+            <?php endforeach; ?>
+
+        </ul>
+
+    <?php else : ?>
+
+        <p style="color:red;">
+            Ha ocurrido un error inesperado.
+        </p>
+
+    <?php endif; ?>
+
+    <p>
+        <a href="javascript:history.back()">
+            Volver atrás
+        </a>
+    </p>
+
+</body>
+
+</html>

@@ -75,7 +75,6 @@ class RefugioController extends Controller
             $ciudad = trim($_POST['ciudad'] ?? '');
             $provincia = trim($_POST['provincia'] ?? '');
             $comunidad = trim($_POST['comunidad'] ?? '');
-            $tipo_plan = trim($_POST['tipo_plan'] ?? '');
 
             $refugio = new RefugioVo();
             $refugio->setIdRefugio((int) $_POST['id_refugio'])
@@ -86,8 +85,7 @@ class RefugioController extends Controller
                 ->setDireccion($direccion)
                 ->setCiudad($ciudad)
                 ->setProvincia($provincia)
-                ->setComunidad($comunidad)
-                ->setTipoPlan($tipo_plan);
+                ->setComunidad($comunidad);
 
             $ok = RefugioModel::update($refugio);
 
@@ -117,7 +115,6 @@ class RefugioController extends Controller
             $ciudad = trim($_POST['ciudad'] ?? '');
             $provincia = trim($_POST['provincia'] ?? '');
             $comunidad = trim($_POST['comunidad'] ?? '');
-            $tipo_plan = trim($_POST['tipo_plan'] ?? '');
 
             if ($nombre === '')
                 $errores[] = 'Nombre vacío';
@@ -132,8 +129,6 @@ class RefugioController extends Controller
                 $errores[] = 'Provincia vacía';
             if ($comunidad === '')
                 $errores[] = 'Comunidad vacía';
-            if ($tipo_plan === '')
-                $errores[] = 'Tipo de plan vacío';
 
             if (!empty($errores)) {
                 $this->vista->showView("formulario_add_refugio", $errores);
@@ -150,7 +145,6 @@ class RefugioController extends Controller
                 $ciudad,
                 $provincia,
                 $comunidad,
-                $tipo_plan,
                 date('Y-m-d H:i:s')
             );
 

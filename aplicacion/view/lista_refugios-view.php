@@ -36,7 +36,6 @@
             <th>Ciudad</th>
             <th>Provincia</th>
             <th>Comunidad</th>
-            <th>Tipo plan</th>
             <th>Fecha alta</th>
         </tr>
 
@@ -64,7 +63,6 @@
                     <td><?= $row->getCiudad() ?></td>
                     <td><?= $row->getProvincia() ?></td>
                     <td><?= $row->getComunidad() ?></td>
-                    <td><?= $row->getTipoPlan() ?></td>
                     <td><?= $row->getFechaAlta() ?></td>
                 </tr>
 

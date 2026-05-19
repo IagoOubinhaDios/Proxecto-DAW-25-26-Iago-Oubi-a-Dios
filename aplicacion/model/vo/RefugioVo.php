@@ -12,7 +12,6 @@ class RefugioVo implements Vo
     private ?string $ciudad;
     private ?string $provincia;
     private ?string $comunidad;
-    private ?string $tipoPlan;
     private ?string $fechaAlta;
 
     public function __construct(
@@ -25,7 +24,6 @@ class RefugioVo implements Vo
         ?string $ciudad = null,
         ?string $provincia = null,
         ?string $comunidad = null,
-        ?string $tipoPlan = null,
         ?string $fechaAlta = null
     ) {
         $this->idRefugio = $idRefugio;
@@ -37,7 +35,6 @@ class RefugioVo implements Vo
         $this->ciudad = $ciudad;
         $this->provincia = $provincia;
         $this->comunidad = $comunidad;
-        $this->tipoPlan = $tipoPlan;
         $this->fechaAlta = $fechaAlta;
     }
 
@@ -53,7 +50,6 @@ class RefugioVo implements Vo
             'ciudad' => $this->ciudad,
             'provincia' => $this->provincia,
             'comunidad' => $this->comunidad,
-            'tipo_plan' => $this->tipoPlan,
             'fecha_alta' => $this->fechaAlta
         ];
     }
@@ -70,7 +66,6 @@ class RefugioVo implements Vo
             $data['ciudad'],
             $data['provincia'],
             $data['comunidad'],
-            $data['tipo_plan'],
             $data['fecha_alta']
         );
     }
@@ -87,7 +82,6 @@ class RefugioVo implements Vo
         $this->ciudad = $vo->ciudad;
         $this->provincia = $vo->provincia;
         $this->comunidad = $vo->comunidad;
-        $this->tipoPlan = $vo->tipoPlan;
     }
 
     public function getIdRefugio(): ?int
@@ -169,15 +163,6 @@ class RefugioVo implements Vo
     public function setComunidad(string $c): self
     {
         $this->comunidad = $c ?? '';
-        return $this;
-    }
-    public function getTipoPlan(): string
-    {
-        return $this->tipoPlan;
-    }
-    public function setTipoPlan(string $tp): self
-    {
-        $this->tipoPlan = $tp ?? '';
         return $this;
     }
     public function getFechaAlta(): string

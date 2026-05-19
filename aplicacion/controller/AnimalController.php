@@ -6,6 +6,7 @@ use core\Response;
 use model\AnimalModel;
 use model\vo\AnimalVo;
 use model\RefugioModel;
+use model\EstadosAnimalModel;
 use Exception;
 
 class AnimalController extends Controller
@@ -32,7 +33,7 @@ class AnimalController extends Controller
                 'tamano_max' => $_GET['tamano_max'] ?? null,
                 'edad_min' => $_GET['edad_min'] ?? null,
                 'edad_max' => $_GET['edad_max'] ?? null,
-                'estado' => $_GET['estado'] ?? null,
+                'id_estado' => $_GET['id_estado'] ?? null,
                 'id_refugio' => $_GET['id_refugio'] ?? null,
                 'especie' => $_GET['especie'] ?? null,
                 'sexo' => $_GET['sexo'] ?? null,
@@ -59,17 +60,18 @@ class AnimalController extends Controller
             $id = $_GET['id'] ?? null;
 
             if (!$id) {
-                $this->vista->showView("error");
+                $this->vista->showView("error_lista");
                 return;
             }
 
             $animal = AnimalModel::getById((int) $id);
             $refugios = RefugioModel::getFilter();
+            $estados = EstadosAnimalModel::get();
 
-            if ($animal !== null && $refugios !== null) {
-                $this->vista->showView("animal", ['animal' => $animal, 'refugios' => $refugios]);
+            if ($animal !== null && $refugios !== null && $estados !== null) {
+                $this->vista->showView("animal", ['animal' => $animal, 'refugios' => $refugios , 'estados' => $estados]);
             } else {
-                $this->vista->showView("error");
+                $this->vista->showView("error_lista");
             }
 
         } catch (\Throwable $th) {
@@ -102,7 +104,7 @@ class AnimalController extends Controller
             $tamano = trim($_POST['tamano'] ?? '');
             $peso = (float) ($_POST['peso'] ?? 0);
             $descripcion = trim($_POST['descripcion'] ?? '');
-            $estado = trim($_POST['estado'] ?? '');
+            $id_estado = (int) ($_POST['id_estado'] ?? 0);
             $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
 
             if ($nombre === '')
@@ -119,8 +121,8 @@ class AnimalController extends Controller
                 $errores[] = 'Tamaño vacío';
             if ($peso <= 0)
                 $errores[] = 'Peso inválido';
-            if ($estado === '')
-                $errores[] = 'Estado vacío';
+            if ($id_estado <= 0)
+                $errores[] = 'Estado inválido';
             if ($id_refugio <= 0)
                 $errores[] = 'Refugio inválido';
 
@@ -139,7 +141,7 @@ class AnimalController extends Controller
                 $tamano,
                 $peso,
                 $descripcion,
-                $estado,
+                $id_estado,
                 date('Y-m-d H:i:s'),
                 null,
                 $id_refugio
@@ -168,7 +170,7 @@ class AnimalController extends Controller
             $tamano = (float) ($_POST['tamano'] ?? 0);
             $peso = (float) ($_POST['peso'] ?? 0);
             $descripcion = trim($_POST['descripcion'] ?? '');
-            $estado = trim($_POST['estado'] ?? '');
+            $id_estado = (int) ($_POST['id_estado'] ?? 0);
 
             $fecha_publicacion = date(
                 'Y-m-d H:i:s',
@@ -189,7 +191,7 @@ class AnimalController extends Controller
                 ->setTamano($tamano)
                 ->setPeso($peso)
                 ->setDescripcion($descripcion)
-                ->setEstado($estado)
+                ->setIdEstado($id_estado)
                 ->setFechaPublicacion($fecha_publicacion)
                 ->setFotografia($fotografia)
                 ->setIdRefugio($id_refugio);
@@ -199,14 +201,15 @@ class AnimalController extends Controller
             if ($ok) {
                 $animal = AnimalModel::getById((int) $_POST['id_animal']);
                 $refugios = RefugioModel::getFilter();
+                $estados = EstadosAnimalModel::get();
 
-                if ($animal !== null && $refugios !== null) {
-                    $this->vista->showView("animal", ['animal' => $animal, 'refugios' => $refugios]);
+                if ($animal !== null && $refugios !== null && $estados !== null) {
+                    $this->vista->showView("animal", ['animal' => $animal, 'refugios' => $refugios, 'estados' => $estados]);
                 } else {
-                    $this->vista->showView("error");
+                    $this->vista->showView("error_update");
                 }
             } else {
-                $this->vista->showView("error");
+                $this->vista->showView("error_update");
             }
 
         } catch (\Throwable $th) {

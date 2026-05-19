@@ -7,5 +7,11 @@
 </head>
 <body>
     <h1>Se ha producido un error</h1>
+
+    <p>
+        <a href="javascript:history.back()">
+            Volver atrás
+        </a>
+    </p>
 </body>
 </html>

@@ -129,7 +129,7 @@ class RefugioModel extends Model
         $sql = 'UPDATE REFUGIOS 
                 SET nombre = :nombre, descripcion = :descripcion, email = :email, 
                     telefono = :telefono, direccion = :direccion, ciudad = :ciudad,
-                    provincia = :provincia, comunidad = :comunidad, tipo_plan = :tipo_plan
+                    provincia = :provincia, comunidad = :comunidad
                 WHERE id_refugio = :id';
         $db = null;
         try {
@@ -144,7 +144,6 @@ class RefugioModel extends Model
             $stmt->bindValue(':ciudad', $refugio->getCiudad(), PDO::PARAM_STR);
             $stmt->bindValue(':provincia', $refugio->getProvincia(), PDO::PARAM_STR);
             $stmt->bindValue(':comunidad', $refugio->getComunidad(), PDO::PARAM_STR);
-            $stmt->bindValue(':tipo_plan', $refugio->getTipoPlan(), PDO::PARAM_STR);
             $stmt->bindValue(':id', $refugio->getIdRefugio(), PDO::PARAM_INT);
 
             return $stmt->execute();
@@ -164,9 +163,9 @@ class RefugioModel extends Model
     public static function add(RefugioVo $refugio): ?RefugioVo
     {
         $sql = 'INSERT INTO REFUGIOS 
-                (nombre, descripcion, email, telefono, direccion, ciudad, provincia, comunidad, tipo_plan, fecha_alta) 
+                (nombre, descripcion, email, telefono, direccion, ciudad, provincia, comunidad, fecha_alta) 
                 VALUES 
-                (:nombre, :descripcion, :email, :telefono, :direccion, :ciudad, :provincia, :comunidad, :tipo_plan, NOW())';
+                (:nombre, :descripcion, :email, :telefono, :direccion, :ciudad, :provincia, :comunidad, NOW())';
 
         $db = null;
         $result = null;
@@ -183,7 +182,6 @@ class RefugioModel extends Model
             $stmt->bindValue(':ciudad', $refugio->getCiudad(), PDO::PARAM_STR);
             $stmt->bindValue(':provincia', $refugio->getProvincia(), PDO::PARAM_STR);
             $stmt->bindValue(':comunidad', $refugio->getComunidad(), PDO::PARAM_STR);
-            $stmt->bindValue(':tipo_plan', $refugio->getTipoPlan(), PDO::PARAM_STR);
 
             if ($stmt->execute()) {
                 $refugio->setIdRefugio((int) $db->lastInsertId());

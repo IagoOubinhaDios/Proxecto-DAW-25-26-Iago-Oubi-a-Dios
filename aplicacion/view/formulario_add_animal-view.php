@@ -18,7 +18,7 @@
     <p>Tamaño: <input type="number" name="tamano"></p>
     <p>Peso: <input type="number" name="peso" step="0.01"></p>
     <p>Descripción: <input type="text" name="descripcion"></p>
-    <p>Estado: <input type="text" name="estado"></p>
+    <p>ID Estado: <input type="text" name="id_estado"></p>
     <p>ID Refugio: <input type="number" name="id_refugio"></p>
 
     <button type="submit">Enviar</button>

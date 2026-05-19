@@ -99,9 +99,9 @@ class AnimalModel extends Model
         }
 
         // Filtro por estado
-        if (!empty($filters['estado'])) {
-            $sql .= " AND estado = :estado";
-            $params[':estado'] = $filters['estado'];
+        if (!empty($filters['id_estado'])) {
+            $sql .= " AND id_estado = :id_estado";
+            $params[':id_estado'] = $filters['id_estado'];
         }
 
         // Filtro por refugio
@@ -180,8 +180,10 @@ class AnimalModel extends Model
 
     public static function getById(int $id): ?AnimalVo
     {
-        $sql = "SELECT A.*, R.nombre AS nombre_refugio
+        $sql = "SELECT A.*, R.nombre AS nombre_refugio, EA.nombre AS nombre_estado
         FROM ANIMALES A
+        INNER JOIN ESTADOS_ANIMAL EA
+        ON A.id_estado = EA.id_estado
         INNER JOIN REFUGIOS R 
         ON A.id_refugio = R.id_refugio
         WHERE A.id_animal = :id";
@@ -214,9 +216,9 @@ class AnimalModel extends Model
     public static function add(AnimalVo $animal): ?AnimalVo
     {
         $sql = 'INSERT INTO ANIMALES 
-                (nombre, especie, raza, sexo, edad, tamano, peso, descripcion, estado, fecha_publicacion, id_refugio) 
+                (nombre, especie, raza, sexo, edad, tamano, peso, descripcion, id_estado, fecha_publicacion, id_refugio) 
                 VALUES 
-                (:nombre, :especie, :raza, :sexo, :edad, :tamano, :peso, :descripcion, :estado, NOW(), :id_refugio)';
+                (:nombre, :especie, :raza, :sexo, :edad, :tamano, :peso, :descripcion, :id_estado, NOW(), :id_refugio)';
         $db = null;
 
         try {
@@ -231,7 +233,7 @@ class AnimalModel extends Model
             $stmt->bindValue(':tamano', $animal->getTamano(), PDO::PARAM_STR);
             $stmt->bindValue(':peso', $animal->getPeso(), PDO::PARAM_STR);
             $stmt->bindValue(':descripcion', $animal->getDescripcion(), PDO::PARAM_STR);
-            $stmt->bindValue(':estado', $animal->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_estado', $animal->getIdEstado(), PDO::PARAM_INT);
             $stmt->bindValue(':id_refugio', $animal->getIdRefugio(), PDO::PARAM_INT);
 
             $stmt->execute();
@@ -256,7 +258,7 @@ class AnimalModel extends Model
                 tamano = :tamano,
                 peso = :peso,
                 descripcion = :descripcion,
-                estado = :estado,
+                id_estado = :id_estado,
                 fecha_publicacion = :fecha_publicacion,
                 fotografia = :fotografia,
                 id_refugio = :id_refugio
@@ -278,7 +280,7 @@ class AnimalModel extends Model
             $stmt->bindValue(':tamano', $animal->getTamano());
             $stmt->bindValue(':peso', $animal->getPeso());
             $stmt->bindValue(':descripcion', $animal->getDescripcion(), PDO::PARAM_STR);
-            $stmt->bindValue(':estado', $animal->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_estado', $animal->getIdEstado(), PDO::PARAM_INT);
             $stmt->bindValue(':fecha_publicacion', $animal->getFechaPublicacion(), PDO::PARAM_STR);
             $stmt->bindValue(':fotografia', $animal->getFotografia(), PDO::PARAM_STR);
             $stmt->bindValue(':id_refugio', $animal->getIdRefugio(), PDO::PARAM_INT);
@@ -292,6 +294,24 @@ class AnimalModel extends Model
 
         } finally {
 
+            $db = null;
+        }
+    }
+
+    public static function updateEstado(int $id_animal, int $id_estado): bool
+    {
+        $sql = 'UPDATE ANIMALES SET id_estado = :id_estado WHERE id_animal = :id';
+        $db = null;
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_estado', $id_estado, PDO::PARAM_INT);
+            $stmt->bindValue(':id', $id_animal, PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            return false;
+        } finally {
             $db = null;
         }
     }

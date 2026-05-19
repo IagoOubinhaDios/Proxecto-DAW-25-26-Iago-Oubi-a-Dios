@@ -61,11 +61,6 @@ $totalAnimales = $registro['total_animales'];
         <input type="text" name="comunidad" value="<?= $refugio->getComunidad() ?>">
     </p>
 
-    <p>
-        <label>Tipo plan:</label><br>
-        <input type="text" name="tipo_plan" value="<?= $refugio->getTipoPlan() ?>">
-    </p>
-
     <button type="submit">Modificar</button>
 
     <p><strong>Total animales:</strong> <?= $totalAnimales ?></p>

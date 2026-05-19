@@ -3,62 +3,64 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de adopciones</title>
+    <title>Lista adopciones</title>
 </head>
 
 <body>
 
-    <h1>Listado de adopciones</h1>
+<h1>Listado de adopciones</h1>
 
-    <table border="1">
+<table border="1">
+
+    <tr>
+        <th>Estado</th>
+        <th>Mensaje</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        <th>Código Postal</th>
+        <th>Fecha</th>
+        <th>ID Usuario</th>
+        <th>ID Animal</th>
+        <th>ID Refugio</th>
+    </tr>
+
+    <?php if (empty($data)) : ?>
 
         <tr>
-            <th>ID Adopción</th>
-            <th>Fecha adopción</th>
-            <th>Observaciones</th>
-            <th>ID Usuario</th>
-            <th>ID Animal</th>
-            <th>ID Refugio</th>
-            <th>ID Solicitud</th>
+            <td colspan="13">
+                No hay adopciones registradas
+            </td>
         </tr>
 
-        <?php if (empty($data)) : ?>
+    <?php else : ?>
 
-            <tr>
-                <td colspan="7" style="text-align:center;">
-                    No hay adopciones registradas
-                </td>
+        <?php foreach ($data as $row) : ?>
+
+            <tr onclick="window.location='index.php?controller=AdopcionController&action=show&id=<?= $row->getIdAdopcion() ?>'">
+
+                <td><?= $row->getIdEstado() ?></td>
+                <td><?= $row->getMensaje() ?></td>
+                <td><?= $row->getNombre() ?></td>
+                <td><?= $row->getApellidos() ?></td>
+                <td><?= $row->getEmail() ?></td>
+                <td><?= $row->getTelefono() ?></td>
+                <td><?= $row->getDireccion() ?></td>
+                <td><?= $row->getCodigoPostal() ?></td>
+                <td><?= $row->getFecha() ?></td>
+                <td><?= $row->getIdUsuario() ?></td>
+                <td><?= $row->getIdAnimal() ?></td>
+                <td><?= $row->getIdRefugio() ?></td>
+
             </tr>
 
-        <?php else : ?>
+        <?php endforeach; ?>
 
-            <?php foreach ($data as $row) : ?>
+    <?php endif; ?>
 
-                <tr>
-
-                    <td><?= $row->getIdAdopcion() ?></td>
-
-                    <td><?= $row->getFechaAdopcion() ?></td>
-
-                    <td><?= $row->getObservaciones() ?></td>
-
-                    <td><?= $row->getIdUsuario() ?></td>
-
-                    <td><?= $row->getIdAnimal() ?></td>
-
-                    <td><?= $row->getIdRefugio() ?></td>
-
-                    <td><?= $row->getIdSolicitud() ?></td>
-
-                </tr>
-
-            <?php endforeach; ?>
-
-        <?php endif; ?>
-
-    </table>
+</table>
 
 </body>
-
 </html>

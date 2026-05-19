@@ -12,7 +12,7 @@ class AnimalVo implements Vo
     private ?float $tamano;
     private ?float $peso;
     private ?string $descripcion;
-    private ?string $estado;
+    private ?int $id_estado;
     private ?string $fechaPublicacion;
     private ?string $fotografia;
     private ?int $idRefugio;
@@ -27,7 +27,7 @@ class AnimalVo implements Vo
         ?float $tamano = null,
         ?float $peso = null,
         ?string $descripcion = null,
-        ?string $estado = null,
+        ?int $id_estado = null,
         ?string $fechaPublicacion = null,
         ?string $fotografia = null,
         ?int $idRefugio = null
@@ -41,7 +41,7 @@ class AnimalVo implements Vo
         $this->tamano = $tamano;
         $this->peso = $peso;
         $this->descripcion = $descripcion;
-        $this->estado = $estado;
+        $this->id_estado = $id_estado;
         $this->fechaPublicacion = $fechaPublicacion;
         $this->fotografia = $fotografia;
         $this->idRefugio = $idRefugio;
@@ -59,7 +59,7 @@ class AnimalVo implements Vo
             'tamano' => $this->tamano,
             'peso' => $this->peso,
             'descripcion' => $this->descripcion,
-            'estado' => $this->estado,
+            'id_estado' => $this->id_estado,
             'fecha_publicacion' => $this->fechaPublicacion,
             'fotografia' => $this->fotografia,
             'id_refugio' => $this->idRefugio
@@ -78,7 +78,7 @@ class AnimalVo implements Vo
             (float) $data['tamano'],
             (float) $data['peso'],
             $data['descripcion'] ?? null,
-            $data['estado'],
+            (int) $data['id_estado'],
             $data['fecha_publicacion'],
             $data['fotografia'] ?? null,
             (int) $data['id_refugio']
@@ -97,7 +97,7 @@ class AnimalVo implements Vo
         $this->tamano = $vo->tamano;
         $this->peso = $vo->peso;
         $this->descripcion = $vo->descripcion;
-        $this->estado = $vo->estado;
+        $this->id_estado = $vo->id_estado;
         $this->fotografia = $vo->fotografia;
     }
 
@@ -183,13 +183,13 @@ class AnimalVo implements Vo
         $this->descripcion = $d;
         return $this;
     }
-    public function getEstado(): string
+    public function getIdEstado(): int
     {
-        return $this->estado;
+        return $this->id_estado;
     }
-    public function setEstado(string $e): self
+    public function setIdEstado(int $e): self
     {
-        $this->estado = $e;
+        $this->id_estado = $e;
         return $this;
     }
     public function getFechaPublicacion(): string

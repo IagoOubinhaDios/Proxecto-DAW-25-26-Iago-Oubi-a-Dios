@@ -1,6 +1,7 @@
 <?php
 $animal = $data['animal'];
 $refugios = $data['refugios'];
+$estados = $data['estados'];
 ?>
 
 <!DOCTYPE html>
@@ -61,7 +62,18 @@ $refugios = $data['refugios'];
 
         <p>
             <label>Estado:</label><br>
-            <input type="text" name="estado" value="<?= $animal->getEstado() ?>">
+
+            <select name="id_estado">
+
+                <?php foreach ($estados as $estado): ?>
+                    <option value="<?= $estado->getIdEstado() ?>" <?= ($estado->getIdEstado() == $animal->getIdEstado()) ? 'selected' : '' ?>>
+
+                        <?= $estado->getNombre() ?>
+
+                    </option>
+                <?php endforeach; ?>
+
+            </select>
         </p>
 
         <p>
@@ -96,7 +108,7 @@ $refugios = $data['refugios'];
     </form>
 
     <p>
-        <a href="index.php?controller=SolicitudController&action=addSolicitud&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=1">Adoptar</a>
+        <a href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=1">Adoptar</a>
     </p>
 
     <p>
