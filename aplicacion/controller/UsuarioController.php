@@ -86,8 +86,6 @@ class UsuarioController extends Controller
 
             if ($nombre === '')
                 $errores[] = 'Nombre vacío';
-            if ($apellidos === '')
-                $errores[] = 'Apellidos vacíos';
 
             if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errores[] = 'Email inválido';
@@ -105,14 +103,14 @@ class UsuarioController extends Controller
                 return;
             }
 
-            $contrasenaHash = password_hash($contrasena, PASSWORD_DEFAULT);
+            // $contrasenaHash = password_hash($contrasena, PASSWORD_DEFAULT);
 
             $usuario = new UsuarioVo(
                 null,
                 $nombre,
                 $apellidos,
                 $email,
-                $contrasenaHash,
+                $contrasena,
                 $telefono,
                 $localizacion,
                 $tipo_usuario,

@@ -16,7 +16,7 @@ class UsuarioModel extends Model
      */
     public static function get(int $id): ?UsuarioVo
     {
-        $sql = 'SELECT id, nombre, apellidos, email, contrasena, telefono, tipo_usuario
+        $sql = 'SELECT id_usuario, nombre, apellidos, email, contrasena, telefono, tipo_usuario
                 FROM USUARIOS
                 WHERE id_usuario = :id';
         $db = null;
@@ -52,9 +52,9 @@ class UsuarioModel extends Model
     public static function add(UsuarioVo $usuario): ?UsuarioVo
     {
         $sql = 'INSERT INTO USUARIOS
-                (nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado, fecha_registro)
+                (nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado, fecha_registro, premium)
                 VALUES
-                (:nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :tipo_usuario, :estado, NOW())';
+                (:nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :tipo_usuario, :estado, NOW(), 0)';
         $db = null;
         $result = null;
 
@@ -300,11 +300,40 @@ class UsuarioModel extends Model
      * @param string $password Contraseña en texto plano
      * @return UsuarioVo|null Usuario autenticado o null si no coincide
      */
+    // public static function getByEmailPassword(string $email, string $password): ?UsuarioVo
+    // {
+    //     $sql = 'SELECT id, nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado
+    //             FROM USUARIOS
+    //             WHERE email = :email';
+    //     $db = null;
+    //     $result = null;
+
+    //     try {
+    //         $db = self::getConnection();
+    //         $stmt = $db->prepare($sql);
+    //         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+    //         $stmt->execute();
+
+    //         $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    //         if ($data !== false && password_verify($password, $data['password'])) {
+    //             $result = UsuarioVo::fromArray($data);
+    //         }
+    //     } catch (PDOException $e) {
+    //         error_log($e->getMessage());
+    //     } finally {
+    //         $db = null;
+    //     }
+
+    //     return $result;
+    // }
+
     public static function getByEmailPassword(string $email, string $password): ?UsuarioVo
     {
-        $sql = 'SELECT id, nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado
-                FROM USUARIOS
-                WHERE email = :email';
+        $sql = 'SELECT *
+            FROM USUARIOS
+            WHERE email = :email';
+
         $db = null;
         $result = null;
 
@@ -313,10 +342,8 @@ class UsuarioModel extends Model
             $stmt = $db->prepare($sql);
             $stmt->bindValue(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
-
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($data !== false && password_verify($password, $data['password'])) {
+            if ($data !== false && password_verify($password, $data['contrasena'])) {
                 $result = UsuarioVo::fromArray($data);
             }
         } catch (PDOException $e) {
@@ -324,7 +351,6 @@ class UsuarioModel extends Model
         } finally {
             $db = null;
         }
-
         return $result;
     }
 }
