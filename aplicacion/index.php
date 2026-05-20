@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once "globals.php";
 
 spl_autoload_register(function ($clase) {
@@ -11,19 +12,19 @@ spl_autoload_register(function ($clase) {
     }
 });
 
-$controller = $_REQUEST['controller'] ?? "ErrorController";
+$controller = $_REQUEST['controller'] ?? "AuthController";
 try {
     $controller = "controller\\$controller";
     $objeto = new $controller();
-    $action = $_REQUEST['action'] ?? 'pageNotFound';
+    $action = $_REQUEST['action'] ?? 'showLogin';
 } catch (\Throwable $th) {
-    $objeto = new controller\ErrorController();
-    $action = "pageNotFound";
+    $objeto = new controller\AuthController();
+    $action = "showLogin";
 }
 
 try {
     $objeto->$action();
 } catch (\Throwable $th) {
-    $objeto = new controller\ErrorController();
-    $objeto->pageNotFound();
+    $objeto = new controller\AuthController();
+    $objeto->showLogin();
 }
