@@ -16,7 +16,7 @@
     <p>Contraseña: <input type="password" name="contrasena"></p>
     <p>Teléfono: <input type="text" name="telefono"></p>
     <p>Localización: <input type="text" name="localizacion"></p>
-    <p>Tipo usuario: <input type="text" name="tipo_usuario"></p>
+    <p>Tipo usuario: <input type="number" name="id_tipo"></p>
     <p>Estado: <input type="text" name="estado"></p>
 
     <button type="submit">Enviar</button>

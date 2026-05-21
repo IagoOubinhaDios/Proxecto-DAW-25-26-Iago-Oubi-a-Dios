@@ -147,6 +147,8 @@
 
     </table>
 
+    <a href="index.php?controller=AnimalController&action=addAnimal">Añadir nuevo animal</a>
+
 </body>
 
 </html>

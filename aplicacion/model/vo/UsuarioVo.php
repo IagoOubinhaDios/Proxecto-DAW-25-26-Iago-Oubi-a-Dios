@@ -10,7 +10,7 @@ class UsuarioVo implements Vo
     private ?string $contrasena;
     private ?string $telefono;
     private ?string $localizacion;
-    private ?string $tipoUsuario;
+    private ?int $idTipo;
     private ?string $estado;
     private ?string $fechaRegistro;
 
@@ -22,7 +22,7 @@ class UsuarioVo implements Vo
         string $contrasena,
         ?string $telefono,
         ?string $localizacion,
-        string $tipoUsuario,
+        int $idTipo,
         string $estado,
         string $fechaRegistro
     ) {
@@ -33,7 +33,7 @@ class UsuarioVo implements Vo
         $this->contrasena = $contrasena;
         $this->telefono = $telefono;
         $this->localizacion = $localizacion;
-        $this->tipoUsuario = $tipoUsuario;
+        $this->idTipo = $idTipo;
         $this->estado = $estado;
         $this->fechaRegistro = $fechaRegistro;
     }
@@ -48,7 +48,7 @@ class UsuarioVo implements Vo
             'contrasena' => $this->contrasena,
             'telefono' => $this->telefono,
             'localizacion' => $this->localizacion,
-            'tipo_usuario' => $this->tipoUsuario,
+            'id_tipo' => $this->idTipo,
             'estado' => $this->estado,
             'fecha_registro' => $this->fechaRegistro
         ];
@@ -64,7 +64,7 @@ class UsuarioVo implements Vo
             $data['contrasena'],
             $data['telefono'] ?? null,
             $data['localizacion'] ?? null,
-            $data['tipo_usuario'],
+            (int)$data['id_tipo'] ?? null,
             $data['estado'],
             $data['fecha_registro']
         );
@@ -78,7 +78,7 @@ class UsuarioVo implements Vo
         $this->email = $vo->email;
         $this->telefono = $vo->telefono;
         $this->localizacion = $vo->localizacion;
-        $this->tipoUsuario = $vo->tipoUsuario;
+        $this->idTipo = $vo->idTipo;
         $this->estado = $vo->estado;
     }
 
@@ -104,8 +104,8 @@ class UsuarioVo implements Vo
     public function getLocalizacion(): ?string { return $this->localizacion; }
     public function setLocalizacion(?string $localizacion): self { $this->localizacion = $localizacion; return $this; }
 
-    public function getTipoUsuario(): string { return $this->tipoUsuario; }
-    public function setTipoUsuario(string $tipoUsuario): self { $this->tipoUsuario = $tipoUsuario; return $this; }
+    public function getIdTipo(): ?int { return $this->idTipo; }
+    public function setIdTipo(?int $idTipo): self { $this->idTipo = $idTipo; return $this; }
 
     public function getEstado(): string { return $this->estado; }
     public function setEstado(string $estado): self { $this->estado = $estado; return $this; }

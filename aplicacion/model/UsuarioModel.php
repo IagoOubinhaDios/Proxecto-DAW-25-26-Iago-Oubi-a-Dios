@@ -16,7 +16,7 @@ class UsuarioModel extends Model
      */
     public static function get(int $id): ?UsuarioVo
     {
-        $sql = 'SELECT id_usuario, nombre, apellidos, email, contrasena, telefono, tipo_usuario
+        $sql = 'SELECT id_usuario, nombre, apellidos, email, contrasena, telefono, id_tipo
                 FROM USUARIOS
                 WHERE id_usuario = :id';
         $db = null;
@@ -52,9 +52,9 @@ class UsuarioModel extends Model
     public static function add(UsuarioVo $usuario): ?UsuarioVo
     {
         $sql = 'INSERT INTO USUARIOS
-                (nombre, apellidos, email, contrasena, telefono, localizacion, tipo_usuario, estado, fecha_registro, premium)
+                (nombre, apellidos, email, contrasena, telefono, localizacion, id_tipo, estado, fecha_registro, premium)
                 VALUES
-                (:nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :tipo_usuario, :estado, NOW(), 0)';
+                (:nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :id_tipo, :estado, NOW(), 0)';
         $db = null;
         $result = null;
 
@@ -72,7 +72,7 @@ class UsuarioModel extends Model
             );
             $stmt->bindValue(':telefono', $usuario->getTelefono(), PDO::PARAM_STR);
             $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
-            $stmt->bindValue(':tipo_usuario', $usuario->getTipoUsuario(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_tipo', $usuario->getIdTipo(), PDO::PARAM_INT);
             $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);
 
             $stmt->execute();
@@ -173,11 +173,11 @@ class UsuarioModel extends Model
         }
 
         // Filtro por tipo de usuario
-        if (!empty($filters['tipo_usuario'])) {
+        if (!empty($filters['id_tipo'])) {
 
-            $sql .= " AND tipo_usuario = :tipo_usuario";
+            $sql .= " AND id_tipo = :id_tipo";
 
-            $params[':tipo_usuario'] = $filters['tipo_usuario'];
+            $params[':id_tipo'] = $filters['id_tipo'];
         }
 
         // Filtro por estado
@@ -262,7 +262,7 @@ class UsuarioModel extends Model
                     email = :email,
                     telefono = :telefono,
                     localizacion = :localizacion,
-                    tipo_usuario = :tipo_usuario,
+                    id_tipo = :id_tipo,
                     estado = :estado
                 WHERE id_usuario = :id';
         $db = null;
@@ -277,7 +277,7 @@ class UsuarioModel extends Model
             $stmt->bindValue(':email', $usuario->getEmail(), PDO::PARAM_STR);
             $stmt->bindValue(':telefono ', $usuario->getTelefono(), PDO::PARAM_INT);
             $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
-            $stmt->bindValue(':tipo_usuario', $usuario->getTipoUsuario(), PDO::PARAM_STR);
+            $stmt->bindValue(':id_tipo', $usuario->getIdTipo(), PDO::PARAM_INT);
             $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);
             $stmt->bindValue(':id', $usuario->getIdUsuario(), PDO::PARAM_INT);
 

@@ -72,6 +72,8 @@
 
     </table>
 
+    <a href="index.php?controller=RefugioController&action=addRefugio">Añadir nuevo refugio</a>
+
 </body>
 
 </html>

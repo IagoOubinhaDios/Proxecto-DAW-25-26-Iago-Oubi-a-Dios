@@ -44,7 +44,7 @@ class AuthController extends Controller
     {
         if (isset($_SESSION['usuario'])) {
             if ($_SESSION['usuario']['tipo'] == "Refugio") {
-                $idRefugio = RefugioModel::getFilter(['nombre' => $_SESSION['usuario']['nombre']])[0]->getIdRefugio();
+                // $idRefugio = RefugioModel::getFilter(['nombre' => $_SESSION['usuario']['nombre']])[0]->getIdRefugio();
                 header("Location: index.php?controller=AnimalController&action=index&id_refugio=1");
             } else {
                 header("Location: index.php?controller=AnimalController&action=index");
@@ -81,7 +81,7 @@ class AuthController extends Controller
             'id' => $user->getIdUsuario(),
             'nombre' => $user->getNombre(),
             'email' => $user->getEmail(),
-            'tipo' => $user->getTipoUsuario(),
+            'tipo' => $user->getIdTipo(),
             'token' => $token
         ];
 
@@ -95,7 +95,7 @@ class AuthController extends Controller
             true
         );
 
-        header("Location: /index.php?controller=AnimalController&action=index" . ($user->getTipoUsuario() == "Refugio" ? "&id_refugio=1" : ""));
+        header("Location: /index.php?controller=AnimalController&action=index" . ($user->getIdTipo() == 3 ? "&id_refugio=1" : ""));
         exit;
     }
 
@@ -178,7 +178,7 @@ class AuthController extends Controller
         $payload = [
             "sub" => $vo->getIdUsuario(),
             "email" => $vo->getEmail(),
-            "tipo" => $vo->getTipoUsuario(),
+            "tipo" => $vo->getIdTipo(),
             "iat" => time(),
             "exp" => time() + $expireSeconds
         ];

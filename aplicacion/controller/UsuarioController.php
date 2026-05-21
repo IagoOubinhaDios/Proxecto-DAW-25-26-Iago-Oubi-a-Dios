@@ -81,7 +81,7 @@ class UsuarioController extends Controller
             $contrasena = trim($_POST['contrasena'] ?? '');
             $telefono = trim($_POST['telefono'] ?? '');
             $localizacion = trim($_POST['localizacion'] ?? '');
-            $tipo_usuario = trim($_POST['tipo_usuario'] ?? '');
+            $id_tipo = (int)($_POST['id_tipo'] ?? 0);
             $estado = trim($_POST['estado'] ?? '');
 
             if ($nombre === '')
@@ -93,7 +93,7 @@ class UsuarioController extends Controller
 
             if ($contrasena === '')
                 $errores[] = 'Contraseña vacía';
-            if ($tipo_usuario === '')
+            if ($id_tipo === 0)
                 $errores[] = 'Tipo usuario vacío';
             if ($estado === '')
                 $errores[] = 'Estado vacío';
@@ -113,7 +113,7 @@ class UsuarioController extends Controller
                 $contrasena,
                 $telefono,
                 $localizacion,
-                $tipo_usuario,
+                $id_tipo,
                 $estado,
                 date('Y-m-d H:i:s')
             );
