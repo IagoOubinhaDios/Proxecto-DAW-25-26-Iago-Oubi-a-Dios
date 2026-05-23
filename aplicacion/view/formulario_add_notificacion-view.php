@@ -9,7 +9,7 @@
 <h1>Añadir notificación</h1>
 
 <form method="POST"
-      action="index.php?controller=NotificacionController&action=addNotificacion">
+      action="index.php?controller=NotificacionController&action=addNotificacion&id_usuario=<?=$_SESSION['usuario']['id']?>">
 
     <p>
         Tipo:
@@ -35,10 +35,10 @@
         <input type="date" name="fecha">
     </p>
 
-    <p>
+    <!-- <p>
         ID Usuario:
         <input type="number" name="id_usuario">
-    </p>
+    </p> -->
 
     <button type="submit">Enviar</button>
 

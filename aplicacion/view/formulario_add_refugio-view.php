@@ -30,5 +30,7 @@ if (!empty($errores)) {
 }
 ?>
 
+<a href="index.php?controller=RefugioController&action=index">Volver</a>
+
 </body>
 </html>

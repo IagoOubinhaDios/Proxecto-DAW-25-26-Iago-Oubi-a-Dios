@@ -67,11 +67,10 @@ $totalAnimales = $registro['total_animales'];
 
 </form>
 
-<br>
+<p><a href="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?=$_SESSION['usuario']['id']?>">Mandar mensaje</a></p>
 
-<a href="index.php?controller=RefugioController&action=index">
-    Volver
-</a>
+<p><a href="index.php?controller=RefugioController&action=index">Volver</a></p>
+
 
 </body>
 

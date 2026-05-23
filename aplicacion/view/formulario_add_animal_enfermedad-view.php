@@ -52,5 +52,7 @@ if (!empty($errores)) {
 }
 ?>
 
+<a href="index.php?controller=AnimalEnfermedadController&action=show">Volver</a>
+
 </body>
 </html>

@@ -154,7 +154,7 @@ class AnimalController extends Controller
             }
 
         } else {
-            $this->vista->showView("formulario_add_animal");
+            $this->vista->showView("formulario_add_animal", ['refugios' => RefugioModel::getFilter(), 'estados' => EstadosAnimalModel::get()]);
         }
     }
 

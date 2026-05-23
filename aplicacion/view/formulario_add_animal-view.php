@@ -1,36 +1,71 @@
-
+<?php
+$refugios = $data['refugios'];
+$estados = $data['estados'];
+?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Nuevo animal</title>
 </head>
+
 <body>
 
-<h1>Añadir animal</h1>
+    <h1>Añadir animal</h1>
 
-<form method="POST">
-    <p>Nombre: <input type="text" name="nombre"></p>
-    <p>Especie: <input type="text" name="especie"></p>
-    <p>Raza: <input type="text" name="raza"></p>
-    <p>Sexo: <input type="text" name="sexo"></p>
-    <p>Edad: <input type="number" name="edad"></p>
-    <p>Tamaño: <input type="number" name="tamano"></p>
-    <p>Peso: <input type="number" name="peso" step="0.01"></p>
-    <p>Descripción: <input type="text" name="descripcion"></p>
-    <p>ID Estado: <input type="text" name="id_estado"></p>
-    <p>ID Refugio: <input type="number" name="id_refugio"></p>
+    <form method="POST" action="index.php?controller=AnimalController&action=addAnimal">
+        <p>Nombre: <input type="text" name="nombre"></p>
+        <p>Especie: <input type="text" name="especie"></p>
+        <p>Raza: <input type="text" name="raza"></p>
+        <p>Sexo: <input type="text" name="sexo"></p>
+        <p>Edad: <input type="number" name="edad"></p>
+        <p>Tamaño: <input type="number" step="0.01" name="tamano"></p>
+        <p>Peso: <input type="number" name="peso" step="0.01"></p>
+        <p>Descripción: <input type="text" name="descripcion"></p>
+        <p>
+            <label>Estado:</label><br>
 
-    <button type="submit">Enviar</button>
-</form>
+            <select name="id_estado">
 
-<?php
-if (!empty($errores)) {
-    foreach ($errores as $error) {
-        echo "<p style='color:red;'>$error</p>";
+                <?php foreach ($estados as $estado): ?>
+                    <option value="<?= $estado->getIdEstado() ?>">
+
+                        <?= $estado->getNombre() ?>
+
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </p>
+        <p>
+            <label>Refugio:</label><br>
+
+            <select name="id_refugio">
+
+                <?php foreach ($refugios as $refugio): ?>
+                    <option value="<?= $refugio->getIdRefugio() ?>">
+
+                        <?= $refugio->getNombre() ?>
+
+                    </option>
+                <?php endforeach; ?>
+
+            </select>
+        </p>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <?php
+    if (!empty($errores)) {
+        foreach ($errores as $error) {
+            echo "<p style='color:red;'>$error</p>";
+        }
     }
-}
-?>
+    ?>
+
+    <a href="index.php?controller=AnimalController&action=index">Volver</a>
 
 </body>
+
 </html>

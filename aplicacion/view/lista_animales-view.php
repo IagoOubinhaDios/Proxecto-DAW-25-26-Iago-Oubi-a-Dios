@@ -147,7 +147,8 @@
 
     </table>
 
-    <a href="index.php?controller=AnimalController&action=addAnimal">Añadir nuevo animal</a>
+    <p><a href="index.php?controller=AnimalController&action=addAnimal">Añadir nuevo animal</a></p>
+    <p><a href="index.php?controller=RefugioController&action=index">Ver refugios</a></p>
 
 </body>
 

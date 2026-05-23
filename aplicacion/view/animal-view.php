@@ -2,6 +2,8 @@
 $animal = $data['animal'];
 $refugios = $data['refugios'];
 $estados = $data['estados'];
+
+$id_usuario = $_SESSION['usuario']['id'];
 ?>
 
 <!DOCTYPE html>
@@ -108,7 +110,11 @@ $estados = $data['estados'];
     </form>
 
     <p>
-        <a href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=1">Adoptar</a>
+        <a href="index.php?controller=ComentarioController&action=addComentario&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?=$id_usuario?>">Añadir comentario</a>
+    </p>
+
+    <p>
+        <a href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?=$id_usuario?>">Adoptar</a>
     </p>
 
     <p>

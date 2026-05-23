@@ -16,7 +16,7 @@ if (!empty($errores)) {
 }
 ?>
 
-<form method="POST" action="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $_GET['id_animal'] ?>&id_usuario=1">
+<form method="POST" action="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $_GET['id_animal'] ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
 
     <!-- <p>
         ID Estado:
@@ -82,7 +82,7 @@ if (!empty($errores)) {
 
 </form>
 
-
+<p><a href="index.php?controller=AnimalController&action=show&id=<?=$_GET['id_animal']?>">Volver</a></p>
 
 </body>
 </html>

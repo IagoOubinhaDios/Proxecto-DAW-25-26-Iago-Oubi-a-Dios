@@ -1,3 +1,7 @@
+
+<?php
+$usuario = $_SESSION['usuario']['id'];
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,7 +13,7 @@
 <h1>Añadir favorito</h1>
 
 <form method="POST"
-      action="index.php?controller=FavoritoController&action=addFavorito">
+      action="index.php?controller=FavoritoController&action=addFavorito&id_usuario=<?=$usuario?>&id_animal=<?=$data['id_animal']?>">
 
     <p>
         ID Usuario:

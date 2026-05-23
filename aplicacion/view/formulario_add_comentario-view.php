@@ -1,3 +1,7 @@
+<?php
+$id_animal = $data['id_animal'];
+$id_usuario = $_SESSION['usuario']['id'];
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,15 +12,15 @@
 
 <h1>Añadir comentario</h1>
 
-<form method="POST" action="index.php?controller=ComentarioController&action=addComentario">
+<form method="POST" action="index.php?controller=ComentarioController&action=addComentario&id_animal=<?=$id_animal?>&id_usuario=<?=$id_usuario?>">
 
     <p>Contenido:</p>
     <textarea name="contenido"></textarea>
 
-    <p>Puntuación (1-10): <input type="number" name="puntuacion" min="1" max="10"></p>
+    <p>Puntuación (0-5): <input type="number" name="puntuacion" min="0" max="5"></p>
 
-    <p>ID Usuario: <input type="number" name="id_usuario"></p>
-    <p>ID Animal: <input type="number" name="id_animal"></p>
+    <!-- <p>ID Usuario: <input type="number" name="id_usuario"></p> -->
+    <!-- <p>ID Animal: <input type="number" name="id_animal"></p> -->
 
     <button type="submit">Enviar</button>
 </form>
@@ -28,6 +32,8 @@ if (!empty($errores)) {
     }
 }
 ?>
+
+<p><a href="index.php?controller=AnimalController&action=show&id=<?=$id_animal?>">Volver</a></p>
 
 </body>
 </html>

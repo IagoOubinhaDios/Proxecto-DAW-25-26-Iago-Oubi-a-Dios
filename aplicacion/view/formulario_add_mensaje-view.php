@@ -1,3 +1,6 @@
+<?php
+$id_refugio = $data['id_refugio'];
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,13 +11,12 @@
 
 <h1>Enviar mensaje</h1>
 
-<form method="POST" action="index.php?controller=MensajeController&action=addMensaje">
+<form method="POST" action="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?=$id_refugio?>&id_usuario=<?=$_SESSION['usuario']['id']?>">
 
     <p>Contenido:</p>
     <textarea name="contenido"></textarea>
 
-    <p>ID Usuario: <input type="number" name="id_usuario"></p>
-    <p>ID Refugio: <input type="number" name="id_refugio"></p>
+    <!-- <p>ID Usuario: <input type="number" name="id_usuario"></p> -->
 
     <button type="submit">Enviar</button>
 </form>
@@ -26,6 +28,8 @@ if (!empty($errores)) {
     }
 }
 ?>
+
+<p><a href="index.php?controller=RefugioController&action=show&id=<?=$id_refugio?>">Volver</a></p>
 
 </body>
 </html>

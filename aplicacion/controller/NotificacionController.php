@@ -56,7 +56,7 @@ class NotificacionController extends Controller
             $mensaje = trim($_POST['mensaje'] ?? '');
             $leida = $_POST['leida'] ?? null;
             $fecha = trim($_POST['fecha'] ?? '');
-            $id_usuario = trim($_POST['id_usuario'] ?? '');
+            $id_usuario = trim($_GET['id_usuario'] ?? '');
 
             if ($tipo === '') {
                 $errores[] = 'Tipo vacío';

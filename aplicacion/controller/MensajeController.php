@@ -11,12 +11,14 @@ class MensajeController extends Controller
 {
     private Request $request;
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
         $this->request = new Request();
     }
 
-    public function index_refugio(int $idRefugio) {
+    public function index_refugio(int $idRefugio)
+    {
         try {
             $mensajes = MensajeModel::getByRefugio($idRefugio);
             $json = array_map(fn($m) => $m->toArray(), $mensajes);
@@ -27,7 +29,8 @@ class MensajeController extends Controller
         }
     }
 
-    public function listarMensajes(){
+    public function listarMensajes()
+    {
         try {
             $idRefugio = $_GET['id_refugio'] ?? null;
             if (isset($idRefugio)) {
@@ -46,7 +49,8 @@ class MensajeController extends Controller
         }
     }
 
-    public function store() {
+    public function store()
+    {
         try {
             $this->request->validate([
                 'contenido' => 'required|string',
@@ -55,7 +59,8 @@ class MensajeController extends Controller
             ]);
             $data = $this->request->body();
             $mensaje = MensajeModel::add(MensajeVo::fromArray($data));
-            if (!$mensaje) throw new Exception("Error al enviar mensaje");
+            if (!$mensaje)
+                throw new Exception("Error al enviar mensaje");
             Response::json($mensaje->toArray(), 201);
         } catch (\Throwable $th) {
             error_log("MensajeController->store() " . $th->getMessage());
@@ -63,40 +68,45 @@ class MensajeController extends Controller
         }
     }
 
-    public function addMensaje() {
-    $errores = [];
+    public function addMensaje()
+    {
+        $errores = [];
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $id_refugio = (int) ($_GET['id_refugio'] ?? 0);
+        $id_usuario = (int) ($_GET['id_usuario'] ?? 0);
 
-        $contenido = trim($_POST['contenido'] ?? '');
-        $id_usuario = (int)($_POST['id_usuario'] ?? 0);
-        $id_refugio = (int)($_POST['id_refugio'] ?? 0);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        if ($contenido === '') $errores[] = 'Contenido vacío';
-        if ($id_usuario <= 0) $errores[] = 'Usuario inválido';
-        if ($id_refugio <= 0) $errores[] = 'Refugio inválido';
+            $contenido = trim($_POST['contenido'] ?? '');
 
-        if (!empty($errores)) {
-            $this->vista->showView("formulario_add_mensaje", $errores);
-            return;
-        }
+            if ($contenido === '')
+                $errores[] = 'Contenido vacío';
+            if ($id_usuario <= 0)
+                $errores[] = 'Usuario inválido';
+            if ($id_refugio <= 0)
+                $errores[] = 'Refugio inválido';
 
-        $mensaje = new MensajeVo(
-            null,
-            $contenido,
-            date('Y-m-d H:i:s'),
-            $id_usuario,
-            $id_refugio
-        );
+            if (!empty($errores)) {
+                $this->vista->showView("formulario_add_mensaje", $errores);
+                return;
+            }
 
-        if (!MensajeModel::add($mensaje)) {
-            $this->vista->showView("error_add");
-        } else {
-            $this->vista->showView("add_ok", ["Mensaje"]);
+            $mensaje = new MensajeVo(
+                null,
+                $contenido,
+                date('Y-m-d H:i:s'),
+                $id_usuario,
+                $id_refugio
+            );
+
+            if (!MensajeModel::add($mensaje)) {
+                $this->vista->showView("error_add");
+            } else {
+                $this->vista->showView("add_ok", ["Mensaje"]);
             }
 
         } else {
-            $this->vista->showView("formulario_add_mensaje", []);
+            $this->vista->showView("formulario_add_mensaje", ['id_refugio' => $id_refugio]);
         }
     }
 
@@ -112,7 +122,7 @@ class MensajeController extends Controller
             return;
         }
 
-        if (!MensajeModel::delete((int)$id)) {
+        if (!MensajeModel::delete((int) $id)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar la mensaje"]

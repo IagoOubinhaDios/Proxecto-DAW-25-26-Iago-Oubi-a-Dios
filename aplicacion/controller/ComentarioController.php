@@ -48,12 +48,13 @@ class ComentarioController extends Controller
     public function addComentario() {
     $errores = [];
 
+    $id_usuario = (int)($_GET['id_usuario'] ?? 0);
+    $id_animal = (int)($_GET['id_animal'] ?? 0);
+
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $contenido = trim($_POST['contenido'] ?? '');
         $puntuacion = (int)($_POST['puntuacion'] ?? 0);
-        $id_usuario = (int)($_POST['id_usuario'] ?? 0);
-        $id_animal = (int)($_POST['id_animal'] ?? 0);
 
         if ($contenido === '') $errores[] = 'Contenido vacío';
 
@@ -85,7 +86,7 @@ class ComentarioController extends Controller
         }
 
     } else {
-        $this->vista->showView("formulario_add_comentario", []);
+        $this->vista->showView("formulario_add_comentario", ['id_animal' => $id_animal]);
     }
     }   
 

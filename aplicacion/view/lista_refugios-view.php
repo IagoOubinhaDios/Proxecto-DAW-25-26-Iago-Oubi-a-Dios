@@ -72,7 +72,8 @@
 
     </table>
 
-    <a href="index.php?controller=RefugioController&action=addRefugio">Añadir nuevo refugio</a>
+    <p><a href="index.php?controller=RefugioController&action=addRefugio">Añadir nuevo refugio</a></p>
+    <p><a href="index.php?controller=AnimalController&action=index">Ver animales</a></p>
 
 </body>
 
