@@ -4,15 +4,22 @@
   - [1.1- Idea de negocio](#11--idea-de-negocio)
   - [1.2- Xustificación da idea](#12--xustificación-da-idea)
   - [1.3- Segmento de clientes](#13--segmento-de-clientes)
+    - [Usuarios](#usuarios)
+    - [Clientes](#clientes)
   - [1.4- Competencia](#14--competencia)
   - [1.5- Proposta de valor](#15--proposta-de-valor)
+  - [Impostos e custos sociais](#impostos-e-custos-sociais)
   - [1.6- Forma xurídica](#16--forma-xurídica)
   - [1.7- Investimentos](#17--investimentos)
     - [1.7.1- Custos](#171--custos)
       - [Custos fixos](#custos-fixos)
       - [Custos variables](#custos-variables)
-      - [Impostos e custos sociais](#impostos-e-custos-sociais)
-    - [1.7.2- Ingresos](#172--ingresos)
+      - [Impostos e custos sociais](#impostos-e-custos-sociais-1)
+  - [1.7.2- Ingresos](#172--ingresos)
+    - [Política de prezos](#política-de-prezos)
+    - [Xustificación do pago dos clientes](#xustificación-do-pago-dos-clientes)
+    - [Xustificación do número de clientes estimado](#xustificación-do-número-de-clientes-estimado)
+    - [Previsión de ingresos](#previsión-de-ingresos)
   - [1.8- Viabilidade](#18--viabilidade)
     - [1.8.1- Viabilidade técnica](#181--viabilidade-técnica)
     - [1.8.2 - Viabilidade económica](#182---viabilidade-económica)
@@ -46,13 +53,39 @@ Por este motivo, pódese considerar que o mercado non está totalmente desabaste
 
 ## 1.3- Segmento de clientes
 
-Este proxecto está dirixido principalmente a **persoas ou familias interesadas en adoptar animais de compañía**, así como a **refuxios e protectoras de animais que necesitan dar visibilidade aos animais que teñen en adopción**.
+Neste proxecto é importante diferenciar entre os **usuarios da plataforma** e os **clientes da empresa**, xa que non sempre coinciden.
 
-En primeiro lugar, un dos segmentos principais son particulares ou familias que desexan adoptar unha mascota, especialmente **adultos novos, persoas maiores e familias que buscan un animal de compañía**. Xeralmente trátase de persoas que utilizan internet e dispositivos móbiles para buscar información e que valoran poder comparar opcións e obter datos claros antes de tomar unha decisión.
+### Usuarios
+Por unha parte, os principais **usuarios** da aplicación serán as **persoas ou familias interesadas en adoptar animais de compañía**, especialmente adultos novos, persoas maiores e familias que buscan un animal de compañía. Xeralmente trátase de persoas que utilizan internet e dispositivos móbiles para buscar información e que valoran poder comparar opcións e obter datos claros antes de tomar unha decisión.
 
-Outro segmento importante son as **protectoras e refuxios de animais**. Estas organizacións necesitan **canles eficaces para mostrar os animais que teñen ao seu cargo e facilitar o contacto con posibles adoptantes**. A plataforma permitiralles publicar información sobre os animais, actualizar os seus datos e recibir solicitudes de adopción de maneira organizada. Mais concretamente, está pensada para refuxios e protectoras de **mais pequenas, as cales por tanto teñen moitos menos recursos para ter visibilidade**, e cun
+Estes usuarios empregarán a plataforma para:
+- Buscar animais en adopción.
+- Consultar información detallada.
+- Filtrar resultados segundo características.
+- Contactar coas protectoras.
 
-Entre os clientes importantes tamén atopamos **distintos tipos de empresas e asociacións dedicadas ao coidado dos animais**, como por exemplo clínicas veterinarias, marcas de xoguetes e alimento para animais, aseguradoras de mascotas, etc., as cales tendrían páxinas de información sorbe as mesas e pagarían por recibir publicidade na nosa páxina e aplicación.
+Tamén serán usuarios da plataforma as **protectoras e refuxios de animais**, xa que utilizarán a aplicación para publicar animais, actualizar os seus datos e xestionar solicitudes de adopción de maneira organizada.
+
+### Clientes
+Por outra parte, os principais **clientes da empresa**, é dicir, aqueles que xerarán ingresos para a plataforma, serán as **protectoras e refuxios de animais que contraten servizos premium**, así como distintas empresas relacionadas co sector animal.
+
+As protectoras e refuxios poderán pagar por funcionalidades adicionais como:
+
+- Maior visibilidade dentro da plataforma.
+- Destacar determinados animais.
+- Ferramentas avanzadas de xestión.
+- Estatísticas e seguimento das solicitudes.
+
+Mais concretamente, a plataforma está pensada especialmente para protectoras e refuxios máis pequenos, os cales normalmente teñen menos recursos e menos visibilidade dixital.
+
+Entre os clientes importantes tamén atopamos distintos tipos de empresas e asociacións dedicadas ao coidado dos animais, como por exemplo:
+
+- Clínicas veterinarias.
+- Marcas de xoguetes e alimentación animal.
+- Aseguradoras de mascotas.
+- Tendas e empresas relacionadas co mundo animal.
+
+Estas empresas pagarían por recibir publicidade ou espazos promocionais dentro da nosa páxina web e aplicación.
 
 
 
@@ -72,11 +105,39 @@ Sen embargo, en canto á cota de negocio, **non existe un único líder absoluto
 
 En comparación con outros servizos existentes, esta aplicación diferénciase por **centrarse exclusivamente na adopción responsable**, evitando a mestura con anuncios de compra e venda de animais que aparece noutras plataformas. Isto permite crear un espazo máis **enfocado na protección animal e no benestar das mascotas**.
 
-Entre as melloras fronte aos competidores destaca tamén a **centralización da información de diferentes refuxios nun único lugar**, evitando que os usuarios teñan que visitar múltiples páxinas web ou redes sociais para buscar animais en adopción, e tamén **maior variedade de refuxios e protectoras**, repartidas por todo o país e podendo obter un listado de ditas protectoras filtrada por diferentes apartados, como cantidade de refuxios ou maior proximididade á localización exacta dos usuarios.
+Entre as melloras fronte aos competidores destaca tamén a **centralización da información de diferentes refuxios nun único lugar**, evitando que os usuarios teñan que visitar múltiples páxinas web ou redes sociais para buscar animais en adopción, e tamén **maior variedade de refuxios e protectoras**, repartidas por todo o país e podendo obter un listado de ditas protectoras filtrado por diferentes apartados, como cantidade de refuxios ou maior proximidade á localización exacta dos usuarios.
+
+Ademais do servizo básico de adopción, a plataforma ofrecerá un **produto aumentado**, incorporando funcionalidades adicionais que melloran a experiencia dos usuarios e das protectoras, como:
+- Sistema de filtros avanzados.
+- Notificacións sobre novos animais en adopción.
+- Panel de xestión para protectoras.
+- Estatísticas e seguimento de solicitudes.
+- Información e recomendacións sobre adopción responsable.
 
 O valor que aporta ao mercado é principalmente **facilitar e fomentar a adopción responsable**, aumentando a visibilidade dos animais que necesitan un fogar e apoiando o traballo das protectoras. Ao mesmo tempo, contribúe a **reducir o abandono animal ao promover decisións máis informadas antes de adoptar**.
 
 As persoas utilizarán esta plataforma fronte a outras opcións porque ofrece un **proceso máis sinxelo, organizado e fiable**, no que poden atopar información clara sobre os animais e contactar directamente coas organizacións responsables.
+
+## Impostos e custos sociais
+Se o proxecto xera ingresos e se establece como actividade económica, deberán considerarse:
+
+1. IVE (Imposto sobre o Valor Engadido) aplicado aos servizos ofrecidos.
+Supoñendo que os servizos premium para protectoras son de aproximadamente 20 € ao mes por cada unha, con 10 protectoras:
+- _Ingreso mensual_: 20 € × 10 = 200 €
+- _Ingreso anual_: 200 € × 12 meses = 2.400 €
+- IVE do **21%** aplicado aos ingresos facturados: 2.400 € × 21% ≈ **504 € por ano**
+
+2. Imposto de Sociedades dependendo da forma legal do proxecto.
+Supoñendo que os ingresos o primeiro ano serían aproximadamente 3.900 €, e os custos fixos e variables aproximadamente 2.215 €:
+- _Beneficio neto_: 3.900 − 2.215 = 1.685 €
+- _Imposto de Sociedades_: 1.685 × 25% ≈ **421,25 € aproximadamente**
+
+3. Cotizacións á Seguridade Social.
+Contando con que a empresa, nun inicio, estará formada por 2 socios cofundadores e 2 traballadores máis:
+- _Socios cofundadores_: Durante o primeiro ano os socios non percibirán salario fixo, co obxectivo de reducir custos e reinvestir os ingresos no desenvolvemento da plataforma. A partir do segundo ano, o custo sería aproximadamente 320 €/mes cada un → 320 € × 12 × 2 = 7.680 € por ano.
+- _Traballadores_: Nun inicio colaborarían mediante contratos parciais ou colaboracións puntuais adaptadas á situación económica da empresa, reducindo así os custos iniciais. Posteriormente estímase un custo aproximado de 1.200 € anuais por traballador:
+  - 1.200 € × 2 = 2.400 € anuais.
+- _Total cotizacións á Seguridade Social_: 7.680 € + 2.400 € = **10.080 € por ano**
 
 
 
@@ -84,7 +145,6 @@ As persoas utilizarán esta plataforma fronte a outras opcións porque ofrece un
 
 Tras estudalo, a forma xurídica escollida para iniciar o noso negocio será a Sociedad Limitada ou de Responsabilidad Limitada,
 polos seguintes motivos:
-
 - Responsabilidad dos socios polas deudas sociais está limitada ás aportacins de capital e non ao patrimonio persoal.
 - Capital mínimo para a súa constitución moi reducido e sin capital máximo (mínimo de 3000 €).
 - Número mínimo de socios 1 e sen límite.
@@ -108,7 +168,7 @@ polos seguintes motivos:
 - Gastos administrativos e posibles rexistros: 100 €
 - Fondo para imprevistos: 200 €
 
-Total estimado do investimento inicial: **aproximadamente 4.630 €**
+ _Total estimado do investimento inicial_: **aproximadamente 4.630 €**
 
 
 ### 1.7.1- Custos
@@ -145,27 +205,48 @@ Supoñendo que os ingresos o primer ano sería nde aproximadamente 3.900 €, e 
 - _IRPF_ = 1.685 x 25% ≈ **421.25 € aproximadamente**
 3. Cotizacións á Seguridade Social.
 Contando con que a empresa, nun inicio, estará formada por 2 socios cofundadores e 2 traballadores mais:
-- _Socios cofundadores_: Durante o primeiro ano os socios non percibirán salario fixo, co obxectivo de reducir custos e reinvestir os ingresos no desenvolvemento da plataforma. A partir do segundo ano, o coste sería aproximadamente 320 €/mes cada un → 320 € × 12 × 2 = 7.680 € por ano
+- _Socios cofundadores_: Como xa se comentou previamente, no primeiro ano os socios non percibirán salario fixo, e a partir do segundo ano, o coste sería aproximadamente 320 €/mes cada un → 320 € × 12 × 2 = 7.680 € por ano
 - _Traballadores_: Aproximadamente 1.200 € por ano: 1.200 € x 2 = 2.400 € por ano
 - _Total cotizacións á Seguridade Social_: 7.680 € + 2.400 € = **10.080€ por ano**
 
 
-### 1.7.2- Ingresos
+## 1.7.2- Ingresos
 
-**Política de prezos**
+### Política de prezos
 
 A plataforma ofrecerá un modelo freemium, no que exista unha versión básica gratuíta e servizos adicionais de pago.
-- Publicación básica de animais para refuxios: gratuita
-- Plan premium para protectoras (maior visibilidade, máis ferramentas): aproximadamente 15 – 25 € ao mes
-- Publicidade de empresas relacionadas co mundo animal (clínicas veterinarias, tendas de mascotas, etc.): 50 – 100 € por campaña
+- Publicación básica de animais para refuxios: gratuíta.
+- Plan premium para protectoras (maior visibilidade, máis ferramentas): aproximadamente 15 – 25 € ao mes.
+- Publicidade de empresas relacionadas co mundo animal (clínicas veterinarias, tendas de mascotas, etc.): 50 – 100 € por campaña.
 
-**Previsión de ingresos**
+### Xustificación do pago dos clientes
 
+As protectoras e refuxios mais grandes estarán dispostos a pagar polos servizos premium porque a plataforma lles permitirá:
+- Obter maior visibilidade.
+- Os seus animais terán preferencia sobre os do modelo freemium.
+- Destacar determinados animais aínda mais.
+- Acceder a ferramentas e estatísticas.
+- Aumentar as posibilidades de adopción.
+
+No caso das empresas colaboradoras, a plataforma ofreceralles acceso a publicidade dirixida a persoas interesadas no mundo animal e da adopción.
+
+### Xustificación do número de clientes estimado
+
+A estimación inicial de aproximadamente 15 protectoras premium considérase realista debido a:
+- A gran cantidade de protectoras pequenas e medianas existentes.
+- A necesidade de mellorar a súa visibilidade dixital.
+- A falta de plataformas especializadas exclusivamente en adopción responsable.
+- O modelo freemium, que facilita probar inicialmente a plataforma sen custo.
+
+Tamén se espera un crecemento progresivo grazas ás redes sociais, colaboracións con asociacións e recomendacións entre protectoras.
+
+### Previsión de ingresos
 Cunha estimación inicial:
-- 15 protectoras cun plan premium de aproximadamente 20 € ao mes → 300 € ao mes
-- Ingresos por publicidade ocasional → aproximadamente 300 € ao ano
 
-Total ingresos aproximados: **3.900 € por ano**
+- 15 protectoras cun plan premium de aproximadamente 20 € ao mes → 300 € ao mes.
+- Ingresos por publicidade ocasional → aproximadamente 300 € ao ano.
+
+_Total ingresos aproximados_: **3.900 € por ano**
 
 
 
