@@ -11,67 +11,194 @@ $totalAnimales = $registro['total_animales'];
 <head>
     <meta charset="UTF-8">
     <title>Refugio</title>
+    <link rel="stylesheet" href="view/css/refugio.css">
 </head>
 
 <body>
 
-<h1>Refugio</h1>
+    <div class="refugio">
 
-<form method="POST" action="index.php?controller=RefugioController&action=update">
+        <!-- Cabecera -->
+        <div class="cabecera2"></div>
+        <div class="pawtners-furever">PawtnersFurever</div>
+        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
+        <img class="iconosmenu" src="iconosmenu0.svg" />
+        <img class="maki-arrow" src="maki-arrow0.svg" />
 
-    <input type="hidden" name="id_refugio" value="<?= $refugio->getIdRefugio() ?>">
+        <!-- Imagen principal -->
+        <img class="imagen-refugio" src="protectora-vigo-10.png" />
 
-    <p>
-        <label>Nombre:</label><br>
-        <input type="text" name="nombre" value="<?= $refugio->getNombre() ?>">
-    </p>
+        <!-- Información refugio -->
+        <form class="formulario-refugio" method="POST" action="index.php?controller=RefugioController&action=update">
 
-    <p>
-        <label>Descripción:</label><br>
-        <textarea name="descripcion"><?= $refugio->getDescripcion() ?></textarea>
-    </p>
+            <input type="hidden" name="id_refugio" value="<?= $refugio->getIdRefugio() ?>">
 
-    <p>
-        <label>Email:</label><br>
-        <input type="email" name="email" value="<?= $refugio->getEmail() ?>">
-    </p>
+            <!-- Nombre -->
+            <div class="grupo-formulario-refugio">
 
-    <p>
-        <label>Teléfono:</label><br>
-        <input type="text" name="telefono" value="<?= $refugio->getTelefono() ?>">
-    </p>
+                <label class="label-refugio" for="nombre">
+                    Nombre del refugio
+                </label>
 
-    <p>
-        <label>Dirección:</label><br>
-        <input type="text" name="direccion" value="<?= $refugio->getDireccion() ?>">
-    </p>
+                <div class="titulo-refugio">
 
-    <p>
-        <label>Ciudad:</label><br>
-        <input type="text" name="ciudad" value="<?= $refugio->getCiudad() ?>">
-    </p>
+                    <input type="text" id="nombre" name="nombre" value="<?= $refugio->getNombre() ?>"
+                        class="input-titulo-refugio">
 
-    <p>
-        <label>Provincia:</label><br>
-        <input type="text" name="provincia" value="<?= $refugio->getProvincia() ?>">
-    </p>
+                </div>
 
-    <p>
-        <label>Comunidad:</label><br>
-        <input type="text" name="comunidad" value="<?= $refugio->getComunidad() ?>">
-    </p>
+            </div>
 
-    <button type="submit">Modificar</button>
+            <!-- Ciudad y provincia -->
+            <div class="grupo-ciudad-provincia">
 
-    <p><strong>Total animales:</strong> <?= $totalAnimales ?></p>
+                <div class="grupo-formulario-refugio">
 
-</form>
+                    <label class="label-refugio" for="ciudad">
+                        Ciudad
+                    </label>
 
-<p><a href="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?=$_SESSION['usuario']['id']?>">Mandar mensaje</a></p>
+                    <input type="text" id="ciudad" name="ciudad" value="<?= $refugio->getCiudad() ?>"
+                        placeholder="Ciudad" class="input-refugio">
 
-<p><a href="index.php?controller=RefugioController&action=index">Volver</a></p>
+                </div>
 
+                <div class="grupo-formulario-refugio">
 
+                    <label class="label-refugio" for="provincia">
+                        Provincia
+                    </label>
+
+                    <input type="text" id="provincia" name="provincia" value="<?= $refugio->getProvincia() ?>"
+                        placeholder="Provincia" class="input-refugio">
+
+                </div>
+
+            </div>
+
+            <!-- Dirección -->
+            <div class="grupo-direccion grupo-formulario-refugio">
+
+                <label class="label-refugio" for="direccion">
+                    Dirección
+                </label>
+
+                <input type="text" id="direccion" name="direccion" value="<?= $refugio->getDireccion() ?>"
+                    placeholder="Dirección" class="input-refugio">
+
+            </div>
+
+            <!-- Email -->
+            <div class="grupo-email grupo-formulario-refugio">
+
+                <label class="label-refugio" for="email">
+                    Correo electrónico
+                </label>
+
+                <input type="email" id="email" name="email" value="<?= $refugio->getEmail() ?>"
+                    placeholder="Correo electrónico" class="input-refugio">
+
+            </div>
+
+            <!-- Teléfono -->
+            <div class="grupo-telefono grupo-formulario-refugio">
+
+                <label class="label-refugio" for="telefono">
+                    Teléfono
+                </label>
+
+                <input type="text" id="telefono" name="telefono" value="<?= $refugio->getTelefono() ?>"
+                    placeholder="Teléfono" class="input-refugio">
+
+            </div>
+
+            <!-- Comunidad -->
+            <div class="grupo-comunidad grupo-formulario-refugio">
+
+                <label class="label-refugio" for="comunidad">
+                    Comunidad Autónoma
+                </label>
+
+                <input type="text" id="comunidad" name="comunidad" value="<?= $refugio->getComunidad() ?>"
+                    placeholder="Comunidad Autónoma" class="input-refugio">
+
+            </div>
+
+            <!-- Descripción -->
+            <div class="grupo-formulario-refugio">
+
+                <div class="titulo-descripcion">
+                    Descripción
+                </div>
+
+                <div class="grupo-descripcion">
+
+                    <textarea name="descripcion" id="descripcion" placeholder="Descripción del refugio"
+                        class="textarea-refugio"><?= $refugio->getDescripcion() ?></textarea>
+
+                </div>
+
+            </div>
+
+            <!-- Total animales -->
+            <p class="texto-total-animales">
+
+                <strong>Total animales:</strong>
+                <?= $totalAnimales ?>
+
+            </p>
+
+            <!-- Botón modificar -->
+            <div class="contenedor-boton">
+
+                <button type="submit" class="boton-refugio">
+                    Modificar
+                </button>
+
+            </div>
+
+            <!-- Botones acciones -->
+            <div class="contenedor-botones-secundarios">
+
+                <a class="boton-secundario-refugio"
+                    href="index.php?controller=AnimalController&action=index&id_refugio=<?= $refugio->getIdRefugio() ?>">
+
+                    Ver animales
+
+                </a>
+
+                <a class="boton-secundario-refugio"
+                    href="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
+
+                    Mandar mensaje
+
+                </a>
+
+                <a class="boton-secundario-refugio"
+                    href="index.php?controller=RefugioController&action=index">
+                    Volver
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Botón ver animales -->
+        <div class="rectangle-22"></div>
+
+        <!-- Footer -->
+        <img class="pie2" src="pie1.svg" />
+        <img class="logos-twitter" src="logos-twitter0.svg" />
+
+        <div class="mingcute-facebook-line">
+            <img class="group" src="group0.svg" />
+        </div>
+
+        <img class="ic-outline-email" src="ic-outline-email0.svg" />
+
+        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
+
+    </div>
 </body>
 
 </html>

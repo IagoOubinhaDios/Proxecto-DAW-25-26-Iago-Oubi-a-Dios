@@ -12,114 +12,261 @@ $id_usuario = $_SESSION['usuario']['id'];
 <head>
     <meta charset="UTF-8">
     <title>Animal</title>
+    <link rel="stylesheet" href="view/css/animal.css">
 </head>
 
 <body>
 
-    <h1>Animal</h1>
+    <div class="animal">
 
-    <form method="POST" action="index.php?controller=AnimalController&action=update">
+        <!-- Cabecera -->
+        <div class="cabecera2"></div>
 
-        <input type="hidden" name="id_animal" value="<?= $animal->getIdAnimal() ?>">
+        <div class="pawtners-furever">
+            PawtnersFurever
+        </div>
 
-        <p>
-            <label>Nombre:</label><br>
-            <input type="text" name="nombre" value="<?= $animal->getNombre() ?>">
-        </p>
+        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
 
-        <p>
-            <label>Especie:</label><br>
-            <input type="text" name="especie" value="<?= $animal->getEspecie() ?>">
-        </p>
+        <img class="iconosmenu" src="iconosmenu0.svg" />
 
-        <p>
-            <label>Raza:</label><br>
-            <input type="text" name="raza" value="<?= $animal->getRaza() ?>">
-        </p>
+        <img class="maki-arrow" src="maki-arrow0.svg" />
 
-        <p>
-            <label>Sexo:</label><br>
-            <input type="text" name="sexo" value="<?= $animal->getSexo() ?>">
-        </p>
+        <!-- Imagen -->
+        <img class="imagen-animal" src="<?= $animal->getFotografia() ? $animal->getFotografia() : 'default.png' ?>" />
 
-        <p>
-            <label>Edad:</label><br>
-            <input type="number" name="edad" value="<?= $animal->getEdad() ?>">
-        </p>
+        <!-- Formulario -->
+        <form class="formulario-animal" method="POST" action="index.php?controller=AnimalController&action=update">
 
-        <p>
-            <label>Tamaño:</label><br>
-            <input type="number" step="0.01" name="tamano" value="<?= $animal->getTamano() ?>">
-        </p>
+            <input type="hidden" name="id_animal" value="<?= $animal->getIdAnimal() ?>">
 
-        <p>
-            <label>Peso:</label><br>
-            <input type="number" step="0.01" name="peso" value="<?= $animal->getPeso() ?>">
-        </p>
+            <!-- Nombre -->
+            <div class="titulo-animal">
 
-        <p>
-            <label>Descripción:</label><br>
-            <textarea name="descripcion"><?= $animal->getDescripcion() ?></textarea>
-        </p>
+                <label class="label-animal">
+                    Nombre
+                </label>
 
-        <p>
-            <label>Estado:</label><br>
+                <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal">
 
-            <select name="id_estado">
+            </div>
 
-                <?php foreach ($estados as $estado): ?>
-                    <option value="<?= $estado->getIdEstado() ?>" <?= ($estado->getIdEstado() == $animal->getIdEstado()) ? 'selected' : '' ?>>
+            <!-- Especie y raza -->
+            <div class="grupo-doble">
 
-                        <?= $estado->getNombre() ?>
+                <div class="campo-animal">
 
-                    </option>
-                <?php endforeach; ?>
+                    <label class="label-animal">
+                        Especie
+                    </label>
 
-            </select>
-        </p>
+                    <input type="text" name="especie" value="<?= $animal->getEspecie() ?>" placeholder="Especie"
+                        class="input-animal">
 
-        <p>
-            <label>Fecha publicación:</label><br>
-            <input type="datetime-local" name="fecha_publicacion"
-                value="<?= date('Y-m-d\TH:i', strtotime($animal->getFechaPublicacion())) ?>">
-        </p>
+                </div>
 
-        <p>
-            <label>Fotografía (URL):</label><br>
-            <input type="text" name="fotografia" value="<?= $animal->getFotografia() ?>">
-        </p>
+                <div class="campo-animal">
 
-        <p>
-            <label>Refugio:</label><br>
+                    <label class="label-animal">
+                        Raza
+                    </label>
 
-            <select name="id_refugio">
+                    <input type="text" name="raza" value="<?= $animal->getRaza() ?>" placeholder="Raza"
+                        class="input-animal">
 
-                <?php foreach ($refugios as $refugio): ?>
-                    <option value="<?= $refugio->getIdRefugio() ?>" <?= ($refugio->getIdRefugio() == $animal->getIdRefugio()) ? 'selected' : '' ?>>
+                </div>
 
-                        <?= $refugio->getNombre() ?>
+            </div>
 
-                    </option>
-                <?php endforeach; ?>
+            <!-- Sexo y edad -->
+            <div class="grupo-doble">
 
-            </select>
-        </p>
+                <div class="campo-animal">
 
-        <button type="submit">Modificar</button>
+                    <label class="label-animal">
+                        Sexo
+                    </label>
 
-    </form>
+                    <input type="text" name="sexo" value="<?= $animal->getSexo() ?>" placeholder="Sexo"
+                        class="input-animal">
 
-    <p>
-        <a href="index.php?controller=ComentarioController&action=addComentario&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?=$id_usuario?>">Añadir comentario</a>
-    </p>
+                </div>
 
-    <p>
-        <a href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?=$id_usuario?>">Adoptar</a>
-    </p>
+                <div class="campo-animal">
 
-    <p>
-        <a href="index.php?controller=AnimalController&action=index">Volver</a>
-    </p>
+                    <label class="label-animal">
+                        Edad
+                    </label>
+
+                    <input type="number" name="edad" value="<?= $animal->getEdad() ?>" placeholder="Edad"
+                        class="input-animal">
+
+                </div>
+
+            </div>
+
+            <!-- Peso y tamaño -->
+            <div class="grupo-doble">
+
+                <div class="campo-animal">
+
+                    <label class="label-animal">
+                        Peso
+                    </label>
+
+                    <input type="number" step="0.01" name="peso" value="<?= $animal->getPeso() ?>" placeholder="Peso"
+                        class="input-animal">
+
+                </div>
+
+                <div class="campo-animal">
+
+                    <label class="label-animal">
+                        Tamaño
+                    </label>
+
+                    <input type="number" step="0.01" name="tamano" value="<?= $animal->getTamano() ?>"
+                        placeholder="Tamaño" class="input-animal">
+
+                </div>
+
+            </div>
+
+            <!-- Estado -->
+            <div class="grupo-animal">
+
+                <label class="label-animal">
+                    Estado
+                </label>
+
+                <select name="id_estado" class="input-animal">
+
+                    <?php foreach ($estados as $estado): ?>
+
+                        <option value="<?= $estado->getIdEstado() ?>" <?= ($estado->getIdEstado() == $animal->getIdEstado()) ? 'selected' : '' ?>>
+
+                            <?= $estado->getNombre() ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
+            <!-- Fecha -->
+            <div class="grupo-animal">
+
+                <label class="label-animal">
+                    Fecha de publicación
+                </label>
+
+                <input type="datetime-local" name="fecha_publicacion" class="input-animal"
+                    value="<?= date('Y-m-d\TH:i', strtotime($animal->getFechaPublicacion())) ?>">
+
+            </div>
+
+            <!-- Fotografía -->
+            <div class="grupo-animal">
+
+                <label class="label-animal">
+                    Fotografía
+                </label>
+
+                <input type="text" name="fotografia" value="<?= $animal->getFotografia() ?>" placeholder="Fotografía"
+                    class="input-animal">
+
+            </div>
+
+            <!-- Refugio -->
+            <div class="grupo-animal">
+
+                <label class="label-animal">
+                    Refugio
+                </label>
+
+                <select name="id_refugio" class="input-animal">
+
+                    <?php foreach ($refugios as $refugio): ?>
+
+                        <option value="<?= $refugio->getIdRefugio() ?>"
+                            <?= ($refugio->getIdRefugio() == $animal->getIdRefugio()) ? 'selected' : '' ?>>
+
+                            <?= $refugio->getNombre() ?>
+
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+            </div>
+
+            <!-- Descripción -->
+            <div class="titulo-descripcion">
+                Descripción
+            </div>
+
+            <div class="grupo-descripcion">
+
+                <textarea name="descripcion" class="textarea-animal"
+                    placeholder="Descripción del animal"><?= $animal->getDescripcion() ?></textarea>
+
+            </div>
+
+            <!-- Botón -->
+            <div class="contenedor-boton">
+
+                <button type="submit" class="boton-animal">
+
+                    Modificar
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Botón comentarios -->
+        <a class="boton-secundario"
+            href="index.php?controller=ComentarioController&action=index&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+
+            Ver comentarios
+
+        </a>
+
+        <!-- Botón adoptar -->
+        <a class="boton-secundario"
+            href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+
+            Adoptar
+
+        </a>
+
+        <!-- Botón volver -->
+        <a class="boton-secundario" href="index.php?controller=AnimalController&action=index">
+
+            Volver
+
+        </a>
+
+        <!-- Footer -->
+        <img class="pie2" src="pie1.svg" />
+
+        <img class="logos-twitter" src="logos-twitter0.svg" />
+
+        <div class="mingcute-facebook-line">
+
+            <img class="group" src="group0.svg" />
+
+        </div>
+
+        <img class="ic-outline-email" src="ic-outline-email0.svg" />
+
+        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
+
+    </div>
 
 </body>
 

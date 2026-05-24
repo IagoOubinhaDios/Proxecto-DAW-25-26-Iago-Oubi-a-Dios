@@ -1,0 +1,336 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+    background: #434343;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-comentario {
+    width: 100%;
+    min-height: 100vh;
+
+    background: #434343;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 120px 20px 140px;
+
+    gap: 25px;
+}
+
+/* CABECERA */
+
+.cabecera2 {
+    background: #164730;
+
+    width: 100%;
+    height: 81px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+}
+
+.pawtners-furever {
+    color: #ffffff;
+    font-family: "JacquesFrancois-Regular", sans-serif;
+    font-size: clamp(24px, 5vw, 32px);
+
+    position: fixed;
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+    z-index: 1100;
+}
+
+.fluent-animal-cat-28-regular {
+    width: 59px;
+    height: 59px;
+
+    position: fixed;
+    top: 11px;
+    left: 5px;
+
+    z-index: 1100;
+}
+
+.unsplash-7-tu-5-jj-aw-py-u {
+    width: 63px;
+    height: 65px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    position: fixed;
+    top: 8px;
+    right: 10px;
+
+    z-index: 1100;
+}
+
+/* FLECHA */
+
+.maki-arrow {
+    width: 45px;
+    height: 45px;
+
+    position: fixed;
+    top: 95px;
+    left: 15px;
+
+    z-index: 1100;
+    cursor: pointer;
+}
+
+/* TITULO */
+
+.titulo-comentario {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 34px);
+    font-weight: bold;
+}
+
+/* TARJETA ANIMAL */
+
+.tarjeta-animal-comentario {
+    width: 100%;
+    max-width: 420px;
+
+    background: #727272;
+    border: 1px solid #ffaf53;
+    border-radius: 20px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 18px;
+}
+
+.imagen-animal-comentario-contenedor {
+    width: 100%;
+    height: 220px;
+
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.imagen-animal-comentario {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.nombre-animal-comentario {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* FORMULARIO */
+
+.formulario-comentario {
+    width: 100%;
+    max-width: 420px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+/* GRUPOS */
+
+.grupo-formulario-comentario {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+/* LABELS */
+
+.label-comentario {
+    font-size: 16px;
+    font-weight: bold;
+
+    padding-left: 5px;
+}
+
+/* INPUT Y TEXTAREA */
+
+.input-comentario,
+.textarea-comentario {
+    width: 100%;
+
+    padding: 18px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: #d9d9d9;
+    color: black;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    outline: none;
+}
+
+.textarea-comentario {
+    min-height: 240px;
+    resize: vertical;
+}
+
+/* ERRORES */
+
+.contenedor-errores {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.texto-error {
+    color: #ff6b6b;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* BOTONES */
+
+.contenedor-boton-comentario,
+.contenedor-volver {
+    width: 100%;
+    max-width: 420px;
+}
+
+.boton-comentario,
+.boton-volver {
+    width: 100%;
+    height: 62px;
+
+    background: #227cd0;
+
+    border: none;
+    border-radius: 20px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-comentario:hover,
+.boton-volver:hover {
+    opacity: 0.85;
+}
+
+/* BUTTON */
+
+button {
+    font-family: inherit;
+}
+
+/* FOOTER */
+
+.pie2 {
+    width: 100%;
+    height: 81px;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+.iconosmenu,
+.mingcute-facebook-line,
+.logos-twitter,
+.ic-outline-email {
+    position: fixed;
+    bottom: 18px;
+
+    z-index: 1100;
+}
+
+.iconosmenu {
+    left: 20px;
+    width: 48px;
+    height: 48px;
+}
+
+.mingcute-facebook-line {
+    right: 110px;
+    width: 54px;
+    height: 54px;
+}
+
+.logos-twitter {
+    right: 60px;
+    width: 43px;
+    height: 35px;
+}
+
+.ic-outline-email {
+    right: 10px;
+    width: 48px;
+    height: 48px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .contenedor-comentario {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .titulo-comentario {
+        font-size: 28px;
+    }
+
+    .nombre-animal-comentario {
+        font-size: 24px;
+    }
+
+    .textarea-comentario {
+        min-height: 220px;
+        font-size: 15px;
+    }
+
+    .boton-comentario,
+    .boton-volver {
+        font-size: 18px;
+    }
+}

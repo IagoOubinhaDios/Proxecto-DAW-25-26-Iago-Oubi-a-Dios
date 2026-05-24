@@ -208,7 +208,7 @@ class AdopcionController extends Controller
             return;
         }
 
-        $this->vista->showView("formulario_add_adopcion");
+        $this->vista->showView("formulario_add_adopcion", ['animal' => $animal]);
     }
 
     public function update()

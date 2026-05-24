@@ -1,0 +1,179 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+    background: #434343;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.listado-de-comentarios {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 100px;
+}
+
+/* TITULO */
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* FOTO ANIMAL */
+
+.foto-animal {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid #ffaf53;
+    margin-bottom: 25px;
+}
+
+/* IMAGEN */
+
+.imagen-animal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* NOMBRE */
+
+.nombre-animal {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* BOTONES */
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.boton {
+    background: #ffaf53;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.boton:hover {
+    opacity: 0.85;
+}
+
+/* GRID COMENTARIOS */
+
+.comentarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* TARJETA */
+
+.comentario-card {
+    background: #727272;
+    border-radius: 20px;
+    border: 1px solid #ffaf53;
+    padding: 20px;
+    transition: transform 0.3s;
+}
+
+.comentario-card:hover {
+    transform: translateY(-5px);
+}
+
+/* CONTENIDO */
+
+.puntuacion {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.usuario,
+.fecha {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.contenido {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* MENSAJE */
+
+.sin-resultados {
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+/* ENLACES */
+
+.enlaces {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.enlaces p a {
+    color: #ffaf53;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.enlaces p a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .acciones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .boton {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .foto-animal {
+        height: 250px;
+    }
+
+    .nombre-animal {
+        font-size: 28px;
+    }
+
+}

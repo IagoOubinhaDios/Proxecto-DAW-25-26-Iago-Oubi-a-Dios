@@ -2,78 +2,154 @@
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Lista de refugios</title>
+
+    <link rel="stylesheet" href="view/css/lista_refugios.css">
+
 </head>
 
 <body>
 
     <h1>Listado de refugios</h1>
 
-    <form method="GET">
+    <div class="listado-de-refugios">
 
-        <input type="hidden" name="controller" value="RefugioController">
-        <input type="hidden" name="action" value="index">
-        <input type="text" name="nombre" placeholder="Nombre">
-        <input type="text" name="ciudad" placeholder="Ciudad">
-        <input type="text" name="provincia" placeholder="Provincia">
-        <input type="text" name="comunidad" placeholder="Comunidad">
-        <button type="submit">Filtrar</button>
+        <!-- FILTROS -->
 
-    </form>
+        <form method="GET">
 
-    <br>
+            <input type="hidden" name="controller" value="RefugioController">
+            <input type="hidden" name="action" value="index">
 
-    <table border="1">
+            <!-- Nombre -->
+            <input type="text"
+                name="nombre"
+                placeholder="Nombre">
 
-        <tr>
-            <th>Nombre</th>
-            <th>Descripción</th>
-            <th>Email</th>
-            <th>Teléfono</th>
-            <th>Dirección</th>
-            <th>Ciudad</th>
-            <th>Provincia</th>
-            <th>Comunidad</th>
-            <th>Fecha alta</th>
-        </tr>
+            <!-- Ciudad -->
+            <input type="text"
+                name="ciudad"
+                placeholder="Ciudad">
 
-        <?php if (empty($data)) : ?>
+            <!-- Provincia -->
+            <input type="text"
+                name="provincia"
+                placeholder="Provincia">
 
-            <tr>
+            <!-- Comunidad -->
+            <input type="text"
+                name="comunidad"
+                placeholder="Comunidad">
 
-                <td colspan="11" style="text-align:center;">
+            <button type="submit">
+                Filtrar
+            </button>
+
+        </form>
+
+        <!-- GRID REFUGIOS -->
+
+        <div class="refugios-grid">
+
+            <?php if (empty($data)) : ?>
+
+                <p class="sin-resultados">
                     No hay refugios con los filtros seleccionados
-                </td>
+                </p>
 
-            </tr>
+            <?php else : ?>
 
-        <?php else : ?>
+                <?php foreach ($data as $row) : ?>
 
-            <?php foreach ($data as $row) : ?>
+                    <div class="refugio-card"
+                        onclick="window.location.href='index.php?controller=RefugioController&action=show&id=<?= $row->getIdRefugio() ?>'">
 
-                <tr onclick="window.location.href='index.php?controller=RefugioController&action=show&id=<?= $row->getIdRefugio() ?>'"
-                    style="cursor:pointer;">
-                    <td><?= $row->getNombre() ?></td>
-                    <td><?= $row->getDescripcion() ?></td>
-                    <td><?= $row->getEmail() ?></td>
-                    <td><?= $row->getTelefono() ?></td>
-                    <td><?= $row->getDireccion() ?></td>
-                    <td><?= $row->getCiudad() ?></td>
-                    <td><?= $row->getProvincia() ?></td>
-                    <td><?= $row->getComunidad() ?></td>
-                    <td><?= $row->getFechaAlta() ?></td>
-                </tr>
+                        <!-- FOTO -->
 
-            <?php endforeach; ?>
+                        <div class="foto-refugio">
 
-        <?php endif; ?>
+                            <?php if ($row->getFotografia()) : ?>
 
-    </table>
+                                <img class="imagen-refugio"
+                                    src="<?= $row->getFotografia() ?>"
+                                    alt="<?= $row->getNombre() ?>">
 
-    <p><a href="index.php?controller=RefugioController&action=addRefugio">Añadir nuevo refugio</a></p>
-    <p><a href="index.php?controller=AnimalController&action=index">Ver animales</a></p>
+                            <?php else : ?>
+
+                                <img class="imagen-refugio"
+                                    src="default.png"
+                                    alt="Sin imagen">
+
+                            <?php endif; ?>
+
+                        </div>
+
+                        <!-- INFORMACIÓN -->
+
+                        <div class="nombre">
+                            <?= $row->getNombre() ?>
+                        </div>
+
+                        <div class="direccion">
+                            <?= $row->getDireccion() ?>
+                        </div>
+
+                        <div class="ciudad-provincia">
+                            <?= $row->getCiudad() ?> -
+                            <?= $row->getProvincia() ?>
+                        </div>
+
+                        <div class="comunidad">
+                            <?= $row->getComunidad() ?>
+                        </div>
+
+                        <div class="telefono">
+                            <?= $row->getTelefono() ?>
+                        </div>
+
+                        <div class="email">
+                            <?= $row->getEmail() ?>
+                        </div>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            <?php endif; ?>
+
+        </div>
+
+        <!-- ENLACES -->
+
+        <div class="enlaces">
+
+            <p>
+
+                <a href="index.php?controller=RefugioController&action=addRefugio">
+
+                    Añadir nuevo refugio
+
+                </a>
+
+            </p>
+
+            <p>
+
+                <a href="index.php?controller=AnimalController&action=index">
+
+                    Ver animales
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
 
 </body>
 

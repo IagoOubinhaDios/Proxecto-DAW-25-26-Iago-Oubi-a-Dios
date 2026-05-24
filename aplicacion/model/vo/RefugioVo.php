@@ -13,6 +13,7 @@ class RefugioVo implements Vo
     private ?string $provincia;
     private ?string $comunidad;
     private ?string $fechaAlta;
+    private ?string $fotografia;
 
     public function __construct(
         ?int $idRefugio = null,
@@ -24,7 +25,8 @@ class RefugioVo implements Vo
         ?string $ciudad = null,
         ?string $provincia = null,
         ?string $comunidad = null,
-        ?string $fechaAlta = null
+        ?string $fechaAlta = null,
+        ?string $fotografia = null
     ) {
         $this->idRefugio = $idRefugio;
         $this->nombre = $nombre;
@@ -36,6 +38,7 @@ class RefugioVo implements Vo
         $this->provincia = $provincia;
         $this->comunidad = $comunidad;
         $this->fechaAlta = $fechaAlta;
+        $this->fotografia = $fotografia;
     }
 
     public function toArray(): array
@@ -50,7 +53,8 @@ class RefugioVo implements Vo
             'ciudad' => $this->ciudad,
             'provincia' => $this->provincia,
             'comunidad' => $this->comunidad,
-            'fecha_alta' => $this->fechaAlta
+            'fecha_alta' => $this->fechaAlta,
+            'fotografia' => $this->fotografia
         ];
     }
 
@@ -66,7 +70,8 @@ class RefugioVo implements Vo
             $data['ciudad'],
             $data['provincia'],
             $data['comunidad'],
-            $data['fecha_alta']
+            $data['fecha_alta'],
+            $data['fotografia'] ?? null
         );
     }
 
@@ -82,6 +87,7 @@ class RefugioVo implements Vo
         $this->ciudad = $vo->ciudad;
         $this->provincia = $vo->provincia;
         $this->comunidad = $vo->comunidad;
+        $this->fotografia = $vo->fotografia;
     }
 
     public function getIdRefugio(): ?int
@@ -172,6 +178,17 @@ class RefugioVo implements Vo
     public function setFechaAlta(string $f): self
     {
         $this->fechaAlta = $f ?? '';
+        return $this;
+    }
+
+    public function getFotografia(): ?string
+    {
+        return $this->fotografia;
+    }
+
+    public function setFotografia(?string $f): self
+    {
+        $this->fotografia = $f ?? '';
         return $this;
     }
 }

@@ -4,6 +4,7 @@ namespace controller;
 use core\Request;
 use core\Response;
 use model\ComentarioModel;
+use model\AnimalModel;
 use model\vo\ComentarioVo;
 use Exception;
 
@@ -26,13 +27,14 @@ class ComentarioController extends Controller
         }
     }
 
-    public function listarComentarios() {
+    public function index() {
         try {
             $idAnimal = $_GET['id_animal'] ?? null;
             if (isset($idAnimal)) {
                 $registros = ComentarioModel::getByAnimal($idAnimal);
+                $animal = AnimalModel::getById((int)$idAnimal);
                 if (isset($registros)) {
-                    $this->vista->showView('lista_comentarios', $registros);
+                    $this->vista->showView('lista_comentarios', ['comentarios' => $registros, 'animal' => $animal]);
                 } else {
                     $this->vista->showView('error_lista');
                 }
@@ -40,7 +42,7 @@ class ComentarioController extends Controller
                 $this->vista->showView('error_lista');
             }
         } catch (\Throwable $th) {
-            error_log("ComentarioController->listarComentarios() " . $th->getMessage());
+            error_log("ComentarioController->index() " . $th->getMessage());
             // Response::serverError();
         }
     }
@@ -86,7 +88,8 @@ class ComentarioController extends Controller
         }
 
     } else {
-        $this->vista->showView("formulario_add_comentario", ['id_animal' => $id_animal]);
+        $animal = AnimalModel::getById((int)$id_animal);
+        $this->vista->showView("formulario_add_comentario", ['animal' => $animal]);
     }
     }   
 

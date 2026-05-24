@@ -5,150 +5,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
+    <link rel="stylesheet" href="view/css/lista_animales.css">
 </head>
 
 <body>
 
     <h1>Listado de animales (modificar para que el filtro de refugio sea un select)</h1>
 
-    <form method="GET">
+    <div class="listado-de-animales">
 
-        <input type="hidden" name="controller" value="AnimalController">
-        <input type="hidden" name="action" value="index">
+        <form method="GET">
 
-        <!-- Nombre -->
-        <input type="text" name="nombre" placeholder="Nombre">
+            <input type="hidden" name="controller" value="AnimalController">
+            <input type="hidden" name="action" value="index">
 
-        <!-- Raza -->
-        <input type="text" name="raza" placeholder="Raza">
+            <!-- Nombre -->
+            <input type="text" name="nombre" placeholder="Nombre">
 
-        <!-- Especie -->
-        <input type="text" name="especie" placeholder="Especie">
+            <!-- Raza -->
+            <input type="text" name="raza" placeholder="Raza">
 
-        <!-- Sexo -->
-        <select name="sexo">
-            <option value="">Todos los sexos</option>
-            <option value="macho">Macho</option>
-            <option value="hembra">Hembra</option>
-        </select>
+            <!-- Especie -->
+            <input type="text" name="especie" placeholder="Especie">
 
-        <!-- Edad mínima -->
-        <input type="number" name="edad_min" placeholder="Edad mínima" min="0">
+            <!-- Sexo -->
+            <select name="sexo">
+                <option value="">Todos los sexos</option>
+                <option value="macho">Macho</option>
+                <option value="hembra">Hembra</option>
+            </select>
 
-        <!-- Edad máxima -->
-        <input type="number" name="edad_max" placeholder="Edad máxima" min="0">
+            <!-- Edad mínima -->
+            <input type="number" name="edad_min" placeholder="Edad mínima" min="0">
 
-        <!-- Tamaño mínimo -->
-        <input type="number" step="0.01" name="tamano_min" placeholder="Tamaño mínimo" min="0">
+            <!-- Edad máxima -->
+            <input type="number" name="edad_max" placeholder="Edad máxima" min="0">
 
-        <!-- Tamaño máximo -->
-        <input type="number" step="0.01" name="tamano_max" placeholder="Tamaño máximo" min="0">
+            <!-- Tamaño mínimo -->
+            <input type="number" step="0.01" name="tamano_min" placeholder="Tamaño mínimo" min="0">
 
-        <!-- Peso mínimo -->
-        <input type="number" step="0.01" name="peso_min" placeholder="Peso mínimo" min="0">
+            <!-- Tamaño máximo -->
+            <input type="number" step="0.01" name="tamano_max" placeholder="Tamaño máximo" min="0">
 
-        <!-- Peso máximo -->
-        <input type="number" step="0.01" name="peso_max" placeholder="Peso máximo" min="0">
+            <!-- Peso mínimo -->
+            <input type="number" step="0.01" name="peso_min" placeholder="Peso mínimo" min="0">
 
-        <!-- Estado -->
-        <select name="estado">
-            <option value="">Todos los estados</option>
-            <option value="Disponible">Disponible</option>
-            <option value="No disponible">No disponible</option>
-            <option value="Adoptado">Adoptado</option>
-        </select>
+            <!-- Peso máximo -->
+            <input type="number" step="0.01" name="peso_max" placeholder="Peso máximo" min="0">
 
-        <!-- ID refugio -->
-        <input type="number" name="id_refugio" placeholder="ID refugio" min="1">
+            <!-- Estado -->
+            <select name="estado">
+                <option value="">Todos los estados</option>
+                <option value="Disponible">Disponible</option>
+                <option value="No disponible">No disponible</option>
+                <option value="Adoptado">Adoptado</option>
+            </select>
 
-        <button type="submit">Filtrar</button>
+            <!-- ID refugio -->
+            <input type="number" name="id_refugio" placeholder="ID refugio" min="1">
 
-    </form>
+            <button type="submit">Filtrar</button>
 
-    <br>
+        </form>
 
-    <table border="1">
-
-        <tr>
-            <th>Nombre</th>
-            <th>Refugio</th>
-            <th>Especie</th>
-            <th>Raza</th>
-            <th>Sexo</th>
-            <th>Edad</th>
-            <th>Tamaño</th>
-            <th>Peso</th>
-            <th>Descripción</th>
-            <th>Estado</th>
-            <th>Fecha publicación</th>
-            <th>Fotografía</th>
-        </tr>
-
-        <?php if (empty($data)): ?>
-
-            <tr>
-
-                <td colspan="12" style="text-align:center;">
-
-                    No hay animales con los filtros seleccionados
-
-                </td>
-
-            </tr>
-
-        <?php else: ?>
+        <div class="animales-grid">
 
             <?php foreach ($data as $row): ?>
 
-                <tr onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'"
-                    style="cursor:pointer;">
+                <div class="animales"
+                    onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'">
 
-                    <td><?= $row->getNombre() ?></td>
-
-                    <td><?= $row->getIdRefugio() ?></td>
-
-                    <td><?= $row->getEspecie() ?></td>
-
-                    <td><?= $row->getRaza() ?></td>
-
-                    <td><?= $row->getSexo() ?></td>
-
-                    <td><?= $row->getEdad() ?></td>
-
-                    <td><?= $row->getTamano() ?></td>
-
-                    <td><?= $row->getPeso() ?></td>
-
-                    <td><?= $row->getDescripcion() ?></td>
-
-                    <td><?= $row->getIdEstado() ?></td>
-
-                    <td><?= $row->getFechaPublicacion() ?></td>
-
-                    <td>
+                    <div class="fotos">
 
                         <?php if ($row->getFotografia()): ?>
 
-                            <img src="<?= $row->getFotografia() ?>" width="100">
+                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="<?= $row->getFotografia() ?>"
+                                alt="<?= $row->getNombre() ?>">
 
                         <?php else: ?>
 
-                            Sin imagen
+                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="default.png" alt="Sin imagen">
 
                         <?php endif; ?>
 
-                    </td>
+                    </div>
 
-                </tr>
+                    <div class="nombre">
+                        <?= $row->getNombre() ?>
+                    </div>
+
+                    <div class="raza-subraza">
+                        <?= $row->getEspecie() ?> - <?= $row->getRaza() ?>
+                    </div>
+
+                    <div class="edad">
+                        Edad: <?= $row->getEdad() ?> años
+                    </div>
+
+                    <div class="sexo">
+                        Sexo: <?= $row->getSexo() ?>
+                    </div>
+
+                </div>
 
             <?php endforeach; ?>
 
-        <?php endif; ?>
+        </div>
 
-    </table>
+        <div class="enlaces">
+            <p>
+                <a href="index.php?controller=AnimalController&action=addAnimal">
+                    Añadir nuevo animal
+                </a>
+            </p>
 
-    <p><a href="index.php?controller=AnimalController&action=addAnimal">Añadir nuevo animal</a></p>
-    <p><a href="index.php?controller=RefugioController&action=index">Ver refugios</a></p>
+            <p>
+                <a href="index.php?controller=RefugioController&action=index">
+                    Ver refugios
+                </a>
+            </p>
+        </div>
+
+    </div>
 
 </body>
 

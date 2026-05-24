@@ -1,6 +1,4 @@
 <?php
-// session_start();
-
 if (isset($_SESSION['usuario'])) {
     header("Location: /auth/login");
     exit;
@@ -9,72 +7,98 @@ if (isset($_SESSION['usuario'])) {
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-
-    <!-- <style>
-        body{
-            font-family: Arial;
-            background:#f5f5f5;
-        }
-
-        .login-box{
-            width:350px;
-            margin:100px auto;
-            background:white;
-            padding:30px;
-            border-radius:10px;
-            box-shadow:0 0 10px rgba(0,0,0,.1);
-        }
-
-        input{
-            width:100%;
-            padding:10px;
-            margin-top:10px;
-        }
-
-        button{
-            width:100%;
-            padding:10px;
-            margin-top:20px;
-            background:#007bff;
-            color:white;
-            border:none;
-            cursor:pointer;
-        }
-
-        .error{
-            color:red;
-            margin-top:10px;
-        }
-    </style> -->
+    <link rel="stylesheet" href="view/css/login.css">
 </head>
+
 <body>
 
-<div class="login-box">
+    <div class="login">
 
-    <h2>Iniciar sesión</h2>
+        <!-- CABECERA -->
 
-    <form method="POST" action="index.php?controller=AuthController&action=login">
+        <div class="cabecera">
+            <img class="vector" src="vector0.svg" />
 
-        <input type="email" name="email" placeholder="Email" required>
-
-        <input type="password" name="contrasena" placeholder="Contraseña" required>
-
-        <button type="submit">
-            Entrar
-        </button>
-
-    </form>
-
-    <?php if(isset($_GET['error'])): ?>
-        <div class="error">
-            Usuario o contraseña incorrectos
+            <div class="nombre_aplicacion">
+                Pawtners <br>
+                Furever
+            </div>
         </div>
-    <?php endif; ?>
 
-</div>
+
+        <!-- LOGIN BOX -->
+
+        <div class="login-box">
+
+            <h2>Iniciar sesión</h2>
+
+            <form method="POST"
+                action="index.php?controller=AuthController&action=login">
+
+                <!-- EMAIL -->
+
+                <label>Usuario</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    required>
+
+
+                <!-- PASSWORD -->
+
+                <label>Contraseña</label>
+
+                <input
+                    type="password"
+                    name="contrasena"
+                    required>
+
+
+                <!-- BOTON -->
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- ERROR -->
+
+            <?php if (isset($_GET['error'])): ?>
+
+                <div class="error">
+                    Usuario o contraseña incorrectos
+                </div>
+
+            <?php endif; ?>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+
+            <img class="pie2" src="pie1.svg" />
+
+            <img class="logos-twitter" src="logos-twitter0.svg" />
+
+            <div class="mingcute-facebook-line">
+                <img class="group" src="group0.svg" />
+            </div>
+
+            <img class="ic-outline-email" src="ic-outline-email0.svg" />
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>

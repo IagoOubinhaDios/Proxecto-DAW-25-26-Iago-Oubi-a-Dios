@@ -1,0 +1,370 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY */
+
+body {
+    background: #434343;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+}
+
+.refugio,
+.refugio * {
+  box-sizing: border-box;
+}
+
+.refugio {
+  background: #434343;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  padding: 100px 16px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* FLECHA */
+.maki-arrow {
+  width: 45px;
+  height: 45px;
+  position: fixed;
+  left: 16px;
+  top: 100px;
+  overflow: visible;
+  z-index: 1100;
+}
+
+/* CABECERA */
+.cabecera {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.cabecera2 {
+  background: #164730;
+  width: 100%;
+  height: 81px;
+}
+
+.pawtners-furever {
+  color: #ffffff;
+  text-align: center;
+  font-family: "JacquesFrancois-Regular", sans-serif;
+  font-size: clamp(24px, 5vw, 32px);
+  font-weight: 400;
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  width: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fluent-animal-cat-28-regular {
+  width: 59px;
+  height: 59px;
+  position: absolute;
+  left: 3px;
+  top: 11px;
+  overflow: visible;
+}
+
+.unsplash-7-tu-5-jj-aw-py-u {
+  border-radius: 100px;
+  width: 63px;
+  height: 65px;
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  object-fit: cover;
+}
+
+/* FOOTER */
+.pie {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.pie2 {
+  width: 100%;
+  height: 81px;
+  overflow: visible;
+}
+
+.iconosmenu,
+.mingcute-facebook-line,
+.logos-twitter,
+.ic-outline-email {
+  position: fixed;
+  bottom: 18px;
+  overflow: visible;
+}
+
+.iconosmenu {
+  left: 20px;
+  width: 48px;
+  height: 48px;
+}
+
+.mingcute-facebook-line {
+  right: 110px;
+  width: 54px;
+  height: 54px;
+}
+
+.logos-twitter {
+  right: 60px;
+  width: 43px;
+  height: 35px;
+}
+
+.ic-outline-email {
+  right: 10px;
+  width: 48px;
+  height: 48px;
+}
+
+.group {
+  width: 83.33%;
+  height: 90.89%;
+  position: absolute;
+  right: 8.33%;
+  left: 8.33%;
+  bottom: 0.78%;
+  top: 8.33%;
+  overflow: visible;
+}
+
+/* IMAGEN */
+
+.imagen-refugio {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 0 0 20px 20px;
+}
+
+/* FORMULARIO */
+
+.formulario-refugio {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* TITULO */
+
+.titulo-refugio {
+    width: 100%;
+}
+
+.input-titulo-refugio {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    text-align: center;
+    font-family: "Inter-ExtraBold", sans-serif;
+    font-size: clamp(22px, 4vw, 24px);
+    font-weight: 800;
+    outline: none;
+}
+
+/* INPUTS */
+
+.input-refugio,
+.textarea-refugio {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 16px;
+    background: #d9d9d9;
+    color: #000000;
+    font-size: 16px;
+    outline: none;
+}
+
+/* GRUPOS */
+
+.grupo-ciudad-provincia,
+.grupo-direccion,
+.grupo-email,
+.grupo-telefono,
+.grupo-comunidad,
+.grupo-descripcion {
+    width: 100%;
+}
+
+.grupo-ciudad-provincia {
+    display: flex;
+    gap: 12px;
+}
+
+.grupo-ciudad-provincia .input-refugio {
+    flex: 1;
+}
+
+/* DESCRIPCIÓN */
+
+.titulo-descripcion {
+    color: #ffffff;
+    text-align: center;
+    font-family: "Inter-ExtraBold", sans-serif;
+    font-size: clamp(22px, 4vw, 24px);
+    font-weight: 800;
+}
+
+.textarea-refugio {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* TOTAL */
+
+.texto-total-animales {
+    color: #ffffff;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* BOTÓN */
+
+.contenedor-boton {
+    width: 100%;
+}
+
+.boton-refugio {
+    width: 100%;
+    height: 62px;
+    background: #227cd0;
+    border: none;
+    border-radius: 20px;
+    color: #ffffff;
+    font-family: "Inter-ExtraBold", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-refugio:hover {
+    opacity: 0.85;
+}
+
+/* GRUPOS FORMULARIO */
+
+.grupo-formulario-refugio {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* LABELS */
+
+.label-refugio {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    padding-left: 5px;
+}
+
+/* BOTONES SECUNDARIOS */
+
+.contenedor-botones-secundarios {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* BOTÓN SECUNDARIO */
+
+.boton-secundario-refugio {
+    width: 100%;
+    height: 62px;
+    background: #227cd0;
+    border: none;
+    border-radius: 20px;
+    color: #ffffff;
+    font-family: "Inter-ExtraBold", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+/* HOVER */
+
+.boton-secundario-refugio:hover {
+    opacity: 0.85;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .boton-secundario-refugio {
+        font-size: 18px;
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .input-titulo-refugio {
+        font-size: 22px;
+    }
+
+    .boton-refugio {
+        font-size: 18px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .grupo-ciudad-provincia {
+        flex-direction: column;
+    }
+
+    .input-titulo-refugio {
+        font-size: 20px;
+    }
+
+    .input-refugio,
+    .textarea-refugio {
+        font-size: 16px;
+    }
+
+}

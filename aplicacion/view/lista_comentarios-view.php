@@ -1,57 +1,108 @@
+<?php
+$comentarios = $data['comentarios'] ?? [];
+$animal = $data['animal'] ?? null;
+
+$id_usuario = $_SESSION['usuario']['id'] ?? null;
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Lista de comentarios</title>
+
+    <link rel="stylesheet" href="view/css/lista_comentarios.css">
+
 </head>
 
 <body>
 
     <h1>Listado de comentarios</h1>
 
-    <table border="1">
+    <div class="listado-de-comentarios">
 
-        <tr>
-            <th>ID Comentario</th>
-            <th>Contenido</th>
-            <th>Puntuación</th>
-            <th>Fecha</th>
-            <th>ID Usuario</th>
-        </tr>
+        <!-- IMAGEN ANIMAL -->
 
-        <?php if (empty($data)) : ?>
+        <div class="foto-animal">
 
-            <tr>
-                <td colspan="6" style="text-align:center;">
+            <img class="imagen-animal" src="<?= $animal->getFotografia() ?>" alt="Animal">
+
+        </div>
+
+        <!-- NOMBRE -->
+
+        <div class="nombre-animal">
+            <?= $animal->getNombre()?>
+        </div>
+
+        <!-- GRID COMENTARIOS -->
+
+        <div class="comentarios-grid">
+
+            <?php if (empty($comentarios)): ?>
+
+                <p class="sin-resultados">
                     No hay comentarios registrados
-                </td>
-            </tr>
+                </p>
 
-        <?php else : ?>
+            <?php else: ?>
 
-            <?php foreach ($data as $row) : ?>
+                <?php foreach ($comentarios as $row): ?>
 
-                <tr>
+                    <div class="comentario-card">
 
-                    <td><?= $row->getIdComentario() ?></td>
+                        <div class="puntuacion">
+                            Puntuación:
+                            <?= $row->getPuntuacion() ?>/5
+                        </div>
 
-                    <td><?= $row->getContenido() ?></td>
+                        <div class="usuario">
+                            Usuario:
+                            <?= $row->getIdUsuario() ?>
+                        </div>
 
-                    <td><?= $row->getPuntuacion() ?></td>
+                        <div class="fecha">
+                            <?= $row->getFecha() ?>
+                        </div>
 
-                    <td><?= $row->getFecha() ?></td>
+                        <div class="contenido">
+                            <?= $row->getContenido() ?>
+                        </div>
 
-                    <td><?= $row->getIdUsuario() ?></td>
+                    </div>
 
-                </tr>
+                <?php endforeach; ?>
 
-            <?php endforeach; ?>
+            <?php endif; ?>
 
-        <?php endif; ?>
+        </div>
 
-    </table>
+        <!-- BOTONES -->
+
+        <p></p>
+
+        <div class="acciones">
+
+            <a href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>" class="boton">
+                Adoptar
+            </a>
+
+            <a href="index.php?controller=ComentarioController&action=addComentario&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>" class="boton">
+                Añadir comentario
+            </a>
+
+        </div>
+
+        <p>
+            <a href="index.php?controller=AnimalController&action=show&id=<?= $animal->getIdAnimal() ?>">
+                Volver
+            </a>
+        </p>
+
+    </div>
 
 </body>
 
