@@ -4,6 +4,7 @@ namespace controller;
 use core\Request;
 use core\Response;
 use model\UsuarioModel;
+use model\RefugioModel;
 use model\vo\UsuarioVo;
 use Exception;
 
@@ -75,28 +76,42 @@ class UsuarioController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+            $nombre_usuario = trim($_POST['nombre_usuario'] ?? '');
             $nombre = trim($_POST['nombre'] ?? '');
             $apellidos = trim($_POST['apellidos'] ?? '');
             $email = trim($_POST['email'] ?? '');
             $contrasena = trim($_POST['contrasena'] ?? '');
             $telefono = trim($_POST['telefono'] ?? '');
             $localizacion = trim($_POST['localizacion'] ?? '');
-            $id_tipo = (int)($_POST['id_tipo'] ?? 0);
+            $id_tipo = (int) ($_POST['id_tipo'] ?? 0);
+            $fotografia = trim($_POST['fotografia'] ?? '');
             $estado = trim($_POST['estado'] ?? '');
+            $premium = (int) ($_POST['premium'] ?? 0);
 
-            if ($nombre === '')
-                $errores[] = 'Nombre vacío';
+            $id_refugio = ($_POST['id_refugio'] === '')
+                ? null
+                : (int) $_POST['id_refugio'];
+
+            // Validaciones
+            if ($nombre_usuario === '') {
+                $errores[] = 'Nombre de usuario vacío';
+            }
 
             if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errores[] = 'Email inválido';
             }
 
-            if ($contrasena === '')
+            if ($contrasena === '') {
                 $errores[] = 'Contraseña vacía';
-            if ($id_tipo === 0)
+            }
+
+            if ($id_tipo === 0) {
                 $errores[] = 'Tipo usuario vacío';
-            if ($estado === '')
+            }
+
+            if ($estado === '') {
                 $errores[] = 'Estado vacío';
+            }
 
             if (!empty($errores)) {
                 $this->vista->showView("formulario_add_usuario", $errores);
@@ -107,6 +122,7 @@ class UsuarioController extends Controller
 
             $usuario = new UsuarioVo(
                 null,
+                $nombre_usuario,
                 $nombre,
                 $apellidos,
                 $email,
@@ -115,17 +131,24 @@ class UsuarioController extends Controller
                 $localizacion,
                 $id_tipo,
                 $estado,
-                date('Y-m-d H:i:s')
+                $fotografia,
+                date('Y-m-d H:i:s'),
+                $premium,
+                $id_refugio
             );
 
             if (!UsuarioModel::add($usuario)) {
+
                 $this->vista->showView("error_add");
+
             } else {
+
                 $this->vista->showView("add_ok", ["Usuario"]);
             }
 
         } else {
-            $this->vista->showView("formulario_add_usuario");
+            $refugios = RefugioModel::getRefugiosSinCuenta();
+            $this->vista->showView("formulario_add_usuario", ['refugios' => $refugios]);
         }
     }
 

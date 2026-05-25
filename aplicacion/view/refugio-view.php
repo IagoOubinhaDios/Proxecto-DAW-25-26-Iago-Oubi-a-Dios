@@ -19,11 +19,14 @@ $totalAnimales = $registro['total_animales'];
     <div class="refugio">
 
         <!-- Cabecera -->
-        <div class="cabecera2"></div>
-        <div class="pawtners-furever">PawtnersFurever</div>
-        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
-        <img class="iconosmenu" src="iconosmenu0.svg" />
-        <img class="maki-arrow" src="maki-arrow0.svg" />
+        <header class="cabecera2">
+            <div class="pawtners-furever">PawtnersFurever</div>
+            <img class="fluent-animal-cat-28-regular" src="view/img/LogoPawtnersFurever.png" />
+            <img class="maki-arrow" src="<?= $_SESSION['usuario']['fotografia'] !== ''
+                && $_SESSION['usuario']['fotografia'] !== null
+                ? $_SESSION['usuario']['fotografia']
+                : "view/img/UsuarioGenerico.png" ?>"/>
+        </header>
 
         <!-- Imagen principal -->
         <img class="imagen-refugio" src="protectora-vigo-10.png" />
@@ -35,10 +38,6 @@ $totalAnimales = $registro['total_animales'];
 
             <!-- Nombre -->
             <div class="grupo-formulario-refugio">
-
-                <label class="label-refugio" for="nombre">
-                    Nombre del refugio
-                </label>
 
                 <div class="titulo-refugio">
 
@@ -174,8 +173,7 @@ $totalAnimales = $registro['total_animales'];
 
                 </a>
 
-                <a class="boton-secundario-refugio"
-                    href="index.php?controller=RefugioController&action=index">
+                <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=index">
                     Volver
                 </a>
 
@@ -187,16 +185,22 @@ $totalAnimales = $registro['total_animales'];
         <div class="rectangle-22"></div>
 
         <!-- Footer -->
-        <img class="pie2" src="pie1.svg" />
-        <img class="logos-twitter" src="logos-twitter0.svg" />
+        <footer>
 
-        <div class="mingcute-facebook-line">
-            <img class="group" src="group0.svg" />
-        </div>
+            <img class="iconosmenu" src="" />
 
-        <img class="ic-outline-email" src="ic-outline-email0.svg" />
+            <img class="pie2" src="pie1.svg" />
+            <img class="logos-twitter" src="logos-twitter0.svg" />
 
-        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
+            <div class="mingcute-facebook-line">
+                <img class="group" src="group0.svg" />
+            </div>
+
+            <img class="ic-outline-email" src="ic-outline-email0.svg" />
+
+            <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
+        </footer>
+
 
     </div>
 </body>

@@ -14,14 +14,14 @@ $estados = $data['estados'];
 
     <h1>Añadir animal</h1>
 
-    <form method="POST" action="index.php?controller=AnimalController&action=addAnimal">
+    <form method="POST" action="index.php?controller=AnimalController&action=addAnimal<?php if (isset($_GET['id_refugio'])): ?>&id_refugio=<?= $_GET['id_refugio'] ?><?php endif; ?>">
         <p>Nombre: <input type="text" name="nombre"></p>
         <p>Especie: <input type="text" name="especie"></p>
         <p>Raza: <input type="text" name="raza"></p>
         <p>Sexo: <input type="text" name="sexo"></p>
-        <p>Edad: <input type="number" name="edad"></p>
-        <p>Tamaño: <input type="number" step="0.01" name="tamano"></p>
-        <p>Peso: <input type="number" name="peso" step="0.01"></p>
+        <p>Edad: <input type="number" name="edad" min="0"></p>
+        <p>Tamaño: <input type="number" step="0.01" min="0" name="tamano"></p>
+        <p>Peso: <input type="number" name="peso" step="0.01" min="0"></p>
         <p>Descripción: <input type="text" name="descripcion"></p>
         <p>
             <label>Estado:</label><br>
@@ -37,6 +37,7 @@ $estados = $data['estados'];
                 <?php endforeach; ?>
             </select>
         </p>
+        <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
         <p>
             <label>Refugio:</label><br>
 
@@ -52,6 +53,7 @@ $estados = $data['estados'];
 
             </select>
         </p>
+        <?php endif; ?>
 
         <button type="submit">Enviar</button>
     </form>

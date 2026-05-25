@@ -40,9 +40,11 @@ class AnimalController extends Controller
             ];
 
             $animales = AnimalModel::getFilter($filters);
+            $refugios = RefugioModel::getFilter();
+            $estados = EstadosAnimalModel::get();
 
             if ($animales !== null) {
-                $this->vista->showView("lista_animales", $animales);
+                $this->vista->showView("lista_animales", ['animales' => $animales,'refugios' => $refugios,'estados' => $estados]);
             } else {
                 $this->vista->showView("error_lista", $animales);
             }

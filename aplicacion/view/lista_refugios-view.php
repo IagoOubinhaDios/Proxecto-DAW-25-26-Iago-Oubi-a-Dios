@@ -127,19 +127,19 @@
 
         <div class="enlaces">
 
+            <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
             <p>
-
                 <a href="index.php?controller=RefugioController&action=addRefugio">
 
                     Añadir nuevo refugio
 
                 </a>
-
             </p>
+            <?php endif; ?>
 
             <p>
 
-                <a href="index.php?controller=AnimalController&action=index">
+                <a href="index.php?controller=AnimalController&action=index<?php if ($_SESSION['usuario']['id_refugio'] !== null): ?>&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?><?php endif; ?>">
 
                     Ver animales
 

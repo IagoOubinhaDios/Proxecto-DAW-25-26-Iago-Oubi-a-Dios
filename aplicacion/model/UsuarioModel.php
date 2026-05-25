@@ -52,9 +52,9 @@ class UsuarioModel extends Model
     public static function add(UsuarioVo $usuario): ?UsuarioVo
     {
         $sql = 'INSERT INTO USUARIOS
-                (nombre, apellidos, email, contrasena, telefono, localizacion, id_tipo, estado, fecha_registro, premium)
+                (nombre_usuario, nombre, apellidos, email, contrasena, telefono, localizacion, id_tipo, estado, fotografia, fecha_registro, premium, id_refugio)
                 VALUES
-                (:nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :id_tipo, :estado, NOW(), 0)';
+                (:nombre_usuario, :nombre, :apellidos, :email, :contrasena, :telefono, :localizacion, :id_tipo, :estado, :fotografia, NOW(), 0, :id_refugio)';
         $db = null;
         $result = null;
 
@@ -62,6 +62,7 @@ class UsuarioModel extends Model
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
 
+            $stmt->bindValue(':nombre_usuario', $usuario->getNombreUsuario(), PDO::PARAM_STR);
             $stmt->bindValue(':nombre', $usuario->getNombre(), PDO::PARAM_STR);
             $stmt->bindValue(':apellidos', $usuario->getApellidos(), PDO::PARAM_STR);
             $stmt->bindValue(':email', $usuario->getEmail(), PDO::PARAM_STR);
@@ -74,6 +75,14 @@ class UsuarioModel extends Model
             $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
             $stmt->bindValue(':id_tipo', $usuario->getIdTipo(), PDO::PARAM_INT);
             $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':fotografia', $usuario->getFotografia(), PDO::PARAM_STR);
+            $stmt->bindValue(
+                ':id_refugio',
+                $usuario->getIdRefugio(),
+                $usuario->getIdRefugio() === null
+                ? PDO::PARAM_NULL
+                : PDO::PARAM_INT
+            );
 
             $stmt->execute();
 
@@ -263,7 +272,8 @@ class UsuarioModel extends Model
                     telefono = :telefono,
                     localizacion = :localizacion,
                     id_tipo = :id_tipo,
-                    estado = :estado
+                    estado = :estado,
+                    fotografia = :fotografia
                 WHERE id_usuario = :id';
         $db = null;
         $result = false;
@@ -279,6 +289,7 @@ class UsuarioModel extends Model
             $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
             $stmt->bindValue(':id_tipo', $usuario->getIdTipo(), PDO::PARAM_INT);
             $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);
+            $stmt->bindValue(':fotografia', $usuario->getFotografia(), PDO::PARAM_STR);
             $stmt->bindValue(':id', $usuario->getIdUsuario(), PDO::PARAM_INT);
 
             $result = $stmt->execute();
@@ -291,12 +302,54 @@ class UsuarioModel extends Model
         return $result;
     }
 
+    public static function updateEstado(int $id_usuario, string $estado): bool
+    {
+        $sql = 'UPDATE USUARIOS SET id_estado = :id_estado WHERE id_usuario = :id_usuario';
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':id_estado', $estado, PDO::PARAM_INT);
+            $stmt->bindValue(':id_usuario', $id_usuario, PDO::PARAM_INT);
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
+
+    public static function updatePremium(int $id_usuario, bool $premium): bool
+    {
+        $sql = 'UPDATE USUARIOS SET premium = :premium WHERE id_usuario = :id_usuario';
+        $db = null;
+        $result = false;
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+            $stmt->bindValue(':premium', $premium, PDO::PARAM_BOOL);
+            $stmt->bindValue(':id_usuario', $id_usuario, PDO::PARAM_INT);
+            $result = $stmt->execute();
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        } finally {
+            $db = null;
+        }
+
+        return $result;
+    }
+
     /**
-     * Obtiene un usuario a partir de su email y contraseña.
+     * Obtiene un usuario a partir de su nombre de usuario y contraseña.
      *
      * La contraseña se valida usando password_verify().
      *
-     * @param string $email Email del usuario
+     * @param string $nombre_usuario Nombre de usuario
      * @param string $password Contraseña en texto plano
      * @return UsuarioVo|null Usuario autenticado o null si no coincide
      */
@@ -328,11 +381,11 @@ class UsuarioModel extends Model
     //     return $result;
     // }
 
-    public static function getByEmailPassword(string $email, string $password): ?UsuarioVo
+    public static function getByNombreUsuarioPassword(string $nombre_usuario, string $password): ?UsuarioVo
     {
         $sql = 'SELECT *
             FROM USUARIOS
-            WHERE email = :email';
+            WHERE nombre_usuario = :nombre_usuario';
 
         $db = null;
         $result = null;
@@ -340,7 +393,7 @@ class UsuarioModel extends Model
         try {
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
-            $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+            $stmt->bindValue(':nombre_usuario', $nombre_usuario, PDO::PARAM_STR);
             $stmt->execute();
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
             if ($data !== false && password_verify($password, $data['contrasena'])) {

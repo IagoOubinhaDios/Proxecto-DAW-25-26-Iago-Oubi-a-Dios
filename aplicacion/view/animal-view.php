@@ -20,17 +20,20 @@ $id_usuario = $_SESSION['usuario']['id'];
     <div class="animal">
 
         <!-- Cabecera -->
-        <div class="cabecera2"></div>
+        <header class="cabecera2">
+            <div class="pawtners-furever">
+                PawtnersFurever
+            </div>
+            <img class="fluent-animal-cat-28-regular" src="view/img/LogoPawtnersFurever.png" />
 
-        <div class="pawtners-furever">
-            PawtnersFurever
-        </div>
+            <img class="maki-arrow" 
+                src="<?= $_SESSION['usuario']['fotografia'] !== '' 
+                    && $_SESSION['usuario']['fotografia'] !== null 
+                    ? $_SESSION['usuario']['fotografia'] 
+                    : "view/img/UsuarioGenerico.png" ?>"/>
+        </header>
 
-        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
-
-        <img class="iconosmenu" src="iconosmenu0.svg" />
-
-        <img class="maki-arrow" src="maki-arrow0.svg" />
+        <h2>Modificar para que el usuario corriente no pueda modificar los campso ni le aparezca el botón de modificar</h2>
 
         <!-- Imagen -->
         <img class="imagen-animal" src="<?= $animal->getFotografia() ? $animal->getFotografia() : 'default.png' ?>" />
@@ -42,10 +45,6 @@ $id_usuario = $_SESSION['usuario']['id'];
 
             <!-- Nombre -->
             <div class="titulo-animal">
-
-                <label class="label-animal">
-                    Nombre
-                </label>
 
                 <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal">
 
@@ -98,7 +97,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                         Edad
                     </label>
 
-                    <input type="number" name="edad" value="<?= $animal->getEdad() ?>" placeholder="Edad"
+                    <input type="number" min="0" name="edad" value="<?= $animal->getEdad() ?>" placeholder="Edad"
                         class="input-animal">
 
                 </div>
@@ -114,8 +113,8 @@ $id_usuario = $_SESSION['usuario']['id'];
                         Peso
                     </label>
 
-                    <input type="number" step="0.01" name="peso" value="<?= $animal->getPeso() ?>" placeholder="Peso"
-                        class="input-animal">
+                    <input type="number" step="0.01" min="0" name="peso" value="<?= $animal->getPeso() ?>"
+                        placeholder="Peso" class="input-animal">
 
                 </div>
 
@@ -125,7 +124,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                         Tamaño
                     </label>
 
-                    <input type="number" step="0.01" name="tamano" value="<?= $animal->getTamano() ?>"
+                    <input type="number" step="0.01" min="0" name="tamano" value="<?= $animal->getTamano() ?>"
                         placeholder="Tamaño" class="input-animal">
 
                 </div>
@@ -237,34 +236,34 @@ $id_usuario = $_SESSION['usuario']['id'];
         </a>
 
         <!-- Botón adoptar -->
-        <a class="boton-secundario"
-            href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+        <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
+            <a class="boton-secundario"
+                href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
 
-            Adoptar
+                Adoptar
 
-        </a>
+            </a>
+        <?php endif; ?>
 
         <!-- Botón volver -->
-        <a class="boton-secundario" href="index.php?controller=AnimalController&action=index">
+        <a class="boton-secundario"
+            href="index.php?controller=AnimalController&action=index<?php if ($_SESSION['usuario']['id_refugio'] !== null): ?>&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?><?php endif; ?>">
 
             Volver
 
         </a>
 
         <!-- Footer -->
-        <img class="pie2" src="pie1.svg" />
-
-        <img class="logos-twitter" src="logos-twitter0.svg" />
-
-        <div class="mingcute-facebook-line">
-
-            <img class="group" src="group0.svg" />
-
-        </div>
-
-        <img class="ic-outline-email" src="ic-outline-email0.svg" />
-
-        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
+        <footer>
+            <img class="iconosmenu" src="" />
+            <img class="pie2" src="pie1.svg" />
+            <img class="logos-twitter" src="view/img/Twitter.png" />
+            <div class="mingcute-facebook-line">
+                <img class="group" src="view/img/Facebook.png" />
+            </div>
+            <img class="ic-outline-email" src="view/img/Gmail.png" />
+            <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
+        </footer>
 
     </div>
 

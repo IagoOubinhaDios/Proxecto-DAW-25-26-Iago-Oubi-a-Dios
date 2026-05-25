@@ -1,3 +1,6 @@
+<?php
+$animales = $data['animales'];
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -10,7 +13,7 @@
 
 <body>
 
-    <h1>Listado de animales (modificar para que el filtro de refugio sea un select)</h1>
+    <h1>Listado de animales</h1>
 
     <div class="listado-de-animales">
 
@@ -54,15 +57,32 @@
             <input type="number" step="0.01" name="peso_max" placeholder="Peso máximo" min="0">
 
             <!-- Estado -->
-            <select name="estado">
+            <select name="id_estado">
                 <option value="">Todos los estados</option>
-                <option value="Disponible">Disponible</option>
-                <option value="No disponible">No disponible</option>
-                <option value="Adoptado">Adoptado</option>
+
+                <?php foreach ($data['estados'] as $estado): ?>
+
+                    <option value="<?= $estado->getIdEstado() ?>">
+                        <?= $estado->getNombre() ?>
+                    </option>
+
+                <?php endforeach; ?>
+
             </select>
 
-            <!-- ID refugio -->
-            <input type="number" name="id_refugio" placeholder="ID refugio" min="1">
+            <!-- Refugio -->
+            <select name="id_refugio">
+                <option value="">Todos los refugios</option>
+
+                <?php foreach ($data['refugios'] as $refugio): ?>
+
+                    <option value="<?= $refugio->getIdRefugio() ?>">
+                        <?= $refugio->getNombre() ?>
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
 
             <button type="submit">Filtrar</button>
 
@@ -70,7 +90,7 @@
 
         <div class="animales-grid">
 
-            <?php foreach ($data as $row): ?>
+            <?php foreach ($animales as $row): ?>
 
                 <div class="animales"
                     onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'">
@@ -113,12 +133,20 @@
         </div>
 
         <div class="enlaces">
+
+        <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
             <p>
                 <a href="index.php?controller=AnimalController&action=addAnimal">
                     Añadir nuevo animal
                 </a>
             </p>
-
+        <?php elseif ($_SESSION['usuario']['tipo'] === 3): ?>
+            <p>
+                <a href="index.php?controller=AnimalController&action=addAnimal&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
+                    Añadir nuevo animal
+                </a>
+            </p>
+        <?php endif; ?>
             <p>
                 <a href="index.php?controller=RefugioController&action=index">
                     Ver refugios

@@ -63,10 +63,8 @@ class AuthController extends Controller
 
         // $data = $this->request->body();
 
-        $user = UsuarioModel::getByEmailPassword(
-            // $data['email'],
-            // $data['contrasena']
-            $_POST['email'],
+        $user = UsuarioModel::getByNombreUsuarioPassword(
+            $_POST['nombre_usuario'],
             $_POST['contrasena']
         );
 
@@ -79,9 +77,12 @@ class AuthController extends Controller
 
         $_SESSION['usuario'] = [
             'id' => $user->getIdUsuario(),
-            'nombre' => $user->getNombre(),
+            'nombre_usuario' => $user->getNombreUsuario(),
             'email' => $user->getEmail(),
             'tipo' => $user->getIdTipo(),
+            'id_refugio' => $user->getIdRefugio(),
+            'premium' => $user->getPremium(),
+            'fotografia' => $user->getFotografia(),
             'token' => $token
         ];
 
@@ -95,7 +96,7 @@ class AuthController extends Controller
             true
         );
 
-        header("Location: /index.php?controller=AnimalController&action=index" . ($user->getIdTipo() == 3 ? "&id_refugio=1" : ""));
+        header("Location: /index.php?controller=AnimalController&action=index" . ($user->getIdTipo() == 3 ? "&id_refugio=" . $user->getIdRefugio() : ""));
         exit;
     }
 

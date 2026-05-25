@@ -39,13 +39,13 @@ if (isset($_SESSION['usuario'])) {
             <form method="POST"
                 action="index.php?controller=AuthController&action=login">
 
-                <!-- EMAIL -->
+                <!-- NOMRE DE USUARIO -->
 
                 <label>Usuario</label>
 
                 <input
-                    type="email"
-                    name="email"
+                    type="text"
+                    name="nombre_usuario"
                     required>
 
 
@@ -72,9 +72,9 @@ if (isset($_SESSION['usuario'])) {
 
             <?php if (isset($_GET['error'])): ?>
 
-                <div class="error">
+                <p class="error">
                     Usuario o contraseña incorrectos
-                </div>
+                </p>
 
             <?php endif; ?>
 

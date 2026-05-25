@@ -124,6 +124,36 @@ class RefugioModel extends Model
         }
     }
 
+    // Obtiene los refugios que aún no tienen cuenta creada
+    public static function getRefugiosSinCuenta()
+    {
+        $db = self::getConnection();
+
+        $sql = "SELECT r.*
+        FROM REFUGIOS r
+        LEFT JOIN USUARIOS u
+            ON r.id_refugio = u.id_refugio
+        WHERE u.id_refugio IS NULL";
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute();
+
+        $refugios = [];
+
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+
+            $refugios[] = new RefugioVo(
+                $row['id_refugio'],
+                $row['nombre'],
+                $row['direccion'] ?? null,
+                $row['telefono'] ?? null,
+                $row['email'] ?? null
+            );
+        }
+
+        return $refugios;
+    }
+
     public static function update(RefugioVo $refugio): bool
     {
         $sql = 'UPDATE REFUGIOS 
