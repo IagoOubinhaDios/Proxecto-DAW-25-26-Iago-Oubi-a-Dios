@@ -8,13 +8,12 @@
     - [Clientes](#clientes)
   - [1.4- Competencia](#14--competencia)
   - [1.5- Proposta de valor](#15--proposta-de-valor)
-  - [Impostos e custos sociais](#impostos-e-custos-sociais)
   - [1.6- Forma xurídica](#16--forma-xurídica)
   - [1.7- Investimentos](#17--investimentos)
-    - [1.7.1- Custos](#171--custos)
-      - [Custos fixos](#custos-fixos)
-      - [Custos variables](#custos-variables)
-      - [Impostos e custos sociais](#impostos-e-custos-sociais-1)
+  - [1.7.1- Custos](#171--custos)
+    - [Custos fixos](#custos-fixos)
+    - [Custos variables](#custos-variables)
+      - [Impostos e custos sociais](#impostos-e-custos-sociais)
   - [1.7.2- Ingresos](#172--ingresos)
     - [Política de prezos](#política-de-prezos)
     - [Xustificación do pago dos clientes](#xustificación-do-pago-dos-clientes)
@@ -22,8 +21,9 @@
     - [Previsión de ingresos](#previsión-de-ingresos)
   - [1.8- Viabilidade](#18--viabilidade)
     - [1.8.1- Viabilidade técnica](#181--viabilidade-técnica)
-    - [1.8.2 - Viabilidade económica](#182---viabilidade-económica)
-    - [1.8.3- Conclusión](#183--conclusión)
+  - [1.8.2 - Viabilidade económica](#182---viabilidade-económica)
+    - [Análise](#análise)
+  - [1.8.3- Conclusión](#183--conclusión)
 
 ## 1.1- Idea de negocio
 
@@ -118,37 +118,16 @@ O valor que aporta ao mercado é principalmente **facilitar e fomentar a adopci�
 
 As persoas utilizarán esta plataforma fronte a outras opcións porque ofrece un **proceso máis sinxelo, organizado e fiable**, no que poden atopar información clara sobre os animais e contactar directamente coas organizacións responsables.
 
-## Impostos e custos sociais
-Se o proxecto xera ingresos e se establece como actividade económica, deberán considerarse:
-
-1. IVE (Imposto sobre o Valor Engadido) aplicado aos servizos ofrecidos.
-Supoñendo que os servizos premium para protectoras son de aproximadamente 20 € ao mes por cada unha, con 10 protectoras:
-- _Ingreso mensual_: 20 € × 10 = 200 €
-- _Ingreso anual_: 200 € × 12 meses = 2.400 €
-- IVE do **21%** aplicado aos ingresos facturados: 2.400 € × 21% ≈ **504 € por ano**
-
-2. Imposto de Sociedades dependendo da forma legal do proxecto.
-Supoñendo que os ingresos o primeiro ano serían aproximadamente 3.900 €, e os custos fixos e variables aproximadamente 2.215 €:
-- _Beneficio neto_: 3.900 − 2.215 = 1.685 €
-- _Imposto de Sociedades_: 1.685 × 25% ≈ **421,25 € aproximadamente**
-
-3. Cotizacións á Seguridade Social.
-Contando con que a empresa, nun inicio, estará formada por 2 socios cofundadores e 2 traballadores máis:
-- _Socios cofundadores_: Durante o primeiro ano os socios non percibirán salario fixo, co obxectivo de reducir custos e reinvestir os ingresos no desenvolvemento da plataforma. A partir do segundo ano, o custo sería aproximadamente 320 €/mes cada un → 320 € × 12 × 2 = 7.680 € por ano.
-- _Traballadores_: Nun inicio colaborarían mediante contratos parciais ou colaboracións puntuais adaptadas á situación económica da empresa, reducindo así os custos iniciais. Posteriormente estímase un custo aproximado de 1.200 € anuais por traballador:
-  - 1.200 € × 2 = 2.400 € anuais.
-- _Total cotizacións á Seguridade Social_: 7.680 € + 2.400 € = **10.080 € por ano**
-
 
 
 ## 1.6- Forma xurídica
 
-Tras estudalo, a forma xurídica escollida para iniciar o noso negocio será a Sociedad Limitada ou de Responsabilidad Limitada,
+Tras estudalo, a forma xurídica escollida para iniciar o noso negocio será a Sociedade Limitada (SL),
 polos seguintes motivos:
-- Responsabilidad dos socios polas deudas sociais está limitada ás aportacins de capital e non ao patrimonio persoal.
-- Capital mínimo para a súa constitución moi reducido e sin capital máximo (mínimo de 3000 €).
+- Responsabilidade dos socios polas deudas sociais está limitada ás aportacións de capital e non ao patrimonio persoal.
+- Capital mínimo para a súa constitución moi reducido e sen capital máximo (mínimo de 3000 €).
 - Número mínimo de socios 1 e sen límite.
-- Posibilidad de aportar o capital en propiedade ou diñeiro.
+- Posibilidade de aportar o capital en propiedade ou diñeiro.
 - Reforza a percepción das empresas afiliadas, dando unha imaxe mais profesional.
 
 
@@ -161,19 +140,20 @@ polos seguintes motivos:
 - Auriculares (4 unidades): 30 € cada un → 120 €
 - Webcams (4 unidades): 35 € cada unha → 140 €
 - Sillas de traballo (4 unidades): 120 € cada unha → 480 €
-- Escritorios (4 unidades): 150 € cada un → 600 € 
+- Escritorios (4 unidades): 150 € cada un → 600 €
 - Ferramentas de desenvolvemento ou software necesario: 200 €
 - Deseño de logotipo e identidade visual: 150 €
 - Deseño da interface da aplicación e da web: 300 €
 - Gastos administrativos e posibles rexistros: 100 €
 - Fondo para imprevistos: 200 €
 
- _Total estimado do investimento inicial_: **aproximadamente 4.630 €**
+_Total estimado do investimento inicial_: **aproximadamente 4.630 €**
 
 
-### 1.7.1- Custos
+## 1.7.1- Custos
 
-#### Custos fixos
+### Custos fixos
+
 - Custo das oficinas de traballo: 1.200 € / ano
 - Hosting e servidor web: 100 € / ano
 - Dominio web: 15 € / ano
@@ -181,33 +161,34 @@ polos seguintes motivos:
 - Mantemento técnico da web e da aplicación: 400 € / ano
 - Publicidade básica e promoción en internet: 300 € / ano
 - Software e ferramentas dixitais: 200 € / ano
-- Servizos de seguridade e copias de seguridade: 100 € ao ano
+- Servizos de seguridade e copias de seguridade: 100 € / ano
 
-Total custos fixos aproximados: **2.465 € por ano**
+_Total custos fixos aproximados_: **2.465 € por ano**
 
-#### Custos variables
+### Custos variables
+
 - Campañas adicionais de publicidade ou promoción: 200 – 500 € / ano
 - Ampliación de capacidade do servidor se aumenta o número de usuarios: 100 – 300 € / ano
 - Actualizacións e melloras da aplicación: 200 – 400 € / ano
-  
-Total estimado de custos variables: **entre 500 € e 1.200 € por ano**
+
+_Total estimado de custos variables_: **entre 500 € e 1.200 € por ano**
 
 #### Impostos e custos sociais
 Se o proxecto xera ingresos e se establece como actividade económica, deberán considerarse:
 1. IVE (Imposto sobre o Valor Engadido) aplicado aos servizos ofrecidos.
-Supoñendo que os servizos premium para protectoras son de aproximadamente 20 € ao mes por cada unha, con 10 protectoras:
-- _Ingreso mensual_: 20 € × 10 = 200 €
-- _Ingreso anual_: 200 € × 12 meses = 2.400 €
-- IVE do **21%** aplicado aos ingresos facturados a clientes (non subvencións nen ingresos non suxeitos): 2.400 € × 21% ≈ **504 € por ano**
-2. IRPF (Imposto de Sociedades) dependendo da forma legal do proxecto.
-Supoñendo que os ingresos o primer ano sería nde aproximadamente 3.900 €, e os custos fixos e variables serían de aproximadamente 2.215 €, o IRPF sería:
-- _Beneficio neto_: 3.900 − 2.215 = 1.685 € de beneficio neto aproximadamente
-- _IRPF_ = 1.685 x 25% ≈ **421.25 € aproximadamente**
-3. Cotizacións á Seguridade Social.
-Contando con que a empresa, nun inicio, estará formada por 2 socios cofundadores e 2 traballadores mais:
-- _Socios cofundadores_: Como xa se comentou previamente, no primeiro ano os socios non percibirán salario fixo, e a partir do segundo ano, o coste sería aproximadamente 320 €/mes cada un → 320 € × 12 × 2 = 7.680 € por ano
-- _Traballadores_: Aproximadamente 1.200 € por ano: 1.200 € x 2 = 2.400 € por ano
-- _Total cotizacións á Seguridade Social_: 7.680 € + 2.400 € = **10.080€ por ano**
+Supoñendo que os servizos premium para protectoras son de aproximadamente 20 € ao mes por cada unha, con 15 protectoras:
+- _Ingreso mensual_: 20 € × 15 = 300 €
+- _Ingreso anual_: 300 € × 12 meses = 3.600 €
+- IVE do **21%** aplicado aos ingresos facturados a clientes: 3.600 € × 21% ≈ **756 € anuais**
+2. Imposto de Sociedades dependendo da forma legal do proxecto.
+Supoñendo que os ingresos o primeiro ano serían de aproximadamente 3.900 €, e nun escenario inicial de custos variables mínimos (500 € anuais), os custos fixos e variables serían de aproximadamente 2.965 €, e o Imposto de Sociedades sería:
+- _Beneficio neto_: 3.900 € − 2.965 € = **935 €** de beneficio neto aproximadamente
+- _Imposto de Sociedades_ = 935 × 25% ≈ **233,75 € aproximadamente**
+3. Cotizacións á Seguridade Social
+Contando con que a empresa estará formada inicialmente por 2 socios cofundadores e 2 colaboradores:
+- _Socios cofundadores_: Durante o primeiro ano os socios non percibirán salario fixo nin cotización completa á Seguridade Social, co obxectivo de reducir custos iniciais e reinvestir os ingresos no desenvolvemento da plataforma.
+- _Colaboradores_: Nun inicio colaborarían mediante participacións puntuais ou prácticas formativas, evitando contratos fixos ata que a empresa alcance maior estabilidade económica.
+Deste xeito, as cotizacións sociais durante o primeiro ano serán moi reducidas ou practicamente inexistentes.
 
 
 ## 1.7.2- Ingresos
@@ -258,29 +239,34 @@ O proxecto é viable dende o punto de vista técnico, tendo en conta:
 - **Recursos humanos**: Contamos cun equipo inicial formado por 2 socios cofundadores, encargados da xestión e coordinación, e 2 traballadores especializados (1 backend e 1 frontend), suficientes para desenvolver e manter a aplicación e páxina web.
 - **Medios de produción**: Os recursos necesarios inclúen ordenadores, periféricos, mobiliario, servidores, software e ferramentas de desenvolvemento. Todos estes recursos son accesibles e non presentan limitacións técnicas para a posta en marcha do proxecto.
 - **Materias primas e instalacións**: Non existen materias primas complexas. A infraestrutura céntrase en hardware, software e conectividade a internet. As instalacións requiridas son oficinas cun custo aproximado de 250 € ao mes, perfectamente asumible.
-- **Impedimentos técnicos**: Non se identifican barreiras técnicas significativas. O desenvolvemento dunha aplicación web e móvil cunha base de datos para xestionar animais en adopción é tecnicamente alcanzable cos recursos humanos e materiais dispoñibles.
+- **Impedimentos técnicos**: Non se identifican barreiras técnicas significativas. O desenvolvemento dunha aplicación web e móbil cunha base de datos para xestionar animais en adopción é tecnicamente alcanzable cos recursos humanos e materiais dispoñibles.
 
 
-### 1.8.2 - Viabilidade económica
+## 1.8.2 - Viabilidade económica
+
 A viabilidade económica baséase nos investimentos, custos e ingresos estimados:
-- _Investimento inicial_: aproximadamente 5.535 € (ordenadores, periféricos, mobiliario, software, deseño, publicidade e fondo para imprevistos).
-- _Custos fixos anuais_: aproximadamente 2.465 €
-- _Custos variables anuais_: entre 500 € e 1.200 €
-- _Custos fiscais e sociais_: aproximadamente 13.109 € (cotizacións de socios e empregados, IVE, Imposto sobre Sociedades)
-- _Ingresos anuais estimados_: 3.900 € (plans premium e publicidade)
-  
-Análise:
+
+- _Investimento inicial_: aproximadamente **4.630 €**
+- _Custos fixos anuais_: aproximadamente **2.465 €**
+- _Custos variables anuais_: entre **500 € e 1.200 €**
+- _Custos fiscais_: aproximadamente **233,75 €** de Imposto de Sociedades
+- _Ingresos anuais estimados_: aproximadamente **3.900 €**
+
+### Análise
+
 - O investimento inicial permite iniciar a actividade con todos os recursos necesarios.
-- Os ingresos actuais non cubren completamente os custos sociais e fiscais se se contan todos os empregados e cotizacións de socios, pero poderían complementarse con financiamento adicional, subvencións ou aumento de clientes.
-- A medida que a plataforma aumente o número de protectoras ou inclúa servizos adicionais, os ingresos crecerán, mellorando a viabilidade económica a medio prazo.
+- Durante o primeiro ano reduciranse significativamente os custos sociais, xa que os socios non percibirán salario fixo e os colaboradores participarán de maneira puntual ou mediante prácticas formativas.
+- Cos ingresos estimados e os custos operativos mínimos, o proxecto pode manterse próximo ao equilibrio económico na súa fase inicial.
+- A medida que aumente o número de protectoras premium e de empresas colaboradoras, os ingresos poderán crecer progresivamente, mellorando a rendibilidade do proxecto a medio prazo.
+- Tamén existe a posibilidade de complementar os ingresos mediante subvencións, programas de apoio ao emprendemento ou colaboracións con asociacións protectoras.
 
 
-### 1.8.3- Conclusión
+## 1.8.3- Conclusión
 
-- _Viabilidade_: O proxecto é viable, tanto técnica como economicamente, cunha **planificación adecuada** e a posibilidade de **cubrir déficits iniciais mediante financiamento ou subvencións**.
+- _Viabilidade_: O proxecto é viable tanto técnica como economicamente, especialmente grazas á redución de custos sociais durante a fase inicial e á posibilidade de aumentar ingresos progresivamente.
 
-- _Beneficios vs custos_: No primeiro ano, inclus contando co caso de que o impacto da aplicación sexa mais baixo do esperado, a inversión inicial e os ingresos estimados permiten cubrir os custos operativos básicos, e a longo prazo, co aumento de clientes, os beneficios poderán superar os custos.
+- _Beneficios vs custos_: Aínda que os beneficios iniciais serán reducidos, os ingresos estimados permiten cubrir os custos operativos básicos e manter o funcionamento da plataforma.
 
-- _Cobertura de perdas_: Eventuais perdas iniciais poderían cubrirse a través de **subvencións, programas de apoio á innovación ou financiamento público**, garantindo a continuidade da plataforma ata acadar un equilibrio económico.
+- _Cobertura de perdas_: No caso de existir pequenas perdas iniciais ou necesidades adicionais de financiamento, estas poderían cubrirse mediante subvencións, programas de apoio á innovación ou financiamento público, garantindo a continuidade do proxecto ata acadar unha maior estabilidade económica.
 
 [**<-Anterior**](../README.md)
