@@ -4,6 +4,7 @@ $refugios = $data['refugios'];
 $estados = $data['estados'];
 
 $id_usuario = $_SESSION['usuario']['id'];
+$permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
 ?>
 
 <!DOCTYPE html>
@@ -12,28 +13,15 @@ $id_usuario = $_SESSION['usuario']['id'];
 <head>
     <meta charset="UTF-8">
     <title>Animal</title>
-    <link rel="stylesheet" href="view/css/animal.css">
+    <link rel="stylesheet" href="view/css/animal.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
 
-    <div class="animal">
+    <?php include "view/componentes/header.php"; ?>
 
-        <!-- Cabecera -->
-        <header class="cabecera2">
-            <div class="pawtners-furever">
-                PawtnersFurever
-            </div>
-            <img class="fluent-animal-cat-28-regular" src="view/img/LogoPawtnersFurever.png" />
-
-            <img class="maki-arrow" 
-                src="<?= $_SESSION['usuario']['fotografia'] !== '' 
-                    && $_SESSION['usuario']['fotografia'] !== null 
-                    ? $_SESSION['usuario']['fotografia'] 
-                    : "view/img/UsuarioGenerico.png" ?>"/>
-        </header>
-
-        <h2>Modificar para que el usuario corriente no pueda modificar los campso ni le aparezca el botón de modificar</h2>
+    <main class="animal">
 
         <!-- Imagen -->
         <img class="imagen-animal" src="<?= $animal->getFotografia() ? $animal->getFotografia() : 'default.png' ?>" />
@@ -46,7 +34,8 @@ $id_usuario = $_SESSION['usuario']['id'];
             <!-- Nombre -->
             <div class="titulo-animal">
 
-                <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal">
+                <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal"
+                    <?= $permisoModificar ?>>
 
             </div>
 
@@ -60,7 +49,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     </label>
 
                     <input type="text" name="especie" value="<?= $animal->getEspecie() ?>" placeholder="Especie"
-                        class="input-animal">
+                        class="input-animal" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -71,7 +60,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     </label>
 
                     <input type="text" name="raza" value="<?= $animal->getRaza() ?>" placeholder="Raza"
-                        class="input-animal">
+                        class="input-animal" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -87,7 +76,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     </label>
 
                     <input type="text" name="sexo" value="<?= $animal->getSexo() ?>" placeholder="Sexo"
-                        class="input-animal">
+                        class="input-animal" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -98,7 +87,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     </label>
 
                     <input type="number" min="0" name="edad" value="<?= $animal->getEdad() ?>" placeholder="Edad"
-                        class="input-animal">
+                        class="input-animal" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -114,7 +103,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     </label>
 
                     <input type="number" step="0.01" min="0" name="peso" value="<?= $animal->getPeso() ?>"
-                        placeholder="Peso" class="input-animal">
+                        placeholder="Peso" class="input-animal" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -125,7 +114,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     </label>
 
                     <input type="number" step="0.01" min="0" name="tamano" value="<?= $animal->getTamano() ?>"
-                        placeholder="Tamaño" class="input-animal">
+                        placeholder="Tamaño" class="input-animal" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -138,7 +127,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     Estado
                 </label>
 
-                <select name="id_estado" class="input-animal">
+                <select name="id_estado" class="input-animal" <?= $permisoModificar ?>>
 
                     <?php foreach ($estados as $estado): ?>
 
@@ -151,18 +140,6 @@ $id_usuario = $_SESSION['usuario']['id'];
                     <?php endforeach; ?>
 
                 </select>
-
-            </div>
-
-            <!-- Fecha -->
-            <div class="grupo-animal">
-
-                <label class="label-animal">
-                    Fecha de publicación
-                </label>
-
-                <input type="datetime-local" name="fecha_publicacion" class="input-animal"
-                    value="<?= date('Y-m-d\TH:i', strtotime($animal->getFechaPublicacion())) ?>">
 
             </div>
 
@@ -185,7 +162,7 @@ $id_usuario = $_SESSION['usuario']['id'];
                     Refugio
                 </label>
 
-                <select name="id_refugio" class="input-animal">
+                <select name="id_refugio" class="input-animal" <?= $permisoModificar ?>>
 
                     <?php foreach ($refugios as $refugio): ?>
 
@@ -209,21 +186,23 @@ $id_usuario = $_SESSION['usuario']['id'];
 
             <div class="grupo-descripcion">
 
-                <textarea name="descripcion" class="textarea-animal"
-                    placeholder="Descripción del animal"><?= $animal->getDescripcion() ?></textarea>
+                <textarea name="descripcion" class="textarea-animal" placeholder="Descripción del animal"
+                    <?= $permisoModificar ?>><?= $animal->getDescripcion() ?></textarea>
 
             </div>
 
             <!-- Botón -->
-            <div class="contenedor-boton">
+            <?php if ($_SESSION['usuario']['tipo'] !== 2): ?>
+                <div class="contenedor-boton">
 
-                <button type="submit" class="boton-animal">
+                    <button type="submit" class="boton-animal">
 
-                    Modificar
+                        Modificar
 
-                </button>
+                    </button>
 
-            </div>
+                </div>
+            <?php endif; ?>
 
         </form>
 
@@ -253,19 +232,9 @@ $id_usuario = $_SESSION['usuario']['id'];
 
         </a>
 
-        <!-- Footer -->
-        <footer>
-            <img class="iconosmenu" src="" />
-            <img class="pie2" src="pie1.svg" />
-            <img class="logos-twitter" src="view/img/Twitter.png" />
-            <div class="mingcute-facebook-line">
-                <img class="group" src="view/img/Facebook.png" />
-            </div>
-            <img class="ic-outline-email" src="view/img/Gmail.png" />
-            <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
-        </footer>
+    </main>
 
-    </div>
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

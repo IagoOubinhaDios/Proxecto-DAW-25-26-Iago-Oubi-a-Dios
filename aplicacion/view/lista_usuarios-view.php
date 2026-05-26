@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de usuarios</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Listado de usuarios</h1>
 
@@ -52,7 +54,7 @@
             <th>Fecha registro</th>
         </tr>
 
-        <?php if (empty($data)) : ?>
+        <?php if (empty($data)): ?>
 
             <tr>
 
@@ -64,9 +66,9 @@
 
             </tr>
 
-        <?php else : ?>
+        <?php else: ?>
 
-            <?php foreach ($data as $row) : ?>
+            <?php foreach ($data as $row): ?>
 
                 <tr>
 
@@ -93,7 +95,7 @@
         <?php endif; ?>
 
     </table>
-
+    <?php include "view/componentes/footer.php"; ?>
 </body>
 
 </html>

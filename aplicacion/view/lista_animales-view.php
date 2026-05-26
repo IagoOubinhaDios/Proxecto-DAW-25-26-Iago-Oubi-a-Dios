@@ -9,9 +9,11 @@ $animales = $data['animales'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
     <link rel="stylesheet" href="view/css/lista_animales.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Listado de animales</h1>
 
@@ -155,6 +157,8 @@ $animales = $data['animales'];
         </div>
 
     </div>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

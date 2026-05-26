@@ -4,17 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <title>Error al actualizar</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
 
+    <?php include "view/componentes/header.php"; ?>
     <h1>Error al actualizar la adopción</h1>
 
-    <?php if (!empty($data)) : ?>
+    <?php if (!empty($data)): ?>
 
         <ul>
 
-            <?php foreach ($data as $error) : ?>
+            <?php foreach ($data as $error): ?>
 
                 <li style="color:red;">
                     <?= $error ?>
@@ -24,7 +26,7 @@
 
         </ul>
 
-    <?php else : ?>
+    <?php else: ?>
 
         <p style="color:red;">
             Ha ocurrido un error inesperado.
@@ -38,6 +40,7 @@
         </a>
     </p>
 
+    <?php include "view/componentes/footer.php"; ?>
 </body>
 
 </html>

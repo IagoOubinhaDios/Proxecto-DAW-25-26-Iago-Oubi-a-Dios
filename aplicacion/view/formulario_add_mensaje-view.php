@@ -1,5 +1,5 @@
 <?php
-$id_refugio = $data['id_refugio'];
+$refugio = $data['refugio'];
 ?>
 
 <!DOCTYPE html>
@@ -9,24 +9,13 @@ $id_refugio = $data['id_refugio'];
     <meta charset="UTF-8">
     <title>Nuevo mensaje</title>
     <link rel="stylesheet" href="view/css/add_mensaje.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
-    <div class="contenedor-mensaje">
-
-        <!-- Cabecera -->
-        <div class="cabecera2"></div>
-
-        <div class="pawtners-furever">
-            PawtnersFurever
-        </div>
-
-        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
-
-        <img class="iconosmenu" src="iconosmenu0.svg" />
-
-        <img class="maki-arrow" src="maki-arrow0.svg" />
+    <main class="contenedor-mensaje">
 
         <!-- Título -->
         <h1 class="titulo-mensaje">
@@ -37,14 +26,14 @@ $id_refugio = $data['id_refugio'];
         <div class="tarjeta-refugio-mensaje">
 
             <div class="nombre-refugio-mensaje">
-                Asociación Protectora de Animales y Plantas de Vigo
+                <?php $refugio->getNombre() ?>
             </div>
 
         </div>
 
         <!-- Formulario -->
         <form class="formulario-mensaje" method="POST"
-            action="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $id_refugio ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
+            action="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
 
             <!-- Contenido -->
             <div class="grupo-formulario-mensaje">
@@ -89,30 +78,16 @@ $id_refugio = $data['id_refugio'];
         <!-- Volver -->
         <div class="contenedor-volver">
 
-            <a class="boton-volver" href="index.php?controller=RefugioController&action=show&id=<?= $id_refugio ?>">
+            <a class="boton-volver" href="index.php?controller=RefugioController&action=show&id=<?= $refugio->getIdRefugio() ?>">
 
                 Volver
 
             </a>
 
         </div>
-
-        <!-- Footer -->
-        <img class="pie2" src="pie1.svg" />
-
-        <img class="logos-twitter" src="logos-twitter0.svg" />
-
-        <div class="mingcute-facebook-line">
-
-            <img class="group" src="group0.svg" />
-
-        </div>
-
-        <img class="ic-outline-email" src="ic-outline-email0.svg" />
-
-        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
-
     </div>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

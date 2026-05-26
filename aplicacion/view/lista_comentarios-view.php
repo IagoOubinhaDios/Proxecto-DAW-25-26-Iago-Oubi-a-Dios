@@ -15,10 +15,12 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
     <title>Lista de comentarios</title>
 
     <link rel="stylesheet" href="view/css/lista_comentarios.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Listado de comentarios</h1>
 
@@ -35,7 +37,7 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
         <!-- NOMBRE -->
 
         <div class="nombre-animal">
-            <?= $animal->getNombre()?>
+            <?= $animal->getNombre() ?>
         </div>
 
         <!-- GRID COMENTARIOS -->
@@ -86,11 +88,17 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
 
         <div class="acciones">
 
-            <a href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>" class="boton">
-                Adoptar
-            </a>
+            <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
+                <a class="boton-secundario"
+                    href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
 
-            <a href="index.php?controller=ComentarioController&action=addComentario&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>" class="boton">
+                    Adoptar
+
+                </a>
+            <?php endif; ?>
+
+            <a href="index.php?controller=ComentarioController&action=addComentario&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>"
+                class="boton">
                 Añadir comentario
             </a>
 
@@ -103,6 +111,8 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
         </p>
 
     </div>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

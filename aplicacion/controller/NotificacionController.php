@@ -27,7 +27,7 @@ class NotificacionController extends Controller
         }
     }
 
-    public function listarNotificaciones(){
+    public function index(){
         try {
             $idUsuario = $_GET['id_usuario'] ?? null;
             if (isset($idUsuario)) {

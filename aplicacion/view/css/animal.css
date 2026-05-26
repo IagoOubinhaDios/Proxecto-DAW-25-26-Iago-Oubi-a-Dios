@@ -1,285 +1,707 @@
-/* RESET */
+/* =========================
+   RESET
+========================= */
 
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* BODY */
+/* =========================
+   VARIABLES
+========================= */
 
-body {
-    background: #434343;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    min-height: 100vh;
+:root {
+    --color-fondo: #434343;
+    --color-header: #164730;
+    --color-boton: #227cd0;
+    --color-boton-hover: #1b65aa;
+    --color-input: #d9d9d9;
+    --color-texto: #ffffff;
+    --color-texto-input: #000000;
+
+    --radio: 20px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    --max-width: 420px;
+    --transition: 0.3s ease;
 }
 
-/* CONTENEDOR */
+/* =========================
+   BODY
+========================= */
+
+body {
+    background: var(--color-fondo);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-texto);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
 
 .animal {
-    background: #434343;
     min-height: 100vh;
-    position: relative;
     overflow-x: hidden;
-    padding: 100px 16px 120px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
+
+    padding:
+        calc(81px + 24px)
+        16px
+        120px;
 }
 
-/* CABECERA */
+/* =========================
+   CABECERA
+========================= */
 
 .cabecera2 {
     background: #164730;
     width: 100%;
     height: 81px;
+
     position: fixed;
     top: 0;
     left: 0;
+
     z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.pawtners-furever {
-    color: #ffffff;
-    text-align: center;
-    font-size: clamp(24px, 5vw, 32px);
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1100;
-}
+/* LOGO IZQUIERDA */
 
 .fluent-animal-cat-28-regular {
     width: 59px;
     height: 59px;
-    position: fixed;
+
+    position: absolute;
     top: 11px;
-    left: 3px;
+    left: 10px;
+
     z-index: 1100;
 }
 
-.iconosmenu {
-    width: 48px;
-    height: 48px;
-    position: fixed;
-    bottom: 18px;
-    left: 20px;
-    z-index: 1100;
+/* =========================
+   LOGO TEXTO
+========================= */
+
+.pawtners-furever {
+    color: var(--color-texto);
+
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    font-weight: bold;
+
+    text-align: center;
+
+    pointer-events: none;
 }
 
-/* FLECHA */
-
-.maki-arrow {
-    width: 45px;
-    height: 45px;
-    position: fixed;
-    left: 16px;
-    top: 100px;
-    z-index: 1100;
-}
-
-/* IMAGEN */
+/* =========================
+   IMAGEN ANIMAL
+========================= */
 
 .imagen-animal {
     width: 100%;
     max-width: 440px;
-    max-height: 300px;
+
+    max-height: 320px;
+
     object-fit: cover;
+
     border-radius: 0 0 20px 20px;
+
+    box-shadow: var(--shadow);
 }
 
-/* FORMULARIO */
+/* =========================
+   FORMULARIO
+========================= */
 
 .formulario-animal {
     width: 100%;
-    max-width: 420px;
+    max-width: var(--max-width);
+
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* TÍTULO */
-
-.titulo-animal {
-    width: 100%;
-}
+/* =========================
+   TÍTULO
+========================= */
 
 .input-titulo-animal {
     width: 100%;
+
     background: transparent;
     border: none;
-    color: #ffffff;
+
+    color: var(--color-texto);
+
     text-align: center;
-    font-size: clamp(22px, 4vw, 24px);
+
+    font-size: clamp(1.5rem, 4vw, 2rem);
     font-weight: 800;
+
     outline: none;
 }
 
-/* INPUTS */
+/* =========================
+   LABELS
+========================= */
+
+.label-animal {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    color: var(--color-texto);
+}
+
+/* =========================
+   INPUTS
+========================= */
 
 .input-animal,
-.textarea-animal {
+.textarea-animal,
+select.input-animal {
     width: 100%;
-    padding: 14px;
-    border: none;
+
+    padding: 14px 16px;
+
+    border: 2px solid transparent;
     border-radius: 16px;
-    background: #d9d9d9;
-    color: black;
-    font-size: 16px;
+
+    background: var(--color-input);
+
+    color: var(--color-texto-input);
+
+    font-size: 1rem;
+
     outline: none;
+
+    transition:
+        border-color var(--transition),
+        transform var(--transition),
+        background var(--transition);
 }
 
-/* GRUPOS */
+/* =========================
+   FOCUS ACCESIBLE
+========================= */
 
-.grupo-doble,
-.grupo-animal,
-.grupo-descripcion {
-    width: 100%;
+.input-animal:focus,
+.textarea-animal:focus,
+select.input-animal:focus,
+.input-titulo-animal:focus {
+    border-color: #7ec8ff;
+
+    box-shadow:
+        0 0 0 4px rgba(126, 200, 255, 0.3);
+
+    background: #efefef;
 }
+
+/* =========================
+   DISABLED
+========================= */
+
+.input-animal:disabled,
+.textarea-animal:disabled,
+select.input-animal:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* =========================
+   GRUPOS
+========================= */
 
 .grupo-doble {
     display: flex;
     gap: 12px;
+
+    width: 100%;
 }
 
-.grupo-doble .input-animal {
+.campo-animal {
     flex: 1;
+
+    display: flex;
+    flex-direction: column;
 }
 
-/* DESCRIPCIÓN */
+/* =========================
+   DESCRIPCIÓN
+========================= */
 
 .titulo-descripcion {
-    color: #ffffff;
     text-align: center;
-    font-size: clamp(22px, 4vw, 24px);
+
+    font-size: clamp(1.4rem, 4vw, 2rem);
     font-weight: 800;
 }
 
 .textarea-animal {
     min-height: 180px;
+
     resize: vertical;
-    line-height: 1.5;
+
+    line-height: 1.6;
 }
 
-/* BOTÓN */
-
-.contenedor-boton {
-    width: 100%;
-}
+/* =========================
+   BOTONES
+========================= */
 
 .boton-animal,
 .boton-secundario {
     width: 100%;
-    max-width: 420px;
-    height: 62px;
-    background: #227cd0;
+    min-height: 62px;
+
     border: none;
-    border-radius: 20px;
-    color: #ffffff;
-    font-size: 20px;
+    border-radius: var(--radio);
+
+    background: var(--color-boton);
+
+    color: white;
+
+    font-size: 1.1rem;
     font-weight: 800;
+
+    text-decoration: none;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
+
     cursor: pointer;
-    transition: 0.3s;
+
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        opacity var(--transition);
+
+    padding: 12px 20px;
+
+    text-align: center;
 }
+
+/* =========================
+   ANCHO BOTONES ANIMAL
+========================= */
+
+.boton-animal,
+.boton-secundario,
+.contenedor-boton {
+    width: 100%;
+
+    max-width: 420px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================
+   HOVER
+========================= */
 
 .boton-animal:hover,
 .boton-secundario:hover {
-    opacity: 0.85;
+    background: var(--color-boton-hover);
+
+    transform: translateY(-2px);
 }
 
-/* FOOTER */
+/* =========================
+   ACTIVE
+========================= */
 
-.pie2 {
+.boton-animal:active,
+.boton-secundario:active {
+    transform: scale(0.98);
+}
+
+/* =========================
+   FOCUS BOTONES
+========================= */
+
+.boton-animal:focus,
+.boton-secundario:focus {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+
     width: 100%;
     height: 81px;
+
+    background: var(--color-header);
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 18px;
+
+    padding: 0 20px;
+
+    z-index: 1000;
 }
+
+/* OCULTAR IMAGEN ANTIGUA */
+
+.pie2 {
+    display: none;
+}
+
+/* =========================
+   ICONOS FOOTER
+========================= */
 
 .mingcute-facebook-line,
 .logos-twitter,
 .ic-outline-email {
-    position: fixed;
-    bottom: 18px;
-    z-index: 1100;
+    position: static;
+
+    width: 38px;
+    height: 38px;
+
+    object-fit: contain;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
 }
 
-.mingcute-facebook-line {
-    right: 110px;
-    width: 54px;
-    height: 54px;
-}
-
-.logos-twitter {
-    right: 60px;
-    width: 43px;
-    height: 35px;
-}
-
-.ic-outline-email {
-    right: 10px;
-    width: 48px;
-    height: 48px;
-}
+/* IMAGEN INTERNA FACEBOOK */
 
 .group {
-    width: 83.33%;
-    height: 90.89%;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
 }
 
-/* PERFIL */
+/* HOVER */
 
-.unsplash-7-tu-5-jj-aw-py-u {
-    border-radius: 100px;
-    width: 63px;
-    height: 65px;
-    position: fixed;
-    right: 10px;
-    top: 8px;
-    object-fit: cover;
-    z-index: 1100;
+.mingcute-facebook-line:hover,
+.logos-twitter:hover,
+.ic-outline-email:hover {
+    transform: scale(1.08);
 }
 
-/* LABELS */
+/* =========================
+   RESPONSIVE TABLET
+========================= */
 
-.label-animal {
-    display: block;
-    margin-bottom: 8px;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: bold;
-}
+@media (max-width: 768px) {
 
-/* CAMPOS */
-
-.campo-animal {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 480px) {
+    .animal {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
 
     .grupo-doble {
         flex-direction: column;
     }
 
-    .input-titulo-animal {
-        font-size: 20px;
+    .boton-animal,
+    .boton-secundario {
+        font-size: 1rem;
     }
 
     .input-animal,
-    .textarea-animal,
-    .boton-animal,
-    .boton-secundario {
-        font-size: 16px;
+    .textarea-animal {
+        font-size: 1rem;
+    }
+}
+
+/* =========================
+   RESPONSIVE MÓVIL
+========================= */
+
+@media (max-width: 480px) {
+
+    .cabecera2 {
+        height: 75px;
     }
 
+    .pawtners-furever {
+        font-size: 1.2rem;
+        width: calc(100% - 130px);
+    }
+
+    .fluent-animal-cat-28-regular,
+    .icono-usuario {
+        width: 48px;
+        height: 48px;
+    }
+
+    .imagen-animal {
+        border-radius: 16px;
+    }
+
+    .input-titulo-animal {
+        font-size: 1.4rem;
+    }
+
+    .titulo-descripcion {
+        font-size: 1.4rem;
+    }
+
+    .boton-animal,
+    .boton-secundario {
+        min-height: 56px;
+        font-size: 1rem;
+    }
+
+    .input-animal,
+    .textarea-animal {
+        padding: 12px;
+        font-size: 0.95rem;
+    }
+}
+
+/* =========================
+   MENÚ USUARIO
+========================= */
+
+.menu-usuario {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2000;
+}
+
+/* BOTÓN */
+
+.boton-usuario {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* ICONO */
+
+.icono-usuario {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid white;
+}
+
+/* DROPDOWN */
+
+.dropdown-usuario {
+    position: absolute;
+
+    top: 70px;
+    right: 0;
+
+    width: 240px;
+
+    background: white;
+    color: black;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+    display: none;
+
+    flex-direction: column;
+}
+
+/* ACTIVO */
+
+.dropdown-usuario.activo {
+    display: flex;
+}
+
+/* INFO */
+
+.usuario-info {
+    padding: 16px;
+
+    background: #f5f5f5;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.usuario-info span {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* LINKS */
+
+.dropdown-usuario a {
+    padding: 14px 16px;
+
+    text-decoration: none;
+    color: black;
+
+    transition: background 0.2s ease;
+}
+
+.dropdown-usuario a:hover {
+    background: #eeeeee;
+}
+
+/* LOGOUT */
+
+.cerrar-sesion {
+    color: #d62828 !important;
+    font-weight: bold;
+}/* =========================
+   MENÚ USUARIO
+========================= */
+
+.menu-usuario {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2000;
+}
+
+/* BOTÓN */
+
+.boton-usuario {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* ICONO */
+
+.icono-usuario {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid white;
+}
+
+/* DROPDOWN */
+
+.dropdown-usuario {
+    position: absolute;
+
+    top: 70px;
+    right: 0;
+
+    width: 240px;
+
+    background: white;
+    color: black;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+    display: none;
+
+    flex-direction: column;
+}
+
+/* ACTIVO */
+
+.dropdown-usuario.activo {
+    display: flex;
+}
+
+/* INFO */
+
+.usuario-info {
+    padding: 16px;
+
+    background: #f5f5f5;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.usuario-info span {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* LINKS */
+
+.dropdown-usuario a {
+    padding: 14px 16px;
+
+    text-decoration: none;
+    color: black;
+
+    transition: 0.2s ease;
+}
+
+.dropdown-usuario a:hover {
+    background: #eeeeee;
+}
+
+/* LOGOUT */
+
+.cerrar-sesion {
+    color: #d62828 !important;
+    font-weight: bold;
+}
+
+/* =========================
+   REDUCCIÓN DE ANIMACIONES
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }

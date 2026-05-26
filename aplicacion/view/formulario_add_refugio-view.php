@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Nuevo refugio</title>
+    <link rel="stylesheet" href="view/css/add_refugio.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
 <h1>Añadir refugio</h1>
 
@@ -31,6 +34,8 @@ if (!empty($errores)) {
 ?>
 
 <a href="index.php?controller=RefugioController&action=index">Volver</a>
+
+<?php include "view/componentes/footer.php"; ?>
 
 </body>
 </html>

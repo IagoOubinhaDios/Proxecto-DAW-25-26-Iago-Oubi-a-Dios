@@ -8,7 +8,7 @@ use PDOException;
 
 class AnimalModel extends Model
 {
-    public static function get(int $id): ?AnimalVo
+    public static function get(): ?AnimalVo
     {
         $sql = 'SELECT * FROM ANIMALES WHERE id_animal = :id';
         $db = null;
@@ -17,7 +17,6 @@ class AnimalModel extends Model
         try {
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
-            $stmt->bindValue(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
 
             $data = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -62,89 +61,101 @@ class AnimalModel extends Model
         return $results;
     }
 
+    // Ordenado para que salgan primero los animales de un refugio con el plan premium
     public static function getFilter(array $filters = []): ?array
     {
-        $sql = "SELECT * FROM ANIMALES WHERE 1=1";
+        $sql = "SELECT A.* FROM ANIMALES A
+            LEFT JOIN REFUGIOS R
+            ON A.id_refugio = R.id_refugio
+            LEFT JOIN USUARIOS U
+            ON R.id_refugio = U.id_refugio
+            WHERE 1=1";
 
         $params = [];
 
         // Filtro por id
         if (!empty($filters['id_animal'])) {
-            $sql .= " AND id_animal = :id_animal";
+            $sql .= " AND A.id_animal = :id_animal";
             $params[':id_animal'] = $filters['id_animal'];
         }
 
         // Filtro por nombre
         if (!empty($filters['nombre'])) {
-            $sql .= " AND nombre LIKE :nombre";
+            $sql .= " AND A.nombre LIKE :nombre";
             $params[':nombre'] = "%" . $filters['nombre'] . "%";
         }
 
         // Filtro por raza
         if (!empty($filters['raza'])) {
-            $sql .= " AND raza LIKE :raza";
+            $sql .= " AND A.raza LIKE :raza";
             $params[':raza'] = "%" . $filters['raza'] . "%";
         }
 
         // Filtro por especie
         if (!empty($filters['especie'])) {
-            $sql .= " AND especie LIKE :especie";
+            $sql .= " AND A.especie LIKE :especie";
             $params[':especie'] = "%" . $filters['especie'] . "%";
         }
 
         // Filtro por sexo
         if (!empty($filters['sexo'])) {
-            $sql .= " AND sexo = :sexo";
+            $sql .= " AND A.sexo = :sexo";
             $params[':sexo'] = $filters['sexo'];
         }
 
         // Filtro por estado
         if (!empty($filters['id_estado'])) {
-            $sql .= " AND id_estado = :id_estado";
+            $sql .= " AND A.id_estado = :id_estado";
             $params[':id_estado'] = $filters['id_estado'];
         }
 
         // Filtro por refugio
         if (!empty($filters['id_refugio'])) {
-            $sql .= " AND id_refugio = :id_refugio";
+            $sql .= " AND A.id_refugio = :id_refugio";
             $params[':id_refugio'] = $filters['id_refugio'];
         }
 
         // Edad mínima
         if ($filters['edad_min'] !== null && $filters['edad_min'] !== '') {
-            $sql .= " AND edad >= :edad_min";
+            $sql .= " AND A.edad >= :edad_min";
             $params[':edad_min'] = $filters['edad_min'];
         }
 
         // Edad máxima
         if ($filters['edad_max'] !== null && $filters['edad_max'] !== '') {
-            $sql .= " AND edad <= :edad_max";
+            $sql .= " AND A.edad <= :edad_max";
             $params[':edad_max'] = $filters['edad_max'];
         }
 
         // Peso mínimo
         if ($filters['peso_min'] !== null && $filters['peso_min'] !== '') {
-            $sql .= " AND peso >= :peso_min";
+            $sql .= " AND A.peso >= :peso_min";
             $params[':peso_min'] = $filters['peso_min'];
         }
 
         // Peso máximo
         if ($filters['peso_max'] !== null && $filters['peso_max'] !== '') {
-            $sql .= " AND peso <= :peso_max";
+            $sql .= " AND A.peso <= :peso_max";
             $params[':peso_max'] = $filters['peso_max'];
         }
 
         // Tamaño mínimo
         if ($filters['tamano_min'] !== null && $filters['tamano_min'] !== '') {
-            $sql .= " AND tamano >= :tamano_min";
+            $sql .= " AND A.tamano >= :tamano_min";
             $params[':tamano_min'] = $filters['tamano_min'];
         }
 
         // Tamaño máximo
         if ($filters['tamano_max'] !== null && $filters['tamano_max'] !== '') {
-            $sql .= " AND tamano <= :tamano_max";
+            $sql .= " AND A.tamano <= :tamano_max";
             $params[':tamano_max'] = $filters['tamano_max'];
         }
+
+        // Orden premium primero
+        $sql .= "
+        GROUP BY A.id_animal
+        ORDER BY U.premium DESC
+    ";
 
         $db = null;
         $results = [];

@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Error al eliminar</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
 
+    <?php include "view/componentes/header.php"; ?>
     <h1>Error al eliminar</h1>
 
     <?php
@@ -29,6 +31,8 @@
             Volver atrás
         </a>
     </p>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

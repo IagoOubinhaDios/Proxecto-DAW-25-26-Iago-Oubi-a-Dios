@@ -54,12 +54,6 @@ $router->post('/animales/{id_animal}/comentarios', [ComentarioController::class,
 $router->get('/animales/{id_animal}/enfermedades', [AnimalEnfermedadController::class, 'show_animal']);
 $router->post('/animales/{id_animal}/enfermedades', [AnimalEnfermedadController::class, 'store'], [JwtUserMiddleware::class]);
 
-// --- SOLICITUDES DE ADOPCIÓN ---
-$router->get('/solicitudes', [SolicitudController::class, 'index'], [JwtUserMiddleware::class]); // Admin o Refugio
-$router->get('/usuarios/{id_usuario}/solicitudes', [SolicitudController::class, 'index_usuario'], [JwtUserMiddleware::class]);
-$router->post('/solicitudes', [SolicitudController::class, 'store'], [JwtUserMiddleware::class]);
-$router->put('/solicitudes/{id_solicitud}', [SolicitudController::class, 'update'], [JwtUserMiddleware::class]);
-
 // --- ADOPCIONES (Finalizadas) ---
 $router->get('/adopciones', [AdopcionController::class, 'index'], [JwtUserMiddleware::class]);
 $router->post('/adopciones', [AdopcionController::class, 'store'], [JwtUserMiddleware::class]);

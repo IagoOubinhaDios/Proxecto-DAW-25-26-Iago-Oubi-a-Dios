@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Nueva notificación</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
 <h1>Añadir notificación</h1>
 
@@ -53,6 +55,8 @@ if (!empty($errores)) {
     }
 }
 ?>
+
+<?php include "view/componentes/footer.php"; ?>
 
 </body>
 </html>

@@ -1,40 +1,112 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Nueva enfermedad</title>
+    <link rel="stylesheet" href="view/css/add_enfermedad.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
+
 <body>
 
-<h1>Añadir enfermedad</h1>
+    <?php include "view/componentes/header.php"; ?>
 
-<form method="POST" action="index.php?controller=EnfermedadController&action=addEnfermedad">
+    <main class="contenedor-enfermedad">
 
-    <p>Nombre: <input type="text" name="nombre"></p>
+        <h1 class="titulo-enfermedad">
+            Añadir enfermedad
+        </h1>
 
-    <p>Descripción:</p>
-    <textarea name="descripcion"></textarea>
+        <form class="formulario-enfermedad" method="POST"
+            action="index.php?controller=EnfermedadController&action=addEnfermedad">
 
-    <p>Tratamiento:</p>
-    <textarea name="tratamiento"></textarea>
+            <div class="grupo-enfermedad">
 
-    <p>Contagiosa:
-        <select name="contagiosa">
-            <option value="1">Sí</option>
-            <option value="0">No</option>
-        </select>
-    </p>
+                <label class="label-enfermedad">
+                    Nombre
+                </label>
 
-    <button type="submit">Enviar</button>
-</form>
+                <input type="text" name="nombre" class="input-enfermedad" placeholder="Introduce el nombre">
 
-<?php
-if (!empty($errores)) {
-    foreach ($errores as $error) {
-        echo "<p style='color:red;'>$error</p>";
-    }
-}
-?>
+            </div>
+
+            <div class="grupo-enfermedad">
+
+                <label class="label-enfermedad">
+                    Descripción
+                </label>
+
+                <textarea name="descripcion" class="textarea-enfermedad"
+                    placeholder="Introduce una descripción"></textarea>
+
+            </div>
+
+            <div class="grupo-enfermedad">
+
+                <label class="label-enfermedad">
+                    Tratamiento
+                </label>
+
+                <textarea name="tratamiento" class="textarea-enfermedad"
+                    placeholder="Introduce el tratamiento"></textarea>
+
+            </div>
+
+            <div class="grupo-enfermedad">
+
+                <label class="label-enfermedad">
+                    Contagiosa
+                </label>
+
+                <select name="contagiosa" class="input-enfermedad">
+
+                    <option value="1">
+                        Sí
+                    </option>
+
+                    <option value="0">
+                        No
+                    </option>
+
+                </select>
+
+            </div>
+
+            <?php if (!empty($errores)): ?>
+
+                <div class="contenedor-errores">
+
+                    <?php foreach ($errores as $error): ?>
+
+                        <p class="texto-error">
+                            <?= $error ?>
+                        </p>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            <?php endif; ?>
+
+            <div class="contenedor-boton-enfermedad">
+
+                <button type="submit" class="boton-enfermedad">
+
+                    Enviar
+
+                </button>
+
+            </div>
+
+            <a class="boton-enfermedad" href="index.php?controller=EnfermedadController&action=index">Volver</a>
+
+        </form>
+
+    </main>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
+
 </html>

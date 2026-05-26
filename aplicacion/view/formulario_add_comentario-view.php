@@ -10,9 +10,11 @@ $id_usuario = $_SESSION['usuario']['id'];
     <meta charset="UTF-8">
     <title>Nuevo comentario</title>
     <link rel="stylesheet" href="view/css/add_comentario.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <div class="contenedor-comentario">
 
@@ -119,23 +121,9 @@ $id_usuario = $_SESSION['usuario']['id'];
 
         </div>
 
-        <!-- Footer -->
-        <img class="pie2" src="pie1.svg" />
-
-        <img class="logos-twitter" src="logos-twitter0.svg" />
-
-        <div class="mingcute-facebook-line">
-
-            <img class="group" src="group0.svg" />
-
-        </div>
-
-        <img class="ic-outline-email" src="ic-outline-email0.svg" />
-
-        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
-
     </div>
 
+    <?php include "view/componentes/footer.php"; ?>
 </body>
 
 </html>

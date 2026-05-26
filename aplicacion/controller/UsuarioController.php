@@ -54,18 +54,35 @@ class UsuarioController extends Controller
         }
     }
 
-    public function show(int $id)
+    public function show()
     {
         try {
-            $usuario = UsuarioModel::getById($id);
-            if (!$usuario) {
-                Response::notFound();
+
+            $id = $_GET['id'] ?? null;
+
+            if (!$id) {
+                $this->vista->showView("error");
                 return;
             }
-            Response::json($usuario->toArray(), 200);
+
+            $data = UsuarioModel::getById((int) $id);
+
+            if ($data !== null) {
+
+                $this->vista->showView("usuario", [
+                    "usuario" => $data
+                ]);
+
+            } else {
+
+                $this->vista->showView("error");
+
+            }
+
         } catch (\Throwable $th) {
+
             error_log("UsuarioController->show() " . $th->getMessage());
-            Response::serverError();
+
         }
     }
 

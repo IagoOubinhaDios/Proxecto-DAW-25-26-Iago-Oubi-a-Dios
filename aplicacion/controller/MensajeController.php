@@ -4,6 +4,7 @@ namespace controller;
 use core\Request;
 use core\Response;
 use model\MensajeModel;
+use model\RefugioModel;
 use model\vo\MensajeVo;
 use Exception;
 
@@ -29,7 +30,7 @@ class MensajeController extends Controller
         }
     }
 
-    public function listarMensajes()
+    public function index()
     {
         try {
             $idRefugio = $_GET['id_refugio'] ?? null;
@@ -72,8 +73,13 @@ class MensajeController extends Controller
     {
         $errores = [];
 
-        $id_refugio = (int) ($_GET['id_refugio'] ?? 0);
-        $id_usuario = (int) ($_GET['id_usuario'] ?? 0);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
+            $id_usuario = (int) ($_POST['id_usuario'] ?? 0);
+        } else {
+            $id_refugio = (int) ($_GET['id_refugio'] ?? 0);
+            $id_usuario = (int) ($_GET['id_usuario'] ?? 0);
+        }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -86,8 +92,11 @@ class MensajeController extends Controller
             if ($id_refugio <= 0)
                 $errores[] = 'Refugio inválido';
 
+
+            $refugio = RefugioModel::getById($id_refugio);
+
             if (!empty($errores)) {
-                $this->vista->showView("formulario_add_mensaje", $errores);
+                $this->vista->showView("formulario_add_mensaje", ['refugio' => $refugio, 'errores' => $errores]);
                 return;
             }
 
@@ -106,7 +115,8 @@ class MensajeController extends Controller
             }
 
         } else {
-            $this->vista->showView("formulario_add_mensaje", ['id_refugio' => $id_refugio]);
+            $refugio = RefugioModel::getById((int) $id_refugio);
+            $this->vista->showView("formulario_add_mensaje", ['refugio' => $refugio]);
         }
     }
 

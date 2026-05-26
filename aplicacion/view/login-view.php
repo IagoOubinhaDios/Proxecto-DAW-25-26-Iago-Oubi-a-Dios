@@ -12,10 +12,11 @@ if (isset($_SESSION['usuario'])) {
     <meta charset="UTF-8">
     <title>Login</title>
     <link rel="stylesheet" href="view/css/login.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
-
+    <header class="cabecera"></header>
     <div class="login">
 
         <!-- CABECERA -->
@@ -98,6 +99,8 @@ if (isset($_SESSION['usuario'])) {
         </div>
 
     </div>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

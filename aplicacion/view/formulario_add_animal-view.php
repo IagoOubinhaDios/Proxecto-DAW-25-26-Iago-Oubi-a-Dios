@@ -8,9 +8,11 @@ $estados = $data['estados'];
 <head>
     <meta charset="UTF-8">
     <title>Nuevo animal</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Añadir animal</h1>
 
@@ -68,6 +70,7 @@ $estados = $data['estados'];
 
     <a href="index.php?controller=AnimalController&action=index">Volver</a>
 
+    <?php include "view/componentes/footer.php"; ?>
 </body>
 
 </html>

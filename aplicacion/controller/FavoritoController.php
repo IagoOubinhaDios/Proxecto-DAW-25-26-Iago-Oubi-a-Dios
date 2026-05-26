@@ -25,7 +25,7 @@ class FavoritoController extends Controller
         }
     }
 
-    public function listarFavoritos() {
+    public function index() {
         try {
             $idUsuario = $_GET['id_usuario'] ?? null;
             if (isset($idUsuario)) {

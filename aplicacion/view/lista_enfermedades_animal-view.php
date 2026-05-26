@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enfermedades del animal</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Listado de enfermedades del animal</h1>
 
@@ -52,6 +54,8 @@
         <?php endif; ?>
 
     </table>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

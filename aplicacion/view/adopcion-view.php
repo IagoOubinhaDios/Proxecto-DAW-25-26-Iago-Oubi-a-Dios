@@ -11,9 +11,12 @@ $estado = $data['estado'];
 <head>
     <meta charset="UTF-8">
     <title>Adopción</title>
+    <link rel="stylesheet" href="view/css/adopcion.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Detalles de la Adopción</h1>
 
@@ -51,6 +54,8 @@ $estado = $data['estado'];
             </a>
         </p>
     <?php endif; ?>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

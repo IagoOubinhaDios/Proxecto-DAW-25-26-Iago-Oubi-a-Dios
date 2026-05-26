@@ -10,9 +10,11 @@ $animal = $data['animal'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solicitud</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
 <h1>Detalle de solicitud</h1>
 
@@ -78,6 +80,7 @@ $animal = $data['animal'];
 
 <a href="index.php?controller=SolicitudController&action=aceptar&id_solicitud=<?= $solicitud->getIdSolicitud() ?>">Aceptar solicitud</a>
 
+<?php include "view/componentes/footer.php"; ?>
 </body>
 
 </html>

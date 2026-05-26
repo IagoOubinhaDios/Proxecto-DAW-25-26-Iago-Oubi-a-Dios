@@ -8,9 +8,11 @@ $animal = $data['animal'];
     <meta charset="UTF-8">
     <title>Nueva adopción</title>
     <link rel="stylesheet" href="view/css/add_adopcion.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <div class="contenedor-adopcion">
 
@@ -220,6 +222,8 @@ $animal = $data['animal'];
         <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
 
     </div>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

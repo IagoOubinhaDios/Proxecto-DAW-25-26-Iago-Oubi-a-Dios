@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Nuevo usuario</title>
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <h1>Añadir usuario</h1>
 
@@ -99,6 +101,8 @@
         }
     }
     ?>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

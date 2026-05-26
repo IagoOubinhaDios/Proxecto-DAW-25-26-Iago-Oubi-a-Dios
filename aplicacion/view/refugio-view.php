@@ -3,6 +3,8 @@ $registro = $data[0];
 
 $refugio = $registro['refugio'];
 $totalAnimales = $registro['total_animales'];
+
+$permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
 ?>
 
 <!DOCTYPE html>
@@ -12,21 +14,18 @@ $totalAnimales = $registro['total_animales'];
     <meta charset="UTF-8">
     <title>Refugio</title>
     <link rel="stylesheet" href="view/css/refugio.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="view/css/layout.css">
 </head>
 
 <body>
+    <?php include "view/componentes/header.php"; ?>
 
     <div class="refugio">
 
-        <!-- Cabecera -->
-        <header class="cabecera2">
-            <div class="pawtners-furever">PawtnersFurever</div>
-            <img class="fluent-animal-cat-28-regular" src="view/img/LogoPawtnersFurever.png" />
-            <img class="maki-arrow" src="<?= $_SESSION['usuario']['fotografia'] !== ''
-                && $_SESSION['usuario']['fotografia'] !== null
-                ? $_SESSION['usuario']['fotografia']
-                : "view/img/UsuarioGenerico.png" ?>"/>
-        </header>
+        <!-- <a class="flecha-regreso" href="index.php?controller=RefugioController&action=index">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a> -->
 
         <!-- Imagen principal -->
         <img class="imagen-refugio" src="protectora-vigo-10.png" />
@@ -42,7 +41,7 @@ $totalAnimales = $registro['total_animales'];
                 <div class="titulo-refugio">
 
                     <input type="text" id="nombre" name="nombre" value="<?= $refugio->getNombre() ?>"
-                        class="input-titulo-refugio">
+                        class="input-titulo-refugio" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -58,7 +57,7 @@ $totalAnimales = $registro['total_animales'];
                     </label>
 
                     <input type="text" id="ciudad" name="ciudad" value="<?= $refugio->getCiudad() ?>"
-                        placeholder="Ciudad" class="input-refugio">
+                        placeholder="Ciudad" class="input-refugio" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -69,7 +68,7 @@ $totalAnimales = $registro['total_animales'];
                     </label>
 
                     <input type="text" id="provincia" name="provincia" value="<?= $refugio->getProvincia() ?>"
-                        placeholder="Provincia" class="input-refugio">
+                        placeholder="Provincia" class="input-refugio" <?= $permisoModificar ?>>
 
                 </div>
 
@@ -83,7 +82,7 @@ $totalAnimales = $registro['total_animales'];
                 </label>
 
                 <input type="text" id="direccion" name="direccion" value="<?= $refugio->getDireccion() ?>"
-                    placeholder="Dirección" class="input-refugio">
+                    placeholder="Dirección" class="input-refugio" <?= $permisoModificar ?>>
 
             </div>
 
@@ -95,7 +94,7 @@ $totalAnimales = $registro['total_animales'];
                 </label>
 
                 <input type="email" id="email" name="email" value="<?= $refugio->getEmail() ?>"
-                    placeholder="Correo electrónico" class="input-refugio">
+                    placeholder="Correo electrónico" class="input-refugio" <?= $permisoModificar ?>>
 
             </div>
 
@@ -107,7 +106,7 @@ $totalAnimales = $registro['total_animales'];
                 </label>
 
                 <input type="text" id="telefono" name="telefono" value="<?= $refugio->getTelefono() ?>"
-                    placeholder="Teléfono" class="input-refugio">
+                    placeholder="Teléfono" class="input-refugio" <?= $permisoModificar ?>>
 
             </div>
 
@@ -119,7 +118,7 @@ $totalAnimales = $registro['total_animales'];
                 </label>
 
                 <input type="text" id="comunidad" name="comunidad" value="<?= $refugio->getComunidad() ?>"
-                    placeholder="Comunidad Autónoma" class="input-refugio">
+                    placeholder="Comunidad Autónoma" class="input-refugio" <?= $permisoModificar ?>>
 
             </div>
 
@@ -133,7 +132,7 @@ $totalAnimales = $registro['total_animales'];
                 <div class="grupo-descripcion">
 
                     <textarea name="descripcion" id="descripcion" placeholder="Descripción del refugio"
-                        class="textarea-refugio"><?= $refugio->getDescripcion() ?></textarea>
+                        class="textarea-refugio" <?= $permisoModificar ?>><?= $refugio->getDescripcion() ?></textarea>
 
                 </div>
 
@@ -148,13 +147,17 @@ $totalAnimales = $registro['total_animales'];
             </p>
 
             <!-- Botón modificar -->
-            <div class="contenedor-boton">
+            <?php if ($_SESSION['usuario']['tipo'] !== 2): ?>
 
-                <button type="submit" class="boton-refugio">
-                    Modificar
-                </button>
+                <div class="contenedor-boton">
 
-            </div>
+                    <button type="submit" class="boton-refugio">
+                        Modificar
+                    </button>
+
+                </div>
+
+            <?php endif; ?>
 
             <!-- Botones acciones -->
             <div class="contenedor-botones-secundarios">
@@ -166,12 +169,18 @@ $totalAnimales = $registro['total_animales'];
 
                 </a>
 
-                <a class="boton-secundario-refugio"
-                    href="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
+                <!-- Si es usuario normal o si es refugio con plan premium y no se lo está mandando a sí mismo-->
+                <?php if ($_SESSION['usuario']['tipo'] === 2 || 
+                    ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true 
+                        && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio'])): ?>
+                    <a class="boton-secundario-refugio"
+                        href="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
 
-                    Mandar mensaje
+                        Mandar mensaje
 
-                </a>
+                    </a>
+                    <h3>NO FUNCIONA</h3>
+                <?php endif; ?>
 
                 <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=index">
                     Volver
@@ -181,28 +190,9 @@ $totalAnimales = $registro['total_animales'];
 
         </form>
 
-        <!-- Botón ver animales -->
-        <div class="rectangle-22"></div>
-
-        <!-- Footer -->
-        <footer>
-
-            <img class="iconosmenu" src="" />
-
-            <img class="pie2" src="pie1.svg" />
-            <img class="logos-twitter" src="logos-twitter0.svg" />
-
-            <div class="mingcute-facebook-line">
-                <img class="group" src="group0.svg" />
-            </div>
-
-            <img class="ic-outline-email" src="ic-outline-email0.svg" />
-
-            <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
-        </footer>
-
-
     </div>
+
+    <?php include "view/componentes/footer.php"; ?>
 </body>
 
 </html>
