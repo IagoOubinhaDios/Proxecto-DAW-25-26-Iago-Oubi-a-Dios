@@ -10,7 +10,7 @@ $id_usuario = $_SESSION['usuario']['id'];
     <meta charset="UTF-8">
     <title>Nuevo comentario</title>
     <link rel="stylesheet" href="view/css/add_comentario.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>

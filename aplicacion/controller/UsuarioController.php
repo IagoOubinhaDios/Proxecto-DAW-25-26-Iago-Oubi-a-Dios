@@ -190,6 +190,123 @@ class UsuarioController extends Controller
         }
     }
 
+    public function update()
+    {
+        try {
+
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+                header("Location: index.php");
+
+                exit();
+            }
+
+            $id_usuario = (int) ($_POST['id_usuario'] ?? 0);
+
+            if ($id_usuario <= 0) {
+
+                $this->vista->showView(
+                    "error_update",
+                    ["Usuario inválido"]
+                );
+
+                return;
+            }
+
+            // Obtener usuario actual de BD
+            $usuarioActual = UsuarioModel::getById(
+                $id_usuario
+            );
+
+            if (!$usuarioActual) {
+
+                $this->vista->showView(
+                    "error_update",
+                    ["Usuario no encontrado"]
+                );
+
+                return;
+            }
+
+            // Crear VO actualizado
+            $usuario = new UsuarioVo(
+
+                $id_usuario,
+
+                trim($_POST['nombre_usuario'] ?? ''),
+
+                trim($_POST['nombre'] ?? ''),
+
+                trim($_POST['apellidos'] ?? ''),
+
+                trim($_POST['email'] ?? ''),
+
+                // Mantener contraseña actual
+                $usuarioActual->getContrasena(),
+
+                trim($_POST['telefono'] ?? ''),
+
+                trim($_POST['localizacion'] ?? ''),
+
+                // Mantener tipo
+                $usuarioActual->getIdTipo(),
+
+                trim($_POST['estado'] ?? ''),
+
+                trim($_POST['fotografia'] ?? ''),
+
+                // Mantener fecha registro
+                $usuarioActual->getFechaRegistro(),
+
+                // Mantener premium
+                $usuarioActual->getPremium(),
+
+                // Mantener refugio
+                $usuarioActual->getIdRefugio()
+            );
+
+            if (!UsuarioModel::update($usuario)) {
+
+                $this->vista->showView(
+                    "error_update",
+                    ["No se pudo actualizar el usuario"]
+                );
+
+                return;
+            }
+
+            // Actualizar sesión
+            $_SESSION['usuario']['nombre_usuario']
+                = $usuario->getNombreUsuario();
+
+            $_SESSION['usuario']['email']
+                = $usuario->getEmail();
+
+            $_SESSION['usuario']['fotografia']
+                = $usuario->getFotografia();
+
+            // Redirigir al perfil actualizado
+            header(
+                "Location: index.php?controller=UsuarioController&action=show&id="
+                . $id_usuario
+            );
+
+            exit();
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "UsuarioController->update(): "
+                . $th->getMessage()
+            );
+
+            $this->vista->showView(
+                "error_update",
+                ["Error interno al actualizar usuario"]
+            );
+        }
+    }
+
     public function deleteUsuario()
     {
         $id = $_GET['id'] ?? null;

@@ -1,70 +1,101 @@
+<?php
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: index.php");
+    exit();
+}
+$adopciones = $data['adopciones'];
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <title>Lista adopciones</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lista de adopciones</title>
+
+    <link rel="stylesheet" href="view/css/lista_adopciones.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
-<h1>Listado de adopciones</h1>
+    <h1>Listado de adopciones</h1>
 
-<table border="1">
+    <main class="listado-de-adopciones">
 
-    <tr>
-        <th>Estado</th>
-        <th>Mensaje</th>
-        <th>Nombre</th>
-        <th>Apellidos</th>
-        <th>Email</th>
-        <th>Teléfono</th>
-        <th>Dirección</th>
-        <th>Código Postal</th>
-        <th>Fecha</th>
-        <th>ID Usuario</th>
-        <th>ID Animal</th>
-        <th>ID Refugio</th>
-    </tr>
+        <div class="adopciones-grid">
 
-    <?php if (empty($data)) : ?>
+            <?php foreach ($adopciones as $row): ?>
 
-        <tr>
-            <td colspan="13">
-                No hay adopciones registradas
-            </td>
-        </tr>
+                <div class="adopcion" onclick="window.location.href='index.php?controller=AdopcionController&action=show&id=<?= $row['id_adopcion'] ?>'">
 
-    <?php else : ?>
+                    <div class="fotos">
 
-        <?php foreach ($data as $row) : ?>
+                        <img class="imagen-animal" src="<?= $row['fotografia'] ?>" alt="<?= $row['animal_nombre'] ?>">
 
-            <tr onclick="window.location='index.php?controller=AdopcionController&action=show&id=<?= $row->getIdAdopcion() ?>'">
+                    </div>
 
-                <td><?= $row->getIdEstado() ?></td>
-                <td><?= $row->getMensaje() ?></td>
-                <td><?= $row->getNombre() ?></td>
-                <td><?= $row->getApellidos() ?></td>
-                <td><?= $row->getEmail() ?></td>
-                <td><?= $row->getTelefono() ?></td>
-                <td><?= $row->getDireccion() ?></td>
-                <td><?= $row->getCodigoPostal() ?></td>
-                <td><?= $row->getFecha() ?></td>
-                <td><?= $row->getIdUsuario() ?></td>
-                <td><?= $row->getIdAnimal() ?></td>
-                <td><?= $row->getIdRefugio() ?></td>
+                    <div class="nombre">
+                        <?= $row['animal_nombre'] ?>
+                    </div>
 
-            </tr>
+                    <div class="raza-subraza">
+                        <?= $row['especie'] ?>
+                        -
+                        <?= $row['raza'] ?>
+                    </div>
 
-        <?php endforeach; ?>
+                    <div class="edad">
+                        Edad:
+                        <?= $row['edad'] ?> años
+                    </div>
 
-    <?php endif; ?>
+                    <div class="sexo">
+                        Sexo:
+                        <?= $row['sexo'] ?>
+                    </div>
 
-</table>
+                    <div class="fecha-adopcion">
+                        Fecha:
+                        <?= $row['fecha'] ?>
+                    </div>
 
-<?php include "view/componentes/footer.php"; ?>
+                    <div class="adoptante">
+                        <?= $row['nombre'] ?>
+                        <?= $row['apellidos'] ?>
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+        <div class="enlaces">
+
+            <p>
+
+                <a href="index.php?controller=AnimalController&action=index">
+
+                    Volver
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
+
 </html>

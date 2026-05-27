@@ -1,3 +1,9 @@
+<?php
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: index.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,7 +11,7 @@
     <meta charset="UTF-8">
     <title>Nueva enfermedad</title>
     <link rel="stylesheet" href="view/css/add_enfermedad.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>

@@ -1,10 +1,13 @@
 <?php
+use model\FavoritoModel;
+
 $animal = $data['animal'];
 $refugios = $data['refugios'];
 $estados = $data['estados'];
-
 $id_usuario = $_SESSION['usuario']['id'];
-$permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
+$esFavorito = FavoritoModel::existe($id_usuario, $animal->getIdAnimal());
+$permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
+    ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()));
 ?>
 
 <!DOCTYPE html>
@@ -14,7 +17,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
     <meta charset="UTF-8">
     <title>Animal</title>
     <link rel="stylesheet" href="view/css/animal.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
 </head>
 
 <body>
@@ -35,7 +38,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
             <div class="titulo-animal">
 
                 <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal"
-                    <?= $permisoModificar ?>>
+                    <?= $permisoModificar ? 'disabled' : '' ?>>
 
             </div>
 
@@ -49,7 +52,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     </label>
 
                     <input type="text" name="especie" value="<?= $animal->getEspecie() ?>" placeholder="Especie"
-                        class="input-animal" <?= $permisoModificar ?>>
+                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -60,7 +63,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     </label>
 
                     <input type="text" name="raza" value="<?= $animal->getRaza() ?>" placeholder="Raza"
-                        class="input-animal" <?= $permisoModificar ?>>
+                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -76,7 +79,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     </label>
 
                     <input type="text" name="sexo" value="<?= $animal->getSexo() ?>" placeholder="Sexo"
-                        class="input-animal" <?= $permisoModificar ?>>
+                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -87,7 +90,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     </label>
 
                     <input type="number" min="0" name="edad" value="<?= $animal->getEdad() ?>" placeholder="Edad"
-                        class="input-animal" <?= $permisoModificar ?>>
+                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -103,7 +106,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     </label>
 
                     <input type="number" step="0.01" min="0" name="peso" value="<?= $animal->getPeso() ?>"
-                        placeholder="Peso" class="input-animal" <?= $permisoModificar ?>>
+                        placeholder="Peso" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -114,7 +117,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     </label>
 
                     <input type="number" step="0.01" min="0" name="tamano" value="<?= $animal->getTamano() ?>"
-                        placeholder="Tamaño" class="input-animal" <?= $permisoModificar ?>>
+                        placeholder="Tamaño" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -127,7 +130,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     Estado
                 </label>
 
-                <select name="id_estado" class="input-animal" <?= $permisoModificar ?>>
+                <select name="id_estado" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                     <?php foreach ($estados as $estado): ?>
 
@@ -142,6 +145,8 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                 </select>
 
             </div>
+
+            <h3>Añadir select multiple de enfermedades y insertar fotografias (para animales, usuarios y refugios)</h3>
 
             <!-- Fotografía -->
             <div class="grupo-animal">
@@ -162,7 +167,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                     Refugio
                 </label>
 
-                <select name="id_refugio" class="input-animal" <?= $permisoModificar ?>>
+                <select name="id_refugio" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                     <?php foreach ($refugios as $refugio): ?>
 
@@ -187,12 +192,12 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
             <div class="grupo-descripcion">
 
                 <textarea name="descripcion" class="textarea-animal" placeholder="Descripción del animal"
-                    <?= $permisoModificar ?>><?= $animal->getDescripcion() ?></textarea>
+                    <?= $permisoModificar ? 'disabled' : '' ?>><?= $animal->getDescripcion() ?></textarea>
 
             </div>
 
             <!-- Botón -->
-            <?php if ($_SESSION['usuario']['tipo'] !== 2): ?>
+            <?php if (!$permisoModificar): ?>
                 <div class="contenedor-boton">
 
                     <button type="submit" class="boton-animal">
@@ -224,9 +229,37 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
             </a>
         <?php endif; ?>
 
+        <?php if ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] == $animal->getIdRefugio()): ?>
+            <a class="boton-secundario"
+                href="index.php?controller=AdopcionController&action=listarAdopcionesAnimal&id_animal=<?= $animal->getIdAnimal() ?>">
+                Ver adopciones
+            </a>
+        <?php endif; ?>
+
+
+        <!-- Botón añadir favoritos -->
+        <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
+
+            <?php if (!$esFavorito): ?>
+
+                <a class="boton-secundario"
+                    href="index.php?controller=FavoritoController&action=addFavorito&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>&fecha=<?= date('Y-m-d H:i:s') ?>">
+                    Añadir a favoritos
+                </a>
+
+            <?php else: ?>
+
+                <a class="boton-secundario"
+                    href="index.php?controller=FavoritoController&action=deleteFavorito&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+                    Quitar de favoritos
+                </a>
+
+            <?php endif; ?>
+
+        <?php endif; ?>
+
         <!-- Botón volver -->
-        <a class="boton-secundario"
-            href="index.php?controller=AnimalController&action=index<?php if ($_SESSION['usuario']['id_refugio'] !== null): ?>&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?><?php endif; ?>">
+        <a class="boton-secundario" href="javascript:history.back()">
 
             Volver
 

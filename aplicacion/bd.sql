@@ -1,3 +1,4 @@
+
 DROP DATABASE IF EXISTS adopciones_animales;
 
 CREATE DATABASE adopciones_animales;
@@ -92,10 +93,10 @@ CREATE TABLE MENSAJES (
     id_mensaje INT AUTO_INCREMENT PRIMARY KEY,
     contenido TEXT NOT NULL,
     fecha_envio DATETIME NOT NULL,
-    id_usuario INT NOT NULL,
-    id_refugio INT NOT NULL,
-    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
-    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
+    id_usuario_manda INT NOT NULL,
+    id_usuario_recibe INT NOT NULL,
+    FOREIGN KEY (id_usuario_manda) REFERENCES USUARIOS(id_usuario),
+    FOREIGN KEY (id_usuario_recibe) REFERENCES USUARIOS(id_usuario)
 );
 
 CREATE TABLE COMENTARIOS (
@@ -107,16 +108,6 @@ CREATE TABLE COMENTARIOS (
     id_animal INT NOT NULL,
     FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
     FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
-);
-
-CREATE TABLE NOTIFICACIONES (
-    id_notificacion INT AUTO_INCREMENT PRIMARY KEY,
-    tipo VARCHAR(50) NOT NULL,
-    mensaje TEXT NOT NULL,
-    leida BOOLEAN NOT NULL,
-    fecha DATETIME NOT NULL,
-    id_usuario INT NOT NULL,
-    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario)
 );
 
 CREATE TABLE ENFERMEDADES (

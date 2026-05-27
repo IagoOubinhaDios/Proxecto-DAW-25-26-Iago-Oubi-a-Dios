@@ -8,7 +8,7 @@ $estados = $data['estados'];
 <head>
     <meta charset="UTF-8">
     <title>Nuevo animal</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>
@@ -68,7 +68,7 @@ $estados = $data['estados'];
     }
     ?>
 
-    <a href="index.php?controller=AnimalController&action=index">Volver</a>
+    <a href="index.php?controller=AnimalEnfermedadController&action=show">Volver</a>
 
     <?php include "view/componentes/footer.php"; ?>
 </body>

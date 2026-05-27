@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <title>Nuevo usuario</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>
@@ -101,6 +102,8 @@
         }
     }
     ?>
+
+    <a href="javascript:history.back()">Volver</a>
 
     <?php include "view/componentes/footer.php"; ?>
 

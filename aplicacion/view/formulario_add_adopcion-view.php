@@ -8,7 +8,7 @@ $animal = $data['animal'];
     <meta charset="UTF-8">
     <title>Nueva adopción</title>
     <link rel="stylesheet" href="view/css/add_adopcion.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
 </head>
 
 <body>
@@ -105,8 +105,7 @@ $animal = $data['animal'];
                     Nombre
                 </label>
 
-                <input type="text" id="nombre" name="nombre" class="input-adopcion"
-                    placeholder="Introduce tu nombre">
+                <input type="text" id="nombre" name="nombre" class="input-adopcion" placeholder="Introduce tu nombre">
 
             </div>
 

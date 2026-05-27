@@ -41,6 +41,51 @@ class UsuarioModel extends Model
         return $result;
     }
 
+    public static function getByIdRefugio(
+        int $idRefugio
+    ): ?UsuarioVo {
+        $sql = 'SELECT *
+            FROM USUARIOS
+            WHERE id_refugio = :id
+            LIMIT 1';
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':id',
+                $idRefugio,
+                PDO::PARAM_INT
+            );
+
+            $stmt->execute();
+
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$row) {
+
+                return null;
+            }
+
+            return UsuarioVo::fromArray($row);
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
+    }
+
     /**
      * Inserta un nuevo usuario en la base de datos.
      *
@@ -263,44 +308,135 @@ class UsuarioModel extends Model
      * @param UsuarioVo $usuario Objeto UsuarioVo con los datos actualizados
      * @return bool True si la actualización se realiza correctamente
      */
-    public static function update(UsuarioVo $usuario): bool
-    {
+    public static function update(UsuarioVo $usuario): bool {
         $sql = 'UPDATE USUARIOS
-                SET nombre = :nombre,
-                    apellidos = :apellidos,
-                    email = :email,
-                    telefono = :telefono,
-                    localizacion = :localizacion,
-                    id_tipo = :id_tipo,
-                    estado = :estado,
-                    fotografia = :fotografia
-                WHERE id_usuario = :id';
+            SET
+                nombre_usuario = :nombre_usuario,
+                nombre = :nombre,
+                apellidos = :apellidos,
+                email = :email,
+                telefono = :telefono,
+                localizacion = :localizacion,
+                estado = :estado,
+                fotografia = :fotografia
+            WHERE id_usuario = :id_usuario';
+
         $db = null;
-        $result = false;
 
         try {
+
             $db = self::getConnection();
+
             $stmt = $db->prepare($sql);
 
-            $stmt->bindValue(':nombre', $usuario->getNombre(), PDO::PARAM_STR);
-            $stmt->bindValue(':apellidos', $usuario->getApellidos(), PDO::PARAM_STR);
-            $stmt->bindValue(':email', $usuario->getEmail(), PDO::PARAM_STR);
-            $stmt->bindValue(':telefono ', $usuario->getTelefono(), PDO::PARAM_INT);
-            $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
-            $stmt->bindValue(':id_tipo', $usuario->getIdTipo(), PDO::PARAM_INT);
-            $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);
-            $stmt->bindValue(':fotografia', $usuario->getFotografia(), PDO::PARAM_STR);
-            $stmt->bindValue(':id', $usuario->getIdUsuario(), PDO::PARAM_INT);
+            $stmt->bindValue(
+                ':nombre_usuario',
+                $usuario->getNombreUsuario(),
+                PDO::PARAM_STR
+            );
 
-            $result = $stmt->execute();
+            $stmt->bindValue(
+                ':nombre',
+                $usuario->getNombre(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':apellidos',
+                $usuario->getApellidos(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':email',
+                $usuario->getEmail(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':telefono',
+                $usuario->getTelefono(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':localizacion',
+                $usuario->getLocalizacion(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':estado',
+                $usuario->getEstado(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':fotografia',
+                $usuario->getFotografia(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':id_usuario',
+                $usuario->getIdUsuario(),
+                PDO::PARAM_INT
+            );
+
+            return $stmt->execute();
+
         } catch (PDOException $e) {
-            error_log($e->getMessage());
+
+            error_log(
+                "UsuarioModel->update(): "
+                . $e->getMessage()
+            );
+
+            return false;
+
         } finally {
+
             $db = null;
         }
-
-        return $result;
     }
+    // public static function update(UsuarioVo $usuario): bool
+    // {
+    //     $sql = 'UPDATE USUARIOS
+    //             SET nombre = :nombre,
+    //                 apellidos = :apellidos,
+    //                 email = :email,
+    //                 telefono = :telefono,
+    //                 localizacion = :localizacion,
+    //                 id_tipo = :id_tipo,
+    //                 estado = :estado,
+    //                 fotografia = :fotografia
+    //             WHERE id_usuario = :id';
+    //     $db = null;
+    //     $result = false;
+
+    //     try {
+    //         $db = self::getConnection();
+    //         $stmt = $db->prepare($sql);
+
+    //         $stmt->bindValue(':nombre', $usuario->getNombre(), PDO::PARAM_STR);
+    //         $stmt->bindValue(':apellidos', $usuario->getApellidos(), PDO::PARAM_STR);
+    //         $stmt->bindValue(':email', $usuario->getEmail(), PDO::PARAM_STR);
+    //         $stmt->bindValue(':telefono ', $usuario->getTelefono(), PDO::PARAM_INT);
+    //         $stmt->bindValue(':localizacion', $usuario->getLocalizacion(), PDO::PARAM_STR);
+    //         $stmt->bindValue(':id_tipo', $usuario->getIdTipo(), PDO::PARAM_INT);
+    //         $stmt->bindValue(':estado', $usuario->getEstado(), PDO::PARAM_STR);
+    //         $stmt->bindValue(':fotografia', $usuario->getFotografia(), PDO::PARAM_STR);
+    //         $stmt->bindValue(':id', $usuario->getIdUsuario(), PDO::PARAM_INT);
+
+    //         $result = $stmt->execute();
+    //     } catch (PDOException $e) {
+    //         error_log($e->getMessage());
+    //     } finally {
+    //         $db = null;
+    //     }
+
+    //     return $result;
+    // }
 
     public static function updateEstado(int $id_usuario, string $estado): bool
     {

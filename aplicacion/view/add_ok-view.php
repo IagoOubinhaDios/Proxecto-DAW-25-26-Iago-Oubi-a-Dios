@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Inserción correcta</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 <body>
 

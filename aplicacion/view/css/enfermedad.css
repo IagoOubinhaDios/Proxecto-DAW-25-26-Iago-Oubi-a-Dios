@@ -1,0 +1,190 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY */
+
+body {
+    background: #434343;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+
+/* CONTENEDOR */
+
+.detalle-enfermedad {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 100px;
+}
+
+
+/* FORMULARIO */
+
+.formulario-enfermedad {
+    background: #727272;
+    border-radius: 20px;
+    border: 1px solid #ffaf53;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+
+/* TITULO */
+
+.titulo-enfermedad {
+    width: 100%;
+}
+
+
+.input-titulo-enfermedad {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #ffaf53;
+    color: white;
+    font-size: 38px;
+    font-weight: bold;
+    padding: 10px 0;
+    outline: none;
+}
+
+
+.input-titulo-enfermedad:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+
+/* GRUPOS */
+
+.grupo-enfermedad {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* LABELS */
+
+.label-enfermedad {
+    color: #ffaf53;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* INPUTS */
+
+.input-enfermedad,
+.textarea-enfermedad {
+    width: 100%;
+    background: #d9d9d9;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    color: black;
+    outline: none;
+}
+
+
+.input-enfermedad:disabled,
+.textarea-enfermedad:disabled {
+    opacity: 1;
+    color: black;
+    cursor: default;
+}
+
+
+/* TEXTAREA */
+
+.textarea-enfermedad {
+    min-height: 150px;
+    resize: vertical;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+
+/* SELECT */
+
+select.input-enfermedad {
+    cursor: pointer;
+}
+
+
+/* BOTON */
+
+.contenedor-boton {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+
+.boton-enfermedad {
+    background: #ffaf53;
+    color: black;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.boton-enfermedad:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+
+/* BOTON VOLVER */
+
+.boton-secundario {
+    display: inline-block;
+    margin-top: 35px;
+    color: #ffaf53;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    width: 100%;
+}
+
+
+.boton-secundario:hover {
+    text-decoration: underline;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .formulario-enfermedad {
+        padding: 25px;
+    }
+
+    .input-titulo-enfermedad {
+        font-size: 28px;
+    }
+
+    .input-enfermedad,
+    .textarea-enfermedad {
+        font-size: 15px;
+    }
+
+}

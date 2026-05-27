@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Nueva relación animal-enfermedad</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>
@@ -54,7 +54,7 @@
     }
     ?>
 
-    <a href="index.php?controller=AnimalEnfermedadController&action=show">Volver</a>
+     <a href="index.php?controller=AnimalController&action=index">Volver</a>
 
     <?php include "view/componentes/footer.php"; ?>
 

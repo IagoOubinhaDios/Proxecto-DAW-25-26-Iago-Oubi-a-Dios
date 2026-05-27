@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Error al eliminar</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>

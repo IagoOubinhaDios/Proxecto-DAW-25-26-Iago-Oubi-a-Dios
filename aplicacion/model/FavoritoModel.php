@@ -3,6 +3,7 @@
 namespace model;
 
 use model\vo\FavoritoVo;
+use model\vo\AnimalVo;
 use PDO;
 use PDOException;
 
@@ -14,21 +15,82 @@ class FavoritoModel extends Model
      */
     public static function getByUsuarioId(int $idUsuario): array
     {
-        $sql = 'SELECT * FROM FAVORITOS WHERE id_usuario = :id_u ORDER BY fecha DESC';
+        $sql = 'SELECT A.*
+            FROM FAVORITOS F
+            INNER JOIN ANIMALES A ON F.id_animal = A.id_animal
+            WHERE F.id_usuario = :id_u
+            ORDER BY F.fecha DESC';
+
         $db = null;
         $results = [];
+
         try {
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
-            $stmt->bindValue(':id_u', $idUsuario, PDO::PARAM_INT);
+            $stmt->bindValue(
+                ':id_u',
+                $idUsuario,
+                PDO::PARAM_INT
+            );
+
             $stmt->execute();
+
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $results[] = FavoritoVo::fromArray($row);
+                $results[] = AnimalVo::fromArray($row);
             }
+
         } catch (PDOException $e) {
             error_log($e->getMessage());
-        } finally { $db = null; }
+        } finally {
+            $db = null;
+
+        }
         return $results;
+    }
+
+    // Comprueba si un animal ya está marcado como favorito por el usuario
+    public static function existe(int $id_usuario, int $id_animal): bool
+    {
+        $sql = 'SELECT COUNT(*) 
+            FROM FAVORITOS 
+            WHERE id_usuario = :id_usuario
+            AND id_animal = :id_animal';
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':id_usuario',
+                $id_usuario,
+                PDO::PARAM_INT
+            );
+
+            $stmt->bindValue(
+                ':id_animal',
+                $id_animal,
+                PDO::PARAM_INT
+            );
+
+            $stmt->execute();
+
+            return $stmt->fetchColumn() > 0;
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            return false;
+
+        } finally {
+
+            $db = null;
+
+        }
     }
 
     /**
@@ -36,29 +98,6 @@ class FavoritoModel extends Model
      * * @param FavoritoVo $fav Objeto con id_usuario e id_animal
      * @return FavoritoVo|null El objeto insertado o null si falla
      */
-    // public static function add(FavoritoVo $fav): ?FavoritoVo
-    // {
-    //     $sql = 'INSERT INTO FAVORITOS (id_usuario, id_animal, fecha) VALUES (:id_u, :id_a, NOW())';
-    //     $db = null;
-
-    //     try {
-    //         $db = self::getConnection();
-    //         $stmt = $db->prepare($sql);
-    //         $stmt->bindValue(':id_u', $fav->getIdUsuario(), PDO::PARAM_INT);
-    //         $stmt->bindValue(':id_a', $fav->getIdAnimal(), PDO::PARAM_INT);
-
-    //         if ($stmt->execute()) {
-    //             return $fav;
-    //         }
-    //         return null;
-    //     } catch (PDOException $e) {
-    //         error_log("FavoritoModel::add -> " . $e->getMessage());
-    //         return null;
-    //     } finally {
-    //         $db = null;
-    //     }
-    // }
-
     public static function add(FavoritoVo $favorito): ?FavoritoVo
     {
         $sql = 'INSERT INTO FAVORITOS
@@ -96,7 +135,7 @@ class FavoritoModel extends Model
             $stmt->execute();
 
             $favorito->setIdFavorito(
-                (int)$db->lastInsertId()
+                (int) $db->lastInsertId()
             );
 
             $result = $favorito;

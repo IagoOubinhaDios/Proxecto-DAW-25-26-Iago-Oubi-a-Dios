@@ -34,27 +34,110 @@ class AdopcionModel extends Model
 
     public static function getByIdRefugio(int $idRefugio): ?array
     {
-        $sql = "SELECT * FROM ADOPCIONES WHERE id_refugio = :id_refugio";
+        $sql = "
+        SELECT 
+            A.id_adopcion,
+            A.fecha,
+            A.nombre,
+            A.apellidos,
+
+            AN.nombre AS animal_nombre,
+            AN.especie,
+            AN.raza,
+            AN.edad,
+            AN.sexo,
+            AN.fotografia
+
+        FROM ADOPCIONES A
+
+        INNER JOIN ANIMALES AN
+            ON A.id_animal = AN.id_animal
+
+        WHERE A.id_refugio = :id_refugio
+    ";
+
         $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':id_refugio',
+                $idRefugio,
+                PDO::PARAM_INT
+            );
+
+            $stmt->execute();
+
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
+    }
+
+    public static function getByIdAnimal(int $idAnimal): ?array
+    {
+        $sql = "SELECT
+                AD.*,
+                A.nombre AS animal_nombre,
+                A.especie,
+                A.raza,
+                A.sexo,
+                A.edad,
+                A.fotografia
+            FROM ADOPCIONES AD
+            INNER JOIN ANIMALES A
+                ON AD.id_animal = A.id_animal
+            WHERE AD.id_animal = :id_animal
+            ORDER BY AD.fecha DESC";
+
+        $db = null;
+
         $results = [];
 
         try {
+
             $db = self::getConnection();
+
             $stmt = $db->prepare($sql);
-            $stmt->bindValue(':id_refugio', $idRefugio, PDO::PARAM_INT);
+
+            $stmt->bindValue(
+                ':id_animal',
+                $idAnimal,
+                PDO::PARAM_INT
+            );
+
             $stmt->execute();
 
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $results[] = AdopcionVo::fromArray($row);
+
+                $results[] = $row;
+
             }
 
             return $results;
 
         } catch (PDOException $e) {
+
             error_log($e->getMessage());
+
             return null;
+
         } finally {
+
             $db = null;
+
         }
     }
 
@@ -156,8 +239,9 @@ class AdopcionModel extends Model
         }
     }
 
-    public static function updateEstado(int $id_adopcion, int $id_estado): bool { 
-        
+    public static function updateEstado(int $id_adopcion, int $id_estado): bool
+    {
+
         $sql = "UPDATE ADOPCIONES
             SET id_estado = :id_estado
             WHERE id_adopcion = :id_adopcion";

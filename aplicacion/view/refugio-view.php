@@ -4,7 +4,7 @@ $registro = $data[0];
 $refugio = $registro['refugio'];
 $totalAnimales = $registro['total_animales'];
 
-$permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
+$permisoModificar = $_SESSION['usuario']['tipo'] == 3 ? 'disabled' : '';
 ?>
 
 <!DOCTYPE html>
@@ -15,7 +15,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
     <title>Refugio</title>
     <link rel="stylesheet" href="view/css/refugio.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
 </head>
 
 <body>
@@ -170,16 +170,17 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 2 ? 'disabled' : '';
                 </a>
 
                 <!-- Si es usuario normal o si es refugio con plan premium y no se lo está mandando a sí mismo-->
-                <?php if ($_SESSION['usuario']['tipo'] === 2 || 
-                    ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true 
-                        && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio'])): ?>
+                <?php if (
+                    $_SESSION['usuario']['tipo'] === 2 ||
+                    ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true
+                        && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio'])
+                ): ?>
                     <a class="boton-secundario-refugio"
-                        href="index.php?controller=MensajeController&action=addMensaje&id_refugio=<?= $refugio->getIdRefugio() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
+                        href="index.php?controller=MensajeController&action=addMensaje&id_usuario_manda=<?= $_SESSION['usuario']['id'] ?>&id_refugio=<?= $refugio->getIdRefugio() ?>">
 
                         Mandar mensaje
 
                     </a>
-                    <h3>NO FUNCIONA</h3>
                 <?php endif; ?>
 
                 <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=index">

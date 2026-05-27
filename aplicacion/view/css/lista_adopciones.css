@@ -1,0 +1,188 @@
+/* RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* BODY */
+
+body {
+
+    background: #434343;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: white;
+
+    padding-top: 81px;
+    padding-bottom: 81px;
+
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.listado-de-adopciones {
+
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 30px 20px 100px;
+
+}
+
+
+/* TITULO */
+
+h1 {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* GRID */
+
+.adopciones-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 280px));
+
+    justify-content: center;
+
+    gap: 25px;
+
+}
+
+
+/* TARJETA */
+
+.adopcion {
+
+    background: #727272;
+
+    border-radius: 20px;
+
+    border: 1px solid #ffaf53;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition: transform 0.3s;
+
+}
+
+
+.adopcion:hover {
+
+    transform: translateY(-5px);
+
+}
+
+
+/* FOTO */
+
+.fotos {
+
+    width: 100%;
+    height: 180px;
+
+    overflow: hidden;
+
+}
+
+
+.imagen-animal {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* CONTENIDO */
+
+.nombre {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    margin: 15px 15px 10px;
+
+    padding-left: 8px;
+
+}
+
+.raza-subraza,
+.edad,
+.sexo,
+.fecha-adopcion,
+.adoptante {
+
+    font-size: 14px;
+
+    margin: 0 15px 10px;
+
+    padding-left: 8px;
+
+}
+
+
+/* ENLACES */
+
+.enlaces {
+
+    margin-top: 50px;
+
+    display: flex;
+
+    justify-content: center;
+
+}
+
+
+p a {
+
+    color: #ffaf53;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+}
+
+
+p a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .adopciones-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}

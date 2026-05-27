@@ -1,4 +1,8 @@
 <?php
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: index.php");
+    exit();
+}
 $adopcion = $data['adopcion'];
 $animal = $data['animal'];
 $refugio = $data['refugio'];
@@ -11,8 +15,8 @@ $estado = $data['estado'];
 <head>
     <meta charset="UTF-8">
     <title>Adopción</title>
-    <link rel="stylesheet" href="view/css/adopcion.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/adopcion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
 </head>
 
 <body>
@@ -35,25 +39,43 @@ $estado = $data['estado'];
     <p><strong>Fecha:</strong> <?= $adopcion->getFecha(); ?></p>
 
     <?php if ($adopcion->getIdEstado() == 1): ?>
-        <p>
-            <a href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=3">
+
+        <div class="acciones-adopcion">
+
+            <a class="boton-secundario"
+                href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=3">
+
                 Aceptar adopción
+
             </a>
-        </p>
-        <p>
-            <a href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=2">
+
+            <a class="boton-secundario boton-denegar"
+                href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=2">
+
                 Denegar adopción
+
             </a>
-        </p>
+
+        </div>
+
     <?php endif; ?>
 
     <?php if ($adopcion->getIdEstado() == 3): ?>
-        <p>
-            <a href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=4">
+
+        <div class="acciones-adopcion">
+
+            <a class="boton-secundario boton-cancelar"
+                href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=4">
+
                 Cancelar adopción
+
             </a>
-        </p>
+
+        </div>
+
     <?php endif; ?>
+
+    <a class="boton-secundario" href="javascript:history.back()">Volver</a>
 
     <?php include "view/componentes/footer.php"; ?>
 

@@ -9,7 +9,7 @@
     <title>Lista de refugios</title>
 
     <link rel="stylesheet" href="view/css/lista_refugios.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 
 </head>
 

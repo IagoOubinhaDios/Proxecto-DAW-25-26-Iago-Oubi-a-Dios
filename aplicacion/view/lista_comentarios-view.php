@@ -15,7 +15,7 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
     <title>Lista de comentarios</title>
 
     <link rel="stylesheet" href="view/css/lista_comentarios.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 
 </head>
 

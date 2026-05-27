@@ -1,56 +1,89 @@
+<?php
+$animales = $data;
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de favoritos</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Favoritos</title>
+
+    <link rel="stylesheet"
+        href="view/css/lista_favoritos.css?v=<?= time() ?>">
+
+    <link rel="stylesheet"
+        href="view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de favoritos</h1>
+    <main class="listado-de-animales">
 
-    <table border="1">
+        <h1>Mis animales favoritos</h1>
 
-        <tr>
-            <th>ID Favorito</th>
-            <th>ID Usuario</th>
-            <th>ID Animal</th>
-            <th>Fecha</th>
-        </tr>
+        <div class="animales-grid">
 
-        <?php if (empty($data)) : ?>
+            <?php if (empty($animales)): ?>
+                <p>No tienes animales favoritos todavía.</p>
+            <?php else: ?>
 
-            <tr>
-                <td colspan="4" style="text-align:center;">
-                    Este usuario no tiene animales favoritos registrados
-                </td>
-            </tr>
+                <?php foreach ($animales as $row): ?>
+                    <div class="animales"
+                        onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'">
+                        <div class="fotos">
+                            <?php if ($row->getFotografia()): ?>
 
-        <?php else : ?>
+                                <img class="unsplash-2-l-0-cw-tpc-ch-i"
+                                    src="<?= $row->getFotografia() ?>"
+                                    alt="<?= $row->getNombre() ?>">
 
-            <?php foreach ($data as $row) : ?>
+                            <?php else: ?>
+                                <img class="unsplash-2-l-0-cw-tpc-ch-i"
+                                    src="default.png"
+                                    alt="Sin imagen">
+                            <?php endif; ?>
 
-                <tr>
+                        </div>
 
-                    <td><?= $row->getIdFavorito() ?></td>
+                        <div class="nombre">
+                            <?= $row->getNombre() ?>
+                        </div>
 
-                    <td><?= $row->getIdUsuario() ?></td>
+                        <div class="raza-subraza">
+                            <?= $row->getEspecie() ?>
+                            -
+                            <?= $row->getRaza() ?>
+                        </div>
 
-                    <td><?= $row->getIdAnimal() ?></td>
+                        <div class="edad">
+                            Edad:
+                            <?= $row->getEdad() ?>
+                            años
+                        </div>
 
-                    <td><?= $row->getFecha() ?></td>
+                        <div class="sexo">
+                            Sexo:
+                            <?= $row->getSexo() ?>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
 
-                </tr>
+        <div class="enlaces">
+            <p><a href="javascript:history.back()">Volver</a></p>
+        </div>
 
-            <?php endforeach; ?>
-
-        <?php endif; ?>
-
-    </table>
+    </div>
 
     <?php include "view/componentes/footer.php"; ?>
 

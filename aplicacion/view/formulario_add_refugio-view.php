@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Nuevo refugio</title>
     <link rel="stylesheet" href="view/css/add_refugio.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 <body>
     <?php include "view/componentes/header.php"; ?>

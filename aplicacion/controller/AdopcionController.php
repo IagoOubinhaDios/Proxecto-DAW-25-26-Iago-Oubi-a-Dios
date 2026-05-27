@@ -46,6 +46,26 @@ class AdopcionController extends Controller
         }
     }
 
+    public function listarAdopcionesAnimal()
+    {
+        $idAnimal = $_GET['id_animal'] ?? null;
+
+        if (
+            $idAnimal === null ||
+            !is_numeric($idAnimal)
+        ) {
+
+            $this->vista->showView(
+                "error_lista",
+                ["ID animal inválido"]
+            );
+
+            return;
+        }
+        $adopciones = AdopcionModel::getByIdAnimal((int) $idAnimal);
+        $this->vista->showView("lista_adopciones", ['adopciones' => $adopciones]);
+    }
+
     public function show()
     {
         try {
@@ -118,23 +138,35 @@ class AdopcionController extends Controller
         }
     }
 
-    public function listarAdopciones()
+    public function listarAdopcionesRefugio()
     {
         try {
             $idRefugio = $_GET['id_refugio'] ?? null;
-            if (isset($idRefugio)) {
-                $registros = AdopcionModel::getByIdRefugio($idRefugio);
-                if (isset($registros)) {
-                    $this->vista->showView('lista_adopciones', $registros);
-                } else {
-                    $this->vista->showView('error_lista');
-                }
+            if ($idRefugio === null || !is_numeric($idRefugio)) {
+                $this->vista->showView(
+                    'error_lista',
+                    ['ID refugio inválido']
+                );
+                return;
+            }
+            $registros = AdopcionModel::getByIdRefugio((int) $idRefugio);
+            if ($registros !== null) {
+                $this->vista->showView(
+                    'lista_adopciones',
+                    ['adopciones' => $registros]
+                );
             } else {
-                $this->vista->showView('error_lista');
+                $this->vista->showView(
+                    'error_lista',
+                    ['Error obteniendo adopciones']
+                );
             }
         } catch (\Throwable $th) {
-            error_log("SolicitudController->listarSolicitudes() " . $th->getMessage());
-            // Response::serverError();
+            error_log(
+                "AdopcionController->listarAdopcionesRefugio(): " .
+                $th->getMessage()
+            );
+            $this->vista->showView('error_lista');
         }
     }
 
@@ -286,10 +318,20 @@ class AdopcionController extends Controller
                 return;
             }
 
-            AnimalModel::updateEstado($adopcion->getIdAnimal(), 3); // Marcar el animal como adoptado
+            /*
+                SOLO marcar el animal como adoptado
+                si la adopción fue aceptada
+            */
+            if ($id_estado == 3) {
+
+                AnimalModel::updateEstado(
+                    $adopcion->getIdAnimal(),
+                    3
+                );
+            }
 
             // Redirección al detalle actualizado
-            header("Location: index.php?controller=AdopcionController&action=listarAdopciones&id_refugio=" . $adopcion->getIdRefugio());
+            header("Location: index.php?controller=AdopcionController&action=listarAdopcionesRefugio&id_refugio=" . $adopcion->getIdRefugio());
 
             exit;
 

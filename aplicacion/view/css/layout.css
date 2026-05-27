@@ -22,6 +22,19 @@
 
 }
 
+/* =========================
+   BRANDING
+========================= */
+
+.branding {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+
+}
+
 /* LOGO */
 
 .logo {
@@ -29,9 +42,7 @@
     width: 58px;
     height: 58px;
 
-    position: absolute;
-
-    left: 10px;
+    object-fit: contain;
 
 }
 
@@ -44,6 +55,8 @@
     font-size: clamp(1.3rem, 4vw, 2rem);
 
     font-weight: bold;
+
+    white-space: nowrap;
 
 }
 
@@ -205,6 +218,12 @@
     height: 38px;
 
     object-fit: contain;
+
+}
+
+body {
+
+    padding-top: 81px;
 
 }
 

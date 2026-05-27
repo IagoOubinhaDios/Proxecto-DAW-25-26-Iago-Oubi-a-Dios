@@ -9,9 +9,7 @@ use controller\EnfermedadController;
 use controller\FavoritoController;
 use controller\HistorialEstadoController;
 use controller\MensajeController;
-use controller\NotificacionController;
 use controller\RefugioController;
-use controller\SolicitudController;
 use controller\UsuarioController;
 use core\Router;
 
@@ -57,10 +55,6 @@ $router->post('/animales/{id_animal}/enfermedades', [AnimalEnfermedadController:
 // --- ADOPCIONES (Finalizadas) ---
 $router->get('/adopciones', [AdopcionController::class, 'index'], [JwtUserMiddleware::class]);
 $router->post('/adopciones', [AdopcionController::class, 'store'], [JwtUserMiddleware::class]);
-
-// --- NOTIFICACIONES ---
-$router->get('/usuarios/{id_usuario}/notificaciones', [NotificacionController::class, 'index_usuario'], [JwtUserMiddleware::class]);
-$router->put('/notificaciones/{id_notificacion}/leida', [NotificacionController::class, 'markAsRead'], [JwtUserMiddleware::class]);
 
 // --- MANTENIMIENTO MAESTRO (Enfermedades) ---
 $router->get('/enfermedades', [EnfermedadController::class, 'index']);

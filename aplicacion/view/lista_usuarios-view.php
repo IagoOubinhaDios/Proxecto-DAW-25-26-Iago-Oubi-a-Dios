@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de usuarios</title>
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>
@@ -95,6 +95,7 @@
         <?php endif; ?>
 
     </table>
+    <a href="javascript:history.back()">Volver</a>
     <?php include "view/componentes/footer.php"; ?>
 </body>
 

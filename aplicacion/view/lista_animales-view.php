@@ -9,7 +9,7 @@ $animales = $data['animales'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
     <link rel="stylesheet" href="view/css/lista_animales.css">
-    <link rel="stylesheet" href="view/css/layout.css">
+    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>
@@ -17,7 +17,7 @@ $animales = $data['animales'];
 
     <h1>Listado de animales</h1>
 
-    <div class="listado-de-animales">
+    <main class="listado-de-animales">
 
         <form method="GET">
 

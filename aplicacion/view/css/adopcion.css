@@ -1,43 +1,169 @@
 /* =========================
+   RESET
+========================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root {
+    --color-fondo: #434343;
+    --color-card: #727272;
+    --color-borde: #ffaf53;
+
+    --color-texto: #ffffff;
+    --color-secundario: #d9d9d9;
+
+    --color-boton: #227cd0;
+    --color-boton-hover: #1b65aa;
+
+    --radio: 20px;
+
+    --shadow:
+        0 4px 12px rgba(0, 0, 0, 0.25);
+
+    --transition: 0.3s ease;
+
+    --max-width: 850px;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    background: var(--color-fondo);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: var(--color-texto);
+
+    min-height: 100vh;
+
+    line-height: 1.5;
+}
+
+/* =========================
    CONTENEDOR PRINCIPAL
 ========================= */
 
-.adopcion-container {
-    min-height: 100vh;
+.detalle-adopcion {
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    width: 100%;
+    max-width: var(--max-width);
 
-    gap: 24px;
+    margin: 0 auto;
 
     padding:
         calc(81px + 30px)
-        16px
+        20px
         120px;
 
-    background: #434343;
+    display: flex;
+    flex-direction: column;
 
-    color: white;
+    gap: 24px;
+}
 
-    font-family: Arial, Helvetica, sans-serif;
+/* =========================
+   TÍTULO
+========================= */
+
+.titulo-adopcion {
+
+    text-align: center;
+
+    font-size: clamp(2rem, 5vw, 2.8rem);
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
 }
 
 /* =========================
    TARJETA
 ========================= */
 
-.adopcion-card {
-    width: 100%;
-    max-width: 700px;
+.tarjeta-adopcion {
 
-    background: #4d4d4d;
+    background: var(--color-card);
 
-    border-radius: 24px;
+    border: 1px solid var(--color-borde);
+
+    border-radius: var(--radio);
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+}
+
+/* =========================
+   CABECERA TARJETA
+========================= */
+
+.cabecera-adopcion {
+
+    padding: 24px;
+
+    background: rgba(0,0,0,0.15);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+/* =========================
+   NOMBRE ANIMAL
+========================= */
+
+.nombre-animal {
+
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+
+    font-weight: bold;
+
+    color: white;
+}
+
+/* =========================
+   ESTADO
+========================= */
+
+.estado-adopcion {
+
+    width: fit-content;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: var(--color-borde);
+
+    color: black;
+
+    font-weight: bold;
+
+    font-size: 0.95rem;
+}
+
+/* =========================
+   CONTENIDO
+========================= */
+
+.contenido-adopcion {
 
     padding: 28px;
-
-    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
 
     display: flex;
     flex-direction: column;
@@ -46,135 +172,156 @@
 }
 
 /* =========================
-   TÍTULO
+   BLOQUES
 ========================= */
 
-.adopcion-titulo {
-    text-align: center;
+.bloque-info {
 
-    font-size: clamp(2rem, 5vw, 2.5rem);
+    background: rgba(255,255,255,0.05);
 
-    font-weight: bold;
+    border-radius: 16px;
 
-    margin-bottom: 10px;
-}
-
-/* =========================
-   BLOQUES INFO
-========================= */
-
-.adopcion-info {
-    background: #5a5a5a;
-
-    border-radius: 18px;
-
-    padding: 16px 18px;
+    padding: 18px 20px;
 
     display: flex;
     flex-direction: column;
 
-    gap: 8px;
+    gap: 10px;
+}
+
+/* =========================
+   TÍTULOS BLOQUES
+========================= */
+
+.bloque-info h2 {
+
+    font-size: 1.2rem;
+
+    color: var(--color-borde);
+
+    margin-bottom: 4px;
 }
 
 /* =========================
    TEXTO
 ========================= */
 
-.adopcion-info p {
+.info-linea {
+
     font-size: 1rem;
 
-    line-height: 1.5;
-
-    word-break: break-word;
+    padding-left: 6px;
 }
 
-.adopcion-info strong {
-    color: #ffffff;
+.info-linea strong {
+
+    color: white;
 }
 
 /* =========================
    MENSAJE
 ========================= */
 
-.adopcion-mensaje {
-    background: #d9d9d9;
+.mensaje-adopcion {
 
-    color: black;
+    background: rgba(0,0,0,0.18);
 
-    border-radius: 18px;
+    border-radius: 14px;
 
-    padding: 18px;
+    padding: 16px;
 
-    line-height: 1.6;
+    white-space: pre-wrap;
 
-    font-size: 1rem;
+    line-height: 1.7;
 }
 
 /* =========================
    BOTONES
 ========================= */
 
-.adopcion-acciones {
+.acciones-adopcion {
+
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+
     gap: 16px;
+
+    justify-content: center;
+
     margin-top: 10px;
-    width: 100%;
-    max-width: 420px;
-    margin: 10px auto 0;
 }
 
-.boton-adopcion {
-    width: 100%;
+/* =========================
+   BOTONES
+========================= */
+
+.boton-adopcion,
+.boton-secundario {
+
+    min-width: 220px;
     min-height: 58px;
 
     border: none;
-    border-radius: 18px;
+    border-radius: var(--radio);
 
-    background: #227cd0;
+    background: var(--color-boton);
 
     color: white;
 
+    text-decoration: none;
+
     font-size: 1rem;
     font-weight: bold;
-
-    text-decoration: none;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    padding: 12px 20px;
+
+    cursor: pointer;
+
     transition:
-        background 0.3s ease,
-        transform 0.3s ease;
+        background var(--transition),
+        transform var(--transition);
 }
 
 /* HOVER */
 
-.boton-adopcion:hover {
-    background: #1b65aa;
+.boton-adopcion:hover,
+.boton-secundario:hover {
+
+    background: var(--color-boton-hover);
 
     transform: translateY(-2px);
 }
 
-/* BOTÓN DENEGAR */
+/* =========================
+   BOTÓN DENEGAR
+========================= */
 
 .boton-denegar {
-    background: #c62828;
+
+    background: #c0392b;
 }
 
 .boton-denegar:hover {
-    background: #a61f1f;
+
+    background: #a93226;
 }
 
-/* BOTÓN CANCELAR */
+/* =========================
+   BOTÓN CANCELAR
+========================= */
 
 .boton-cancelar {
-    background: #ff9800;
+
+    background: #d68910;
 }
 
 .boton-cancelar:hover {
-    background: #e68900;
+
+    background: #b9770e;
 }
 
 /* =========================
@@ -183,36 +330,80 @@
 
 @media (max-width: 768px) {
 
-    .adopcion-card {
-        padding: 22px;
+    .detalle-adopcion {
+
+        padding-left: 14px;
+        padding-right: 14px;
     }
 
-    .adopcion-info p,
-    .adopcion-mensaje {
+    .contenido-adopcion {
+
+        padding: 20px;
+    }
+
+    .cabecera-adopcion {
+
+        padding: 20px;
+    }
+
+    .acciones-adopcion {
+
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .boton-adopcion,
+    .boton-secundario {
+
+        width: 100%;
+    }
+}
+
+/* =========================
+   RESPONSIVE MÓVIL
+========================= */
+
+@media (max-width: 480px) {
+
+    .titulo-adopcion {
+
+        font-size: 1.8rem;
+    }
+
+    .nombre-animal {
+
+        font-size: 1.5rem;
+    }
+
+    .bloque-info {
+
+        padding: 16px;
+    }
+
+    .info-linea {
+
+        font-size: 0.95rem;
+    }
+
+    .boton-adopcion,
+    .boton-secundario {
+
+        min-height: 54px;
+
         font-size: 0.95rem;
     }
 }
 
-@media (max-width: 480px) {
+/* =========================
+   REDUCCIÓN ANIMACIONES
+========================= */
 
-    .adopcion-container {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
+@media (prefers-reduced-motion: reduce) {
 
-    .adopcion-card {
-        border-radius: 20px;
+    * {
 
-        padding: 18px;
-    }
+        transition: none !important;
 
-    .adopcion-titulo {
-        font-size: 1.8rem;
-    }
-
-    .boton-adopcion {
-        min-height: 54px;
-
-        font-size: 0.95rem;
+        scroll-behavior: auto !important;
     }
 }

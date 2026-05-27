@@ -8,6 +8,54 @@ use PDOException;
 
 class EnfermedadModel extends Model
 {
+    public static function getById(
+        int $idEnfermedad
+    ): ?EnfermedadVo {
+        $sql = 'SELECT *
+            FROM ENFERMEDADES
+            WHERE id_enfermedad = :id';
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':id',
+                $idEnfermedad,
+                PDO::PARAM_INT
+            );
+
+            $stmt->execute();
+
+            $row = $stmt->fetch(
+                PDO::FETCH_ASSOC
+            );
+
+            if (!$row) {
+
+                return null;
+            }
+
+            return EnfermedadVo::fromArray(
+                $row
+            );
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
+    }
+
     public static function getFilter(array $filters = []): ?array
     {
         $sql = "SELECT * FROM ENFERMEDADES WHERE 1=1";
@@ -95,6 +143,69 @@ class EnfermedadModel extends Model
             error_log($e->getMessage());
             return null;
         } finally {
+            $db = null;
+        }
+    }
+
+    public static function update(
+        EnfermedadVo $enfermedad
+    ): bool {
+        $sql = 'UPDATE ENFERMEDADES
+            SET
+                nombre = :nombre,
+                descripcion = :descripcion,
+                tratamiento = :tratamiento,
+                contagiosa = :contagiosa
+            WHERE id_enfermedad = :id';
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':nombre',
+                $enfermedad->getNombre(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':descripcion',
+                $enfermedad->getDescripcion(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':tratamiento',
+                $enfermedad->getTratamiento(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':contagiosa',
+                $enfermedad->isContagiosa(),
+                PDO::PARAM_BOOL
+            );
+
+            $stmt->bindValue(
+                ':id',
+                $enfermedad->getIdEnfermedad(),
+                PDO::PARAM_INT
+            );
+
+            return $stmt->execute();
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            return false;
+
+        } finally {
+
             $db = null;
         }
     }
