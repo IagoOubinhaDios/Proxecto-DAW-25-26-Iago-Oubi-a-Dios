@@ -74,13 +74,23 @@
 
 ## 4- Requirimentos técnicos
 
- ### Infraestrutura
- Para que a aplicación web poida estar dispoñible en internet será necesario contar cunha infraestrutura básica composta polos seguintes elementos:
- - **Dominio web:** Enderezo que permitirá acceder á páxina (*www.pawtnersfurever.com*).
- - **Hosting ou servidor web:** Servizo onde se aloxará a aplicación, con soporte para **PHP** e **MySQL**. Tendrá 1 GB de memoria RAM para a execución dos procesos do servidor e scripts desenvolvidos en PHP, 1 vCPU para procesar as peticións dos usuarios que accedan á aplicación. Terá compatibilidade con PHP 8 ou superior, e certificado SSL incluído para garantir conexións seguras mediante HTTPS.
- - **Servidor de base de datos:** Usarase **MySQL** para almacenar a información da aplicación.
- - **Almacenamento:** Espazo no servidor para gardar os ficheiros da web, como imaxes dos animais e outros recursos.
- - **Memoria e rendemento:** Ao tratarse dunha aplicación relativamente sinxela, un hosting básico con recursos estándar (2–3 GB de almacenamento e soporte para bases de datos) será suficiente para o funcionamento inicial do proxecto.
+### Infraestrutura
+Para que a aplicación web poida estar dispoñible en internet será necesario contar cunha infraestrutura básica composta polos seguintes elementos:
+- **Dominio web:** Enderezo que permitirá acceder á páxina (*www.pawtnersfurever.com*).
+- **Hosting ou servidor web:** Servizo onde se aloxará a aplicación, con soporte para **PHP** e **MySQL**. O hosting contará coas seguintes características mínimas:
+  - **1 GB de memoria RAM**, suficiente para executar os procesos básicos do servidor e da aplicación.
+  - **1 vCPU**, capaz de procesar as peticións dos usuarios da plataforma.
+  - Compatibilidade con **PHP 8** ou superior.
+  - Soporte para bases de datos **MySQL**.
+  - Certificado **SSL** incluído para garantir conexións seguras mediante HTTPS.
+  - Acceso mediante panel de administración tipo **cPanel** ou similar.
+- **Servidor de base de datos:** Usarase **MySQL** para almacenar a información da aplicación.
+- **Almacenamento:** O proxecto necesitará aproximadamente entre **2 e 3 GB de espazo SSD**, destinados a:
+  - Arquivos da aplicación web.
+  - Base de datos.
+  - Imaxes dos animais dispoñibles para adopción.
+  - Recursos multimedia e copias de seguridade básicas.
+- **Memoria e rendemento:** Ao tratarse dunha aplicación relativamente sinxela e cun número reducido de usuarios na fase inicial, os recursos indicados serán suficientes para garantir un funcionamento estable e tempos de resposta adecuados. No futuro, en caso de aumento de usuarios ou contido multimedia, poderían ampliarse os recursos do servidor.
 
  ### Backend
  Tecnoloxías utilizadas:
