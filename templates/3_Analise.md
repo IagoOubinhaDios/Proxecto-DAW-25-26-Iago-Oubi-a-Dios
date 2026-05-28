@@ -121,11 +121,6 @@ O desenvolvemento da aplicación web debe cumprir coa normativa legal vixente no
 
 O proxecto poderá ampliarse no futuro incorporando novas funcionalidades que melloren a experiencia dos usuarios e incrementen o seu impacto social. A continuación, descríbense algunhas posibles liñas de evolución:
 
-* **Sistema de valoración e comentarios**
-
-  * Permitir aos usuarios valorar refuxios ou experiencias de adopción.
-  * Aumentar a confianza e transparencia na plataforma.
-
 * **Chat en tempo real**
 
   * Comunicación directa entre usuarios e refuxios.
