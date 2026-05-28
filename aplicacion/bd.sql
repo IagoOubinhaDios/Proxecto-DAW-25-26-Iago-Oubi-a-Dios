@@ -192,22 +192,6 @@ VALUES
 ('Refugio San Francisco', 'Asociación protectora local.', 'contacto@sanfrancisco.org', '600999999', 'Calle Real 18', 'Oviedo', 'Asturias', 'Asturias', 'sanfrancisco.jpg', NOW()),
 ('Huellas de Amor', 'Refugio con atención veterinaria.', 'info@huellas.org', '600101010', 'Calle Central 7', 'Barcelona', 'Barcelona', 'Cataluña', 'huellas.jpg', NOW());
 
--- USUARIOS REFUGIO (5 premium)
-
-INSERT INTO USUARIOS
-(nombre_usuario, nombre, apellidos, email, contrasena, telefono, localizacion, id_tipo, estado, fotografia, fecha_registro, premium, id_refugio)
-VALUES
-('patitas_admin', 'Patitas', 'Felices', 'admin@patitas.org', '1234', '600111111', 'Madrid', 3, 'Activo', 'patitas_user.jpg', NOW(), TRUE, 1),
-('hogar_admin', 'Hogar', 'Animal', 'admin@hogar.org', '1234', '600222222', 'Vigo', 3, 'Activo', 'hogar_user.jpg', NOW(), TRUE, 2),
-('vida_admin', 'Nueva', 'Vida', 'admin@nuevavida.org', '1234', '600333333', 'Sevilla', 3, 'Activo', 'vida_user.jpg', NOW(), TRUE, 3),
-('esperanza_admin', 'Refugio', 'Esperanza', 'admin@esperanza.org', '1234', '600444444', 'Valencia', 3, 'Activo', 'esperanza_user.jpg', NOW(), TRUE, 4),
-('rescue_admin', 'Animal', 'Rescue', 'admin@rescue.org', '1234', '600555555', 'Bilbao', 3, 'Activo', 'rescue_user.jpg', NOW(), TRUE, 5),
-('bigotes_admin', 'Bigotes', 'Huellas', 'admin@bigotes.org', '1234', '600666666', 'A Coruña', 3, 'Activo', 'bigotes_user.jpg', NOW(), FALSE, 6),
-('casa_admin', 'Casa', 'Animal', 'admin@casa.org', '1234', '600777777', 'Zaragoza', 3, 'Activo', 'casa_user.jpg', NOW(), FALSE, 7),
-('peludos_admin', 'Amigos', 'Peludos', 'admin@peludos.org', '1234', '600888888', 'Málaga', 3, 'Activo', 'peludos_user.jpg', NOW(), FALSE, 8),
-('sanfrancisco_admin', 'San', 'Francisco', 'admin@sanfrancisco.org', '1234', '600999999', 'Oviedo', 3, 'Activo', 'sanfrancisco_user.jpg', NOW(), FALSE, 9),
-('huellas_admin', 'Huellas', 'Amor', 'admin@huellas.org', '1234', '600101010', 'Barcelona', 3, 'Activo', 'huellas_user.jpg', NOW(), FALSE, 10);
-
 -- ANIMALES (5 por refugio)
 INSERT INTO ANIMALES
 (nombre, especie, raza, sexo, edad, tamano, peso, descripcion, id_estado, fecha_publicacion, fotografia, id_refugio)
@@ -272,6 +256,3 @@ VALUES
 ('Thor', 'Perro', 'Mastín', 'Macho', 5, 78, 42, 'Muy tranquilo.', 1, NOW(), 'thor2.jpg', 10),
 ('Mara', 'Perro', 'Podenco', 'Hembra', 4, 52, 18, 'Muy ágil.', 1, NOW(), 'mara.jpg', 10),
 ('Romeo', 'Gato', 'Maine Coon', 'Macho', 3, 35, 7, 'Muy sociable.', 1, NOW(), 'romeo.jpg', 10);
-
-
-

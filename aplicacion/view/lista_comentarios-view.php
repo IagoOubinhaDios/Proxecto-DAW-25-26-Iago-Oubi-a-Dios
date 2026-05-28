@@ -22,7 +22,7 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
 <body>
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de comentarios</h1>
+    <h1>COMENTARIOS</h1>
 
     <div class="listado-de-comentarios">
 
@@ -30,7 +30,7 @@ $id_usuario = $_SESSION['usuario']['id'] ?? null;
 
         <div class="foto-animal">
 
-            <img class="imagen-animal" src="<?= $animal->getFotografia() ?>" alt="Animal">
+            <img class="imagen-animal" src="uploads/<?= $animal->getFotografia() ?>" alt="Animal">
 
         </div>
 

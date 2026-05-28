@@ -67,17 +67,106 @@ class RefugioController extends Controller
     public function update()
     {
         try {
+
+            /*
+            |--------------------------------------------------------------------------
+            | REFUGIO ACTUAL
+            |--------------------------------------------------------------------------
+            */
+
+            $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
+
+            $refugioActual = RefugioModel::get(
+                $id_refugio
+            );
+
+            if (!$refugioActual) {
+
+                $this->vista->showView("error");
+
+                return;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | FOTO
+            |--------------------------------------------------------------------------
+            */
+
+            // Mantener actual por defecto
+            $fotografia = $refugioActual->getFotografia();
+
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
+
+                $nombreTmp =
+                    $_FILES['fotografia']['tmp_name'];
+
+                $nombreArchivo =
+                    time() . "_" .
+                    basename($_FILES['fotografia']['name']);
+
+                $rutaDestino =
+                    __DIR__ .
+                    "/../uploads/refugios/" .
+                    $nombreArchivo;
+
+                if (
+                    move_uploaded_file(
+                        $nombreTmp,
+                        $rutaDestino
+                    )
+                ) {
+
+                    // guardar SOLO refugios/foto.jpg
+                    $fotografia =
+                        "refugios/" . $nombreArchivo;
+                }
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | DATOS
+            |--------------------------------------------------------------------------
+            */
+
             $nombre = trim($_POST['nombre'] ?? '');
-            $descripcion = trim($_POST['descripcion'] ?? '');
+
+            $descripcion = trim(
+                $_POST['descripcion'] ?? ''
+            );
+
             $email = trim($_POST['email'] ?? '');
-            $telefono = trim($_POST['telefono'] ?? '');
-            $direccion = trim($_POST['direccion'] ?? '');
+
+            $telefono = trim(
+                $_POST['telefono'] ?? ''
+            );
+
+            $direccion = trim(
+                $_POST['direccion'] ?? ''
+            );
+
             $ciudad = trim($_POST['ciudad'] ?? '');
-            $provincia = trim($_POST['provincia'] ?? '');
-            $comunidad = trim($_POST['comunidad'] ?? '');
+
+            $provincia = trim(
+                $_POST['provincia'] ?? ''
+            );
+
+            $comunidad = trim(
+                $_POST['comunidad'] ?? ''
+            );
+
+            /*
+            |--------------------------------------------------------------------------
+            | VO
+            |--------------------------------------------------------------------------
+            */
 
             $refugio = new RefugioVo();
-            $refugio->setIdRefugio((int) $_POST['id_refugio'])
+
+            $refugio->setIdRefugio($id_refugio)
                 ->setNombre($nombre)
                 ->setDescripcion($descripcion)
                 ->setEmail($email)
@@ -85,19 +174,37 @@ class RefugioController extends Controller
                 ->setDireccion($direccion)
                 ->setCiudad($ciudad)
                 ->setProvincia($provincia)
-                ->setComunidad($comunidad);
+                ->setComunidad($comunidad)
+                ->setFotografia($fotografia);
+
+            /*
+            |--------------------------------------------------------------------------
+            | UPDATE
+            |--------------------------------------------------------------------------
+            */
 
             $ok = RefugioModel::update($refugio);
 
             if ($ok) {
-                $refugio = RefugioModel::getById((int) $_POST['id_refugio']);
-                $this->vista->showView("refugio", [$refugio]);
-            } else {
-                $this->vista->showView("error");
+
+                header(
+                    "Location: index.php?controller=RefugioController&action=show&id="
+                    . $id_refugio
+                );
+
+                exit;
             }
 
+            $this->vista->showView("error");
+
         } catch (\Throwable $th) {
-            error_log("RefugioController->update() " . $th->getMessage());
+
+            error_log(
+                "RefugioController->update(): "
+                . $th->getMessage()
+            );
+
+            $this->vista->showView("error");
         }
     }
 
@@ -107,33 +214,127 @@ class RefugioController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-            $nombre = trim($_POST['nombre'] ?? '');
-            $descripcion = trim($_POST['descripcion'] ?? '');
-            $email = trim($_POST['email'] ?? '');
-            $telefono = trim($_POST['telefono'] ?? '');
-            $direccion = trim($_POST['direccion'] ?? '');
-            $ciudad = trim($_POST['ciudad'] ?? '');
-            $provincia = trim($_POST['provincia'] ?? '');
-            $comunidad = trim($_POST['comunidad'] ?? '');
+            /*
+            |--------------------------------------------------------------------------
+            | DATOS
+            |--------------------------------------------------------------------------
+            */
 
-            if ($nombre === '')
+            $nombre =
+                trim($_POST['nombre'] ?? '');
+
+            $descripcion =
+                trim($_POST['descripcion'] ?? '');
+
+            $email =
+                trim($_POST['email'] ?? '');
+
+            $telefono =
+                trim($_POST['telefono'] ?? '');
+
+            $direccion =
+                trim($_POST['direccion'] ?? '');
+
+            $ciudad =
+                trim($_POST['ciudad'] ?? '');
+
+            $provincia =
+                trim($_POST['provincia'] ?? '');
+
+            $comunidad =
+                trim($_POST['comunidad'] ?? '');
+
+            /*
+            |--------------------------------------------------------------------------
+            | VALIDACIONES
+            |--------------------------------------------------------------------------
+            */
+
+            if ($nombre === '') {
                 $errores[] = 'Nombre vacío';
-            if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            }
+
+            if (
+                $email === '' ||
+                !filter_var($email, FILTER_VALIDATE_EMAIL)
+            ) {
                 $errores[] = 'Email inválido';
             }
-            if ($direccion === '')
+
+            if ($direccion === '') {
                 $errores[] = 'Dirección vacía';
-            if ($ciudad === '')
+            }
+
+            if ($ciudad === '') {
                 $errores[] = 'Ciudad vacía';
-            if ($provincia === '')
+            }
+
+            if ($provincia === '') {
                 $errores[] = 'Provincia vacía';
-            if ($comunidad === '')
+            }
+
+            if ($comunidad === '') {
                 $errores[] = 'Comunidad vacía';
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | FOTO
+            |--------------------------------------------------------------------------
+            */
+
+            $fotografia = null;
+
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
+
+                $nombreTmp =
+                    $_FILES['fotografia']['tmp_name'];
+
+                $nombreArchivo =
+                    time() . "_" .
+                    basename($_FILES['fotografia']['name']);
+
+                $rutaDestino =
+                    __DIR__ .
+                    "/../uploads/refugios/" .
+                    $nombreArchivo;
+
+                if (
+                    move_uploaded_file(
+                        $nombreTmp,
+                        $rutaDestino
+                    )
+                ) {
+
+                    $fotografia =
+                        "refugios/" . $nombreArchivo;
+                }
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | ERRORES
+            |--------------------------------------------------------------------------
+            */
 
             if (!empty($errores)) {
-                $this->vista->showView("formulario_add_refugio", $errores);
+
+                $this->vista->showView(
+                    "formulario_add_refugio",
+                    $errores
+                );
+
                 return;
             }
+
+            /*
+            |--------------------------------------------------------------------------
+            | VO
+            |--------------------------------------------------------------------------
+            */
 
             $refugio = new RefugioVo(
                 null,
@@ -148,14 +349,35 @@ class RefugioController extends Controller
                 date('Y-m-d H:i:s')
             );
 
+            $refugio->setFotografia(
+                $fotografia
+            );
+
+            /*
+            |--------------------------------------------------------------------------
+            | INSERT
+            |--------------------------------------------------------------------------
+            */
+
             if (!RefugioModel::add($refugio)) {
-                $this->vista->showView("error_add");
+
+                $this->vista->showView(
+                    "error_add"
+                );
+
             } else {
-                $this->vista->showView("add_ok", ["Refugio"]);
+
+                $this->vista->showView(
+                    "add_ok",
+                    ["Refugio"]
+                );
             }
 
         } else {
-            $this->vista->showView("formulario_add_refugio");
+
+            $this->vista->showView(
+                "formulario_add_refugio"
+            );
         }
     }
 

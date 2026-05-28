@@ -89,10 +89,6 @@ class FavoritoController extends Controller
             $errores[] = 'Fecha vacía';
         }
 
-        if ($fecha !== '') {
-            $fecha .= ' 00:00:00';
-        }
-
         if (!empty($errores)) {
 
             $this->vista->showView(

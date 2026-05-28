@@ -77,7 +77,7 @@
                             <?php if ($row->getFotografia()) : ?>
 
                                 <img class="imagen-refugio"
-                                    src="<?= $row->getFotografia() ?>"
+                                    src="uploads/<?= $row->getFotografia() ?>"
                                     alt="<?= $row->getNombre() ?>">
 
                             <?php else : ?>

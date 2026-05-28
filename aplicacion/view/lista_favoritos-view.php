@@ -9,16 +9,13 @@ $animales = $data;
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Favoritos</title>
 
-    <link rel="stylesheet"
-        href="view/css/lista_favoritos.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="view/css/lista_favoritos.css?v=<?= time() ?>">
 
-    <link rel="stylesheet"
-        href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -42,14 +39,11 @@ $animales = $data;
                         <div class="fotos">
                             <?php if ($row->getFotografia()): ?>
 
-                                <img class="unsplash-2-l-0-cw-tpc-ch-i"
-                                    src="<?= $row->getFotografia() ?>"
+                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="uploads/<?= $row->getFotografia() ?>"
                                     alt="<?= $row->getNombre() ?>">
 
                             <?php else: ?>
-                                <img class="unsplash-2-l-0-cw-tpc-ch-i"
-                                    src="default.png"
-                                    alt="Sin imagen">
+                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="default.png" alt="Sin imagen">
                             <?php endif; ?>
 
                         </div>
@@ -74,7 +68,14 @@ $animales = $data;
                             Sexo:
                             <?= $row->getSexo() ?>
                         </div>
+
+                        <a
+                            href="index.php?controller=FavoritoController&action=deleteFavorito&id_animal=<?= $row->getIdAnimal() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
+                            Quitar
+                        </a>
                     </div>
+
+
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
@@ -83,9 +84,9 @@ $animales = $data;
             <p><a href="javascript:history.back()">Volver</a></p>
         </div>
 
-    </div>
+        </div>
 
-    <?php include "view/componentes/footer.php"; ?>
+        <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

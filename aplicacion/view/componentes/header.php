@@ -18,7 +18,7 @@
 
             <img class="icono-usuario" src="<?= $_SESSION['usuario']['fotografia'] != null
                 && $_SESSION['usuario']['fotografia'] != ''
-                ? $_SESSION['usuario']['fotografia']
+                ? 'uploads/' . $_SESSION['usuario']['fotografia']
                 : 'view/img/UsuarioGenerico.png?v=' . time() ?>" alt="Usuario">
 
         </button>

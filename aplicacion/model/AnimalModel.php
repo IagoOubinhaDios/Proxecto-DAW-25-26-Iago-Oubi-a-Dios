@@ -226,34 +226,130 @@ class AnimalModel extends Model
 
     public static function add(AnimalVo $animal): ?AnimalVo
     {
-        $sql = 'INSERT INTO ANIMALES 
-                (nombre, especie, raza, sexo, edad, tamano, peso, descripcion, id_estado, fecha_publicacion, id_refugio) 
-                VALUES 
-                (:nombre, :especie, :raza, :sexo, :edad, :tamano, :peso, :descripcion, :id_estado, NOW(), :id_refugio)';
+        $sql = 'INSERT INTO ANIMALES
+            (
+                nombre,
+                especie,
+                raza,
+                sexo,
+                edad,
+                tamano,
+                peso,
+                descripcion,
+                id_estado,
+                fecha_publicacion,
+                fotografia,
+                id_refugio
+            )
+            VALUES
+            (
+                :nombre,
+                :especie,
+                :raza,
+                :sexo,
+                :edad,
+                :tamano,
+                :peso,
+                :descripcion,
+                :id_estado,
+                NOW(),
+                :fotografia,
+                :id_refugio
+            )';
+
         $db = null;
 
         try {
+
             $db = self::getConnection();
+
             $stmt = $db->prepare($sql);
 
-            $stmt->bindValue(':nombre', $animal->getNombre(), PDO::PARAM_STR);
-            $stmt->bindValue(':especie', $animal->getEspecie(), PDO::PARAM_STR);
-            $stmt->bindValue(':raza', $animal->getRaza(), PDO::PARAM_STR);
-            $stmt->bindValue(':sexo', $animal->getSexo(), PDO::PARAM_STR);
-            $stmt->bindValue(':edad', $animal->getEdad(), PDO::PARAM_INT);
-            $stmt->bindValue(':tamano', $animal->getTamano(), PDO::PARAM_STR);
-            $stmt->bindValue(':peso', $animal->getPeso(), PDO::PARAM_STR);
-            $stmt->bindValue(':descripcion', $animal->getDescripcion(), PDO::PARAM_STR);
-            $stmt->bindValue(':id_estado', $animal->getIdEstado(), PDO::PARAM_INT);
-            $stmt->bindValue(':id_refugio', $animal->getIdRefugio(), PDO::PARAM_INT);
+            $stmt->bindValue(
+                ':nombre',
+                $animal->getNombre(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':especie',
+                $animal->getEspecie(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':raza',
+                $animal->getRaza(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':sexo',
+                $animal->getSexo(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':edad',
+                $animal->getEdad(),
+                PDO::PARAM_INT
+            );
+
+            $stmt->bindValue(
+                ':tamano',
+                $animal->getTamano(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':peso',
+                $animal->getPeso(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':descripcion',
+                $animal->getDescripcion(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':id_estado',
+                $animal->getIdEstado(),
+                PDO::PARAM_INT
+            );
+
+            $stmt->bindValue(
+                ':fotografia',
+                $animal->getFotografia(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':id_refugio',
+                $animal->getIdRefugio(),
+                PDO::PARAM_INT
+            );
 
             $stmt->execute();
-            $animal->setIdAnimal((int) $db->lastInsertId());
+
+            $animal->setIdAnimal(
+                (int) $db->lastInsertId()
+            );
+
             return $animal;
+
         } catch (PDOException $e) {
-            error_log("AnimalModel::add -> " . $e->getMessage());
+
+            error_log(
+                "AnimalModel::add -> " .
+                $e->getMessage()
+            );
+
             return null;
+
         } finally {
+
             $db = null;
         }
     }

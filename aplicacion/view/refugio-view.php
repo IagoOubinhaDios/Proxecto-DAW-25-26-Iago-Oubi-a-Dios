@@ -23,15 +23,11 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 3 ? 'disabled' : '';
 
     <div class="refugio">
 
-        <!-- <a class="flecha-regreso" href="index.php?controller=RefugioController&action=index">
-            <i class="fa-solid fa-arrow-left"></i>
-        </a> -->
-
-        <!-- Imagen principal -->
-        <img class="imagen-refugio" src="protectora-vigo-10.png" />
+        <img class="imagen-refugio" src="uploads/<?= $refugio->getFotografia() ?: 'default.png' ?>">
 
         <!-- Información refugio -->
-        <form class="formulario-refugio" method="POST" action="index.php?controller=RefugioController&action=update">
+        <form class="formulario-refugio" method="POST" action="index.php?controller=RefugioController&action=update"
+            enctype="multipart/form-data">
 
             <input type="hidden" name="id_refugio" value="<?= $refugio->getIdRefugio() ?>">
 
@@ -122,6 +118,18 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 3 ? 'disabled' : '';
 
             </div>
 
+            <!-- FOTOGRAFÍA -->
+
+            <div class="grupo-formulario-refugio">
+
+                <label class="label-refugio">
+                    Fotografía
+                </label>
+
+                <input type="file" name="fotografia" accept="image/*" class="input-refugio" <?= $permisoModificar ?>>
+
+            </div>
+
             <!-- Descripción -->
             <div class="grupo-formulario-refugio">
 
@@ -186,6 +194,12 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 3 ? 'disabled' : '';
                 <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=index">
                     Volver
                 </a>
+
+                <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
+                    <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=deleteRefugio&id=<?= $refugio->getIdRefugio() ?>">
+                        Borrar refugio
+                    </a>
+                <?php endif; ?>
 
             </div>
 

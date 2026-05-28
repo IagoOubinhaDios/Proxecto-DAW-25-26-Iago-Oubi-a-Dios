@@ -4,20 +4,37 @@ use model\FavoritoModel;
 $animal = $data['animal'];
 $refugios = $data['refugios'];
 $estados = $data['estados'];
+$enfermedades = $data['enfermedades'];
+$enfermedades_animal = $data['enfermedades_animal'];
+
 $id_usuario = $_SESSION['usuario']['id'];
-$esFavorito = FavoritoModel::existe($id_usuario, $animal->getIdAnimal());
-$permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
-    ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()));
+
+$esFavorito = FavoritoModel::existe(
+    $id_usuario,
+    $animal->getIdAnimal()
+);
+
+$permisoModificar =
+    $_SESSION['usuario']['tipo'] == 2 ||
+    (
+        $_SESSION['usuario']['tipo'] == 3 &&
+        $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()
+    );
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
+
     <title>Animal</title>
+
     <link rel="stylesheet" href="view/css/animal.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
+
+    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -26,15 +43,22 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
     <main class="animal">
 
-        <!-- Imagen -->
-        <img class="imagen-animal" src="<?= $animal->getFotografia() ? $animal->getFotografia() : 'default.png' ?>" />
+        <!-- IMAGEN -->
 
-        <!-- Formulario -->
-        <form class="formulario-animal" method="POST" action="index.php?controller=AnimalController&action=update">
+        <img class="imagen-animal" src="<?= $animal->getFotografia()
+            ? 'uploads/' . $animal->getFotografia()
+            : 'uploads/default.png' ?>">
+
+
+        <!-- FORMULARIO -->
+
+        <form class="formulario-animal" method="POST" action="index.php?controller=AnimalController&action=update"
+            enctype="multipart/form-data">
 
             <input type="hidden" name="id_animal" value="<?= $animal->getIdAnimal() ?>">
 
-            <!-- Nombre -->
+            <!-- NOMBRE -->
+
             <div class="titulo-animal">
 
                 <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal"
@@ -42,7 +66,8 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
             </div>
 
-            <!-- Especie y raza -->
+            <!-- ESPECIE Y RAZA -->
+
             <div class="grupo-doble">
 
                 <div class="campo-animal">
@@ -51,8 +76,8 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
                         Especie
                     </label>
 
-                    <input type="text" name="especie" value="<?= $animal->getEspecie() ?>" placeholder="Especie"
-                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                    <input type="text" name="especie" value="<?= $animal->getEspecie() ?>" class="input-animal"
+                        <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -62,14 +87,15 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
                         Raza
                     </label>
 
-                    <input type="text" name="raza" value="<?= $animal->getRaza() ?>" placeholder="Raza"
-                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                    <input type="text" name="raza" value="<?= $animal->getRaza() ?>" class="input-animal"
+                        <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
             </div>
 
-            <!-- Sexo y edad -->
+            <!-- SEXO Y EDAD -->
+
             <div class="grupo-doble">
 
                 <div class="campo-animal">
@@ -78,8 +104,8 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
                         Sexo
                     </label>
 
-                    <input type="text" name="sexo" value="<?= $animal->getSexo() ?>" placeholder="Sexo"
-                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                    <input type="text" name="sexo" value="<?= $animal->getSexo() ?>" class="input-animal"
+                        <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -89,14 +115,15 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
                         Edad
                     </label>
 
-                    <input type="number" min="0" name="edad" value="<?= $animal->getEdad() ?>" placeholder="Edad"
-                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                    <input type="number" min="0" name="edad" value="<?= $animal->getEdad() ?>" class="input-animal"
+                        <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
             </div>
 
-            <!-- Peso y tamaño -->
+            <!-- PESO Y TAMAÑO -->
+
             <div class="grupo-doble">
 
                 <div class="campo-animal">
@@ -106,7 +133,7 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
                     </label>
 
                     <input type="number" step="0.01" min="0" name="peso" value="<?= $animal->getPeso() ?>"
-                        placeholder="Peso" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
@@ -117,13 +144,14 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
                     </label>
 
                     <input type="number" step="0.01" min="0" name="tamano" value="<?= $animal->getTamano() ?>"
-                        placeholder="Tamaño" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                        class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
                 </div>
 
             </div>
 
-            <!-- Estado -->
+            <!-- ESTADO -->
+
             <div class="grupo-animal">
 
                 <label class="label-animal">
@@ -134,10 +162,8 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
                     <?php foreach ($estados as $estado): ?>
 
-                        <option value="<?= $estado->getIdEstado() ?>" <?= ($estado->getIdEstado() == $animal->getIdEstado()) ? 'selected' : '' ?>>
-
+                        <option value="<?= $estado->getIdEstado() ?>" <?= $estado->getIdEstado() == $animal->getIdEstado() ? 'selected' : '' ?>>
                             <?= $estado->getNombre() ?>
-
                         </option>
 
                     <?php endforeach; ?>
@@ -146,21 +172,69 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
             </div>
 
-            <h3>Añadir select multiple de enfermedades y insertar fotografias (para animales, usuarios y refugios)</h3>
+            <!-- ENFERMEDADES -->
 
-            <!-- Fotografía -->
+            <!-- ENFERMEDADES -->
+
+            <div class="grupo-animal">
+
+                <label class="label-animal">
+                    Enfermedades
+                </label>
+
+                <div class="lista-enfermedades">
+
+                    <?php if (!empty($enfermedades_animal)): ?>
+
+                        <?php foreach ($enfermedades_animal as $enfermedadAnimal): ?>
+
+                            <?php foreach ($enfermedades as $enfermedad): ?>
+
+                                <?php if (
+                                    $enfermedadAnimal->getIdEnfermedad()
+                                    == $enfermedad->getIdEnfermedad()
+                                ): ?>
+
+                                    <div class="enfermedad-item">
+
+                                        <?= $enfermedad->getNombre() ?>
+
+                                    </div>
+
+                                <?php endif; ?>
+
+                            <?php endforeach; ?>
+
+                        <?php endforeach; ?>
+
+                    <?php else: ?>
+
+                        <div class="enfermedad-item">
+
+                            Sin enfermedades
+
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
+
+            </div>
+
+            <!-- FOTOGRAFIA -->
+
             <div class="grupo-animal">
 
                 <label class="label-animal">
                     Fotografía
                 </label>
 
-                <input type="text" name="fotografia" value="<?= $animal->getFotografia() ?>" placeholder="Fotografía"
-                    class="input-animal">
+                <input type="file" name="fotografia" accept="image/*" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
 
             </div>
 
-            <!-- Refugio -->
+            <!-- REFUGIO -->
+
             <div class="grupo-animal">
 
                 <label class="label-animal">
@@ -171,9 +245,7 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
                     <?php foreach ($refugios as $refugio): ?>
 
-                        <option value="<?= $refugio->getIdRefugio() ?>"
-                            <?= ($refugio->getIdRefugio() == $animal->getIdRefugio()) ? 'selected' : '' ?>>
-
+                        <option value="<?= $refugio->getIdRefugio() ?>" <?= $refugio->getIdRefugio() == $animal->getIdRefugio() ? 'selected' : '' ?>>
                             <?= $refugio->getNombre() ?>
 
                         </option>
@@ -184,60 +256,67 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
             </div>
 
-            <!-- Descripción -->
+            <!-- DESCRIPCION -->
+
             <div class="titulo-descripcion">
                 Descripción
             </div>
 
             <div class="grupo-descripcion">
 
-                <textarea name="descripcion" class="textarea-animal" placeholder="Descripción del animal"
-                    <?= $permisoModificar ? 'disabled' : '' ?>><?= $animal->getDescripcion() ?></textarea>
+                <textarea name="descripcion" class="textarea-animal" <?= $permisoModificar ? 'disabled' : '' ?>><?= $animal->getDescripcion() ?></textarea>
 
             </div>
 
-            <!-- Botón -->
             <?php if (!$permisoModificar): ?>
+
                 <div class="contenedor-boton">
 
                     <button type="submit" class="boton-animal">
-
                         Modificar
-
                     </button>
 
                 </div>
+
             <?php endif; ?>
 
         </form>
 
-        <!-- Botón comentarios -->
+        <!-- BOTÓN COMENTARIOS -->
+
         <a class="boton-secundario"
             href="index.php?controller=ComentarioController&action=index&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
-
             Ver comentarios
-
         </a>
 
-        <!-- Botón adoptar -->
+        <!-- BOTÓN ADOPTAR -->
+
         <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
+
             <a class="boton-secundario"
                 href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
-
                 Adoptar
-
             </a>
+
         <?php endif; ?>
+
+        <!-- VER ADOPCIONES -->
 
         <?php if ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] == $animal->getIdRefugio()): ?>
             <a class="boton-secundario"
                 href="index.php?controller=AdopcionController&action=listarAdopcionesAnimal&id_animal=<?= $animal->getIdAnimal() ?>">
                 Ver adopciones
+
+            </a>
+
+            <a class="boton-secundario"
+                href="index.php?controller=AnimalEnfermedadController&action=index&id_animal=<?= $animal->getIdAnimal() ?>">
+                Ver enfermedades
             </a>
         <?php endif; ?>
 
+        <!-- FAVORITOS -->
 
-        <!-- Botón añadir favoritos -->
         <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
 
             <?php if (!$esFavorito): ?>
@@ -258,12 +337,18 @@ $permisoModificar = ($_SESSION['usuario']['tipo'] == 2 ||
 
         <?php endif; ?>
 
-        <!-- Botón volver -->
-        <a class="boton-secundario" href="javascript:history.back()">
+        <!-- VOLVER -->
 
+        <a class="boton-secundario" href="index.php?controller=AnimalController&action=index">
             Volver
-
         </a>
+
+        <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
+            <a class="boton-secundario"
+                href="index.php?controller=AnimalController&action=deleteAnimal&id=<?= $animal->getIdAnimal() ?>">
+                Borrar animal
+            </a>
+        <?php endif; ?>
 
     </main>
 

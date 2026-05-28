@@ -1,61 +1,129 @@
+
+<?php
+$enfermedades = $data['enfermedades']
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enfermedades del animal</title>
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+
+    <title>
+
+        Enfermedades del animal
+
+    </title>
+
+    <link rel="stylesheet" href="view/css/lista_enfermedades_animal.css?v=<?= time() ?>">
+
+    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de enfermedades del animal</h1>
+    <h1>
 
-    <table border="1">
+        Enfermedades del animal
 
-        <tr>
-            <th>ID Animal</th>
-            <th>ID Enfermedad</th>
-            <th>Fecha diagnóstico</th>
-            <th>Estado</th>
-            <th>Observaciones</th>
-        </tr>
+    </h1>
 
-        <?php if (empty($data)) : ?>
+    <main class="listado-de-enfermedades">
 
-            <tr>
-                <td colspan="5" style="text-align:center;">
+        <div class="enfermedades-grid">
+
+            <?php if (empty($enfermedades)): ?>
+
+                <div class="sin-resultados">
+
                     Este animal no tiene enfermedades registradas
-                </td>
-            </tr>
 
-        <?php else : ?>
+                </div>
 
-            <?php foreach ($data as $row) : ?>
+            <?php else: ?>
 
-                <tr>
+                <?php foreach ($enfermedades as $row): ?>
 
-                    <td><?= $row->getIdAnimal() ?></td>
+                    <div class="enfermedad-card">
 
-                    <td><?= $row->getIdEnfermedad() ?></td>
+                        <div class="nombre">
 
-                    <td><?= $row->getFechaDiagnostico() ?></td>
+                            <?= htmlspecialchars(
+                                $row->getNombre()
+                            ) ?>
 
-                    <td><?= $row->getEstado() ?></td>
+                        </div>
 
-                    <td><?= $row->getObservaciones() ?></td>
+                        <div class="descripcion">
 
-                </tr>
+                            <?= htmlspecialchars(
+                                $row->getDescripcion()
+                            ) ?>
 
-            <?php endforeach; ?>
+                        </div>
 
-        <?php endif; ?>
+                        <div class="tratamiento">
 
-    </table>
+                            <strong>Tratamiento:</strong>
 
-    <a href="javascript:history.back()">Volver</a>
+                            <?php
+                            $tratamiento = trim(
+                                $row->getTratamiento() ?? ''
+                            );
+                            ?>
+
+                            <?= $tratamiento !== ''
+                                ? htmlspecialchars($tratamiento)
+                                : 'Sin tratamiento'
+                                ?>
+
+                        </div>
+
+                        <div class="contagiosa">
+
+                            <strong>Contagiosa:</strong>
+
+                            <?= $row->isContagiosa()
+                                ? 'Sí'
+                                : 'No' ?>
+
+                        </div>
+
+                        <a href="index.php?controller=AnimalEnfermedadController&action=delete&id_animal=<?= $data['id_animal'] ?>&id_enfermedad=<?= $row->getIdEnfermedad() ?>">
+                            Quitar
+                        </a>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            <?php endif; ?>
+
+        </div>
+
+        <div class="enlaces">
+
+            <a class="boton-secundario"
+                href="index.php?controller=AnimalEnfermedadController&action=add&id_animal=<?= $_GET['id_animal'] ?>">
+
+                Añadir enfermedad
+
+            </a>
+
+            <a href="javascript:history.back()">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </main>
 
     <?php include "view/componentes/footer.php"; ?>
 

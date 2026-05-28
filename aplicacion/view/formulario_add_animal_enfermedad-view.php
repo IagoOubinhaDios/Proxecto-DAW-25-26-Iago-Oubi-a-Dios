@@ -1,60 +1,137 @@
+<?php
+
+$enfermedades =
+    $data['enfermedades'] ?? [];
+
+$errores =
+    $data['errores'] ?? [];
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <title>Nueva relación animal-enfermedad</title>
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+
+    <title>
+        Añadir enfermedad
+    </title>
+
+    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
-    <h1>Añadir relación animal-enfermedad</h1>
 
-    <form method="POST" action="index.php?controller=AnimalEnfermedadController&action=addAnimalEnfermedad">
+    <h1>
+
+        Añadir enfermedad al animal
+
+    </h1>
+
+    <form method="POST">
+
+        <!-- ENFERMEDAD -->
 
         <p>
-            ID Animal:
-            <input type="number" name="id_animal">
+
+            <label>
+                Enfermedad
+            </label>
+
+            <br>
+
+            <select name="id_enfermedad">
+
+                <?php foreach ($enfermedades as $enfermedad): ?>
+
+                    <option value="<?= $enfermedad->getIdEnfermedad() ?>">
+
+                        <?= htmlspecialchars(
+                            $enfermedad->getNombre()
+                        ) ?>
+
+                    </option>
+
+                <?php endforeach; ?>
+
+            </select>
+
         </p>
 
-        <p>
-            ID Enfermedad:
-            <input type="number" name="id_enfermedad">
-        </p>
+        <!-- FECHA -->
 
-        <p>
-            Fecha diagnóstico:
+        <!-- <p>
+
+            <label>
+                Fecha diagnóstico
+            </label>
+
+            <br>
+
             <input type="date" name="fecha_diagnostico">
-        </p>
+
+        </p> -->
+
+        <!-- ESTADO -->
 
         <p>
-            Estado:
+
+            <label>
+                Estado
+            </label>
+
+            <br>
+
             <input type="text" name="estado">
+
         </p>
 
+        <!-- OBSERVACIONES -->
+
         <p>
-            Observaciones:
+
+            <label>
+                Observaciones
+            </label>
+
+            <br>
+
             <textarea name="observaciones"></textarea>
+
         </p>
 
         <button type="submit">
-            Enviar
+
+            Añadir enfermedad
+
         </button>
 
     </form>
 
-    <?php
-    if (!empty($errores)) {
+    <?php if (!empty($errores)): ?>
 
-        foreach ($errores as $error) {
+        <?php foreach ($errores as $error): ?>
 
-            echo "<p style='color:red;'>$error</p>";
-        }
-    }
-    ?>
+            <p style="color:red;">
 
-     <a href="index.php?controller=AnimalController&action=index">Volver</a>
+                <?= $error ?>
+
+            </p>
+
+        <?php endforeach; ?>
+
+    <?php endif; ?>
+
+    <a href="javascript:history.back()">
+
+        Volver
+
+    </a>
 
     <?php include "view/componentes/footer.php"; ?>
 

@@ -14,20 +14,7 @@ $animal = $data['animal'];
 <body>
     <?php include "view/componentes/header.php"; ?>
 
-    <div class="contenedor-adopcion">
-
-        <!-- Cabecera -->
-        <div class="cabecera2"></div>
-
-        <div class="pawtners-furever">
-            PawtnersFurever
-        </div>
-
-        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
-
-        <img class="iconosmenu" src="iconosmenu0.svg" />
-
-        <img class="maki-arrow" src="maki-arrow0.svg" />
+    <main class="contenedor-adopcion">
 
         <!-- Título -->
         <h1 class="titulo-adopcion">
@@ -39,7 +26,7 @@ $animal = $data['animal'];
 
             <div class="imagen-animal-adopcion-contenedor">
 
-                <img class="imagen-animal-adopcion" src="<?= $animal->getFotografia() ?>" />
+                <img class="imagen-animal-adopcion" src="uploads/<?= $animal->getFotografia() ?>" />
 
             </div>
 
@@ -204,21 +191,6 @@ $animal = $data['animal'];
             </a>
 
         </div>
-
-        <!-- Footer -->
-        <img class="pie2" src="pie1.svg" />
-
-        <img class="logos-twitter" src="logos-twitter0.svg" />
-
-        <div class="mingcute-facebook-line">
-
-            <img class="group" src="group0.svg" />
-
-        </div>
-
-        <img class="ic-outline-email" src="ic-outline-email0.svg" />
-
-        <img class="unsplash-7-tu-5-jj-aw-py-u" src="unsplash-7-tu-5-jj-aw-py-u0.png" />
 
     </div>
 

@@ -41,7 +41,7 @@ $id_usuario = $_SESSION['usuario']['id'];
 
             <div class="imagen-animal-comentario-contenedor">
 
-                <img class="imagen-animal-comentario" src="<?= $animal->getFotografia() ?>" />
+                <img class="imagen-animal-comentario" src="uplaods/<?= $animal->getFotografia() ?>" />
 
             </div>
 

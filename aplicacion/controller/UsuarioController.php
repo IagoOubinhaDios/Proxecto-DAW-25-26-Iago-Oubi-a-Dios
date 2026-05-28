@@ -213,7 +213,7 @@ class UsuarioController extends Controller
                 return;
             }
 
-            // Obtener usuario actual de BD
+            // Obtener usuario actual
             $usuarioActual = UsuarioModel::getById(
                 $id_usuario
             );
@@ -228,7 +228,49 @@ class UsuarioController extends Controller
                 return;
             }
 
-            // Crear VO actualizado
+            /*
+            |--------------------------------------------------------------------------
+            | FOTO
+            |--------------------------------------------------------------------------
+            */
+
+            // Mantener la actual por defecto
+            $fotografia = $usuarioActual->getFotografia();
+
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
+
+                $nombreTmp =
+                    $_FILES['fotografia']['tmp_name'];
+
+                $nombreArchivo =
+                    time() . "_" .
+                    basename($_FILES['fotografia']['name']);
+
+                $rutaDestino =
+                    __DIR__ .
+                    "/../uploads/usuarios/" .
+                    $nombreArchivo;
+
+                if (
+                    move_uploaded_file(
+                        $nombreTmp,
+                        $rutaDestino
+                    )
+                ) {
+                    $fotografia =
+                        "usuarios/" . $nombreArchivo;
+                }
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | USUARIO ACTUALIZADO
+            |--------------------------------------------------------------------------
+            */
+
             $usuario = new UsuarioVo(
 
                 $id_usuario,
@@ -240,30 +282,25 @@ class UsuarioController extends Controller
                 trim($_POST['apellidos'] ?? ''),
 
                 trim($_POST['email'] ?? ''),
-
-                // Mantener contraseña actual
                 $usuarioActual->getContrasena(),
 
                 trim($_POST['telefono'] ?? ''),
 
                 trim($_POST['localizacion'] ?? ''),
-
-                // Mantener tipo
                 $usuarioActual->getIdTipo(),
 
                 trim($_POST['estado'] ?? ''),
-
-                trim($_POST['fotografia'] ?? ''),
-
-                // Mantener fecha registro
+                $fotografia,
                 $usuarioActual->getFechaRegistro(),
-
-                // Mantener premium
                 $usuarioActual->getPremium(),
-
-                // Mantener refugio
                 $usuarioActual->getIdRefugio()
             );
+
+            /*
+            |--------------------------------------------------------------------------
+            | UPDATE
+            |--------------------------------------------------------------------------
+            */
 
             if (!UsuarioModel::update($usuario)) {
 
@@ -275,7 +312,12 @@ class UsuarioController extends Controller
                 return;
             }
 
-            // Actualizar sesión
+            /*
+            |--------------------------------------------------------------------------
+            | ACTUALIZAR SESIÓN
+            |--------------------------------------------------------------------------
+            */
+
             $_SESSION['usuario']['nombre_usuario']
                 = $usuario->getNombreUsuario();
 
@@ -285,7 +327,12 @@ class UsuarioController extends Controller
             $_SESSION['usuario']['fotografia']
                 = $usuario->getFotografia();
 
-            // Redirigir al perfil actualizado
+            /*
+            |--------------------------------------------------------------------------
+            | REDIRECCIÓN
+            |--------------------------------------------------------------------------
+            */
+
             header(
                 "Location: index.php?controller=UsuarioController&action=show&id="
                 . $id_usuario

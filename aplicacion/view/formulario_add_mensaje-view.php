@@ -55,7 +55,7 @@ $errores =
 
                 <div class="imagen-refugio-mensaje">
 
-                    <img src="<?= htmlspecialchars(
+                    <img src="uploads/<?= htmlspecialchars(
                         $usuarioRecibe->getFotografia()
                     ) ?>" alt="Foto usuario" style="
                         width:120px;

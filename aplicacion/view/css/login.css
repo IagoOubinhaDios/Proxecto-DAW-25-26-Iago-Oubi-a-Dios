@@ -127,6 +127,29 @@ body {
     transform: scale(1.02);
 }
 
+/* LINK COMO BOTON */
+
+.login-box .btn-register {
+    margin-top: 15px;
+    background: #227cd0;
+    border: none;
+    border-radius: 15px;
+    padding: 16px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+}
+
+.login-box .btn-register:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+
 
 /* ERROR */
 
@@ -137,19 +160,6 @@ body {
     border-radius: 12px;
     text-align: center;
     font-weight: bold;
-}
-
-
-/* FOOTER */
-
-.footer {
-    margin-top: auto;
-    padding: 25px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    flex-wrap: wrap;
 }
 
 

@@ -1,0 +1,127 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY */
+
+body {
+    background: #434343;
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+}
+
+
+/* CONTENEDOR */
+
+.listado-de-enfermedades {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 100px;
+}
+
+
+/* TITULO */
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* GRID */
+
+.enfermedades-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+    );
+    gap: 25px;
+}
+
+
+/* TARJETA */
+
+.enfermedad-card {
+    background: #727272;
+    border-radius: 20px;
+    border: 1px solid #ffaf53;
+    padding: 20px;
+    transition: transform 0.3s;
+}
+
+
+.enfermedad-card:hover {
+    transform: translateY(-5px);
+}
+
+
+/* CONTENIDO */
+
+.nombre {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+.descripcion {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+
+.tratamiento,
+.contagiosa {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+
+/* SIN RESULTADOS */
+
+.sin-resultados {
+    text-align: center;
+    background: #727272;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #ffaf53;
+}
+
+
+/* LINKS */
+
+.enlaces {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+
+.enlaces a {
+    color: #ffaf53;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+.enlaces a:hover {
+    text-decoration: underline;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .enfermedades-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

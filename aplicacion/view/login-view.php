@@ -11,7 +11,7 @@ if (isset($_SESSION['usuario'])) {
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-    <link rel="stylesheet" href="view/css/login.css">
+    <link rel="stylesheet" href="view/css/login.css?v="<?= time() ?>>
     <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
 </head>
 
@@ -66,6 +66,8 @@ if (isset($_SESSION['usuario'])) {
                     Login
                 </button>
 
+                <a class="btn-register" href="index.php?controller=UsuarioController&action=addUsuario">Registrarse</a>
+
             </form>
 
 
@@ -78,23 +80,6 @@ if (isset($_SESSION['usuario'])) {
                 </p>
 
             <?php endif; ?>
-
-        </div>
-
-
-        <!-- FOOTER -->
-
-        <div class="footer">
-
-            <img class="pie2" src="pie1.svg" />
-
-            <img class="logos-twitter" src="logos-twitter0.svg" />
-
-            <div class="mingcute-facebook-line">
-                <img class="group" src="group0.svg" />
-            </div>
-
-            <img class="ic-outline-email" src="ic-outline-email0.svg" />
 
         </div>
 

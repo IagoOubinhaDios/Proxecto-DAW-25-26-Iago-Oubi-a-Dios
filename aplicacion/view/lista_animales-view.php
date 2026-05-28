@@ -9,13 +9,13 @@ $animales = $data['animales'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
     <link rel="stylesheet" href="view/css/lista_animales.css">
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
 </head>
 
 <body>
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de animales</h1>
+    <h1>ANIMALES</h1>
 
     <main class="listado-de-animales">
 
@@ -99,16 +99,8 @@ $animales = $data['animales'];
 
                     <div class="fotos">
 
-                        <?php if ($row->getFotografia()): ?>
-
-                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="<?= $row->getFotografia() ?>"
-                                alt="<?= $row->getNombre() ?>">
-
-                        <?php else: ?>
-
-                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="default.png" alt="Sin imagen">
-
-                        <?php endif; ?>
+                        <img class="unsplash-2-l-0-cw-tpc-ch-i" src="uploads/<?= $row->getFotografia() ?>"
+                            alt="<?= $row->getNombre() ?>">
 
                     </div>
 
@@ -136,19 +128,20 @@ $animales = $data['animales'];
 
         <div class="enlaces">
 
-        <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
-            <p>
-                <a href="index.php?controller=AnimalController&action=addAnimal">
-                    Añadir nuevo animal
-                </a>
-            </p>
-        <?php elseif ($_SESSION['usuario']['tipo'] === 3): ?>
-            <p>
-                <a href="index.php?controller=AnimalController&action=addAnimal&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
-                    Añadir nuevo animal
-                </a>
-            </p>
-        <?php endif; ?>
+            <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
+                <p>
+                    <a href="index.php?controller=AnimalController&action=addAnimal">
+                        Añadir nuevo animal
+                    </a>
+                </p>
+            <?php elseif ($_SESSION['usuario']['tipo'] === 3): ?>
+                <p>
+                    <a
+                        href="index.php?controller=AnimalController&action=addAnimal&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
+                        Añadir nuevo animal
+                    </a>
+                </p>
+            <?php endif; ?>
             <p>
                 <a href="index.php?controller=RefugioController&action=index">
                     Ver refugios
@@ -156,9 +149,9 @@ $animales = $data['animales'];
             </p>
         </div>
 
-    </div>
+        </div>
 
-    <?php include "view/componentes/footer.php"; ?>
+        <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

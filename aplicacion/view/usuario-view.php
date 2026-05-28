@@ -11,8 +11,8 @@ $usuario = $data['usuario'];
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width,
-                   initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>
 
@@ -20,197 +20,290 @@ $usuario = $data['usuario'];
 
     </title>
 
-    <link rel="stylesheet" href="view/css/usuario.css?v=<?= time() ?>">
+    <link rel="stylesheet"
+          href="view/css/usuario.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet"
+          href="view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
 <body>
 
-    <?php include "view/componentes/header.php"; ?>
+<?php include "view/componentes/header.php"; ?>
 
-    <main class="usuario-container">
+<main class="usuario-container">
+
+    <!-- FOTO -->
+
+    <img
+        class="foto-usuario"
+        src="<?= !empty($usuario->getFotografia())
+            ? 'uploads/' . htmlspecialchars($usuario->getFotografia())
+            : 'view/img/UsuarioGenerico.png'
+        ?>"
+        alt="Foto usuario"
+    >
+
+    <!-- FORMULARIO -->
+
+    <form
+        class="formulario-usuario"
+        method="POST"
+        action="index.php?controller=UsuarioController&action=update"
+        enctype="multipart/form-data"
+    >
+
+        <!-- ID -->
+
+        <input
+            type="hidden"
+            name="id_usuario"
+            value="<?= $usuario->getIdUsuario() ?>"
+        >
+
+        <!-- NOMBRE USUARIO -->
+
+        <div class="grupo">
+
+            <label class="label">
+
+                Nombre de usuario
+
+            </label>
+
+            <input
+                type="text"
+                name="nombre_usuario"
+                value="<?= htmlspecialchars(
+                    $usuario->getNombreUsuario()
+                ) ?>"
+                class="input"
+            >
+
+        </div>
+
+        <!-- NOMBRE Y APELLIDOS -->
+
+        <div class="grupo-doble">
+
+            <div class="grupo">
+
+                <label class="label">
+
+                    Nombre
+
+                </label>
+
+                <input
+                    type="text"
+                    name="nombre"
+                    value="<?= htmlspecialchars(
+                        $usuario->getNombre() ?? ''
+                    ) ?>"
+                    class="input"
+                >
+
+            </div>
+
+            <div class="grupo">
+
+                <label class="label">
+
+                    Apellidos
+
+                </label>
+
+                <input
+                    type="text"
+                    name="apellidos"
+                    value="<?= htmlspecialchars(
+                        $usuario->getApellidos() ?? ''
+                    ) ?>"
+                    class="input"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="grupo">
+
+            <label class="label">
+
+                Email
+
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="<?= htmlspecialchars(
+                    $usuario->getEmail()
+                ) ?>"
+                class="input"
+            >
+
+        </div>
+
+        <!-- TELÉFONO -->
+
+        <div class="grupo">
+
+            <label class="label">
+
+                Teléfono
+
+            </label>
+
+            <input
+                type="text"
+                name="telefono"
+                value="<?= htmlspecialchars(
+                    $usuario->getTelefono() ?? ''
+                ) ?>"
+                class="input"
+            >
+
+        </div>
+
+        <!-- LOCALIZACION -->
+
+        <div class="grupo">
+
+            <label class="label">
+
+                Localización
+
+            </label>
+
+            <input
+                type="text"
+                name="localizacion"
+                value="<?= htmlspecialchars(
+                    $usuario->getLocalizacion() ?? ''
+                ) ?>"
+                class="input"
+            >
+
+        </div>
+
+        <!-- ESTADO -->
+
+        <div class="grupo">
+
+            <label class="label">
+
+                Estado
+
+            </label>
+
+            <input
+                type="text"
+                name="estado"
+                value="<?= htmlspecialchars(
+                    $usuario->getEstado() ?? ''
+                ) ?>"
+                class="input"
+            >
+
+        </div>
 
         <!-- FOTO -->
-        <img class="foto-usuario" src="<?= !empty($usuario->getFotografia())
-            ? htmlspecialchars(
-                $usuario->getFotografia()
-            )
-            : 'view/img/UsuarioGenerico.png'
-            ?>" alt="Foto usuario">
 
-        <!-- FORMULARIO -->
-        <form class="formulario-usuario" method="POST" action="index.php?controller=UsuarioController&action=update">
+        <div class="grupo">
 
-            <!-- ID -->
-            <input type="hidden" name="id_usuario" value="<?= $usuario->getIdUsuario() ?>">
+            <label class="label">
 
-            <!-- NOMBRE USUARIO -->
-            <div class="grupo">
+                Fotografía
 
-                <label class="label">
+            </label>
 
-                    Nombre de usuario
+            <input
+                type="file"
+                name="fotografia"
+                accept="image/*"
+                class="input"
+            >
 
-                </label>
+        </div>
 
-                <input type="text" name="nombre_usuario" value="<?= htmlspecialchars(
-                    $usuario->getNombreUsuario()
-                ) ?>" class="input">
+        <!-- FECHA -->
 
-            </div>
+        <div class="grupo">
 
-            <!-- NOMBRE Y APELLIDOS -->
-            <div class="grupo-doble">
+            <label class="label">
 
-                <div class="grupo">
+                Fecha de registro
 
-                    <label class="label">
+            </label>
 
-                        Nombre
-
-                    </label>
-
-                    <input type="text" name="nombre" value="<?= htmlspecialchars(
-                        $usuario->getNombre() ?? ''
-                    ) ?>" class="input">
-
-                </div>
-
-                <div class="grupo">
-
-                    <label class="label">
-
-                        Apellidos
-
-                    </label>
-
-                    <input type="text" name="apellidos" value="<?= htmlspecialchars(
-                        $usuario->getApellidos() ?? ''
-                    ) ?>" class="input">
-
-                </div>
-
-            </div>
-
-            <!-- EMAIL -->
-            <div class="grupo">
-
-                <label class="label">
-
-                    Email
-
-                </label>
-
-                <input type="email" name="email" value="<?= htmlspecialchars(
-                    $usuario->getEmail()
-                ) ?>" class="input">
-
-            </div>
-
-            <!-- TELÉFONO -->
-            <div class="grupo">
-
-                <label class="label">
-
-                    Teléfono
-
-                </label>
-
-                <input type="text" name="telefono" value="<?= htmlspecialchars(
-                    $usuario->getTelefono() ?? ''
-                ) ?>" class="input">
-
-            </div>
-
-            <!-- LOCALIZACION -->
-            <div class="grupo">
-
-                <label class="label">
-
-                    Localización
-
-                </label>
-
-                <input type="text" name="localizacion" value="<?= htmlspecialchars(
-                    $usuario->getLocalizacion() ?? ''
-                ) ?>" class="input">
-
-            </div>
-
-            <!-- ESTADO -->
-            <div class="grupo">
-
-                <label class="label">
-
-                    Estado
-
-                </label>
-
-                <input type="text" name="estado" value="<?= htmlspecialchars(
-                    $usuario->getEstado() ?? ''
-                ) ?>" class="input">
-
-            </div>
-
-            <!-- FOTO -->
-            <div class="grupo">
-
-                <label class="label">
-
-                    Fotografía
-
-                </label>
-
-                <input type="text" name="fotografia" value="<?= htmlspecialchars(
-                    $usuario->getFotografia() ?? ''
-                ) ?>" class="input">
-
-            </div>
-
-            <!-- FECHA -->
-            <div class="grupo">
-
-                <label class="label">
-
-                    Fecha de registro
-
-                </label>
-
-                <input type="text" value="<?= htmlspecialchars(
+            <input
+                type="text"
+                value="<?= htmlspecialchars(
                     $usuario->getFechaRegistro()
-                ) ?>" class="input" disabled>
+                ) ?>"
+                class="input"
+                disabled
+            >
 
-            </div>
+        </div>
 
-            <input type="hidden" name="id_tipo" value="<?= $usuario->getIdTipo() ?>">
+        <!-- HIDDEN -->
 
-            <input type="hidden" name="premium" value="<?= $usuario->getPremium() ?>">
+        <input
+            type="hidden"
+            name="id_tipo"
+            value="<?= $usuario->getIdTipo() ?>"
+        >
 
-            <input type="hidden" name="id_refugio" value="<?= $usuario->getIdRefugio() ?>">
+        <input
+            type="hidden"
+            name="premium"
+            value="<?= $usuario->getPremium() ?>"
+        >
 
-            <input type="hidden" name="contrasena" value="<?= $usuario->getContrasena() ?>">
+        <input
+            type="hidden"
+            name="id_refugio"
+            value="<?= $usuario->getIdRefugio() ?>"
+        >
 
-            <!-- BOTON -->
-            <button type="submit" class="boton">
+        <input
+            type="hidden"
+            name="contrasena"
+            value="<?= $usuario->getContrasena() ?>"
+        >
 
-                Guardar cambios
+        <!-- BOTON -->
 
-            </button>
+        <button
+            type="submit"
+            class="boton"
+        >
 
-        </form>
+            Guardar cambios
 
-        <!-- VOLVER -->
-        <a class="volver" href="javascript:history.back()">
+        </button>
 
-            Volver
+    </form>
 
-        </a>
+    <!-- VOLVER -->
 
-    </main>
+    <a
+        class="volver"
+        href="javascript:history.back()"
+    >
 
-    <?php include "view/componentes/footer.php"; ?>
+        Volver
+
+    </a>
+
+</main>
+
+<?php include "view/componentes/footer.php"; ?>
 
 </body>
 
