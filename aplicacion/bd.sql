@@ -1,8 +1,8 @@
 
-DROP DATABASE IF EXISTS adopciones_animales;
+DROP DATABASE IF EXISTS pawtnersfurever;
 
-CREATE DATABASE adopciones_animales;
-USE adopciones_animales;
+CREATE DATABASE pawtnersfurever;
+USE pawtnersfurever;
 
 CREATE TABLE REFUGIOS (
     id_refugio INT AUTO_INCREMENT PRIMARY KEY,
@@ -23,8 +23,11 @@ CREATE TABLE TIPOS_USUARIO (
     nombre VARCHAR(50) NOT NULL
 );
 
-INSERT INTO `TIPOS_USUARIO`(`id_tipo`, `nombre`) 
-VALUES ('1','Administrador'),('2','Usuario'),('3','Refugio');
+INSERT INTO TIPOS_USUARIO (id_tipo, nombre)
+VALUES
+(1, 'Administrador'),
+(2, 'Usuario'),
+(3, 'Refugio');
 
 CREATE TABLE USUARIOS (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
@@ -40,7 +43,8 @@ CREATE TABLE USUARIOS (
     fotografia VARCHAR(255),
     fecha_registro DATETIME NOT NULL,
     premium BOOL NOT NULL,
-    id_refugio INT,
+    id_refugio INT UNIQUE,
+    
     FOREIGN KEY (id_tipo) REFERENCES TIPOS_USUARIO(id_tipo),
     FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
 );
@@ -50,8 +54,11 @@ CREATE TABLE ESTADOS_ANIMAL (
     nombre VARCHAR(50) NOT NULL
 );
 
-INSERT INTO `ESTADOS_ANIMAL`(`id_estado`, `nombre`) 
-VALUES ('1','Disponible'),('2','No disponible'),('3','Adoptado');
+INSERT INTO ESTADOS_ANIMAL (id_estado, nombre)
+VALUES
+(1, 'Disponible'),
+(2, 'No disponible'),
+(3, 'Adoptado');
 
 CREATE TABLE ANIMALES (
     id_animal INT AUTO_INCREMENT PRIMARY KEY,
@@ -67,6 +74,7 @@ CREATE TABLE ANIMALES (
     fecha_publicacion DATETIME NOT NULL,
     fotografia VARCHAR(255),
     id_refugio INT NOT NULL,
+
     FOREIGN KEY (id_estado) REFERENCES ESTADOS_ANIMAL(id_estado),
     FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
 );
@@ -76,6 +84,7 @@ CREATE TABLE HISTORIAL_ESTADOS_ANIMAL (
     id_estado INT NOT NULL,
     id_animal INT NOT NULL,
     fecha_cambio DATETIME NOT NULL,
+
     FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
     FOREIGN KEY (id_estado) REFERENCES ESTADOS_ANIMAL(id_estado)
 );
@@ -85,6 +94,7 @@ CREATE TABLE FAVORITOS (
     id_usuario INT NOT NULL,
     id_animal INT NOT NULL,
     fecha DATETIME NOT NULL,
+
     FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
     FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
 );
@@ -95,6 +105,7 @@ CREATE TABLE MENSAJES (
     fecha_envio DATETIME NOT NULL,
     id_usuario_manda INT NOT NULL,
     id_usuario_recibe INT NOT NULL,
+
     FOREIGN KEY (id_usuario_manda) REFERENCES USUARIOS(id_usuario),
     FOREIGN KEY (id_usuario_recibe) REFERENCES USUARIOS(id_usuario)
 );
@@ -106,6 +117,7 @@ CREATE TABLE COMENTARIOS (
     fecha DATETIME NOT NULL,
     id_usuario INT NOT NULL,
     id_animal INT NOT NULL,
+
     FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
     FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
 );
@@ -124,7 +136,9 @@ CREATE TABLE ANIMAL_ENFERMEDAD (
     fecha_diagnostico DATE,
     estado VARCHAR(50) NOT NULL,
     observaciones TEXT,
+
     PRIMARY KEY (id_animal, id_enfermedad),
+
     FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
     FOREIGN KEY (id_enfermedad) REFERENCES ENFERMEDADES(id_enfermedad)
 );
@@ -134,9 +148,12 @@ CREATE TABLE ESTADOS_ADOPCION (
    nombre VARCHAR(50) NOT NULL
 );
 
-INSERT INTO `ESTADOS_ADOPCION`(`id_estado`, `nombre`) 
-VALUES ('1','Pendiente'),('2','Aceptada'),
-('3','Rechazada'),('4','Cancelada');
+INSERT INTO ESTADOS_ADOPCION (id_estado, nombre)
+VALUES
+(1, 'Pendiente'),
+(2, 'Aceptada'),
+(3, 'Rechazada'),
+(4, 'Cancelada');
 
 CREATE TABLE ADOPCIONES (
     id_adopcion INT AUTO_INCREMENT PRIMARY KEY,
@@ -152,9 +169,109 @@ CREATE TABLE ADOPCIONES (
     id_usuario INT NOT NULL,
     id_animal INT NOT NULL,
     id_refugio INT NOT NULL,
-    
+
     FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
     FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
     FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio),
     FOREIGN KEY (id_estado) REFERENCES ESTADOS_ADOPCION(id_estado)
 );
+
+-- REFUGIOS
+
+INSERT INTO REFUGIOS
+(nombre, descripcion, email, telefono, direccion, ciudad, provincia, comunidad, fotografia, fecha_alta)
+VALUES
+('Patitas Felices', 'Refugio especializado en perros abandonados.', 'contacto@patitasfelices.org', '600111111', 'Calle Sol 12', 'Madrid', 'Madrid', 'Comunidad de Madrid', 'patitas.jpg', NOW()),
+('Hogar Animal', 'Centro de acogida temporal para mascotas.', 'info@hogaranimal.org', '600222222', 'Avenida Galicia 4', 'Vigo', 'Pontevedra', 'Galicia', 'hogar.jpg', NOW()),
+('Nueva Vida', 'Refugio dedicado a rescates urgentes.', 'contacto@nuevavida.org', '600333333', 'Calle Luna 20', 'Sevilla', 'Sevilla', 'Andalucía', 'vida.jpg', NOW()),
+('Refugio Esperanza', 'Asociación protectora de animales.', 'info@esperanza.org', '600444444', 'Calle Mayor 8', 'Valencia', 'Valencia', 'Comunidad Valenciana', 'esperanza.jpg', NOW()),
+('Animal Rescue', 'Rescate y adopción responsable.', 'contacto@animalrescue.org', '600555555', 'Plaza Norte 15', 'Bilbao', 'Vizcaya', 'País Vasco', 'rescue.jpg', NOW()),
+('Bigotes y Huellas', 'Ayuda a gatos y perros abandonados.', 'info@bigotes.org', '600666666', 'Calle Verde 2', 'A Coruña', 'A Coruña', 'Galicia', 'bigotes.jpg', NOW()),
+('Casa Animal', 'Protección y acogida animal.', 'contacto@casaanimal.org', '600777777', 'Calle Azul 30', 'Zaragoza', 'Zaragoza', 'Aragón', 'casa.jpg', NOW()),
+('Amigos Peludos', 'Refugio de animales domésticos.', 'info@amigospeludos.org', '600888888', 'Avenida Sur 11', 'Málaga', 'Málaga', 'Andalucía', 'peludos.jpg', NOW()),
+('Refugio San Francisco', 'Asociación protectora local.', 'contacto@sanfrancisco.org', '600999999', 'Calle Real 18', 'Oviedo', 'Asturias', 'Asturias', 'sanfrancisco.jpg', NOW()),
+('Huellas de Amor', 'Refugio con atención veterinaria.', 'info@huellas.org', '600101010', 'Calle Central 7', 'Barcelona', 'Barcelona', 'Cataluña', 'huellas.jpg', NOW());
+
+-- USUARIOS REFUGIO (5 premium)
+
+INSERT INTO USUARIOS
+(nombre_usuario, nombre, apellidos, email, contrasena, telefono, localizacion, id_tipo, estado, fotografia, fecha_registro, premium, id_refugio)
+VALUES
+('patitas_admin', 'Patitas', 'Felices', 'admin@patitas.org', '1234', '600111111', 'Madrid', 3, 'Activo', 'patitas_user.jpg', NOW(), TRUE, 1),
+('hogar_admin', 'Hogar', 'Animal', 'admin@hogar.org', '1234', '600222222', 'Vigo', 3, 'Activo', 'hogar_user.jpg', NOW(), TRUE, 2),
+('vida_admin', 'Nueva', 'Vida', 'admin@nuevavida.org', '1234', '600333333', 'Sevilla', 3, 'Activo', 'vida_user.jpg', NOW(), TRUE, 3),
+('esperanza_admin', 'Refugio', 'Esperanza', 'admin@esperanza.org', '1234', '600444444', 'Valencia', 3, 'Activo', 'esperanza_user.jpg', NOW(), TRUE, 4),
+('rescue_admin', 'Animal', 'Rescue', 'admin@rescue.org', '1234', '600555555', 'Bilbao', 3, 'Activo', 'rescue_user.jpg', NOW(), TRUE, 5),
+('bigotes_admin', 'Bigotes', 'Huellas', 'admin@bigotes.org', '1234', '600666666', 'A Coruña', 3, 'Activo', 'bigotes_user.jpg', NOW(), FALSE, 6),
+('casa_admin', 'Casa', 'Animal', 'admin@casa.org', '1234', '600777777', 'Zaragoza', 3, 'Activo', 'casa_user.jpg', NOW(), FALSE, 7),
+('peludos_admin', 'Amigos', 'Peludos', 'admin@peludos.org', '1234', '600888888', 'Málaga', 3, 'Activo', 'peludos_user.jpg', NOW(), FALSE, 8),
+('sanfrancisco_admin', 'San', 'Francisco', 'admin@sanfrancisco.org', '1234', '600999999', 'Oviedo', 3, 'Activo', 'sanfrancisco_user.jpg', NOW(), FALSE, 9),
+('huellas_admin', 'Huellas', 'Amor', 'admin@huellas.org', '1234', '600101010', 'Barcelona', 3, 'Activo', 'huellas_user.jpg', NOW(), FALSE, 10);
+
+-- ANIMALES (5 por refugio)
+INSERT INTO ANIMALES
+(nombre, especie, raza, sexo, edad, tamano, peso, descripcion, id_estado, fecha_publicacion, fotografia, id_refugio)
+VALUES
+
+('Max', 'Perro', 'Labrador', 'Macho', 3, 60, 25, 'Muy cariñoso y juguetón.', 1, NOW(), 'max.jpg', 1),
+('Luna', 'Perro', 'Pastor Alemán', 'Hembra', 2, 58, 22, 'Muy obediente.', 1, NOW(), 'luna.jpg', 1),
+('Rocky', 'Perro', 'Mestizo', 'Macho', 5, 50, 20, 'Le encanta correr.', 1, NOW(), 'rocky.jpg', 1),
+('Nina', 'Gato', 'Europeo', 'Hembra', 1, 25, 4, 'Muy tranquila.', 1, NOW(), 'nina.jpg', 1),
+('Thor', 'Perro', 'Boxer', 'Macho', 4, 62, 28, 'Protector y sociable.', 1, NOW(), 'thor.jpg', 1),
+
+('Milo', 'Gato', 'Siamés', 'Macho', 2, 30, 5, 'Muy curioso y activo.', 1, NOW(), 'milo.jpg', 2),
+('Kira', 'Perro', 'Golden Retriever', 'Hembra', 3, 61, 26, 'Muy amigable.', 1, NOW(), 'kira.jpg', 2),
+('Simba', 'Gato', 'Persa', 'Macho', 4, 28, 6, 'Le encanta dormir.', 1, NOW(), 'simba.jpg', 2),
+('Nala', 'Perro', 'Border Collie', 'Hembra', 2, 55, 19, 'Muy inteligente.', 1, NOW(), 'nala.jpg', 2),
+('Toby', 'Perro', 'Beagle', 'Macho', 5, 40, 15, 'Cariñoso y tranquilo.', 1, NOW(), 'toby.jpg', 2),
+
+('Coco', 'Perro', 'Caniche', 'Macho', 1, 35, 8, 'Muy juguetón.', 1, NOW(), 'coco.jpg', 3),
+('Mia', 'Gato', 'Europeo', 'Hembra', 3, 24, 4, 'Muy cariñosa.', 1, NOW(), 'mia.jpg', 3),
+('Bruno', 'Perro', 'Rottweiler', 'Macho', 6, 70, 35, 'Muy protector.', 1, NOW(), 'bruno.jpg', 3),
+('Lola', 'Perro', 'Bulldog Francés', 'Hembra', 2, 33, 11, 'Muy divertida.', 1, NOW(), 'lola.jpg', 3),
+('Leo', 'Gato', 'Maine Coon', 'Macho', 4, 40, 7, 'Muy sociable.', 1, NOW(), 'leo.jpg', 3),
+
+('Daisy', 'Perro', 'Chihuahua', 'Hembra', 2, 20, 3, 'Pequeña y cariñosa.', 1, NOW(), 'daisy.jpg', 4),
+('Rex', 'Perro', 'Doberman', 'Macho', 5, 68, 32, 'Muy fiel.', 1, NOW(), 'rex.jpg', 4),
+('Bella', 'Gato', 'Persa', 'Hembra', 1, 26, 4, 'Muy tranquila.', 1, NOW(), 'bella.jpg', 4),
+('Jack', 'Perro', 'Jack Russell', 'Macho', 3, 38, 9, 'Muy energético.', 1, NOW(), 'jack.jpg', 4),
+('Molly', 'Perro', 'Setter', 'Hembra', 4, 59, 21, 'Le encanta jugar.', 1, NOW(), 'molly.jpg', 4),
+
+('Zeus', 'Perro', 'Husky', 'Macho', 3, 64, 29, 'Muy activo.', 1, NOW(), 'zeus.jpg', 5),
+('Lily', 'Gato', 'Europeo', 'Hembra', 2, 25, 4, 'Muy dulce.', 1, NOW(), 'lily.jpg', 5),
+('Otto', 'Perro', 'Gran Danés', 'Macho', 5, 80, 45, 'Gigante amable.', 1, NOW(), 'otto.jpg', 5),
+('Ruby', 'Perro', 'Cocker', 'Hembra', 4, 42, 13, 'Muy alegre.', 1, NOW(), 'ruby.jpg', 5),
+('Tom', 'Gato', 'Azul Ruso', 'Macho', 3, 27, 5, 'Muy elegante.', 1, NOW(), 'tom.jpg', 5),
+
+('Bobby', 'Perro', 'Mestizo', 'Macho', 6, 50, 18, 'Muy noble.', 1, NOW(), 'bobby.jpg', 6),
+('Kiwi', 'Gato', 'Bengalí', 'Hembra', 2, 29, 5, 'Muy activa.', 1, NOW(), 'kiwi.jpg', 6),
+('Duke', 'Perro', 'Pastor Belga', 'Macho', 4, 63, 27, 'Muy obediente.', 1, NOW(), 'duke.jpg', 6),
+('Sasha', 'Perro', 'Akita', 'Hembra', 5, 60, 30, 'Muy tranquila.', 1, NOW(), 'sasha.jpg', 6),
+('Oliver', 'Gato', 'Europeo', 'Macho', 1, 23, 3, 'Muy juguetón.', 1, NOW(), 'oliver.jpg', 6),
+
+('Tina', 'Perro', 'Pinscher', 'Hembra', 2, 28, 5, 'Muy protectora.', 1, NOW(), 'tina.jpg', 7),
+('Apollo', 'Perro', 'Labrador', 'Macho', 3, 61, 26, 'Le encanta nadar.', 1, NOW(), 'apollo.jpg', 7),
+('Cleo', 'Gato', 'Sphynx', 'Hembra', 4, 24, 4, 'Muy cariñosa.', 1, NOW(), 'cleo.jpg', 7),
+('Ringo', 'Perro', 'Bóxer', 'Macho', 5, 58, 25, 'Muy sociable.', 1, NOW(), 'ringo.jpg', 7),
+('Perla', 'Perro', 'Mestiza', 'Hembra', 3, 45, 16, 'Muy tranquila.', 1, NOW(), 'perla.jpg', 7),
+
+('Bolt', 'Perro', 'Galgo', 'Macho', 4, 67, 24, 'Muy rápido.', 1, NOW(), 'bolt.jpg', 8),
+('Canela', 'Gato', 'Europeo', 'Hembra', 2, 26, 4, 'Muy mimosa.', 1, NOW(), 'canela.jpg', 8),
+('Tango', 'Perro', 'Shar Pei', 'Macho', 3, 48, 19, 'Muy tranquilo.', 1, NOW(), 'tango.jpg', 8),
+('Noa', 'Perro', 'Caniche', 'Hembra', 1, 30, 7, 'Muy juguetona.', 1, NOW(), 'noa.jpg', 8),
+('Misu', 'Gato', 'Siamés', 'Macho', 5, 29, 5, 'Muy curioso.', 1, NOW(), 'misu.jpg', 8),
+
+('Kenzo', 'Perro', 'Samoyedo', 'Macho', 2, 60, 24, 'Muy amigable.', 1, NOW(), 'kenzo.jpg', 9),
+('Lia', 'Gato', 'Europeo', 'Hembra', 3, 25, 4, 'Muy tranquila.', 1, NOW(), 'lia.jpg', 9),
+('Ares', 'Perro', 'Pitbull', 'Macho', 4, 55, 27, 'Muy protector.', 1, NOW(), 'ares.jpg', 9),
+('Nube', 'Perro', 'Bichón Maltés', 'Hembra', 1, 22, 4, 'Muy cariñosa.', 1, NOW(), 'nube.jpg', 9),
+('Félix', 'Gato', 'Persa', 'Macho', 6, 30, 6, 'Muy dormilón.', 1, NOW(), 'felix.jpg', 9),
+
+('Neo', 'Perro', 'Weimaraner', 'Macho', 3, 62, 28, 'Muy atlético.', 1, NOW(), 'neo.jpg', 10),
+('Luna', 'Gato', 'Bengalí', 'Hembra', 2, 27, 5, 'Muy activa.', 1, NOW(), 'luna2.jpg', 10),
+('Thor', 'Perro', 'Mastín', 'Macho', 5, 78, 42, 'Muy tranquilo.', 1, NOW(), 'thor2.jpg', 10),
+('Mara', 'Perro', 'Podenco', 'Hembra', 4, 52, 18, 'Muy ágil.', 1, NOW(), 'mara.jpg', 10),
+('Romeo', 'Gato', 'Maine Coon', 'Macho', 3, 35, 7, 'Muy sociable.', 1, NOW(), 'romeo.jpg', 10);
+
+
+
