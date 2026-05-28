@@ -7,45 +7,195 @@
   - [2- Manual de usuario](#2--manual-de-usuario)
   - [3- Melloras futuras](#3--melloras-futuras)
 
-## 1- Manual técnico
+---
 
-### 1.1- Instalación
+# 1- Manual técnico
 
-> *EXPLICACIÓN:* Neste apartado describiranse todos os pasos necesarios para que calquera persoa poida descargar o código do proxecto e continuar o seu desenvolvemento.
->
-> Como:
-> 
-> - Requirimentos de hardware, servidores na nube, etc.
-> - Software necesario: servidores (Exemplo servidor Web), software externo co que interaciona a nosa aplicación, contenedores, etc.
-> - Carga inicial de datos na base de datos. Migración de datos xa existentes noutros formatos.
-> - Usuarios da aplicación.
-> - Diagrama final de despregue (se hai variacións con respecto ó realizado na anterior fase).
+## 1.1- Instalación
 
-### 1.2- Administración do sistema
+Para poder executar e continuar o desenvolvemento da aplicación web de adopción de animais será necesario dispoñer dos seguintes requisitos técnicos e seguir os pasos descritos a continuación.
 
-> *EXPLICACIÓN:* Neste apartado indicarase información relativa á administración do sistema, é dicir, tarefas que se deberán realizar unha vez que o sistema estea funcionando.
->
-> Como:
-> 
-> - Copias de seguridade do sistema.
-> - Copias de seguridade da base de datos.
-> - Xestión de usuarios.
-> - Xestión seguridade.
-> - Xestión de incidencias, que poden ser de dous tipos: de sistema (accesos non autorizados á BD, etc) ou de fallos no software.
->
-> No caso de que sexan precisas.
+### Requisitos de hardware
 
-## 2- Manual de usuario
+Para o desenvolvemento e execución local da aplicación recoméndase:
 
-> *EXPLICACIÓN:* Neste apartado fara
->
-> - Indicar se será necesario formar ós usuarios. En caso afirmativo planificar.
-> - Manual de usuario, FAQ ou outro xeito que sexa o máis adecuado para que os usuarios saiban usar a nosa aplicación informática.
->
-> Todo esto se a aplicación require de manual de usuario.
+- Procesador: Intel i3 ou superior.
+- Memoria RAM: mínimo 4 GB.
+- Almacenamento: mínimo 10 GB libres.
+- Conexión a internet para descargar dependencias e realizar probas.
 
-## 3- Melloras futuras
+### Software necesario
 
-> *EXPLICACIÓN:* Neste apartado incluiranse as posibilidades de mellora da aplicación no futuro.
->
+As ferramentas necesarias para executar a aplicación son:
+
+- Sistema operativo: Windows, Linux ou macOS.
+- XAMPP: entorno local que inclúe:
+  - Apache.
+  - PHP 8 ou superior.
+  - MySQL.
+  - PHPMyAdmin.
+- Navegador web actualizado (Google Chrome, Firefox ou Edge).
+- Editor de código como Visual Studio Code.
+
+### Pasos de instalación
+1. Descargar e instalar XAMPP.
+2. Iniciar os servizos Apache e MySQL desde o panel de control de XAMPP.
+3. Copiar o proxecto no directorio:
+    htdocs/
+4. Acceder a PHPMyAdmin desde:
+    http://localhost/phpmyadmin
+5. Crear unha base de datos chamada:
+    pawtnersfurever
+6. Importar o ficheiro `.sql` incluído no proxecto para crear as táboas e datos iniciais.
+7. Configurar os parámetros de conexión á base de datos no ficheiro de configuración da aplicación:
+    localhost  
+    usuario: root  
+    contrasinal:  
+    base de datos: pawtnersfurever
+8. Acceder á aplicación desde o navegador:
+    http://localhost/pawtnersfurever
+
+### Usuarios da aplicación
+
+A aplicación contará inicialmente cos seguintes tipos de usuarios:
+
+- Administrador: encargado da xestión global da plataforma.
+- Protectora ou refuxio: poderá publicar e administrar animais.
+- Usuario adoptante: poderá consultar animais e enviar solicitudes de contacto.
+
+### Diagrama de despregue
+
+A aplicación seguirá unha arquitectura cliente-servidor:
+
+- Cliente web accesible desde navegador.
+- Servidor Apache con PHP.
+- Base de datos MySQL.
+- Comunicación mediante protocolo HTTPS.
+
+---
+
+## 1.2- Administración do sistema
+
+Unha vez despregada a aplicación, será necesario realizar determinadas tarefas de mantemento e administración para garantir o correcto funcionamento do sistema.
+
+### Copias de seguridade do sistema
+
+Recoméndase realizar copias de seguridade semanais dos seguintes elementos:
+
+- Arquivos da aplicación.
+- Imaxes dos animais.
+- Configuración do servidor.
+
+Estas copias poderán almacenarse nun disco externo ou nun servizo de almacenamento na nube.
+
+### Copias de seguridade da base de datos
+
+A base de datos MySQL deberá exportarse periodicamente mediante PHPMyAdmin ou comandos MySQL:
+
+    mysqldump -u root pawtnersfurever > copia.sql
+
+### Xestión de usuarios
+
+O administrador poderá:
+
+- Crear e eliminar contas.
+- Modificar permisos.
+- Bloquear usuarios con actividade sospeitosa.
+
+### Xestión de seguridade
+
+Para mellorar a seguridade do sistema aplicaranse as seguintes medidas:
+
+- Validación de formularios.
+- Contrasinais cifrados.
+- Protección fronte a inxección SQL.
+- Control de sesións e autenticación.
+
+### Xestión de incidencias
+
+Os principais tipos de incidencias que poden aparecer son:
+
+#### Incidencias do sistema
+
+- Accesos non autorizados.
+- Fallos do servidor.
+- Problemas coa base de datos.
+
+#### Incidencias da aplicación
+
+- Erros nos formularios.
+- Problemas na subida de imaxes.
+- Fallos de navegación ou visualización.
+
+Nestes casos revisaranse os rexistros do servidor e realizaranse tarefas de mantemento correctivo.
+
+---
+
+# 2- Manual de usuario
+
+A aplicación está deseñada para ser intuitiva e sinxela, polo que non será necesaria unha formación técnica avanzada para os usuarios.
+
+Non obstante, proporcionarase unha pequena guía de uso accesible desde a propia web.
+
+## Funcionalidades principais
+
+### Usuarios adoptantes
+
+Os usuarios poderán:
+
+- Consultar animais dispoñibles.
+- Solicitar adopción de animais.
+- Engadir comentarios e puntuacións aos animais.
+- Engadir e visualizar unha listaxe de animais favoritos.
+- Consultar refuxios da aplicación.
+- Poñerse en contacto con refuxios mediante mensaxes.
+- Ver información detallada.
+- Filtrar segundo características.
+
+### Protectoras e refuxios
+
+As entidades rexistradas poderán:
+
+- Engadir novos animais.
+- Editar información e fotografías tanto do seu refuxio como dos animais.
+- Xestionar solicitudes de adopción recibidas.
+
+### Administrador
+
+O administrador poderá:
+
+- Supervisar publicacións.
+- Xestionar usuarios.
+- Eliminar contido incorrecto.
+- Controlar o funcionamento xeral da plataforma.
+
+## FAQ básica
+
+### Como podo adoptar un animal?
+
+Accedendo ao perfil do animal e completando o formulario de contacto.
+
+### É necesario rexistrarse?
+
+Para consultar animais non será necesario, pero si para publicar información ou realizar certas accións como, principalmente, solicitar directamente dende a páxina adopcións.
+
+### Como contactar cunha protectora?
+
+Cada perfil de animal e de refuxio incluirá a posibilidade de mandar mensaxes ao refuxio correspondente.
+
+---
+
+# 3- Melloras futuras
+
+No futuro poderían implementarse novas funcionalidades para ampliar as capacidades da aplicación:
+
+- Aplicación móbil para Android e iOS.
+- Xeolocalización de refuxios e animais.
+- Integración con redes sociais.
+- Notificacións por correo electrónico.
+- Integración con clínicas veterinarias.
+- Implementación de IA para recomendar mascotas segundo preferencias dos usuarios.
+
+Estas melloras permitirían aumentar a utilidade da plataforma e mellorar a experiencia dos usuarios.
+
 [**<-Anterior**](../../README.md)
