@@ -1,213 +1,147 @@
 <?php
+use model\UsuarioModel;
 $registro = $data[0];
 
 $refugio = $registro['refugio'];
 $totalAnimales = $registro['total_animales'];
+$usuario = UsuarioModel::getByIdRefugio((int) $refugio->getIdRefugio());
 
-$permisoModificar = $_SESSION['usuario']['tipo'] == 3 ? 'disabled' : '';
+$permisoModificar =
+    $_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['id_refugio'] == $refugio->getIdRefugio()
+    ? ''
+    : 'disabled';
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
+
     <title>Refugio</title>
-    <link rel="stylesheet" href="view/css/refugio.css">
+
+    <link rel="stylesheet" href="/view/css/refugio.css?v=<?= time() ?>">
+
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
     <div class="refugio">
 
-        <img class="imagen-refugio" src="uploads/<?= $refugio->getFotografia() ?: 'default.png' ?>">
+        <img class="imagen-refugio" src="/uploads/<?= $refugio->getFotografia() ?: 'default.png' ?>">
 
-        <!-- Información refugio -->
-        <form class="formulario-refugio" method="POST" action="index.php?controller=RefugioController&action=update"
+        <!-- UPDATE -->
+
+        <form class="formulario-refugio" method="POST" action="/refugios/<?= $refugio->getIdRefugio() ?>"
             enctype="multipart/form-data">
 
-            <input type="hidden" name="id_refugio" value="<?= $refugio->getIdRefugio() ?>">
+            <!-- SPOOF PUT -->
+
+            <input type="hidden" name="_method" value="PUT">
 
             <!-- Nombre -->
-            <div class="grupo-formulario-refugio">
 
-                <div class="titulo-refugio">
+            <input type="text" name="nombre" value="<?= $refugio->getNombre() ?>" <?= $permisoModificar ?>>
 
-                    <input type="text" id="nombre" name="nombre" value="<?= $refugio->getNombre() ?>"
-                        class="input-titulo-refugio" <?= $permisoModificar ?>>
+            <!-- Ciudad -->
 
-                </div>
+            <input type="text" name="ciudad" value="<?= $refugio->getCiudad() ?>" <?= $permisoModificar ?>>
 
-            </div>
+            <!-- Provincia -->
 
-            <!-- Ciudad y provincia -->
-            <div class="grupo-ciudad-provincia">
-
-                <div class="grupo-formulario-refugio">
-
-                    <label class="label-refugio" for="ciudad">
-                        Ciudad
-                    </label>
-
-                    <input type="text" id="ciudad" name="ciudad" value="<?= $refugio->getCiudad() ?>"
-                        placeholder="Ciudad" class="input-refugio" <?= $permisoModificar ?>>
-
-                </div>
-
-                <div class="grupo-formulario-refugio">
-
-                    <label class="label-refugio" for="provincia">
-                        Provincia
-                    </label>
-
-                    <input type="text" id="provincia" name="provincia" value="<?= $refugio->getProvincia() ?>"
-                        placeholder="Provincia" class="input-refugio" <?= $permisoModificar ?>>
-
-                </div>
-
-            </div>
+            <input type="text" name="provincia" value="<?= $refugio->getProvincia() ?>" <?= $permisoModificar ?>>
 
             <!-- Dirección -->
-            <div class="grupo-direccion grupo-formulario-refugio">
 
-                <label class="label-refugio" for="direccion">
-                    Dirección
-                </label>
-
-                <input type="text" id="direccion" name="direccion" value="<?= $refugio->getDireccion() ?>"
-                    placeholder="Dirección" class="input-refugio" <?= $permisoModificar ?>>
-
-            </div>
+            <input type="text" name="direccion" value="<?= $refugio->getDireccion() ?>" <?= $permisoModificar ?>>
 
             <!-- Email -->
-            <div class="grupo-email grupo-formulario-refugio">
 
-                <label class="label-refugio" for="email">
-                    Correo electrónico
-                </label>
-
-                <input type="email" id="email" name="email" value="<?= $refugio->getEmail() ?>"
-                    placeholder="Correo electrónico" class="input-refugio" <?= $permisoModificar ?>>
-
-            </div>
+            <input type="email" name="email" value="<?= $refugio->getEmail() ?>" <?= $permisoModificar ?>>
 
             <!-- Teléfono -->
-            <div class="grupo-telefono grupo-formulario-refugio">
 
-                <label class="label-refugio" for="telefono">
-                    Teléfono
-                </label>
-
-                <input type="text" id="telefono" name="telefono" value="<?= $refugio->getTelefono() ?>"
-                    placeholder="Teléfono" class="input-refugio" <?= $permisoModificar ?>>
-
-            </div>
+            <input type="text" name="telefono" value="<?= $refugio->getTelefono() ?>" <?= $permisoModificar ?>>
 
             <!-- Comunidad -->
-            <div class="grupo-comunidad grupo-formulario-refugio">
 
-                <label class="label-refugio" for="comunidad">
-                    Comunidad Autónoma
-                </label>
+            <input type="text" name="comunidad" value="<?= $refugio->getComunidad() ?>" <?= $permisoModificar ?>>
 
-                <input type="text" id="comunidad" name="comunidad" value="<?= $refugio->getComunidad() ?>"
-                    placeholder="Comunidad Autónoma" class="input-refugio" <?= $permisoModificar ?>>
+            <!-- FOTO -->
 
-            </div>
+            <input type="file" name="fotografia" accept="image/*" <?= $permisoModificar ?>>
 
-            <!-- FOTOGRAFÍA -->
+            <!-- DESCRIPCIÓN -->
 
-            <div class="grupo-formulario-refugio">
+            <textarea name="descripcion" <?= $permisoModificar ?>><?= $refugio->getDescripcion() ?></textarea>
 
-                <label class="label-refugio">
-                    Fotografía
-                </label>
-
-                <input type="file" name="fotografia" accept="image/*" class="input-refugio" <?= $permisoModificar ?>>
-
-            </div>
-
-            <!-- Descripción -->
-            <div class="grupo-formulario-refugio">
-
-                <div class="titulo-descripcion">
-                    Descripción
-                </div>
-
-                <div class="grupo-descripcion">
-
-                    <textarea name="descripcion" id="descripcion" placeholder="Descripción del refugio"
-                        class="textarea-refugio" <?= $permisoModificar ?>><?= $refugio->getDescripcion() ?></textarea>
-
-                </div>
-
-            </div>
-
-            <!-- Total animales -->
-            <p class="texto-total-animales">
-
-                <strong>Total animales:</strong>
+            <p>
+                Total animales:
                 <?= $totalAnimales ?>
-
             </p>
 
-            <!-- Botón modificar -->
-            <?php if ($_SESSION['usuario']['tipo'] !== 2): ?>
+            <?php if ($_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['id_refugio'] == $refugio->getIdRefugio()): ?>
 
-                <div class="contenedor-boton">
-
-                    <button type="submit" class="boton-refugio">
-                        Modificar
-                    </button>
-
-                </div>
+                <button type="submit">
+                    Modificar
+                </button>
 
             <?php endif; ?>
 
-            <!-- Botones acciones -->
-            <div class="contenedor-botones-secundarios">
-
-                <a class="boton-secundario-refugio"
-                    href="index.php?controller=AnimalController&action=index&id_refugio=<?= $refugio->getIdRefugio() ?>">
-
-                    Ver animales
-
-                </a>
-
-                <!-- Si es usuario normal o si es refugio con plan premium y no se lo está mandando a sí mismo-->
-                <?php if (
-                    $_SESSION['usuario']['tipo'] === 2 ||
-                    ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true
-                        && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio'])
-                ): ?>
-                    <a class="boton-secundario-refugio"
-                        href="index.php?controller=MensajeController&action=addMensaje&id_usuario_manda=<?= $_SESSION['usuario']['id'] ?>&id_refugio=<?= $refugio->getIdRefugio() ?>">
-
-                        Mandar mensaje
-
-                    </a>
-                <?php endif; ?>
-
-                <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=index">
-                    Volver
-                </a>
-
-                <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
-                    <a class="boton-secundario-refugio" href="index.php?controller=RefugioController&action=deleteRefugio&id=<?= $refugio->getIdRefugio() ?>">
-                        Borrar refugio
-                    </a>
-                <?php endif; ?>
-
-            </div>
-
         </form>
+
+        <!-- ENLACES -->
+
+        <div>
+
+            <a href="/refugios/<?= $refugio->getIdRefugio() ?>/animales">
+                Ver animales
+            </a>
+
+            <a href="/refugios">
+                Volver
+            </a>
+
+            <!-- DELETE -->
+            <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
+
+                <form method="POST" action="/refugios/<?= $refugio->getIdRefugio() ?>">
+
+                    <input type="hidden" name="_method" value="DELETE">
+
+                    <button type="submit">
+                        Borrar refugio
+                    </button>
+
+                </form>
+
+            <?php endif; ?>
+
+            <!-- Si es refugio con plan premium y no se lo está mandando a sí mismo-->
+            <?php if ($usuario && ($_SESSION['usuario']['tipo'] === 1 || $_SESSION['usuario']['tipo'] === 2 ||
+                ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true
+                && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio']))
+            ): ?>
+                <a class="boton-secundario-refugio"
+                    href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add">
+                    Mandar mensaje
+
+                </a>
+            <?php endif; ?>
+
+        </div>
 
     </div>
 
     <?php include "view/componentes/footer.php"; ?>
+
 </body>
 
 </html>

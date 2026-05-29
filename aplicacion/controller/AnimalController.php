@@ -23,10 +23,10 @@ class AnimalController extends Controller
 
     public function index()
     {
-
         try {
+
             $filters = [
-                'id_animal' => $_GET['id'] ?? null,
+                'id_animal' => $_GET['id_animal'] ?? null,
                 'nombre' => $_GET['nombre'] ?? null,
                 'raza' => $_GET['raza'] ?? null,
                 'peso_min' => $_GET['peso_min'] ?? null,
@@ -42,53 +42,76 @@ class AnimalController extends Controller
             ];
 
             $animales = AnimalModel::getFilter($filters);
+
             $refugios = RefugioModel::getFilter();
+
             $estados = EstadosAnimalModel::get();
 
-            if ($animales !== null) {
-                $this->vista->showView("lista_animales", ['animales' => $animales, 'refugios' => $refugios, 'estados' => $estados]);
-            } else {
-                $this->vista->showView("error_lista", $animales);
-            }
+            $this->vista->showView(
+                "lista_animales",
+                [
+                    'animales' => $animales,
+                    'refugios' => $refugios,
+                    'estados' => $estados
+                ]
+            );
 
         } catch (\Throwable $th) {
+
             error_log("AnimalController->index() " . $th->getMessage());
+
         }
     }
 
-    public function show()
+    public function show(int $idAnimal)
     {
-
         try {
 
-            $id = $_GET['id'] ?? null;
+            $animal = AnimalModel::getById($idAnimal);
 
-            if (!$id) {
-                $this->vista->showView("error_lista");
+            $refugios = RefugioModel::getFilter();
+
+            $estados = EstadosAnimalModel::get();
+
+            $enfermedades = EnfermedadModel::getFilter();
+
+            $enfermedades_animal =
+                AnimalEnfermedadModel::getByAnimal($idAnimal);
+
+            if (!$animal) {
+
+                Response::notFound();
+
                 return;
             }
 
-            $animal = AnimalModel::getById((int) $id);
-            $refugios = RefugioModel::getFilter();
-            $estados = EstadosAnimalModel::get();
-            $enfermedades = EnfermedadModel::getFilter();
-            $enfermedades_animal = AnimalEnfermedadModel::getByAnimal((int) $id);
-
-            if ($animal !== null && $refugios !== null && $estados !== null) {
-                $this->vista->showView("animal", [
+            $this->vista->showView(
+                "animal",
+                [
                     'animal' => $animal,
                     'refugios' => $refugios,
                     'estados' => $estados,
                     'enfermedades' => $enfermedades,
                     'enfermedades_animal' => $enfermedades_animal
-                ]);
-            } else {
-                $this->vista->showView("error_lista");
-            }
+                ]
+            );
 
         } catch (\Throwable $th) {
+
             error_log("AnimalController->show() " . $th->getMessage());
+
         }
+    }
+
+    public function create()
+    {
+        $this->vista->showView(
+            "formulario_add_animal",
+            [
+                'refugios' => RefugioModel::getFilter(),
+                'estados' => EstadosAnimalModel::get()
+            ]
+        );
     }
 
     public function show_refugio(int $idRefugio)
@@ -271,30 +294,40 @@ class AnimalController extends Controller
         }
     }
 
-    public function update()
+    public function update(int $idAnimal)
     {
         try {
 
-            // Fotografia
-            $fotografia = null;
-            $animalActual = AnimalModel::getById((int) $_POST['id_animal']);
+            $animalActual = AnimalModel::getById($idAnimal);
+
             $fotografia = $animalActual->getFotografia();
 
-            if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] === UPLOAD_ERR_OK) {
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
 
                 $nombreTmp = $_FILES['fotografia']['tmp_name'];
-                $nombreArchivo = time() . "_" . basename(
-                    $_FILES['fotografia']['name']
-                );
-                $rutaDestino = __DIR__ . "/../uploads/animales/" . $nombreArchivo;
+
+                $nombreArchivo =
+                    time() . "_" .
+                    basename($_FILES['fotografia']['name']);
+
+                $rutaDestino =
+                    __DIR__ .
+                    "/../uploads/animales/" .
+                    $nombreArchivo;
+
                 if (move_uploaded_file($nombreTmp, $rutaDestino)) {
+
                     $fotografia = "animales/" . $nombreArchivo;
                 }
             }
 
             $animal = new AnimalVo();
 
-            $animal->setIdAnimal((int) $_POST['id_animal'])
+            $animal
+                ->setIdAnimal($idAnimal)
                 ->setNombre(trim($_POST['nombre']))
                 ->setEspecie(trim($_POST['especie']))
                 ->setRaza(trim($_POST['raza']))
@@ -312,13 +345,9 @@ class AnimalController extends Controller
 
             if ($ok) {
 
-                header(
-                    "Location: index.php?controller=AnimalController&action=get&id=" .
-                    $animal->getIdAnimal()
-                );
+                header("Location: /animales/$idAnimal");
 
                 exit;
-
             }
 
             $this->vista->showView("error_update");
@@ -337,7 +366,6 @@ class AnimalController extends Controller
     public function store(int $idRefugio)
     {
         try {
-            $this->vista->showView('formulario_add_animal');
             $this->request->validate([
                 'nombre' => 'required|string',
                 'especie' => 'required|string',
@@ -352,6 +380,8 @@ class AnimalController extends Controller
             if (!$animal)
                 throw new Exception("Error al insertar animal");
             Response::json($animal->toArray(), 201);
+            header("Location: /animales/" . $animal->getIdAnimal());
+            exit;
         } catch (\Throwable $th) {
             error_log("AnimalController->store() " . $th->getMessage());
             Response::serverError();

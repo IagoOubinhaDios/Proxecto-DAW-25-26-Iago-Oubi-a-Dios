@@ -1,9 +1,11 @@
 <?php
+
 namespace controller;
 
 use core\Request;
 use core\Response;
 use model\FavoritoModel;
+use model\AnimalModel;
 use model\vo\FavoritoVo;
 
 class FavoritoController extends Controller
@@ -16,140 +18,234 @@ class FavoritoController extends Controller
         $this->request = new Request();
     }
 
+    // =========================
+    // API
+    // =========================
+
     public function index_usuario(int $idUsuario)
     {
         try {
-            $favoritos = FavoritoModel::getByUsuarioId($idUsuario);
-            Response::json(array_map(fn($f) => $f->toArray(), $favoritos), 200);
-        } catch (\Throwable $th) {
-            error_log("FavoritoController->index_usuario() " . $th->getMessage());
-            Response::serverError();
-        }
-    }
 
-    public function index()
-    {
-        try {
-            $idUsuario = $_GET['id_usuario'] ?? null;
-            if (isset($idUsuario)) {
-                $registros = FavoritoModel::getByUsuarioId($idUsuario);
-                if (isset($registros)) {
-                    $this->vista->showView('lista_favoritos', $registros);
-                } else {
-                    $this->vista->showView('error_lista');
-                }
-            } else {
-                $this->vista->showView('error_lista');
-            }
+            $favoritos = FavoritoModel::getByUsuarioId($idUsuario);
+
+            $this->vista->showView(
+                'lista_favoritos',
+                [
+                    'animales' => $favoritos
+                ]
+            );
+
         } catch (\Throwable $th) {
-            error_log("FavoritoController->listarFavoritos() " . $th->getMessage());
-            // Response::serverError();
+
+            error_log(
+                "FavoritoController->index_usuario() " .
+                $th->getMessage()
+            );
+
+            Response::serverError();
         }
     }
 
     public function store(int $idUsuario)
     {
         try {
-            $this->request->validate(['id_animal' => 'required|numeric']);
+
+            $this->request->validate([
+                'id_animal' => 'required|numeric'
+            ]);
+
             $data = $this->request->body();
+
             $data['id_usuario'] = $idUsuario;
+            $data['fecha'] = date('Y-m-d H:i:s');
 
             $vo = FavoritoVo::fromArray($data);
+
             $favorito = FavoritoModel::add($vo);
 
             if ($favorito) {
-                Response::json($favorito->toArray(), 201);
+
+                Response::json(
+                    $favorito->toArray(),
+                    201
+                );
+
             } else {
-                Response::json(['error' => 'No se pudo añadir a favoritos'], 400);
+
+                Response::json(
+                    ['error' => 'No se pudo añadir a favoritos'],
+                    400
+                );
             }
 
         } catch (\Throwable $th) {
-            error_log("FavoritoController->store() " . $th->getMessage());
+
+            error_log(
+                "FavoritoController->store() " .
+                $th->getMessage()
+            );
+
             Response::serverError();
         }
     }
 
-    public function addFavorito()
+    public function destroy(int $idUsuario, int $idAnimal)
     {
-        $errores = [];
+        try {
 
-        $id_usuario = trim($_GET['id_usuario'] ?? '');
-        $id_animal = trim($_GET['id_animal'] ?? '');
-        $fecha = trim($_GET['fecha'] ?? '');
-
-        if ($id_usuario === '' || !is_numeric($id_usuario)) {
-            $errores[] = 'ID usuario inválido';
-        }
-
-        if ($id_animal === '' || !is_numeric($id_animal)) {
-            $errores[] = 'ID animal inválido';
-        }
-
-        if ($fecha === '') {
-            $errores[] = 'Fecha vacía';
-        }
-
-        if (!empty($errores)) {
-
-            $this->vista->showView(
-                "formulario_add_favorito",
-                $errores
+            $ok = FavoritoModel::delete(
+                $idUsuario,
+                $idAnimal
             );
 
-            return;
-        }
+            if (!$ok) {
 
-        if (FavoritoModel::existe((int) $id_usuario,(int) $id_animal)) {
-            $this->vista->showView(
-                "error_add",
-                ["Ese animal ya está en favoritos"]
+                Response::json(
+                    ['error' => 'No se pudo eliminar'],
+                    400
+                );
+
+                return;
+            }
+
+            Response::json(
+                ['message' => 'Favorito eliminado'],
+                200
             );
-            return;
-        }
 
-        $favorito = new FavoritoVo(
-            null,
-            (int) $id_usuario,
-            (int) $id_animal,
-            $fecha
-        );
+        } catch (\Throwable $th) {
 
-        if (!FavoritoModel::add($favorito)) {
-
-            $this->vista->showView("error_add");
-
-        } else {
-
-            $this->vista->showView(
-                "add_ok",
-                ["Favorito"]
+            error_log(
+                "FavoritoController->destroy() " .
+                $th->getMessage()
             );
+
+            Response::serverError();
         }
     }
 
-    public function deleteFavorito()
+    // =========================
+    // VIEWS
+    // =========================
+
+    public function index()
     {
-        $id_usuario = $_GET['id_usuario'] ?? null;
-        $id_animal = $_GET['id_animal'] ?? null;
+        try {
 
-        if (($id_usuario === null || !is_numeric($id_usuario)) || ($id_animal === null || !is_numeric($id_animal))) {
-            $this->vista->showView(
-                "error_delete",
-                ["ID de favorito inválido"]
+            if (!isset($_SESSION['usuario'])) {
+
+                header("Location: /login");
+
+                exit;
+            }
+
+            $idUsuario = $_SESSION['usuario']['id'];
+
+            $registros = FavoritoModel::getByUsuarioId(
+                $idUsuario
             );
-            return;
+
+            $this->vista->showView(
+                'lista_favoritos',
+                [
+                    'animales' => $registros
+                ]
+            );
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "FavoritoController->index() " .
+                $th->getMessage()
+            );
+
+            $this->vista->showView('error_lista');
         }
+    }
 
-        if (!FavoritoModel::delete((int) $id_usuario, (int) $id_animal)) {
-            $this->vista->showView(
-                "error_delete",
-                ["No se pudo eliminar el animal de favoritos"]
+    public function addFavorito(int $idAnimal)
+    {
+        try {
+
+            if (!isset($_SESSION['usuario'])) {
+
+                header("Location: /login");
+
+                exit;
+            }
+
+            $idUsuario = $_SESSION['usuario']['id'];
+
+            if (
+                FavoritoModel::existe(
+                    $idUsuario,
+                    $idAnimal
+                )
+            ) {
+
+                header(
+                    "Location: /animales/$idAnimal"
+                );
+
+                exit;
+            }
+
+            $favorito = new FavoritoVo(
+                null,
+                $idUsuario,
+                $idAnimal,
+                date('Y-m-d H:i:s')
             );
-        } else {
-            $this->vista->showView(
-                "delete_ok",
-                ["Favorito"]
+
+            FavoritoModel::add($favorito);
+
+            header(
+                "Location: /animales/$idAnimal"
             );
+
+            exit;
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "FavoritoController->addFavorito() " .
+                $th->getMessage()
+            );
+
+            $this->vista->showView('error_add');
+        }
+    }
+
+    public function deleteFavorito(int $idAnimal)
+    {
+        try {
+
+            if (!isset($_SESSION['usuario'])) {
+
+                header("Location: /login");
+
+                exit;
+            }
+
+            $idUsuario = $_SESSION['usuario']['id'];
+
+            FavoritoModel::delete(
+                $idUsuario,
+                $idAnimal
+            );
+
+            header("Location: /favoritos");
+
+            exit;
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "FavoritoController->deleteFavorito() " .
+                $th->getMessage()
+            );
+
+            $this->vista->showView('error_delete');
         }
     }
 }

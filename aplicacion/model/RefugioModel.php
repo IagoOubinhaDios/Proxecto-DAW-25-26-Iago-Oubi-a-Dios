@@ -8,7 +8,7 @@ use PDOException;
 
 class RefugioModel extends Model
 {
-    public static function get(int $id): ?RefugioVo
+    public static function getById(int $id): ?RefugioVo
     {
         $sql = 'SELECT * FROM REFUGIOS WHERE id_refugio = :id';
         $db = null;
@@ -32,7 +32,7 @@ class RefugioModel extends Model
         return $result;
     }
 
-    public static function getById(int $id): ?array
+    public static function get(int $id): ?array
     {
         $sql = "SELECT R.*, COUNT(A.id_animal) AS total_animales
         FROM REFUGIOS R

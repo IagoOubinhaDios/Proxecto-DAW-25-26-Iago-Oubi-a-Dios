@@ -1,102 +1,405 @@
+<?php
+if ($_SESSION['usuario']['tipo'] !== 1){
+    header('Location: /animales');
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de usuarios</title>
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        Lista de usuarios
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/view/css/lista_usuarios.css?v=<?= time() ?>"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/view/css/layout.css?v=<?= time() ?>"
+    >
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de usuarios</h1>
+    <main class="contenedor-usuarios">
 
-    <form method="GET">
-        <input type="hidden" name="controller" value="UsuarioController">
-        <input type="hidden" name="action" value="index">
-        <input type="text" name="nombre" placeholder="Nombre">
-        <input type="text" name="apellidos" placeholder="Apellidos">
-        <input type="text" name="email" placeholder="Email">
-        <input type="text" name="telefono" placeholder="Teléfono">
-        <input type="text" name="localizacion" placeholder="Localización">
+        <h1>
 
-        <select name="tipo_usuario">
-            <option value="">Todos los tipos</option>
-            <option value="usuario">Usuario</option>
-            <option value="admin">Administrador</option>
-            <option value="refugio">Refugio</option>
-        </select>
+            Usuarios
 
-        <select name="estado">
-            <option value="">Todos los estados</option>
-            <option value="activo">Activo</option>
-            <option value="inactivo">Inactivo</option>
-            <option value="bloqueado">Bloqueado</option>
-        </select>
+        </h1>
 
-        <button type="submit">Filtrar</button>
-    </form>
+        <!-- FILTROS -->
 
-    <br>
+        <form
+            method="GET"
+            action="/usuarios"
+            class="formulario-filtros"
+        >
 
-    <table border="1">
+            <input
+                type="text"
+                name="nombre"
+                placeholder="Nombre"
+                value="<?= htmlspecialchars(
+                    $_GET['nombre'] ?? ''
+                ) ?>"
+            >
 
-        <tr>
-            <th>Nombre</th>
-            <th>Apellidos</th>
-            <th>Email</th>
-            <th>Teléfono</th>
-            <th>Localización</th>
-            <th>Tipo usuario</th>
-            <th>Estado</th>
-            <th>Fecha registro</th>
-        </tr>
+            <input
+                type="text"
+                name="apellidos"
+                placeholder="Apellidos"
+                value="<?= htmlspecialchars(
+                    $_GET['apellidos'] ?? ''
+                ) ?>"
+            >
 
-        <?php if (empty($data)): ?>
+            <input
+                type="text"
+                name="email"
+                placeholder="Email"
+                value="<?= htmlspecialchars(
+                    $_GET['email'] ?? ''
+                ) ?>"
+            >
 
-            <tr>
+            <input
+                type="text"
+                name="telefono"
+                placeholder="Teléfono"
+                value="<?= htmlspecialchars(
+                    $_GET['telefono'] ?? ''
+                ) ?>"
+            >
 
-                <td colspan="9" style="text-align:center;">
+            <input
+                type="text"
+                name="localizacion"
+                placeholder="Localización"
+                value="<?= htmlspecialchars(
+                    $_GET['localizacion'] ?? ''
+                ) ?>"
+            >
 
-                    No hay usuarios con esos filtros
+            <!-- TIPO -->
 
-                </td>
+            <select name="id_tipo">
 
-            </tr>
+                <option value="">
 
-        <?php else: ?>
+                    Todos los tipos
 
-            <?php foreach ($data as $row): ?>
+                </option>
 
-                <tr>
+                <option
+                    value="1"
+                    <?= (
+                        ($_GET['id_tipo'] ?? '')
+                        == '1'
+                    )
+                        ? 'selected'
+                        : ''
+                    ?>
+                >
 
-                    <td><?= $row->getNombre() ?></td>
+                    Administrador
 
-                    <td><?= $row->getApellidos() ?></td>
+                </option>
 
-                    <td><?= $row->getEmail() ?></td>
+                <option
+                    value="2"
+                    <?= (
+                        ($_GET['id_tipo'] ?? '')
+                        == '2'
+                    )
+                        ? 'selected'
+                        : ''
+                    ?>
+                >
 
-                    <td><?= $row->getTelefono() ?></td>
+                    Usuario
 
-                    <td><?= $row->getLocalizacion() ?></td>
+                </option>
 
-                    <td><?= $row->getTipoUsuario() ?></td>
+                <option
+                    value="3"
+                    <?= (
+                        ($_GET['id_tipo'] ?? '')
+                        == '3'
+                    )
+                        ? 'selected'
+                        : ''
+                    ?>
+                >
 
-                    <td><?= $row->getEstado() ?></td>
+                    Refugio
 
-                    <td><?= $row->getFechaRegistro() ?></td>
+                </option>
 
-                </tr>
+            </select>
 
-            <?php endforeach; ?>
+            <!-- ESTADO -->
 
-        <?php endif; ?>
+            <select name="estado">
 
-    </table>
-    <a href="javascript:history.back()">Volver</a>
+                <option value="">
+
+                    Todos los estados
+
+                </option>
+
+                <option
+                    value="activo"
+                    <?= (
+                        ($_GET['estado'] ?? '')
+                        == 'activo'
+                    )
+                        ? 'selected'
+                        : ''
+                    ?>
+                >
+
+                    Activo
+
+                </option>
+
+                <option
+                    value="inactivo"
+                    <?= (
+                        ($_GET['estado'] ?? '')
+                        == 'inactivo'
+                    )
+                        ? 'selected'
+                        : ''
+                    ?>
+                >
+
+                    Inactivo
+
+                </option>
+
+                <option
+                    value="bloqueado"
+                    <?= (
+                        ($_GET['estado'] ?? '')
+                        == 'bloqueado'
+                    )
+                        ? 'selected'
+                        : ''
+                    ?>
+                >
+
+                    Bloqueado
+
+                </option>
+
+            </select>
+
+            <button type="submit">
+
+                Filtrar
+
+            </button>
+
+        </form>
+
+        <!-- GRID -->
+
+        <section class="usuarios-grid">
+
+            <?php if (empty($data)): ?>
+
+                <div class="sin-resultados">
+
+                    No hay usuarios
+
+                </div>
+
+            <?php else: ?>
+
+                <?php foreach ($data as $usuario): ?>
+
+                    <article class="usuario-card">
+
+                        <!-- FOTO -->
+
+                        <img
+                            class="usuario-imagen"
+                            src="<?= !empty(
+                                    $usuario->getFotografia()
+                                )
+                                    ? '/uploads/' .
+                                      htmlspecialchars(
+                                          $usuario->getFotografia()
+                                      )
+                                    : '/view/img/UsuarioGenerico.png'
+                                ?>"
+                            alt="Usuario"
+                        >
+
+                        <!-- NOMBRE -->
+
+                        <h2>
+
+                            <?= htmlspecialchars(
+                                $usuario->getNombreUsuario()
+                            ) ?>
+
+                        </h2>
+
+                        <!-- INFO -->
+
+                        <div class="usuario-info">
+
+                            <strong>
+
+                                Nombre:
+
+                            </strong>
+
+                            <?= htmlspecialchars(
+                                $usuario->getNombre()
+                                ?? 'Sin nombre'
+                            ) ?>
+
+                        </div>
+
+                        <div class="usuario-info">
+
+                            <strong>
+
+                                Apellidos:
+
+                            </strong>
+
+                            <?= htmlspecialchars(
+                                $usuario->getApellidos()
+                                ?? 'Sin apellidos'
+                            ) ?>
+
+                        </div>
+
+                        <div class="usuario-info">
+
+                            <strong>
+
+                                Email:
+
+                            </strong>
+
+                            <?= htmlspecialchars(
+                                $usuario->getEmail()
+                            ) ?>
+
+                        </div>
+
+                        <div class="usuario-info">
+
+                            <strong>
+
+                                Localización:
+
+                            </strong>
+
+                            <?= htmlspecialchars(
+                                $usuario->getLocalizacion()
+                                ?? 'No especificada'
+                            ) ?>
+
+                        </div>
+
+                        <div class="usuario-info">
+
+                            <strong>
+
+                                Estado:
+
+                            </strong>
+
+                            <?= htmlspecialchars(
+                                $usuario->getEstado()
+                            ) ?>
+
+                        </div>
+
+                        <!-- ACCIONES -->
+
+                        <div class="acciones-usuario">
+
+                            <!-- VER -->
+
+                            <a
+                                class="boton-ver"
+                                href="/usuarios/<?= $usuario->getIdUsuario() ?>"
+                            >
+
+                                Ver perfil
+
+                            </a>
+
+                            <!-- MENSAJE -->
+
+                            <?php if (
+                                isset($_SESSION['usuario']) &&
+                                $_SESSION['usuario']['id']
+                                != $usuario->getIdUsuario()
+                            ): ?>
+
+                                <a
+                                    class="boton-mensaje"
+                                    href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add"
+                                >
+
+                                    Mensaje
+
+                                </a>
+
+                            <?php endif; ?>
+
+                        </div>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            <?php endif; ?>
+
+        </section>
+
+        <!-- VOLVER -->
+
+        <div class="enlaces">
+
+            <a href="javascript:history.back()">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </main>
+
     <?php include "view/componentes/footer.php"; ?>
+
 </body>
 
 </html>

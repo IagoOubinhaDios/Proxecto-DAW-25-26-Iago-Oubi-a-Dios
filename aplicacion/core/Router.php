@@ -21,6 +21,11 @@ class Router
         $this->routes[] = ['method' => 'PUT', 'uri' => $uri, 'handler' => $handler, 'middlewares' => $middlewares];
     }
 
+    public function patch(string $uri, array $handler, array $middlewares = [])
+    {
+        $this->routes[] = ['method' => 'PATCH', 'uri' => $uri, 'handler' => $handler, 'middlewares' => $middlewares];
+    }
+
     public function delete(string $uri, array $handler, array $middlewares = [])
     {
         $this->routes[] = ['method' => 'DELETE', 'uri' => $uri, 'handler' => $handler, 'middlewares' => $middlewares];

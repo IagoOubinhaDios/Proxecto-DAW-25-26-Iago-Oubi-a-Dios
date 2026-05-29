@@ -86,7 +86,8 @@ class EnfermedadController extends Controller
             if (!EnfermedadModel::add($enfermedad)) {
                 $this->vista->showView("error_add");
             } else {
-                $this->vista->showView("add_ok", ["Enfermedad"]);
+                header("Location: /enfermedades");
+                exit();
             }
 
         } else {
@@ -96,194 +97,143 @@ class EnfermedadController extends Controller
 
     public function store()
     {
-        try {
-            $this->request->validate(['nombre' => 'required|string']);
-            $enfermedad = EnfermedadModel::add(EnfermedadVo::fromArray($this->request->body()));
-            Response::json($enfermedad->toArray(), 201);
-        } catch (\Throwable $th) {
-            error_log("EnfermedadController->store() " . $th->getMessage());
-            Response::serverError();
+        $errores = [];
+
+        $nombre = trim($_POST['nombre'] ?? '');
+        $descripcion = trim($_POST['descripcion'] ?? '');
+        $tratamiento = trim($_POST['tratamiento'] ?? '');
+        $contagiosa = isset($_POST['contagiosa'])
+            ? (int) $_POST['contagiosa']
+            : null;
+
+        if ($nombre === '') {
+            $errores[] = 'Nombre obligatorio';
         }
-    }
 
-    public function show()
-    {
-        $id = $_GET['id_enfermedad'] ?? null;
+        if ($contagiosa !== 0 && $contagiosa !== 1) {
+            $errores[] = 'Contagiosa inválida';
+        }
 
-        if (!$id || !is_numeric($id)) {
-
+        if (!empty($errores)) {
             $this->vista->showView(
-                "error_show"
+                'formulario_add_enfermedad',
+                $errores
             );
 
             return;
         }
 
-        $enfermedad =
-            EnfermedadModel::getById(
-                (int) $id
-            );
+        $enfermedad = new EnfermedadVo(
+            null,
+            $nombre,
+            $descripcion,
+            $tratamiento,
+            $contagiosa
+        );
 
-        if (!$enfermedad) {
+        if (!EnfermedadModel::add($enfermedad)) {
 
             $this->vista->showView(
-                "error_show"
+                'error_add',
+                ['No se pudo añadir la enfermedad']
             );
 
+            return;
+        }
+
+        header('Location: /enfermedades');
+        exit();
+    }
+
+    public function show(int $id)
+    {
+        $enfermedad = EnfermedadModel::getById($id);
+
+        if (!$enfermedad) {
+            $this->vista->showView("error_show");
             return;
         }
 
         $this->vista->showView(
             "enfermedad",
-            [
-                'enfermedad' =>
-                    $enfermedad
-            ]
+            ['enfermedad' => $enfermedad]
         );
     }
 
-    public function update()
+    public function update(int $id)
     {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        try {
 
-            $this->vista->showView(
-                "error_update"
+            $enfermedad = EnfermedadModel::getById($id);
+
+            if (!$enfermedad) {
+                $this->vista->showView("error_update");
+                return;
+            }
+
+            $data = $_POST;
+
+            $nombre = trim($data['nombre'] ?? '');
+            $descripcion = trim($data['descripcion'] ?? '');
+            $tratamiento = trim($data['tratamiento'] ?? '');
+            $contagiosa = (int) ($data['contagiosa'] ?? 0);
+
+            if ($nombre === '' || $descripcion === '') {
+                $this->vista->showView("error_update");
+                return;
+            }
+
+            $enfermedad->setNombre($nombre);
+            $enfermedad->setDescripcion($descripcion);
+            $enfermedad->setTratamiento($tratamiento);
+            $enfermedad->setContagiosa($contagiosa);
+
+            if (!EnfermedadModel::update($enfermedad)) {
+                $this->vista->showView("error_update");
+                return;
+            }
+
+            header("Location: /enfermedades/" . $id);
+            exit();
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "EnfermedadController->update() "
+                . $th->getMessage()
             );
 
-            return;
+            $this->vista->showView("error_update");
         }
-
-        $idEnfermedad = (int) (
-            $_POST['id_enfermedad'] ?? 0
-        );
-
-        $nombre = trim(
-            $_POST['nombre'] ?? ''
-        );
-
-        $descripcion = trim(
-            $_POST['descripcion'] ?? ''
-        );
-
-        $tratamiento = trim(
-            $_POST['tratamiento'] ?? ''
-        );
-
-        $contagiosa = (int) (
-            $_POST['contagiosa'] ?? 0
-        );
-
-        $errores = [];
-
-        if ($idEnfermedad <= 0) {
-
-            $errores[] =
-                "ID inválido";
-        }
-
-        if ($nombre === '') {
-
-            $errores[] =
-                "Nombre obligatorio";
-        }
-
-        if ($descripcion === '') {
-
-            $errores[] =
-                "Descripción obligatoria";
-        }
-
-        $enfermedad =
-            EnfermedadModel::getById(
-                $idEnfermedad
-            );
-
-        if (!$enfermedad) {
-
-            $this->vista->showView(
-                "error_update"
-            );
-
-            return;
-        }
-
-        if (!empty($errores)) {
-
-            $this->vista->showView(
-                "enfermedad",
-                [
-                    'enfermedad' =>
-                        $enfermedad,
-
-                    'errores' =>
-                        $errores
-                ]
-            );
-
-            return;
-        }
-
-        $enfermedad->setNombre(
-            $nombre
-        );
-
-        $enfermedad->setDescripcion(
-            $descripcion
-        );
-
-        $enfermedad->setTratamiento(
-            $tratamiento
-        );
-
-        $enfermedad->setContagiosa(
-            $contagiosa
-        );
-
-        /*
-         * Guardar
-         */
-        if (
-            !EnfermedadModel::update(
-                $enfermedad
-            )
-        ) {
-
-            $this->vista->showView(
-                "error_update"
-            );
-
-            return;
-        }
-
-        header(
-            "Location: index.php?controller=EnfermedadController&action=show&id_enfermedad=" .
-            $idEnfermedad
-        );
-
-        exit();
     }
 
-    public function deleteEnfermedad()
+    public function destroy(int $id)
     {
-        $id = $_GET['id'] ?? null;
+        try {
 
-        if ($id === null || !is_numeric($id)) {
-            $this->vista->showView(
-                "error_delete",
-                ["ID de enfermedad inválido"]
+            if (!EnfermedadModel::delete($id)) {
+
+                $this->vista->showView(
+                    "error_delete",
+                    ["No se pudo eliminar la enfermedad"]
+                );
+
+                return;
+            }
+
+            header("Location: /enfermedades");
+            exit();
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "EnfermedadController->destroy() "
+                . $th->getMessage()
             );
-            return;
-        }
 
-        if (!EnfermedadModel::delete((int) $id)) {
             $this->vista->showView(
                 "error_delete",
                 ["No se pudo eliminar la enfermedad"]
-            );
-        } else {
-            $this->vista->showView(
-                "delete_ok",
-                ["Enfermedad"]
             );
         }
     }

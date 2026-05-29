@@ -1,6 +1,6 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: index.php");
+    header("Location: /");
     exit();
 }
 $adopciones = $data['adopciones'];
@@ -17,8 +17,8 @@ $adopciones = $data['adopciones'];
 
     <title>Lista de adopciones</title>
 
-    <link rel="stylesheet" href="view/css/lista_adopciones.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/lista_adopciones.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -34,11 +34,11 @@ $adopciones = $data['adopciones'];
 
             <?php foreach ($adopciones as $row): ?>
 
-                <div class="adopcion" onclick="window.location.href='index.php?controller=AdopcionController&action=show&id=<?= $row['id_adopcion'] ?>'">
+                <div class="adopcion" onclick="window.location.href='/adopciones/<?= $row['id_adopcion'] ?>'">
 
                     <div class="fotos">
 
-                        <img class="imagen-animal" src="<?= $row['fotografia'] ?>" alt="<?= $row['animal_nombre'] ?>">
+                        <img class="imagen-animal" src="/uploads/<?= $row['fotografia'] ?>" alt="<?= $row['animal_nombre'] ?>">
 
                     </div>
 
@@ -82,7 +82,7 @@ $adopciones = $data['adopciones'];
 
             <p>
 
-                <a href="index.php?controller=AnimalController&action=index">
+                <a href="/animales">
 
                     Volver
 

@@ -28,30 +28,21 @@ class AnimalEnfermedadController extends Controller
         }
     }
 
-    public function index()
+    public function index(int $idAnimal)
     {
         try {
 
-            $idAnimal =
-                $_GET['id_animal'] ?? null;
-
-            if (!isset($idAnimal)) {
-
-                $this->vista->showView(
-                    'error_lista'
-                );
-
-                return;
-            }
-
             $registros =
                 AnimalEnfermedadModel::getByAnimal(
-                    (int) $idAnimal
+                    $idAnimal
                 );
 
             $this->vista->showView(
                 'lista_enfermedades_animal',
-                ['enfermedades' => $registros, 'id_animal' => $idAnimal]
+                [
+                    'enfermedades' => $registros,
+                    'id_animal' => $idAnimal
+                ]
             );
 
         } catch (\Throwable $th) {
@@ -61,49 +52,67 @@ class AnimalEnfermedadController extends Controller
                 . $th->getMessage()
             );
 
-            $this->vista->showView(
-                'error_lista'
-            );
+            $this->vista->showView('error_lista');
         }
     }
 
     public function store(int $idAnimal)
     {
-        try {
-            $this->request->validate([
-                'id_enfermedad' => 'required|numeric',
-                'estado' => 'required|string'
-            ]);
-
-            $data = $this->request->body();
-            $data['id_animal'] = $idAnimal;
-
-            $vo = AnimalEnfermedadVo::fromArray($data);
-            $registro = AnimalEnfermedadModel::add($vo);
-
-            if ($registro) {
-                Response::json($registro->toArray(), 201);
-            } else {
-                Response::json(['error' => 'No se pudo registrar la enfermedad'], 400);
-            }
-
-        } catch (\Throwable $th) {
-            error_log("AnimalEnfermedadController->store() " . $th->getMessage());
-            Response::serverError();
-        }
-    }
-
-    public function add()
-    {
         $errores = [];
 
-        /*
-        |--------------------------------------------------------------------------
-        | GET
-        |--------------------------------------------------------------------------
-        */
+        $id_enfermedad = trim($_POST['id_enfermedad'] ?? '');
+        $estado = trim($_POST['estado'] ?? '');
+        $observaciones = trim($_POST['observaciones'] ?? '');
 
-        $id_animal = (int) ($_GET['id_animal'] ?? 0);
+        if ($id_enfermedad === '' || !is_numeric($id_enfermedad)) {
+            $errores[] = 'Enfermedad inválida';
+        }
+
+        if ($estado === '') {
+            $errores[] = 'Estado obligatorio';
+        }
+
+        if (!empty($errores)) {
+
+            $enfermedades =
+                EnfermedadModel::getFilter();
+
+            $this->vista->showView(
+                'formulario_add_animal_enfermedad',
+                [
+                    'errores' => $errores,
+                    'enfermedades' => $enfermedades
+                ]
+            );
+
+            return;
+        }
+
+        $vo = new AnimalEnfermedadVo(
+            $idAnimal,
+            (int) $id_enfermedad,
+            date('Y-m-d'),
+            $estado,
+            $observaciones
+        );
+
+        if (!AnimalEnfermedadModel::add($vo)) {
+
+            $this->vista->showView(
+                'error_add',
+                ['No se pudo añadir la enfermedad']
+            );
+
+            return;
+        }
+
+        header('Location: /animales/' . $idAnimal . '/enfermedades');
+        exit();
+    }
+
+    public function add(int $id_animal)
+    {
+        $errores = [];
 
         if ($id_animal <= 0) {
 
@@ -123,16 +132,13 @@ class AnimalEnfermedadController extends Controller
                 $id_animal
             );
 
-        // IDs que YA tiene el animal
         $idsEnfermedadesAnimal = array_map(
             fn($ae) => $ae->getIdEnfermedad(),
             $enfermedadesAnimal
         );
 
-        // Todas las enfermedades
         $todasEnfermedades = EnfermedadModel::getFilter();
 
-        // Solo las que NO tiene
         $enfermedadesDisponibles = array_filter(
             $todasEnfermedades,
             fn($enfermedad) =>
@@ -162,12 +168,6 @@ class AnimalEnfermedadController extends Controller
             $observaciones =
                 trim($_POST['observaciones'] ?? '');
 
-            /*
-            |--------------------------------------------------------------------------
-            | VALIDACIONES
-            |--------------------------------------------------------------------------
-            */
-
             if (
                 $id_enfermedad === '' ||
                 !is_numeric($id_enfermedad)
@@ -189,19 +189,13 @@ class AnimalEnfermedadController extends Controller
                     "formulario_add_animal_enfermedad",
                     [
                         'errores' => $errores,
-                        'enfermedades' =>
-                            $enfermedadesDisponibles
+                        'enfermedades' => $enfermedadesDisponibles,
+                        'id_animal' => $id_animal
                     ]
                 );
 
                 return;
             }
-
-            /*
-            |--------------------------------------------------------------------------
-            | VO
-            |--------------------------------------------------------------------------
-            */
 
             $animalEnfermedad =
                 new AnimalEnfermedadVo(
@@ -219,12 +213,6 @@ class AnimalEnfermedadController extends Controller
                     $observaciones
                 );
 
-            /*
-            |--------------------------------------------------------------------------
-            | INSERT
-            |--------------------------------------------------------------------------
-            */
-
             if (
                 !AnimalEnfermedadModel::add(
                     $animalEnfermedad
@@ -238,8 +226,7 @@ class AnimalEnfermedadController extends Controller
             } else {
 
                 header(
-                    "Location: index.php?controller=AnimalEnfermedadController&action=index&id_animal="
-                    . $id_animal
+                    "Location: /animales/$id_animal/enfermedades"
                 );
 
                 exit();
@@ -251,34 +238,54 @@ class AnimalEnfermedadController extends Controller
                 "formulario_add_animal_enfermedad",
                 [
                     'enfermedades' =>
-                        $enfermedadesDisponibles
+                        $enfermedadesDisponibles,
+
+                    'id_animal' =>
+                        $id_animal
                 ]
             );
         }
     }
 
-    public function delete()
-    {
-        $id_animal = $_GET['id_animal'] ?? null;
-        $id_enfermedad = $_GET['id_enfermedad'] ?? null;
+    public function destroy(
+        int $idAnimal,
+        int $idEnfermedad
+    ) {
+        try {
 
-        if (($id_animal === null || !is_numeric($id_animal)) || ($id_enfermedad === null || !is_numeric($id_enfermedad))) {
+            if (
+                !AnimalEnfermedadModel::delete(
+                    $idAnimal,
+                    $idEnfermedad
+                )
+            ) {
+
+                $this->vista->showView(
+                    "error_delete",
+                    ["No se pudo eliminar la enfermedad"]
+                );
+
+                return;
+            }
+
+            header(
+                "Location: /animales/"
+                . $idAnimal
+                . "/enfermedades"
+            );
+
+            exit();
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "AnimalEnfermedadController->destroy() "
+                . $th->getMessage()
+            );
+
             $this->vista->showView(
                 "error_delete",
-                ["ID del animal o de la enfermedad inválidos"]
-            );
-            return;
-        }
-
-        if (!AnimalEnfermedadModel::delete((int) $id_animal, (int) $id_enfermedad)) {
-            $this->vista->showView(
-                "error_delete",
-                ["No se pudo eliminar la enfermedad padecida por el animal"]
-            );
-        } else {
-            $this->vista->showView(
-                "delete_ok",
-                ["Enfermedad del animal"]
+                ["No se pudo eliminar la enfermedad"]
             );
         }
     }

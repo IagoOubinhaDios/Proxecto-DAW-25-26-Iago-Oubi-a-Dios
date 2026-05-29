@@ -8,32 +8,106 @@ use PDOException;
 
 class MensajeModel extends Model
 {
-    public static function getByUsuarioRecibe(int $idUsuario): array
+    /*
+    |--------------------------------------------------------------------------
+    | GET
+    |--------------------------------------------------------------------------
+    */
+
+    public static function get(int $id): ?MensajeVo
     {
-        $sql = 'SELECT * 
+        $sql = 'SELECT *
+                FROM MENSAJES
+                WHERE id_mensaje = :id';
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':id',
+                $id,
+                PDO::PARAM_INT
+            );
+
+            $stmt->execute();
+
+            $row =
+                $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($row) {
+
+                return MensajeVo::fromArray(
+                    $row
+                );
+            }
+
+            return null;
+
+        } catch (PDOException $e) {
+
+            error_log(
+                $e->getMessage()
+            );
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | GET BY USUARIO RECIBE
+    |--------------------------------------------------------------------------
+    */
+
+    public static function getByUsuarioRecibe(
+        int $idUsuario
+    ): array {
+
+        $sql = 'SELECT *
                 FROM MENSAJES
                 WHERE id_usuario_recibe = :id
                 ORDER BY fecha_envio DESC';
 
         $db = null;
+
         $results = [];
 
         try {
+
             $db = self::getConnection();
 
             $stmt = $db->prepare($sql);
 
-            $stmt->bindValue(':id', $idUsuario, PDO::PARAM_INT);
+            $stmt->bindValue(
+                ':id',
+                $idUsuario,
+                PDO::PARAM_INT
+            );
 
             $stmt->execute();
 
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $results[] = MensajeVo::fromArray($row);
+            while (
+                $row = $stmt->fetch(PDO::FETCH_ASSOC)
+            ) {
+
+                $results[] =
+                    MensajeVo::fromArray($row);
             }
 
         } catch (PDOException $e) {
 
-            error_log($e->getMessage());
+            error_log(
+                $e->getMessage()
+            );
 
         } finally {
 
@@ -43,8 +117,16 @@ class MensajeModel extends Model
         return $results;
     }
 
-    public static function add(MensajeVo $msg): ?MensajeVo
-    {
+    /*
+    |--------------------------------------------------------------------------
+    | ADD
+    |--------------------------------------------------------------------------
+    */
+
+    public static function add(
+        MensajeVo $msg
+    ): ?MensajeVo {
+
         $sql = 'INSERT INTO MENSAJES
                 (
                     contenido,
@@ -88,13 +170,17 @@ class MensajeModel extends Model
 
             $stmt->execute();
 
-            $msg->setIdMensaje((int)$db->lastInsertId());
+            $msg->setIdMensaje(
+                (int) $db->lastInsertId()
+            );
 
             return $msg;
 
         } catch (PDOException $e) {
 
-            error_log($e->getMessage());
+            error_log(
+                $e->getMessage()
+            );
 
             return null;
 
@@ -104,8 +190,16 @@ class MensajeModel extends Model
         }
     }
 
-    public static function delete(int $id): bool
-    {
+    /*
+    |--------------------------------------------------------------------------
+    | DELETE
+    |--------------------------------------------------------------------------
+    */
+
+    public static function delete(
+        int $id
+    ): bool {
+
         $sql = 'DELETE FROM MENSAJES
                 WHERE id_mensaje = :id_mensaje';
 
@@ -125,11 +219,14 @@ class MensajeModel extends Model
                 PDO::PARAM_INT
             );
 
-            $result = $stmt->execute();
+            $result =
+                $stmt->execute();
 
         } catch (PDOException $e) {
 
-            error_log($e->getMessage());
+            error_log(
+                $e->getMessage()
+            );
 
             $result = false;
 

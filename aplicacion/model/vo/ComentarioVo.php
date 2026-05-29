@@ -10,7 +10,8 @@ class ComentarioVo implements Vo
     private ?int $idUsuario;
     private ?int $idAnimal;
 
-    public function __construct(?int $idComentario, string $contenido, int $puntuacion, string $fecha, int $idUsuario, int $idAnimal)
+    public function __construct(?int $idComentario = null, ?string $contenido = null, ?int $puntuacion = null, 
+        ?string $fecha = null, ?int $idUsuario = null, ?int $idAnimal = null)
     {
         $this->idComentario = $idComentario; $this->contenido = $contenido;
         $this->puntuacion = $puntuacion; $this->fecha = $fecha;

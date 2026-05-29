@@ -16,7 +16,7 @@ class UsuarioModel extends Model
      */
     public static function get(int $id): ?UsuarioVo
     {
-        $sql = 'SELECT id_usuario, nombre, apellidos, email, contrasena, telefono, id_tipo
+        $sql = 'SELECT *
                 FROM USUARIOS
                 WHERE id_usuario = :id';
         $db = null;

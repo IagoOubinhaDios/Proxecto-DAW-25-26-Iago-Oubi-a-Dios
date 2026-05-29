@@ -13,9 +13,14 @@ class Request
     /**
      * @return $Uri de la pertición HTTP
      */
+
+    // Con esta función uri, acepta los filtros en los listados
     public function uri(): string
     {
-        return $_SERVER['REQUEST_URI'];
+        return parse_url(
+            $_SERVER['REQUEST_URI'],
+            PHP_URL_PATH
+        );
     }
 
     /**
@@ -24,6 +29,17 @@ class Request
      */
     public function method(): string
     {
+        if (
+            $_SERVER['REQUEST_METHOD'] === 'POST'
+            &&
+            isset($_POST['_method'])
+        ) {
+
+            return strtoupper(
+                $_POST['_method']
+            );
+        }
+
         return $_SERVER['REQUEST_METHOD'];
     }
 
@@ -40,7 +56,7 @@ class Request
      * @param string $headerKey Clave de la cabecera HTTP
      * @return $Valor de la cabecera HTTP o null si no se encuentra.
      */
-    public function getHeader(string $headerKey):?string
+    public function getHeader(string $headerKey): ?string
     {
         return getallheaders()[$headerKey];
     }
@@ -57,9 +73,9 @@ class Request
         $data = $this->body();
         $errors = [];
 
-        foreach($rules as $field => $rule_string){
+        foreach ($rules as $field => $rule_string) {
             $rulesArray = explode('|', $rule_string);
-            foreach($rulesArray as $rule) {
+            foreach ($rulesArray as $rule) {
                 //Required
                 if ($rule === 'required' && !isset($data[$field])) {
                     $errors[$field][] = "Campo obligatorio";
@@ -106,7 +122,7 @@ class Request
             }
         }
 
-        if(!empty($errors)){
+        if (!empty($errors)) {
             Response::json(['message' => 'Datos inválidos', 'errors' => $errors], 400);
             exit;
         }

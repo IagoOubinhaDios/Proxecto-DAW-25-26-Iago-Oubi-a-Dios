@@ -12,7 +12,7 @@ $estados = $data['estados'];
 
     <title>Nuevo animal</title>
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -23,7 +23,7 @@ $estados = $data['estados'];
     <h1>Añadir animal</h1>
 
     <form method="POST" enctype="multipart/form-data"
-        action="index.php?controller=AnimalController&action=addAnimal<?php if (isset($_GET['id_refugio'])): ?>&id_refugio=<?= $_GET['id_refugio'] ?><?php endif; ?>">
+        action="/refugios/<?= $_SESSION['usuario']['id_refugio'] ?? $_GET['id_refugio'] ?>/animales">
 
         <p>
             Nombre:
@@ -141,10 +141,8 @@ $estados = $data['estados'];
     }
     ?>
 
-    <a href="index.php?controller=AnimalEnfermedadController&action=show">
-
+    <a href="/animales">
         Volver
-
     </a>
 
     <?php include "view/componentes/footer.php"; ?>

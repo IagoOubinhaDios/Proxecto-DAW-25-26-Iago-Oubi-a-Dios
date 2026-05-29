@@ -19,33 +19,62 @@ $errores =
         Añadir enfermedad
     </title>
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet"
+          href="/view/css/add_enfermedad_animal.css?v=<?= time() ?>">
+
+    <link rel="stylesheet"
+          href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
 <body>
 
-    <?php include "view/componentes/header.php"; ?>
+<?php include "view/componentes/header.php"; ?>
 
-    <h1>
+<main class="listado-de-enfermedades">
 
-        Añadir enfermedad al animal
+    <form method="POST" action="/animales/<?= $data['id_animal'] ?>/enfermedades" class="formulario-animal-enfermedad">
 
-    </h1>
+        <h1>
 
-    <form method="POST">
+            Añadir enfermedad al animal
+
+        </h1>
+
+        <?php if (!empty($errores)): ?>
+
+            <div class="errores-formulario">
+
+                <ul>
+
+                    <?php foreach ($errores as $error): ?>
+
+                        <li>
+
+                            <?= $error ?>
+
+                        </li>
+
+                    <?php endforeach; ?>
+
+                </ul>
+
+            </div>
+
+        <?php endif; ?>
 
         <!-- ENFERMEDAD -->
 
-        <p>
+        <div class="grupo-formulario">
 
             <label>
+
                 Enfermedad
+
             </label>
 
-            <br>
-
-            <select name="id_enfermedad">
+            <select name="id_enfermedad"
+                    class="select-formulario">
 
                 <?php foreach ($enfermedades as $enfermedad): ?>
 
@@ -61,79 +90,61 @@ $errores =
 
             </select>
 
-        </p>
-
-        <!-- FECHA -->
-
-        <!-- <p>
-
-            <label>
-                Fecha diagnóstico
-            </label>
-
-            <br>
-
-            <input type="date" name="fecha_diagnostico">
-
-        </p> -->
+        </div>
 
         <!-- ESTADO -->
 
-        <p>
+        <div class="grupo-formulario">
 
             <label>
+
                 Estado
+
             </label>
 
-            <br>
+            <input type="text"
+                   name="estado"
+                   class="input-formulario">
 
-            <input type="text" name="estado">
-
-        </p>
+        </div>
 
         <!-- OBSERVACIONES -->
 
-        <p>
+        <div class="grupo-formulario">
 
             <label>
+
                 Observaciones
+
             </label>
 
-            <br>
+            <textarea name="observaciones"
+                      class="textarea-formulario"></textarea>
 
-            <textarea name="observaciones"></textarea>
+        </div>
 
-        </p>
-
-        <button type="submit">
+        <button type="submit"
+                class="boton-formulario">
 
             Añadir enfermedad
 
         </button>
 
+        <div class="enlaces-formulario">
+
+            <a href="javascript:history.back()">
+
+                Volver
+
+            </a>
+
+        </div>
+
     </form>
 
-    <?php if (!empty($errores)): ?>
+</main>
 
-        <?php foreach ($errores as $error): ?>
-
-            <p style="color:red;">
-
-                <?= $error ?>
-
-            </p>
-
-        <?php endforeach; ?>
-
-    <?php endif; ?>
-
-    <a href="javascript:history.back()">
-
-        Volver
-
-    </a>
-
-    <?php include "view/componentes/footer.php"; ?>
+<?php include "view/componentes/footer.php"; ?>
 
 </body>
 

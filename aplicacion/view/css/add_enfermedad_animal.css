@@ -1,0 +1,172 @@
+main.listado-de-enfermedades {
+    min-height: 80vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+.formulario-animal-enfermedad {
+    width: 100%;
+    max-width: 700px;
+
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+}
+
+.formulario-animal-enfermedad h1 {
+    text-align: center;
+
+    font-size: 2rem;
+
+    color: #222;
+}
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.grupo-formulario label {
+    font-weight: 600;
+
+    color: #333;
+}
+
+.input-formulario,
+.select-formulario,
+.textarea-formulario {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: 1px solid #dcdcdc;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    background: #fff;
+}
+
+.input-formulario:focus,
+.select-formulario:focus,
+.textarea-formulario:focus {
+    outline: none;
+
+    border-color: #4f46e5;
+
+    box-shadow:
+        0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.textarea-formulario {
+    resize: vertical;
+
+    min-height: 120px;
+}
+
+.boton-formulario {
+    border: none;
+
+    border-radius: 14px;
+
+    padding: 14px 18px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.2s ease;
+
+    background: #4f46e5;
+
+    color: white;
+}
+
+.boton-formulario:hover {
+    opacity: 0.92;
+
+    transform: translateY(-1px);
+}
+
+.errores-formulario {
+    background: #fee2e2;
+
+    border: 1px solid #fecaca;
+
+    color: #991b1b;
+
+    border-radius: 12px;
+
+    padding: 16px 20px;
+}
+
+.errores-formulario ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.enlaces-formulario {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 10px;
+}
+
+.enlaces-formulario a {
+    text-decoration: none;
+
+    background: #e5e7eb;
+
+    color: #222;
+
+    padding: 12px 18px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+.enlaces-formulario a:hover {
+    background: #d1d5db;
+
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+
+    .formulario-animal-enfermedad {
+        padding: 24px;
+    }
+
+    .formulario-animal-enfermedad h1 {
+        font-size: 1.6rem;
+    }
+}

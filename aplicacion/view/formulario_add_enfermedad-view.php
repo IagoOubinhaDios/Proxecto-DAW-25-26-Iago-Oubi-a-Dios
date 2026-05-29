@@ -1,17 +1,27 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: index.php");
+    header("Location: /");
     exit();
 }
+
+$errores = $data ?? [];
 ?>
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
-    <title>Nueva enfermedad</title>
-    <link rel="stylesheet" href="view/css/add_enfermedad.css">
-    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
+
+    <title>
+        Nueva enfermedad
+    </title>
+
+    <link rel="stylesheet" href="/view/css/add_enfermedad.css?v=<?= time() ?>">
+
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -21,34 +31,56 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
     <main class="contenedor-enfermedad">
 
         <h1 class="titulo-enfermedad">
+
             Añadir enfermedad
+
         </h1>
 
-        <form method="POST" action="index.php?controller=AnimalEnfermedadController&action=add">
+        <?php if (!empty($errores)): ?>
 
-            <input type="hidden" name="id_animal" value="<?= $idAnimal ?>">
+            <div class="errores-formulario">
 
-            <select name="id_enfermedad">
+                <ul>
 
-                <?php foreach ($enfermedades as $e): ?>
+                    <?php foreach ($errores as $error): ?>
 
-                    <option value="<?= $e->getIdEnfermedad() ?>">
+                        <li><?= $error ?></li>
 
-                        <?= $e->getNombre() ?>
+                    <?php endforeach; ?>
 
-                    </option>
+                </ul>
 
-                <?php endforeach; ?>
+            </div>
+
+        <?php endif; ?>
+
+        <form method="POST" action="/enfermedades">
+
+            <input type="text" name="nombre" placeholder="Nombre">
+
+            <textarea name="descripcion" placeholder="Descripción"></textarea>
+
+            <textarea name="tratamiento" placeholder="Tratamiento"></textarea>
+
+            <select name="contagiosa">
+
+                <option value="1">
+
+                    Sí
+
+                </option>
+
+                <option value="0">
+
+                    No
+
+                </option>
 
             </select>
 
-            <input type="text" name="estado" placeholder="Estado">
-
-            <textarea name="observaciones" placeholder="Observaciones"></textarea>
-
             <button type="submit">
 
-                Añadir
+                Añadir enfermedad
 
             </button>
 

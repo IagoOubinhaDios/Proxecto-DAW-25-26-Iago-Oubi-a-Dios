@@ -1,6 +1,6 @@
 <?php
 if (isset($_SESSION['usuario'])) {
-    header("Location: /auth/login");
+    header("Location: /animales");
     exit;
 }
 ?>
@@ -11,8 +11,8 @@ if (isset($_SESSION['usuario'])) {
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-    <link rel="stylesheet" href="view/css/login.css?v="<?= time() ?>>
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+    <link rel="stylesheet" href="/view/css/login.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v="<?= time() ?>>
 </head>
 
 <body>
@@ -37,10 +37,9 @@ if (isset($_SESSION['usuario'])) {
 
             <h2>Iniciar sesión</h2>
 
-            <form method="POST"
-                action="index.php?controller=AuthController&action=login">
+            <form method="POST" action="/login">
 
-                <!-- NOMRE DE USUARIO -->
+                <!-- NOMBRE DE USUARIO -->
 
                 <label>Usuario</label>
 
@@ -66,7 +65,7 @@ if (isset($_SESSION['usuario'])) {
                     Login
                 </button>
 
-                <a class="btn-register" href="index.php?controller=UsuarioController&action=addUsuario">Registrarse</a>
+                <a class="btn-register" href="/usuarios/add">Registrarse</a>
 
             </form>
 

@@ -1,6 +1,6 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: index.php");
+    header("Location: /");
     exit();
 }
 ?>

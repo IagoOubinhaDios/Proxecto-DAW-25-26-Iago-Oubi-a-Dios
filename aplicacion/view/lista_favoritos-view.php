@@ -1,5 +1,5 @@
 <?php
-$animales = $data;
+$animales = $data['animales'] ?? [];
 ?>
 
 <!DOCTYPE html>
@@ -13,9 +13,9 @@ $animales = $data;
 
     <title>Favoritos</title>
 
-    <link rel="stylesheet" href="view/css/lista_favoritos.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/lista_favoritos.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -30,20 +30,28 @@ $animales = $data;
         <div class="animales-grid">
 
             <?php if (empty($animales)): ?>
-                <p>No tienes animales favoritos todavía.</p>
+
+                <p>
+                    No tienes animales favoritos todavía.
+                </p>
+
             <?php else: ?>
 
                 <?php foreach ($animales as $row): ?>
-                    <div class="animales"
-                        onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'">
+
+                    <div class="animales" onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>'">
+
                         <div class="fotos">
+
                             <?php if ($row->getFotografia()): ?>
 
-                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="uploads/<?= $row->getFotografia() ?>"
+                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= $row->getFotografia() ?>"
                                     alt="<?= $row->getNombre() ?>">
 
                             <?php else: ?>
-                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="default.png" alt="Sin imagen">
+
+                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/default.png" alt="Sin imagen">
+
                             <?php endif; ?>
 
                         </div>
@@ -69,24 +77,40 @@ $animales = $data;
                             <?= $row->getSexo() ?>
                         </div>
 
-                        <a
-                            href="index.php?controller=FavoritoController&action=deleteFavorito&id_animal=<?= $row->getIdAnimal() ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
-                            Quitar
-                        </a>
+                        <form method="POST" action="/animales/<?= $row->getIdAnimal() ?>/favorito"
+                            onclick="event.stopPropagation();" onsubmit="return confirm('¿Quitar de favoritos?')">
+
+                            <input type="hidden" name="_method" value="DELETE">
+
+                            <button type="submit">
+                                Quitar
+                            </button>
+
+                        </form>
+
                     </div>
 
-
                 <?php endforeach; ?>
+
             <?php endif; ?>
+
         </div>
 
         <div class="enlaces">
-            <p><a href="javascript:history.back()">Volver</a></p>
-        </div>
+
+            <p>
+
+                <a href="javascript:history.back()">
+                    Volver
+                </a>
+
+            </p>
 
         </div>
 
-        <?php include "view/componentes/footer.php"; ?>
+    </main>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

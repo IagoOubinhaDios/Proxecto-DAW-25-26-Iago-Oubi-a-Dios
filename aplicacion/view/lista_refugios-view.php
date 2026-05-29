@@ -4,157 +4,105 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Lista de refugios</title>
+    <title>Lista refugios</title>
 
-    <link rel="stylesheet" href="view/css/lista_refugios.css">
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+    <link rel="stylesheet"
+        href="/view/css/lista_refugios.css?v=<?= time() ?>">
+
+    <link rel="stylesheet"
+        href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
 <body>
-    <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de refugios</h1>
+<?php include "view/componentes/header.php"; ?>
 
-    <div class="listado-de-refugios">
+<h1>Listado de refugios</h1>
 
-        <!-- FILTROS -->
+<div class="listado-de-refugios">
 
-        <form method="GET">
+    <!-- FILTROS -->
 
-            <input type="hidden" name="controller" value="RefugioController">
-            <input type="hidden" name="action" value="index">
+    <form method="GET" action="/refugios">
 
-            <!-- Nombre -->
-            <input type="text"
-                name="nombre"
-                placeholder="Nombre">
+        <input
+            type="text"
+            name="nombre"
+            placeholder="Nombre"
+        >
 
-            <!-- Ciudad -->
-            <input type="text"
-                name="ciudad"
-                placeholder="Ciudad">
+        <input
+            type="text"
+            name="ciudad"
+            placeholder="Ciudad"
+        >
 
-            <!-- Provincia -->
-            <input type="text"
-                name="provincia"
-                placeholder="Provincia">
+        <input
+            type="text"
+            name="provincia"
+            placeholder="Provincia"
+        >
 
-            <!-- Comunidad -->
-            <input type="text"
-                name="comunidad"
-                placeholder="Comunidad">
+        <input
+            type="text"
+            name="comunidad"
+            placeholder="Comunidad"
+        >
 
-            <button type="submit">
-                Filtrar
-            </button>
+        <button type="submit">
+            Filtrar
+        </button>
 
-        </form>
+    </form>
 
-        <!-- GRID REFUGIOS -->
+    <!-- GRID -->
 
-        <div class="refugios-grid">
+    <div class="refugios-grid">
 
-            <?php if (empty($data)) : ?>
+        <?php foreach ($data as $row): ?>
 
-                <p class="sin-resultados">
-                    No hay refugios con los filtros seleccionados
-                </p>
+            <div
+                class="refugio-card"
+                onclick="window.location.href='/refugios/<?= $row->getIdRefugio() ?>'"
+            >
 
-            <?php else : ?>
+                <img
+                    src="/uploads/<?= $row->getFotografia() ?>"
+                >
 
-                <?php foreach ($data as $row) : ?>
+                <div>
+                    <?= $row->getNombre() ?>
+                </div>
 
-                    <div class="refugio-card"
-                        onclick="window.location.href='index.php?controller=RefugioController&action=show&id=<?= $row->getIdRefugio() ?>'">
+            </div>
 
-                        <!-- FOTO -->
-
-                        <div class="foto-refugio">
-
-                            <?php if ($row->getFotografia()) : ?>
-
-                                <img class="imagen-refugio"
-                                    src="uploads/<?= $row->getFotografia() ?>"
-                                    alt="<?= $row->getNombre() ?>">
-
-                            <?php else : ?>
-
-                                <img class="imagen-refugio"
-                                    src="default.png"
-                                    alt="Sin imagen">
-
-                            <?php endif; ?>
-
-                        </div>
-
-                        <!-- INFORMACIÓN -->
-
-                        <div class="nombre">
-                            <?= $row->getNombre() ?>
-                        </div>
-
-                        <div class="direccion">
-                            <?= $row->getDireccion() ?>
-                        </div>
-
-                        <div class="ciudad-provincia">
-                            <?= $row->getCiudad() ?> -
-                            <?= $row->getProvincia() ?>
-                        </div>
-
-                        <div class="comunidad">
-                            <?= $row->getComunidad() ?>
-                        </div>
-
-                        <div class="telefono">
-                            <?= $row->getTelefono() ?>
-                        </div>
-
-                        <div class="email">
-                            <?= $row->getEmail() ?>
-                        </div>
-
-                    </div>
-
-                <?php endforeach; ?>
-
-            <?php endif; ?>
-
-        </div>
-
-        <!-- ENLACES -->
-
-        <div class="enlaces">
-
-            <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
-            <p>
-                <a href="index.php?controller=RefugioController&action=addRefugio">
-
-                    Añadir nuevo refugio
-
-                </a>
-            </p>
-            <?php endif; ?>
-
-            <p>
-
-                <a href="index.php?controller=AnimalController&action=index<?php if ($_SESSION['usuario']['id_refugio'] !== null): ?>&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?><?php endif; ?>">
-
-                    Ver animales
-
-                </a>
-
-            </p>
-
-        </div>
+        <?php endforeach; ?>
 
     </div>
 
-    <?php include "view/componentes/footer.php"; ?>
+    <!-- ENLACES -->
+
+    <div class="enlaces">
+
+        <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
+
+            <a href="/formulario-add-refugio">
+                Añadir refugio
+            </a>
+
+        <?php endif; ?>
+
+        <a href="/animales">
+            Ver animales
+        </a>
+
+    </div>
+
+</div>
+
+<?php include "view/componentes/footer.php"; ?>
 
 </body>
-
 </html>

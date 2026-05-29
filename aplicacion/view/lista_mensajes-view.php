@@ -5,13 +5,17 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Lista de mensajes</title>
+    <title>
 
-    <link rel="stylesheet"
-          href="view/css/layout.css?v=<?= time() ?>">
+        Lista de mensajes
+
+    </title>
+
+    <link rel="stylesheet" href="/view/css/lista_mensajes.css?v=<?= time() ?>">
+
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -19,87 +23,69 @@
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de mensajes</h1>
+    <h1>
 
-    <table border="1">
+        Mensajes recibidos
 
-        <tr>
+    </h1>
 
-            <th>Contenido</th>
+    <main class="listado-mensajes">
 
-            <th>Fecha envío</th>
+        <div class="mensajes-grid">
 
-            <th>Usuario que manda</th>
+            <?php if (empty($data)): ?>
 
-            <th>Usuario que recibe</th>
+                <div class="sin-resultados">
 
-            <th>Acciones</th>
+                    No tienes mensajes
 
-        </tr>
+                </div>
 
-        <?php if (empty($data)) : ?>
+            <?php else: ?>
 
-            <tr>
+                <?php foreach ($data as $row): ?>
 
-                <td colspan="5"
-                    style="text-align:center;">
+                    <div class="mensaje-card" onclick="window.location.href='/mensajes/show/<?= $row->getIdMensaje() ?>'">
 
-                    No hay mensajes registrados
+                        <div class="mensaje-contenido">
 
-                </td>
+                            <?= nl2br(htmlspecialchars(
+                                $row->getContenido()
+                            )) ?>
 
-            </tr>
+                        </div>
 
-        <?php else : ?>
+                        <div class="mensaje-info">
 
-            <?php foreach ($data as $row) : ?>
+                            <strong>
+                                Fecha:
+                            </strong>
 
-                <tr>
+                            <?= htmlspecialchars(
+                                $row->getFechaEnvio()
+                            ) ?>
 
-                    <td>
-                        <?= htmlspecialchars(
-                            $row->getContenido()
-                        ) ?>
-                    </td>
+                        </div>
 
-                    <td>
-                        <?= htmlspecialchars(
-                            $row->getFechaEnvio()
-                        ) ?>
-                    </td>
+                        <div class="mensaje-info">
 
-                    <td>
-                        <?= $row->getIdUsuarioManda() ?>
-                    </td>
+                            <strong>
+                                Usuario:
+                            </strong>
 
-                    <td>
-                        <?= $row->getIdUsuarioRecibe() ?>
-                    </td>
+                            <?= $row->getIdUsuarioManda() ?>
 
-                    <td>
+                        </div>
 
-                        <a href="index.php?controller=MensajeController&action=deleteMensaje&id=<?= $row->getIdMensaje() ?>"
-                           onclick="return confirm('¿Eliminar mensaje?')">
+                    </div>
 
-                            Eliminar
+                <?php endforeach; ?>
 
-                        </a>
+            <?php endif; ?>
 
-                    </td>
+        </div>
 
-                </tr>
-
-            <?php endforeach; ?>
-
-        <?php endif; ?>
-
-    </table>
-
-    <br>
-
-    <a href="javascript:history.back()">
-        Volver
-    </a>
+    </main>
 
     <?php include "view/componentes/footer.php"; ?>
 

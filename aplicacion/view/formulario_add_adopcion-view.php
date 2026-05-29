@@ -7,8 +7,8 @@ $animal = $data['animal'];
 <head>
     <meta charset="UTF-8">
     <title>Nueva adopción</title>
-    <link rel="stylesheet" href="view/css/add_adopcion.css">
-    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
+    <link rel="stylesheet" href="/view/css/add_adopcion.css">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 </head>
 
 <body>
@@ -25,9 +25,7 @@ $animal = $data['animal'];
         <div class="tarjeta-animal-adopcion">
 
             <div class="imagen-animal-adopcion-contenedor">
-
-                <img class="imagen-animal-adopcion" src="uploads/<?= $animal->getFotografia() ?>" />
-
+                <img class="imagen-animal-adopcion" src="/uploads/<?= $animal->getFotografia() ?>" />
             </div>
 
             <div class="info-animal-adopcion">
@@ -70,9 +68,9 @@ $animal = $data['animal'];
         <?php endif; ?>
 
         <!-- Formulario -->
-        <form class="formulario-adopcion" method="POST"
-            action="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $_GET['id_animal'] ?>&id_usuario=<?= $_SESSION['usuario']['id'] ?>">
+        <form class="formulario-adopcion" method="POST" action="/adopciones">
 
+            <input type="hidden" name="id_animal" value="<?= $animal->getIdAnimal() ?>">
             <!-- Mensaje -->
             <div class="grupo-formulario-adopcion">
 
@@ -183,18 +181,13 @@ $animal = $data['animal'];
         <!-- Volver -->
         <div class="contenedor-volver">
 
-            <a class="boton-volver"
-                href="index.php?controller=AnimalController&action=show&id=<?= $_GET['id_animal'] ?>">
-
-                Volver
-
-            </a>
+            <a class="boton-volver" href="/animales/<?= $animal->getIdAnimal() ?>">
 
         </div>
 
-    </div>
+        </div>
 
-    <?php include "view/componentes/footer.php"; ?>
+        <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

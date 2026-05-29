@@ -5,13 +5,13 @@
 
     <meta charset="UTF-8">
 
-    <title>
-        Nuevo refugio
-    </title>
+    <title>Nuevo refugio</title>
 
-    <link rel="stylesheet" href="view/css/add_refugio.css">
+    <link rel="stylesheet"
+        href="/view/css/add_refugio.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet"
+        href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -19,140 +19,56 @@
 
 <?php include "view/componentes/header.php"; ?>
 
-<h1>
-    Añadir refugio
-</h1>
+<h1>Añadir refugio</h1>
 
 <form
     method="POST"
-    action="index.php?controller=RefugioController&action=addRefugio"
+    action="/refugios"
     enctype="multipart/form-data"
 >
 
-    <p>
+    <input type="text" name="nombre">
 
-        Nombre:
+    <input type="text" name="descripcion">
 
-        <input
-            type="text"
-            name="nombre"
-        >
+    <input type="email" name="email">
 
-    </p>
+    <input type="text" name="telefono">
 
-    <p>
+    <input type="text" name="direccion">
 
-        Descripción:
+    <input type="text" name="ciudad">
 
-        <input
-            type="text"
-            name="descripcion"
-        >
+    <input type="text" name="provincia">
 
-    </p>
+    <input type="text" name="comunidad">
 
-    <p>
-
-        Email:
-
-        <input
-            type="email"
-            name="email"
-        >
-
-    </p>
-
-    <p>
-
-        Teléfono:
-
-        <input
-            type="text"
-            name="telefono"
-        >
-
-    </p>
-
-    <p>
-
-        Dirección:
-
-        <input
-            type="text"
-            name="direccion"
-        >
-
-    </p>
-
-    <p>
-
-        Ciudad:
-
-        <input
-            type="text"
-            name="ciudad"
-        >
-
-    </p>
-
-    <p>
-
-        Provincia:
-
-        <input
-            type="text"
-            name="provincia"
-        >
-
-    </p>
-
-    <p>
-
-        Comunidad:
-
-        <input
-            type="text"
-            name="comunidad"
-        >
-
-    </p>
-
-    <!-- FOTO -->
-
-    <p>
-
-        Fotografía:
-
-        <input
-            type="file"
-            name="fotografia"
-            accept="image/*"
-        >
-
-    </p>
+    <input
+        type="file"
+        name="fotografia"
+        accept="image/*"
+    >
 
     <button type="submit">
-
         Enviar
-
     </button>
 
 </form>
 
-<?php
-if (!empty($errores)) {
+<?php if (!empty($errores)): ?>
 
-    foreach ($errores as $error) {
+    <?php foreach ($errores as $error): ?>
 
-        echo "<p style='color:red;'>$error</p>";
-    }
-}
-?>
+        <p style="color:red;">
+            <?= $error ?>
+        </p>
 
-<a href="index.php?controller=RefugioController&action=index">
+    <?php endforeach; ?>
 
+<?php endif; ?>
+
+<a href="/refugios">
     Volver
-
 </a>
 
 <?php include "view/componentes/footer.php"; ?>

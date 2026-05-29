@@ -31,9 +31,9 @@ $permisoModificar =
 
     <title>Animal</title>
 
-    <link rel="stylesheet" href="view/css/animal.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/animal.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -46,16 +46,16 @@ $permisoModificar =
         <!-- IMAGEN -->
 
         <img class="imagen-animal" src="<?= $animal->getFotografia()
-            ? 'uploads/' . $animal->getFotografia()
-            : 'uploads/default.png' ?>">
+            ? '/uploads/' . $animal->getFotografia()
+            : '/uploads/default.png' ?>">
 
 
         <!-- FORMULARIO -->
 
-        <form class="formulario-animal" method="POST" action="index.php?controller=AnimalController&action=update"
+        <form class="formulario-animal" method="POST" action="/animales/<?= $animal->getIdAnimal() ?>"
             enctype="multipart/form-data">
 
-            <input type="hidden" name="id_animal" value="<?= $animal->getIdAnimal() ?>">
+            <input type="hidden" name="_method" value="PUT">
 
             <!-- NOMBRE -->
 
@@ -284,8 +284,7 @@ $permisoModificar =
 
         <!-- BOTÓN COMENTARIOS -->
 
-        <a class="boton-secundario"
-            href="index.php?controller=ComentarioController&action=index&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+        <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
             Ver comentarios
         </a>
 
@@ -293,8 +292,7 @@ $permisoModificar =
 
         <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
 
-            <a class="boton-secundario"
-                href="index.php?controller=AdopcionController&action=addAdopcion&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+            <a class="boton-secundario" href="/adopciones/create/<?= $animal->getIdAnimal() ?>">
                 Adoptar
             </a>
 
@@ -303,14 +301,12 @@ $permisoModificar =
         <!-- VER ADOPCIONES -->
 
         <?php if ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] == $animal->getIdRefugio()): ?>
-            <a class="boton-secundario"
-                href="index.php?controller=AdopcionController&action=listarAdopcionesAnimal&id_animal=<?= $animal->getIdAnimal() ?>">
-                Ver adopciones
+            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/adopciones">
+                Ver solicitudes de adopcion
 
             </a>
 
-            <a class="boton-secundario"
-                href="index.php?controller=AnimalEnfermedadController&action=index&id_animal=<?= $animal->getIdAnimal() ?>">
+            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades">
                 Ver enfermedades
             </a>
         <?php endif; ?>
@@ -321,17 +317,25 @@ $permisoModificar =
 
             <?php if (!$esFavorito): ?>
 
-                <a class="boton-secundario"
-                    href="index.php?controller=FavoritoController&action=addFavorito&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>&fecha=<?= date('Y-m-d H:i:s') ?>">
-                    Añadir a favoritos
-                </a>
+                <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
+
+                    <button type="submit" class="boton-secundario">
+                        Añadir a favoritos
+                    </button>
+
+                </form>
 
             <?php else: ?>
 
-                <a class="boton-secundario"
-                    href="index.php?controller=FavoritoController&action=deleteFavorito&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
-                    Quitar de favoritos
-                </a>
+                <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
+
+                    <input type="hidden" name="_method" value="DELETE">
+
+                    <button type="submit" class="boton-secundario">
+                        Quitar de favoritos
+                    </button>
+
+                </form>
 
             <?php endif; ?>
 
@@ -339,15 +343,20 @@ $permisoModificar =
 
         <!-- VOLVER -->
 
-        <a class="boton-secundario" href="index.php?controller=AnimalController&action=index">
+        <a class="boton-secundario" href="/animales">
             Volver
         </a>
 
         <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
-            <a class="boton-secundario"
-                href="index.php?controller=AnimalController&action=deleteAnimal&id=<?= $animal->getIdAnimal() ?>">
-                Borrar animal
-            </a>
+            <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>">
+
+                <input type="hidden" name="_method" value="DELETE">
+
+                <button type="submit" class="boton-secundario">
+                    Borrar animal
+                </button>
+
+            </form>
         <?php endif; ?>
 
     </main>

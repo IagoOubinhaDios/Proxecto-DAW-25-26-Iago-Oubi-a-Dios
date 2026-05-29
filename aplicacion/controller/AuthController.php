@@ -43,33 +43,26 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (isset($_SESSION['usuario'])) {
-            if ($_SESSION['usuario']['tipo'] == "Refugio") {
-                // $idRefugio = RefugioModel::getFilter(['nombre' => $_SESSION['usuario']['nombre']])[0]->getIdRefugio();
-                header("Location: index.php?controller=AnimalController&action=index&id_refugio=1");
-            } else {
-                header("Location: index.php?controller=AnimalController&action=index");
-            }
+
+            header("Location: /animales");
+
             exit;
         }
+
         $this->vista->showView("login");
     }
 
     public function login()
     {
-        // $this->request->validate([
-        //     'email' => 'string|required|max:256',
-        //     'contrasena' => 'string|required|max:256',
-        // ]);
-
-        // $data = $this->request->body();
-
         $user = UsuarioModel::getByNombreUsuarioPassword(
-            $_POST['nombre_usuario'],
-            $_POST['contrasena']
+            trim($_POST['nombre_usuario']),
+            trim($_POST['contrasena'])
         );
 
         if ($user === null) {
-            $this->vista->showView("login", ["error" => "No autenticado. Revise credenciales."]);
+
+            header("Location: /login?error=1");
+
             exit;
         }
 
@@ -96,9 +89,20 @@ class AuthController extends Controller
             true
         );
 
-        header("Location: /index.php?controller=AnimalController&action=index" . ($user->getIdTipo() == 3 ? "&id_refugio=" . $user->getIdRefugio() : ""));
+        if ($user->getIdTipo() == 3) {
+
+            header(
+                "Location: /animales?id_refugio=" . $user->getIdRefugio()
+            );
+
+        } else {
+
+            header("Location: /animales");
+        }
+
         exit;
     }
+
 
     public function logout()
     {
@@ -133,25 +137,6 @@ class AuthController extends Controller
         exit;
     }
 
-    public function register()
-    {
-        $this->request->validate([
-            'nombre' => 'string|required|max:128',
-            'email' => 'string|required|max:256',
-            'contrasena' => 'string|required|max:256',
-        ]);
-        $data = $this->request->body();
-        $usuario = UsuarioVo::fromArray($data);
-        $usuario = UsuarioModel::add($usuario);
-
-        if ($usuario === null) {
-            Response::serverError();
-            return;
-        }
-
-        Response::json($usuario->toArray(), 201);
-    }
-
     public function validateToken()
     {
         $token = $this->request->getHeader('Authorization');
@@ -169,23 +154,22 @@ class AuthController extends Controller
         } catch (Exception $th) {
             Response::json(["messaje" => "Usuario no autenticado."], 401);
         }
-
-
     }
 
-    private function createJwt(UsuarioVo $vo, $expireSeconds)
-    {
-
+    private function createJwt(UsuarioVo $vo, $expireSeconds) {
         $payload = [
             "sub" => $vo->getIdUsuario(),
+            "nombre" => $vo->getNombreUsuario(),
             "email" => $vo->getEmail(),
             "tipo" => $vo->getIdTipo(),
             "iat" => time(),
             "exp" => time() + $expireSeconds
         ];
 
-        $jwt = JWT::encode($payload, $this->secretKey, 'HS256');
-
-        return $jwt;
+        return JWT::encode(
+            $payload,
+            $_ENV['JWT_SECRET_KEY'],
+            $_ENV['JWT_ALGO']
+        );
     }
 }

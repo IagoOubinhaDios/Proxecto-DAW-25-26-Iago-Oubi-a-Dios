@@ -5,7 +5,7 @@ if (
     $_SESSION['usuario']['tipo'] == 2
 ) {
 
-    header("Location: index.php");
+    header("Location: /");
 
     exit();
 }
@@ -19,175 +19,160 @@ if (
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Lista de enfermedades</title>
 
-    <link rel="stylesheet"
-          href="view/css/lista_enfermedades.css">
+    <link rel="stylesheet" href="/view/css/lista_enfermedades.css">
 
-    <link rel="stylesheet"
-          href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
 <body>
 
-<?php include "view/componentes/header.php"; ?>
+    <?php include "view/componentes/header.php"; ?>
 
-<h1>
+    <h1>
 
-    Listado de enfermedades
+        Listado de enfermedades
 
-</h1>
+    </h1>
 
-<main class="listado-de-enfermedades">
+    <main class="listado-de-enfermedades">
 
-    <!-- FILTROS -->
-    <form method="GET">
+        <!-- FILTROS -->
+        <form method="GET" action="/enfermedades">
 
-        <input type="hidden"
-               name="controller"
-               value="EnfermedadController">
+            <input type="hidden" name="controller" value="EnfermedadController">
 
-        <input type="hidden"
-               name="action"
-               value="index">
+            <input type="hidden" name="action" value="index">
 
-        <!-- Nombre -->
-        <input type="text"
-               name="nombre"
-               placeholder="Nombre">
+            <!-- Nombre -->
+            <input type="text" name="nombre" placeholder="Nombre">
 
-        <!-- Tratamiento -->
-        <input type="text"
-               name="tratamiento"
-               placeholder="Tratamiento">
+            <!-- Tratamiento -->
+            <input type="text" name="tratamiento" placeholder="Tratamiento">
 
-        <!-- Contagiosa -->
-        <select name="contagiosa">
+            <!-- Contagiosa -->
+            <select name="contagiosa">
 
-            <option value="">
-                Todas
-            </option>
+                <option value="">
+                    Todas
+                </option>
 
-            <option value="1">
-                Contagiosas
-            </option>
+                <option value="1">
+                    Contagiosas
+                </option>
 
-            <option value="0">
-                No contagiosas
-            </option>
+                <option value="0">
+                    No contagiosas
+                </option>
 
-        </select>
+            </select>
 
-        <button type="submit">
+            <button type="submit">
 
-            Filtrar
+                Filtrar
 
-        </button>
+            </button>
 
-    </form>
+        </form>
 
-    <!-- GRID -->
-    <div class="enfermedades-grid">
+        <!-- GRID -->
+        <div class="enfermedades-grid">
 
-        <?php if (empty($data)): ?>
+            <?php if (empty($data)): ?>
 
-            <div class="sin-resultados">
+                <div class="sin-resultados">
 
-                No hay enfermedades con esos filtros
-
-            </div>
-
-        <?php else: ?>
-
-            <?php foreach ($data as $row): ?>
-
-                <div class="enfermedad-card"
-
-                     onclick="window.location.href='index.php?controller=EnfermedadController&action=show&id_enfermedad=<?= $row->getIdEnfermedad() ?>'">
-
-                    <div class="nombre">
-
-                        <?= htmlspecialchars(
-                            $row->getNombre()
-                        ) ?>
-
-                    </div>
-
-                    <div class="descripcion">
-
-                        <?= htmlspecialchars(
-                            $row->getDescripcion()
-                        ) ?>
-
-                    </div>
-
-                    <div class="tratamiento">
-
-                        <strong>Tratamiento:</strong>
-
-                        <?php
-                        $tratamiento = trim(
-                            $row->getTratamiento() ?? ''
-                        );
-                        ?>
-
-                        <?= $tratamiento !== ''
-                            ? htmlspecialchars($tratamiento)
-                            : 'Sin tratamiento'
-                        ?>
-
-                    </div>
-
-                    <div class="contagiosa">
-
-                        <strong>Contagiosa:</strong>
-
-                        <?= $row->isContagiosa()
-                            ? 'Sí'
-                            : 'No' ?>
-
-                    </div>
+                    No hay enfermedades con esos filtros
 
                 </div>
 
-            <?php endforeach; ?>
+            <?php else: ?>
 
-        <?php endif; ?>
+                <?php foreach ($data as $row): ?>
 
-    </div>
+                    <div class="enfermedad-card" onclick="window.location.href='/enfermedades/<?= $row->getIdEnfermedad() ?>'">
 
-    <!-- ENLACES -->
-    <div class="enlaces">
+                        <div class="nombre">
 
-        <p>
+                            <?= htmlspecialchars(
+                                $row->getNombre()
+                            ) ?>
 
-            <a href="index.php?controller=EnfermedadController&action=addEnfermedad">
+                        </div>
 
-                Añadir enfermedad
+                        <div class="descripcion">
 
-            </a>
+                            <?= htmlspecialchars(
+                                $row->getDescripcion()
+                            ) ?>
 
-        </p>
+                        </div>
 
-        <p>
+                        <div class="tratamiento">
 
-            <a href="javascript:history.back()">
+                            <strong>Tratamiento:</strong>
 
-                Volver
+                            <?php
+                            $tratamiento = trim(
+                                $row->getTratamiento() ?? ''
+                            );
+                            ?>
 
-            </a>
+                            <?= $tratamiento !== ''
+                                ? htmlspecialchars($tratamiento)
+                                : 'Sin tratamiento'
+                                ?>
 
-        </p>
+                        </div>
 
-    </div>
+                        <div class="contagiosa">
 
-</main>
+                            <strong>Contagiosa:</strong>
 
-<?php include "view/componentes/footer.php"; ?>
+                            <?= $row->isContagiosa()
+                                ? 'Sí'
+                                : 'No' ?>
+
+                        </div>
+
+                    </div>
+
+                <?php endforeach; ?>
+
+            <?php endif; ?>
+
+        </div>
+
+        <!-- ENLACES -->
+        <div class="enlaces">
+
+            <p>
+
+                <a href="/enfermedades/add">
+                    Añadir enfermedad
+                </a>
+
+            </p>
+
+            <p>
+
+                <a href="javascript:history.back()">
+
+                    Volver
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

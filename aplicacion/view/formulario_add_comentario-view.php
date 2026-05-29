@@ -1,61 +1,52 @@
 <?php
 $animal = $data['animal'];
 $id_usuario = $_SESSION['usuario']['id'];
+$errores = $data['errores'] ?? [];
 ?>
 
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
+
     <meta charset="UTF-8">
+
     <title>Nuevo comentario</title>
-    <link rel="stylesheet" href="view/css/add_comentario.css">
-    <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+
+    <link rel="stylesheet" href="/view/css/add_comentario.css?v=<?= time() ?>">
+
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
     <div class="contenedor-comentario">
 
-        <!-- Cabecera -->
-        <div class="cabecera2"></div>
-
-        <div class="pawtners-furever">
-            PawtnersFurever
-        </div>
-
-        <img class="fluent-animal-cat-28-regular" src="fluent-animal-cat-28-regular0.svg" />
-
-        <img class="iconosmenu" src="iconosmenu0.svg" />
-
-        <img class="maki-arrow" src="maki-arrow0.svg" />
-
-        <!-- Título -->
         <h1 class="titulo-comentario">
             Añadir comentario
         </h1>
 
-        <!-- Tarjeta animal -->
         <div class="tarjeta-animal-comentario">
 
             <div class="imagen-animal-comentario-contenedor">
 
-                <img class="imagen-animal-comentario" src="uplaods/<?= $animal->getFotografia() ?>" />
+                <img class="imagen-animal-comentario" src="/uploads/<?= $animal->getFotografia() ?>">
 
             </div>
 
             <div class="nombre-animal-comentario">
+
                 <?= $animal->getNombre() ?>
+
             </div>
 
         </div>
 
-        <!-- Formulario -->
-        <form class="formulario-comentario" method="POST"
-            action="index.php?controller=ComentarioController&action=addComentario&id_animal=<?= $animal->getIdAnimal() ?>&id_usuario=<?= $id_usuario ?>">
+        <form class="formulario-comentario" method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
 
-            <!-- Comentario -->
             <div class="grupo-formulario-comentario">
 
                 <label class="label-comentario" for="contenido">
@@ -67,19 +58,16 @@ $id_usuario = $_SESSION['usuario']['id'];
 
             </div>
 
-            <!-- Puntuación -->
             <div class="grupo-formulario-comentario">
 
                 <label class="label-comentario" for="puntuacion">
-                    Puntuación (0-5)
+                    Puntuación (1-5)
                 </label>
 
-                <input type="number" id="puntuacion" name="puntuacion" min="0" max="5"
-                    class="input-comentario" placeholder="Introduce una puntuación">
+                <input type="number" id="puntuacion" name="puntuacion" min="1" max="5" class="input-comentario">
 
             </div>
 
-            <!-- Errores -->
             <?php if (!empty($errores)): ?>
 
                 <div class="contenedor-errores">
@@ -87,7 +75,9 @@ $id_usuario = $_SESSION['usuario']['id'];
                     <?php foreach ($errores as $error): ?>
 
                         <p class="texto-error">
+
                             <?= $error ?>
+
                         </p>
 
                     <?php endforeach; ?>
@@ -96,27 +86,20 @@ $id_usuario = $_SESSION['usuario']['id'];
 
             <?php endif; ?>
 
-            <!-- Botón -->
             <div class="contenedor-boton-comentario">
 
                 <button type="submit" class="boton-comentario">
-
                     Enviar comentario
-
                 </button>
 
             </div>
 
         </form>
 
-        <!-- Volver -->
         <div class="contenedor-volver">
 
-            <a class="boton-volver"
-                href="index.php?controller=AnimalController&action=show&id=<?= $animal->getIdAnimal() ?>">
-
+            <a class="boton-volver" href="/animales/<?= $animal->getIdAnimal() ?>">
                 Volver
-
             </a>
 
         </div>
@@ -124,6 +107,7 @@ $id_usuario = $_SESSION['usuario']['id'];
     </div>
 
     <?php include "view/componentes/footer.php"; ?>
+
 </body>
 
 </html>

@@ -1,7 +1,6 @@
-
 <?php
 $enfermedades = $data['enfermedades']
-?>
+    ?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -17,9 +16,9 @@ $enfermedades = $data['enfermedades']
 
     </title>
 
-    <link rel="stylesheet" href="view/css/lista_enfermedades_animal.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/lista_enfermedades_animal.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -94,9 +93,17 @@ $enfermedades = $data['enfermedades']
 
                         </div>
 
-                        <a href="index.php?controller=AnimalEnfermedadController&action=delete&id_animal=<?= $data['id_animal'] ?>&id_enfermedad=<?= $row->getIdEnfermedad() ?>">
-                            Quitar
-                        </a>
+                        <form method="POST"
+                            action="/animales/<?= $data['id_animal'] ?>/enfermedades/<?= $row->getIdEnfermedad() ?>"
+                            onsubmit="return confirm('¿Quitar enfermedad?')">
+
+                            <input type="hidden" name="_method" value="DELETE">
+
+                            <button type="submit">
+                                Quitar
+                            </button>
+
+                        </form>
 
                     </div>
 
@@ -108,8 +115,7 @@ $enfermedades = $data['enfermedades']
 
         <div class="enlaces">
 
-            <a class="boton-secundario"
-                href="index.php?controller=AnimalEnfermedadController&action=add&id_animal=<?= $_GET['id_animal'] ?>">
+            <a class="boton-secundario" href="/animales/<?= $data['id_animal'] ?>/enfermedades/add">
 
                 Añadir enfermedad
 

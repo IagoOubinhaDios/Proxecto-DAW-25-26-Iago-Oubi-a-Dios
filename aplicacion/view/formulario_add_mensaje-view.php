@@ -1,14 +1,5 @@
 <?php
 
-$idUsuarioManda =
-    $data['id_usuario_manda'] ?? 0;
-
-$idUsuarioRecibe =
-    $data['id_usuario_recibe'] ?? 0;
-
-$idRefugio =
-    $data['id_refugio'] ?? 0;
-
 $usuarioRecibe =
     $data['usuario_recibe'] ?? null;
 
@@ -24,14 +15,15 @@ $errores =
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width,
-                   initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Nuevo mensaje</title>
+    <title>
+        Nuevo mensaje
+    </title>
 
-    <link rel="stylesheet" href="view/css/add_mensaje.css">
+    <link rel="stylesheet" href="/view/css/add_mensaje.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
@@ -41,28 +33,21 @@ $errores =
 
     <main class="contenedor-mensaje">
 
-        <!-- Título -->
         <h1 class="titulo-mensaje">
 
             Mandar mensaje
 
         </h1>
 
-        <!-- Usuario receptor -->
         <?php if ($usuarioRecibe): ?>
 
             <div class="tarjeta-refugio-mensaje">
 
                 <div class="imagen-refugio-mensaje">
 
-                    <img src="uploads/<?= htmlspecialchars(
+                    <img src="/uploads/usuarios/<?= htmlspecialchars(
                         $usuarioRecibe->getFotografia()
-                    ) ?>" alt="Foto usuario" style="
-                        width:120px;
-                        height:120px;
-                        object-fit:cover;
-                        border-radius:50%;
-                    ">
+                    ) ?>" alt="Foto usuario">
 
                 </div>
 
@@ -78,16 +63,9 @@ $errores =
 
         <?php endif; ?>
 
-        <!-- Formulario -->
         <form class="formulario-mensaje" method="POST"
-            action="index.php?controller=MensajeController&action=addMensaje">
+            action="/usuarios/<?= $usuarioRecibe->getIdUsuario() ?>/mensajes/add">
 
-            <!-- Hidden -->
-            <input type="hidden" name="id_usuario_manda" value="<?= $idUsuarioManda ?>">
-
-            <input type="hidden" name="id_refugio" value="<?= $idRefugio ?>">
-
-            <!-- Contenido -->
             <div class="grupo-formulario-mensaje">
 
                 <label class="label-mensaje" for="contenido">
@@ -101,7 +79,6 @@ $errores =
 
             </div>
 
-            <!-- Errores -->
             <?php if (!empty($errores)): ?>
 
                 <div class="contenedor-errores">
@@ -120,7 +97,6 @@ $errores =
 
             <?php endif; ?>
 
-            <!-- Botón -->
             <div class="contenedor-boton-mensaje">
 
                 <button type="submit" class="boton-mensaje">
@@ -133,10 +109,9 @@ $errores =
 
         </form>
 
-        <!-- Volver -->
         <div class="contenedor-volver">
 
-            <a class="boton-volver" href="index.php?controller=RefugioController&action=show&id=<?= $refugio->getIdRefugio() ?>">
+            <a class="boton-volver" href="javascript:history.back()">
 
                 Volver
 

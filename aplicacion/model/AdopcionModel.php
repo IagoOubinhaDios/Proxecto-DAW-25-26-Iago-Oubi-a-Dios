@@ -34,8 +34,7 @@ class AdopcionModel extends Model
 
     public static function getByIdRefugio(int $idRefugio): ?array
     {
-        $sql = "
-        SELECT 
+        $sql = "SELECT 
             A.id_adopcion,
             A.fecha,
             A.nombre,
@@ -53,8 +52,9 @@ class AdopcionModel extends Model
         INNER JOIN ANIMALES AN
             ON A.id_animal = AN.id_animal
 
-        WHERE A.id_refugio = :id_refugio
-    ";
+        WHERE A.id_refugio = :id_refugio 
+        AND AN.id_estado != 3
+        AND A.id_estado != 4";
 
         $db = null;
 
@@ -143,32 +143,50 @@ class AdopcionModel extends Model
 
     public static function getFilter(array $filters = []): ?array
     {
-        $sql = "SELECT * FROM ADOPCIONES WHERE 1=1";
+        $sql = "
+        SELECT
+            AD.*,
+
+            A.nombre AS animal_nombre,
+            A.especie,
+            A.raza,
+            A.sexo,
+            A.edad,
+            A.fotografia
+
+        FROM ADOPCIONES AD
+
+        INNER JOIN ANIMALES A
+            ON AD.id_animal = A.id_animal
+
+        WHERE 1=1
+    ";
 
         $params = [];
 
         if (!empty($filters['id_usuario'])) {
-            $sql .= " AND id_usuario = :id_usuario";
+            $sql .= " AND AD.id_usuario = :id_usuario";
             $params[':id_usuario'] = $filters['id_usuario'];
         }
 
         if (!empty($filters['id_animal'])) {
-            $sql .= " AND id_animal = :id_animal";
+            $sql .= " AND AD.id_animal = :id_animal";
             $params[':id_animal'] = $filters['id_animal'];
         }
 
         if (!empty($filters['id_refugio'])) {
-            $sql .= " AND id_refugio = :id_refugio";
+            $sql .= " AND AD.id_refugio = :id_refugio";
             $params[':id_refugio'] = $filters['id_refugio'];
         }
 
         if (!empty($filters['id_estado'])) {
-            $sql .= " AND id_estado = :id_estado";
+            $sql .= " AND AD.id_estado = :id_estado";
             $params[':id_estado'] = $filters['id_estado'];
         }
 
+        $sql .= " ORDER BY AD.fecha DESC";
+
         $db = null;
-        $results = [];
 
         try {
 
@@ -182,15 +200,12 @@ class AdopcionModel extends Model
 
             $stmt->execute();
 
-            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                $results[] = AdopcionVo::fromArray($row);
-            }
-
-            return $results;
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         } catch (PDOException $e) {
 
             error_log($e->getMessage());
+
             return null;
 
         } finally {

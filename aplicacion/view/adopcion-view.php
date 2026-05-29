@@ -1,6 +1,6 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: index.php");
+    header("Location: /");
     exit();
 }
 $adopcion = $data['adopcion'];
@@ -15,8 +15,8 @@ $estado = $data['estado'];
 <head>
     <meta charset="UTF-8">
     <title>Adopción</title>
-    <link rel="stylesheet" href="view/css/adopcion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
+    <link rel="stylesheet" href="/view/css/adopcion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 </head>
 
 <body>
@@ -42,37 +42,51 @@ $estado = $data['estado'];
 
         <div class="acciones-adopcion">
 
-            <a class="boton-secundario"
-                href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=3">
+            <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>/estado/2">
+                <input type="hidden" name="_method" value="PATCH">
 
-                Aceptar adopción
+                <button type="submit" class="boton-secundario">
+                    Aceptar adopción
+                </button>
+            </form>
 
-            </a>
+            <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>/estado/3">
+                <input type="hidden" name="_method" value="PATCH">
 
-            <a class="boton-secundario boton-denegar"
-                href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=2">
-
-                Denegar adopción
-
-            </a>
+                <button type="submit" class="boton-secundario boton-denegar">
+                    Denegar adopción
+                </button>
+            </form>
 
         </div>
 
     <?php endif; ?>
 
-    <?php if ($adopcion->getIdEstado() == 3): ?>
+    <?php if ($adopcion->getIdEstado() == 2): ?>
 
         <div class="acciones-adopcion">
 
-            <a class="boton-secundario boton-cancelar"
-                href="index.php?controller=AdopcionController&action=update&id=<?= $adopcion->getIdAdopcion(); ?>&id_estado=4">
+            <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>/estado/4">
+                <input type="hidden" name="_method" value="PATCH">
 
-                Cancelar adopción
-
-            </a>
+                <button type="submit" class="boton-secundario boton-cancelar">
+                    Cancelar adopción
+                </button>
+            </form>
 
         </div>
 
+    <?php endif; ?>
+
+    <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
+        <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>"
+            onsubmit="return confirm('¿Eliminar adopción?')">
+            <input type="hidden" name="_method" value="DELETE">
+
+            <button type="submit" class="boton-secundario boton-denegar">
+                Eliminar adopción
+            </button>
+        </form>
     <?php endif; ?>
 
     <a class="boton-secundario" href="javascript:history.back()">Volver</a>

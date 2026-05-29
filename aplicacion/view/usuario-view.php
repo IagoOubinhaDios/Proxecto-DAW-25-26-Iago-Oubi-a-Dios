@@ -1,7 +1,10 @@
 <?php
 
-$usuario = $data['usuario'];
-
+$usuario = $data['usuario'] ?? null;
+if ($_SESSION['usuario']['id'] !== $usuario->getIdUsuario() && $_SESSION['usuario']['tipo'] !== 1) {
+    header('/animales');
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
@@ -10,300 +13,305 @@ $usuario = $data['usuario'];
 <head>
 
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-
-        Usuario
-
-    </title>
-
-    <link rel="stylesheet"
-          href="view/css/usuario.css?v=<?= time() ?>">
-
-    <link rel="stylesheet"
-          href="view/css/layout.css?v=<?= time() ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil de usuario</title>
+    <link rel="stylesheet" href="/view/css/usuario.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
 </head>
 
 <body>
 
-<?php include "view/componentes/header.php"; ?>
+    <?php include "view/componentes/header.php"; ?>
 
-<main class="usuario-container">
+    <main class="contenedor-usuario">
 
-    <!-- FOTO -->
+        <?php if (!$usuario): ?>
 
-    <img
-        class="foto-usuario"
-        src="<?= !empty($usuario->getFotografia())
-            ? 'uploads/' . htmlspecialchars($usuario->getFotografia())
-            : 'view/img/UsuarioGenerico.png'
-        ?>"
-        alt="Foto usuario"
-    >
+            <div class="sin-resultados">
 
-    <!-- FORMULARIO -->
-
-    <form
-        class="formulario-usuario"
-        method="POST"
-        action="index.php?controller=UsuarioController&action=update"
-        enctype="multipart/form-data"
-    >
-
-        <!-- ID -->
-
-        <input
-            type="hidden"
-            name="id_usuario"
-            value="<?= $usuario->getIdUsuario() ?>"
-        >
-
-        <!-- NOMBRE USUARIO -->
-
-        <div class="grupo">
-
-            <label class="label">
-
-                Nombre de usuario
-
-            </label>
-
-            <input
-                type="text"
-                name="nombre_usuario"
-                value="<?= htmlspecialchars(
-                    $usuario->getNombreUsuario()
-                ) ?>"
-                class="input"
-            >
-
-        </div>
-
-        <!-- NOMBRE Y APELLIDOS -->
-
-        <div class="grupo-doble">
-
-            <div class="grupo">
-
-                <label class="label">
-
-                    Nombre
-
-                </label>
-
-                <input
-                    type="text"
-                    name="nombre"
-                    value="<?= htmlspecialchars(
-                        $usuario->getNombre() ?? ''
-                    ) ?>"
-                    class="input"
-                >
+                Usuario no encontrado
 
             </div>
 
-            <div class="grupo">
+        <?php else: ?>
 
-                <label class="label">
+            <div class="usuario-card">
 
-                    Apellidos
+                <!-- FOTO -->
 
-                </label>
+                <div class="usuario-imagen">
 
-                <input
-                    type="text"
-                    name="apellidos"
-                    value="<?= htmlspecialchars(
-                        $usuario->getApellidos() ?? ''
-                    ) ?>"
-                    class="input"
-                >
+                    <img src="<?= !empty($usuario->getFotografia())
+                        ? '/uploads/' . htmlspecialchars(
+                            $usuario->getFotografia()
+                        )
+                        : '/view/img/UsuarioGenerico.png'
+                        ?>" alt="Foto usuario">
+
+                </div>
+
+                <!-- INFO -->
+
+                <div class="usuario-info">
+
+                    <h1>
+
+                        <?= htmlspecialchars(
+                            $usuario->getNombreUsuario()
+                        ) ?>
+
+                    </h1>
+
+                    <div class="usuario-datos">
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Nombre
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getNombre() ?? ''
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Apellidos
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getApellidos() ?? ''
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Email
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getEmail()
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Teléfono
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getTelefono() ?? ''
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Localización
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getLocalizacion() ?? ''
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Estado
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getEstado()
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Fecha de registro
+
+                            </strong>
+
+                            <p>
+
+                                <?= htmlspecialchars(
+                                    $usuario->getFechaRegistro()
+                                ) ?>
+
+                            </p>
+
+                        </div>
+
+                        <div class="dato">
+
+                            <strong>
+
+                                Premium
+
+                            </strong>
+
+                            <p>
+
+                                <?= $usuario->getPremium()
+                                    ? 'Sí'
+                                    : 'No'
+                                    ?>
+
+                            </p>
+
+                        </div>
+
+                        <?php if (
+                            $usuario->getIdTipo() == 3 &&
+                            $usuario->getIdRefugio()
+                        ): ?>
+
+                            <div class="dato">
+
+                                <strong>
+
+                                    Refugio asociado
+
+                                </strong>
+
+                                <p>
+
+                                    Refugio #<?= htmlspecialchars(
+                                        $usuario->getIdRefugio()
+                                    ) ?>
+
+                                </p>
+
+                            </div>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                    <!-- BOTONES -->
+
+                    <div class="acciones-usuario">
+
+                        <?php if (
+                            isset($_SESSION['usuario']) &&
+                            $_SESSION['usuario']['id']
+                            == $usuario->getIdUsuario()
+                        ): ?>
+
+                            <a href="/usuarios/editar/<?= $usuario->getIdUsuario() ?>" class="boton-editar">
+
+                                Editar perfil
+
+                            </a>
+
+                        <?php endif; ?>
+
+                        <?php if (
+                            isset($_SESSION['usuario']) &&
+                            $_SESSION['usuario']['id']
+                            != $usuario->getIdUsuario()
+                        ): ?>
+
+                            <a href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add" class="boton-mensaje">
+
+                                Enviar mensaje
+
+                            </a>
+
+                        <?php endif; ?>
+
+                        <?php if (
+                            isset($_SESSION['usuario']) &&
+                            (
+                                $_SESSION['usuario']['id']
+                                == $usuario->getIdUsuario()
+                                ||
+                                $_SESSION['usuario']['id_tipo']
+                                == 1
+                            )
+                        ): ?>
+
+                            <form method="POST" action="/usuarios/<?= $usuario->getIdUsuario() ?>"
+                                onsubmit="return confirm('¿Eliminar usuario?')">
+
+                                <input type="hidden" name="_method" value="DELETE">
+
+                                <button type="submit" class="boton-eliminar">
+
+                                    Eliminar cuenta
+
+                                </button>
+
+                            </form>
+
+                        <?php endif; ?>
+
+                        <a href="javascript:history.back()" class="boton-volver">
+
+                            Volver
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
-        </div>
+        <?php endif; ?>
 
-        <!-- EMAIL -->
+    </main>
 
-        <div class="grupo">
-
-            <label class="label">
-
-                Email
-
-            </label>
-
-            <input
-                type="email"
-                name="email"
-                value="<?= htmlspecialchars(
-                    $usuario->getEmail()
-                ) ?>"
-                class="input"
-            >
-
-        </div>
-
-        <!-- TELÉFONO -->
-
-        <div class="grupo">
-
-            <label class="label">
-
-                Teléfono
-
-            </label>
-
-            <input
-                type="text"
-                name="telefono"
-                value="<?= htmlspecialchars(
-                    $usuario->getTelefono() ?? ''
-                ) ?>"
-                class="input"
-            >
-
-        </div>
-
-        <!-- LOCALIZACION -->
-
-        <div class="grupo">
-
-            <label class="label">
-
-                Localización
-
-            </label>
-
-            <input
-                type="text"
-                name="localizacion"
-                value="<?= htmlspecialchars(
-                    $usuario->getLocalizacion() ?? ''
-                ) ?>"
-                class="input"
-            >
-
-        </div>
-
-        <!-- ESTADO -->
-
-        <div class="grupo">
-
-            <label class="label">
-
-                Estado
-
-            </label>
-
-            <input
-                type="text"
-                name="estado"
-                value="<?= htmlspecialchars(
-                    $usuario->getEstado() ?? ''
-                ) ?>"
-                class="input"
-            >
-
-        </div>
-
-        <!-- FOTO -->
-
-        <div class="grupo">
-
-            <label class="label">
-
-                Fotografía
-
-            </label>
-
-            <input
-                type="file"
-                name="fotografia"
-                accept="image/*"
-                class="input"
-            >
-
-        </div>
-
-        <!-- FECHA -->
-
-        <div class="grupo">
-
-            <label class="label">
-
-                Fecha de registro
-
-            </label>
-
-            <input
-                type="text"
-                value="<?= htmlspecialchars(
-                    $usuario->getFechaRegistro()
-                ) ?>"
-                class="input"
-                disabled
-            >
-
-        </div>
-
-        <!-- HIDDEN -->
-
-        <input
-            type="hidden"
-            name="id_tipo"
-            value="<?= $usuario->getIdTipo() ?>"
-        >
-
-        <input
-            type="hidden"
-            name="premium"
-            value="<?= $usuario->getPremium() ?>"
-        >
-
-        <input
-            type="hidden"
-            name="id_refugio"
-            value="<?= $usuario->getIdRefugio() ?>"
-        >
-
-        <input
-            type="hidden"
-            name="contrasena"
-            value="<?= $usuario->getContrasena() ?>"
-        >
-
-        <!-- BOTON -->
-
-        <button
-            type="submit"
-            class="boton"
-        >
-
-            Guardar cambios
-
-        </button>
-
-    </form>
-
-    <!-- VOLVER -->
-
-    <a
-        class="volver"
-        href="javascript:history.back()"
-    >
-
-        Volver
-
-    </a>
-
-</main>
-
-<?php include "view/componentes/footer.php"; ?>
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

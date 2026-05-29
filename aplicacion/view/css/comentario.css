@@ -1,0 +1,96 @@
+/* /view/css/comentario.css */
+
+.comentario {
+
+    width: 90%;
+    max-width: 900px;
+
+    margin: 40px auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.imagen-animal {
+
+    width: 100%;
+    max-height: 400px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+}
+
+.formulario-comentario {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.grupo-comentario,
+.grupo-descripcion {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.label-comentario {
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+.input-comentario,
+.textarea-comentario {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ccc;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+.textarea-comentario {
+
+    min-height: 180px;
+
+    resize: vertical;
+}
+
+.contenedor-boton {
+
+    display: flex;
+
+    justify-content: center;
+}
+
+.boton-comentario,
+.boton-secundario {
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    font-size: 16px;
+}

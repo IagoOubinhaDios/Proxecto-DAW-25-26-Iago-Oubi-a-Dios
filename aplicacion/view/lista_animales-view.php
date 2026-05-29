@@ -8,8 +8,8 @@ $animales = $data['animales'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
-    <link rel="stylesheet" href="view/css/lista_animales.css">
-    <link rel="stylesheet" href="view/css/layout.css?v=" <?= time() ?>>
+    <link rel="stylesheet" href="/view/css/lista_animales.css">
+    <link rel="stylesheet" href="/view/css/layout.css?v=" <?= time() ?>>
 </head>
 
 <body>
@@ -19,10 +19,7 @@ $animales = $data['animales'];
 
     <main class="listado-de-animales">
 
-        <form method="GET">
-
-            <input type="hidden" name="controller" value="AnimalController">
-            <input type="hidden" name="action" value="index">
+        <form method="GET" action="/animales">
 
             <!-- Nombre -->
             <input type="text" name="nombre" placeholder="Nombre">
@@ -95,7 +92,7 @@ $animales = $data['animales'];
             <?php foreach ($animales as $row): ?>
 
                 <div class="animales"
-                    onclick="window.location.href='index.php?controller=AnimalController&action=show&id=<?= $row->getIdAnimal() ?>'">
+                    onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>'">
 
                     <div class="fotos">
 
@@ -130,7 +127,7 @@ $animales = $data['animales'];
 
             <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
                 <p>
-                    <a href="index.php?controller=AnimalController&action=addAnimal">
+                    <a href="/animales/create">
                         Añadir nuevo animal
                     </a>
                 </p>
@@ -143,7 +140,7 @@ $animales = $data['animales'];
                 </p>
             <?php endif; ?>
             <p>
-                <a href="index.php?controller=RefugioController&action=index">
+                <a href="/refugios">
                     Ver refugios
                 </a>
             </p>

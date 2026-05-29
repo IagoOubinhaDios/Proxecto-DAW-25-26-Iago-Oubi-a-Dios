@@ -31,6 +31,100 @@ class ComentarioModel extends Model
         return $results;
     }
 
+    public static function getById(int $id): ?ComentarioVo
+    {
+        $sql = "SELECT C.*, U.nombre_usuario
+        FROM COMENTARIOS C
+        INNER JOIN USUARIOS U
+        ON C.id_usuario = U.id_usuario
+        WHERE C.id_comentario = :id";
+
+        $db = null;
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':id',
+                $id,
+                PDO::PARAM_INT
+            );
+
+            $stmt->execute();
+
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$row) {
+                return null;
+            }
+
+            return ComentarioVo::fromArray($row);
+
+        } catch (PDOException $e) {
+
+            error_log(
+                "ComentarioModel::getById -> " .
+                $e->getMessage()
+            );
+
+            return null;
+
+        } finally {
+
+            $db = null;
+        }
+    }
+
+    public static function update(
+        ComentarioVo $comentario
+    ): bool {
+
+        $sql =
+            "UPDATE COMENTARIOS
+        SET contenido = :contenido,
+            puntuacion = :puntuacion
+        WHERE id_comentario = :id";
+
+        try {
+
+            $db = self::getConnection();
+
+            $stmt = $db->prepare($sql);
+
+            $stmt->bindValue(
+                ':contenido',
+                $comentario->getContenido(),
+                PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':puntuacion',
+                $comentario->getPuntuacion(),
+                PDO::PARAM_INT
+            );
+
+            $stmt->bindValue(
+                ':id',
+                $comentario->getIdComentario(),
+                PDO::PARAM_INT
+            );
+
+            return $stmt->execute();
+
+        } catch (PDOException $e) {
+
+            error_log(
+                "ComentarioModel::update -> " .
+                $e->getMessage()
+            );
+
+            return false;
+        }
+    }
+
     public static function add(ComentarioVo $comentario): ?ComentarioVo
     {
         $sql = 'INSERT INTO COMENTARIOS (contenido, puntuacion, fecha, id_usuario, id_animal) 
@@ -46,7 +140,7 @@ class ComentarioModel extends Model
             $stmt->bindValue(':id_a', $comentario->getIdAnimal(), PDO::PARAM_INT);
 
             $stmt->execute();
-            $comentario->setIdComentario((int)$db->lastInsertId());
+            $comentario->setIdComentario((int) $db->lastInsertId());
             return $comentario;
         } catch (PDOException $e) {
             error_log($e->getMessage());
