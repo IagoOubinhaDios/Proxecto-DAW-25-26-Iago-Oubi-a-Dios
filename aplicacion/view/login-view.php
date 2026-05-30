@@ -12,7 +12,8 @@ if (isset($_SESSION['usuario'])) {
     <meta charset="UTF-8">
     <title>Login</title>
     <link rel="stylesheet" href="/view/css/login.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/layout.css?v="<?= time() ?>>
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 </head>
 
 <body>
@@ -72,13 +73,7 @@ if (isset($_SESSION['usuario'])) {
 
             <!-- ERROR -->
 
-            <?php if (isset($_GET['error'])): ?>
-
-                <p class="error">
-                    Usuario o contraseña incorrectos
-                </p>
-
-            <?php endif; ?>
+            <?php include "view/componentes/informacion.php"; ?>
 
         </div>
 

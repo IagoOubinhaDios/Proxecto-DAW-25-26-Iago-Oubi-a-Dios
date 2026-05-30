@@ -19,6 +19,7 @@ $adopciones = $data['adopciones'];
 
     <link rel="stylesheet" href="/view/css/lista_adopciones.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 
 </head>
 
@@ -27,6 +28,8 @@ $adopciones = $data['adopciones'];
     <?php include "view/componentes/header.php"; ?>
 
     <h1>Listado de adopciones</h1>
+
+    <?php include "view/componentes/informacion.php"; ?>
 
     <main class="listado-de-adopciones">
 

@@ -31,6 +31,8 @@ $permisoModificar =
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -56,6 +58,8 @@ $permisoModificar =
                      : '' ?>>
 
             </div>
+
+            <?php include "view/componentes/informacion.php"; ?>
 
             <!-- DESCRIPCION -->
             <div class="grupo-enfermedad">

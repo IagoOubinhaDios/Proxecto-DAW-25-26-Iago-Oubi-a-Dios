@@ -45,7 +45,16 @@ class ComentarioController extends Controller
 
             } else {
 
-                $this->vista->showView('error_lista');
+                $this->vista->showView(
+                    'lista_comentarios',
+                    [
+                        'comentarios' => [],
+                        'animal' => AnimalModel::getById($idAnimal),
+                        'errores' => [
+                            'No se pudieron cargar los comentarios'
+                        ]
+                    ]
+                );
 
             }
 
@@ -56,7 +65,16 @@ class ComentarioController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView('error_lista');
+            $this->vista->showView(
+                'lista_comentarios',
+                [
+                    'comentarios' => [],
+                    'animal' => AnimalModel::getById($idAnimal),
+                    'errores' => [
+                        'Error al mostrar comentarios'
+                    ]
+                ]
+            );
         }
     }
 
@@ -139,17 +157,33 @@ class ComentarioController extends Controller
 
             if (!ComentarioModel::add($comentario)) {
 
+                $animal = AnimalModel::getById($id_animal);
+
                 $this->vista->showView(
-                    "error_add"
+                    "formulario_add_comentario",
+                    [
+                        'animal' => $animal,
+                        'errores' => [
+                            'No se pudo añadir el comentario'
+                        ]
+                    ]
                 );
+
+                return;
 
             } else {
 
-                header(
-                    "Location: /animales/$id_animal/comentarios"
+                $this->vista->showView(
+                    "lista_comentarios",
+                    [
+                        'comentarios' =>
+                            ComentarioModel::getByAnimal($id_animal),
+                        'animal' =>
+                            AnimalModel::getById($id_animal),
+                        'success' =>
+                            'Comentario añadido correctamente'
+                    ]
                 );
-
-                exit;
             }
 
         } else {
@@ -165,12 +199,6 @@ class ComentarioController extends Controller
             );
         }
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | POST /animales/{id_animal}/comentarios
-    |--------------------------------------------------------------------------
-    */
 
     public function store(int $idAnimal)
     {
@@ -189,20 +217,34 @@ class ComentarioController extends Controller
 
             $ok = ComentarioModel::add($comentario);
 
+
             if (!$ok) {
 
                 $this->vista->showView(
-                    "error_add"
+                    "formulario_add_comentario",
+                    [
+                        'animal' =>
+                            AnimalModel::getById($idAnimal),
+                        'errores' => [
+                            'No se pudo añadir el comentario'
+                        ]
+                    ]
                 );
 
                 return;
             }
 
-            header(
-                "Location: /animales/$idAnimal/comentarios"
+            $this->vista->showView(
+                "lista_comentarios",
+                [
+                    'comentarios' =>
+                        ComentarioModel::getByAnimal($idAnimal),
+                    'animal' =>
+                        AnimalModel::getById($idAnimal),
+                    'success' =>
+                        'Comentario añadido correctamente'
+                ]
             );
-
-            exit;
 
         } catch (\Throwable $th) {
 
@@ -211,11 +253,20 @@ class ComentarioController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error");
+            $this->vista->showView(
+                "formulario_add_comentario",
+                [
+                    'animal' =>
+                        AnimalModel::getById($idAnimal),
+                    'errores' => [
+                        'Error al añadir comentario'
+                    ]
+                ]
+            );
         }
     }
 
-    public function show(int $idComentario)
+    public function show(int $idComentario, int $idAnimal)
     {
         try {
 
@@ -223,7 +274,18 @@ class ComentarioController extends Controller
 
             if (!$comentario) {
 
-                $this->vista->showView("error_lista");
+                $this->vista->showView(
+                    "lista_comentarios",
+                    [
+                        'comentarios' =>
+                            ComentarioModel::getByAnimal($idAnimal),
+                        'animal' =>
+                            AnimalModel::getById($idAnimal),
+                        'errores' => [
+                            'Comentario no encontrado'
+                        ]
+                    ]
+                );
                 return;
             }
 
@@ -246,25 +308,25 @@ class ComentarioController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_lista");
+            $this->vista->showView(
+                "lista_comentarios",
+                [
+                    'comentarios' =>
+                        ComentarioModel::getByAnimal($idAnimal),
+                    'errores' => [
+                        'Error al mostrar el comentario'
+                    ]
+                ]
+            );
         }
     }
 
-    public function update(int $idComentario)
+    public function update(int $idComentario, int $idAnimal)
     {
         try {
 
-            $comentarioActual =
-                ComentarioModel::getById($idComentario);
-
-            if (!$comentarioActual) {
-
-                $this->vista->showView("error_update");
-                return;
-            }
-
+            $comentarioActual = ComentarioModel::getById($idComentario);
             $comentario = new ComentarioVo();
-
             $comentario
                 ->setIdComentario($idComentario)
                 ->setContenido(
@@ -287,15 +349,45 @@ class ComentarioController extends Controller
 
             if ($ok) {
 
-                header(
-                    "Location: /comentarios/" .
-                    $idComentario
+                $this->vista->showView(
+                    "comentario",
+                    [
+                        'comentario' =>
+                            ComentarioModel::getById($idComentario),
+                        'animal' =>
+                            AnimalModel::getById(
+                                $comentarioActual->getIdAnimal()
+                            ),
+                        'usuario' =>
+                            UsuarioModel::getById(
+                                $comentarioActual->getIdUsuario()
+                            ),
+                        'success' =>
+                            'Comentario modificado correctamente'
+                    ]
                 );
 
                 exit;
             }
 
-            $this->vista->showView("error_update");
+            $this->vista->showView(
+                "comentario",
+                [
+                    'comentario' =>
+                        $comentarioActual,
+                    'animal' =>
+                        AnimalModel::getById(
+                            $comentarioActual->getIdAnimal()
+                        ),
+                    'usuario' =>
+                        UsuarioModel::getById(
+                            $comentarioActual->getIdUsuario()
+                        ),
+                    'errores' => [
+                        'No se pudo modificar el comentario'
+                    ]
+                ]
+            );
 
         } catch (\Throwable $th) {
 
@@ -304,7 +396,16 @@ class ComentarioController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_update");
+            $this->vista->showView(
+                "comentario",
+                [
+                    'comentario' =>
+                        ComentarioModel::getById($idComentario),
+                    'errores' => [
+                        'Error al modificar comentario'
+                    ]
+                ]
+            );
         }
     }
 
@@ -312,31 +413,42 @@ class ComentarioController extends Controller
     {
         try {
 
-            $comentario =
-                ComentarioModel::getById($idComentario);
-
-            if (!$comentario) {
-
-                Response::notFound();
-                return;
-            }
-
-            $idAnimal =
-                $comentario->getIdAnimal();
+            $comentario = ComentarioModel::getById($idComentario);
+            $idAnimal = $comentario->getIdAnimal();
 
             if (!ComentarioModel::delete($idComentario)) {
 
-                $this->vista->showView("error_delete");
+                $this->vista->showView(
+                    "comentario",
+                    [
+                        'comentario' => $comentario,
+                        'animal' =>
+                            AnimalModel::getById(
+                                $idAnimal
+                            ),
+                        'usuario' =>
+                            UsuarioModel::getById(
+                                $comentario->getIdUsuario()
+                            ),
+                        'errores' => [
+                            'No se pudo eliminar el comentario'
+                        ]
+                    ]
+                );
                 return;
             }
 
-            header(
-                "Location: /animales/" .
-                $idAnimal .
-                "/comentarios"
+            $this->vista->showView(
+                "lista_comentarios",
+                [
+                    'comentarios' =>
+                        ComentarioModel::getByAnimal($idAnimal),
+                    'animal' =>
+                        AnimalModel::getById($idAnimal),
+                    'success' =>
+                        'Comentario eliminado correctamente'
+                ]
             );
-
-            exit;
 
         } catch (\Throwable $th) {
 
@@ -345,7 +457,16 @@ class ComentarioController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_delete");
+            $this->vista->showView(
+                "comentario",
+                [
+                    'comentario' =>
+                        ComentarioModel::getById($idComentario),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
+            );
         }
     }
 }

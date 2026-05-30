@@ -1,5 +1,4 @@
 <?php
-use model\UsuarioModel;
 $comentario = $data['comentario'];
 $animal = $data['animal'];
 $usuario = $data['usuario'];
@@ -24,6 +23,8 @@ $permisoModificar =
 
     <link rel="stylesheet" href="/view/css/add_comentario.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -38,6 +39,8 @@ $permisoModificar =
             <?= $usuario->getNombreUsuario() ?>
 
         </h1>
+        
+        <?php include "view/componentes/informacion.php"; ?>
 
         <div class="tarjeta-animal-comentario">
 
@@ -80,7 +83,7 @@ $permisoModificar =
 
                 </label>
 
-                <input type="number" name="puntuacion" min="1" max="5" class="input-comentario"
+                <input type="number" name="puntuacion" min="0" max="5" class="input-comentario"
                     value="<?= $comentario->getPuntuacion() ?>" <?= !$permisoModificar ? 'disabled' : '' ?>
                 >
 

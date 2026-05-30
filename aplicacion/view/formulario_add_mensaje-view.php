@@ -25,6 +25,8 @@ $errores =
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -38,6 +40,8 @@ $errores =
             Mandar mensaje
 
         </h1>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <?php if ($usuarioRecibe): ?>
 

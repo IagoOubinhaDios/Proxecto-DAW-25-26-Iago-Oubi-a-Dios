@@ -12,6 +12,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Historial del animal</title>
     <link rel="stylesheet" href="view/css/layout.css?v="<?= time() ?>>
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 </head>
 
 <body>

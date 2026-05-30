@@ -42,7 +42,15 @@ class FavoritoController extends Controller
                 $th->getMessage()
             );
 
-            Response::serverError();
+            $this->vista->showView(
+                'lista_favoritos',
+                [
+                    'animales' => [],
+                    'errores' => [
+                        'Error al cargar favoritos'
+                    ]
+                ]
+            );
         }
     }
 
@@ -124,10 +132,6 @@ class FavoritoController extends Controller
         }
     }
 
-    // =========================
-    // VIEWS
-    // =========================
-
     public function index()
     {
         try {
@@ -135,15 +139,15 @@ class FavoritoController extends Controller
             if (!isset($_SESSION['usuario'])) {
 
                 header("Location: /login");
-
                 exit;
             }
 
             $idUsuario = $_SESSION['usuario']['id'];
 
-            $registros = FavoritoModel::getByUsuarioId(
-                $idUsuario
-            );
+            $registros =
+                FavoritoModel::getByUsuarioId(
+                    $idUsuario
+                );
 
             $this->vista->showView(
                 'lista_favoritos',
@@ -159,7 +163,15 @@ class FavoritoController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView('error_lista');
+            $this->vista->showView(
+                'lista_favoritos',
+                [
+                    'animales' => [],
+                    'errores' => [
+                        'Error al mostrar favoritos'
+                    ]
+                ]
+            );
         }
     }
 
@@ -170,11 +182,29 @@ class FavoritoController extends Controller
             if (!isset($_SESSION['usuario'])) {
 
                 header("Location: /login");
-
                 exit;
             }
 
             $idUsuario = $_SESSION['usuario']['id'];
+
+            $animal =
+                AnimalModel::getById($idAnimal);
+
+            if (!$animal) {
+
+                $this->vista->showView(
+                    "lista_animales",
+                    [
+                        'animales' =>
+                            AnimalModel::getFilter(),
+                        'errores' => [
+                            'Animal no encontrado'
+                        ]
+                    ]
+                );
+
+                return;
+            }
 
             if (
                 FavoritoModel::existe(
@@ -183,11 +213,17 @@ class FavoritoController extends Controller
                 )
             ) {
 
-                header(
-                    "Location: /animales/$idAnimal"
+                $this->vista->showView(
+                    "animal",
+                    [
+                        'animal' => $animal,
+                        'success' => 
+                            'El animal ya está en favoritos'
+                        
+                    ]
                 );
 
-                exit;
+                return;
             }
 
             $favorito = new FavoritoVo(
@@ -197,13 +233,29 @@ class FavoritoController extends Controller
                 date('Y-m-d H:i:s')
             );
 
-            FavoritoModel::add($favorito);
+            if (!FavoritoModel::add($favorito)) {
 
-            header(
-                "Location: /animales/$idAnimal"
+                $this->vista->showView(
+                    "animal",
+                    [
+                        'animal' => $animal,
+                        'errores' => [
+                            'No se pudo añadir a favoritos'
+                        ]
+                    ]
+                );
+
+                return;
+            }
+
+            $this->vista->showView(
+                "animal",
+                [
+                    'animal' => $animal,
+                    'success' => 'Añadido a favoritos correctamente'
+                    
+                ]
             );
-
-            exit;
 
         } catch (\Throwable $th) {
 
@@ -212,7 +264,16 @@ class FavoritoController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView('error_add');
+            $this->vista->showView(
+                "animal",
+                [
+                    'animal' =>
+                        AnimalModel::getById($idAnimal),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
+            );
         }
     }
 
@@ -223,20 +284,45 @@ class FavoritoController extends Controller
             if (!isset($_SESSION['usuario'])) {
 
                 header("Location: /login");
-
                 exit;
             }
 
-            $idUsuario = $_SESSION['usuario']['id'];
+            $idUsuario =
+                $_SESSION['usuario']['id'];
 
-            FavoritoModel::delete(
-                $idUsuario,
-                $idAnimal
+            if (
+                !FavoritoModel::delete(
+                    $idUsuario,
+                    $idAnimal
+                )
+            ) {
+
+                $this->vista->showView(
+                    'lista_favoritos',
+                    [
+                        'animales' =>
+                            FavoritoModel::getByUsuarioId(
+                                $idUsuario
+                            ),
+                        'errores' => [
+                            'No se pudo eliminar de favoritos'
+                        ]
+                    ]
+                );
+
+                return;
+            }
+
+            $this->vista->showView(
+                'lista_favoritos',
+                [
+                    'animales' =>
+                        FavoritoModel::getByUsuarioId(
+                            $idUsuario
+                        ),
+                    'success' => 'Favorito eliminado correctamente'
+                ]
             );
-
-            header("Location: /favoritos");
-
-            exit;
 
         } catch (\Throwable $th) {
 
@@ -245,7 +331,18 @@ class FavoritoController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView('error_delete');
+            $this->vista->showView(
+                'lista_favoritos',
+                [
+                    'animales' =>
+                        FavoritoModel::getByUsuarioId(
+                            $_SESSION['usuario']['id']
+                        ),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
+            );
         }
     }
 }

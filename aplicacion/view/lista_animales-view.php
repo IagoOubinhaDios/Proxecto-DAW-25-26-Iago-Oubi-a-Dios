@@ -9,13 +9,16 @@ $animales = $data['animales'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
     <link rel="stylesheet" href="/view/css/lista_animales.css">
-    <link rel="stylesheet" href="/view/css/layout.css?v=" <?= time() ?>>
+    <link rel="stylesheet" href="/view/css/layout.css?v= <?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 </head>
 
 <body>
     <?php include "view/componentes/header.php"; ?>
 
     <h1>ANIMALES</h1>
+
+    <?php include "view/componentes/informacion.php"; ?>
 
     <main class="listado-de-animales">
 
@@ -24,11 +27,11 @@ $animales = $data['animales'];
             <!-- Nombre -->
             <input type="text" name="nombre" placeholder="Nombre">
 
-            <!-- Raza -->
-            <input type="text" name="raza" placeholder="Raza">
-
             <!-- Especie -->
             <input type="text" name="especie" placeholder="Especie">
+
+            <!-- Raza -->
+            <input type="text" name="raza" placeholder="Raza">
 
             <!-- Sexo -->
             <select name="sexo">
@@ -91,8 +94,7 @@ $animales = $data['animales'];
 
             <?php foreach ($animales as $row): ?>
 
-                <div class="animales"
-                    onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>'">
+                <div class="animales" onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>'">
 
                     <div class="fotos">
 
@@ -124,24 +126,9 @@ $animales = $data['animales'];
         </div>
 
         <div class="enlaces">
-
-            <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
-                <p>
-                    <a href="/animales/create">
-                        Añadir nuevo animal
-                    </a>
-                </p>
-            <?php elseif ($_SESSION['usuario']['tipo'] === 3): ?>
-                <p>
-                    <a
-                        href="index.php?controller=AnimalController&action=addAnimal&id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
-                        Añadir nuevo animal
-                    </a>
-                </p>
-            <?php endif; ?>
             <p>
-                <a href="/refugios">
-                    Ver refugios
+                <a href="/animales/add">
+                    Añadir nuevo animal
                 </a>
             </p>
         </div>

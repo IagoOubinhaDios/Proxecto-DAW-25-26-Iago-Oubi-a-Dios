@@ -17,12 +17,15 @@ $estado = $data['estado'];
     <title>Adopción</title>
     <link rel="stylesheet" href="/view/css/adopcion.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 </head>
 
 <body>
     <?php include "view/componentes/header.php"; ?>
 
     <h1>Detalles de la Adopción</h1>
+
+    <?php include "view/componentes/informacion.php"; ?>
 
     <p><strong>Animal:</strong> <?= $animal->getNombre(); ?></p>
     <p><strong>Refugio:</strong> <?= $refugio->getNombre(); ?></p>

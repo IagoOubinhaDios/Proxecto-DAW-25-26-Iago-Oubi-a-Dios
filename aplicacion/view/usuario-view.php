@@ -17,6 +17,7 @@ if ($_SESSION['usuario']['id'] !== $usuario->getIdUsuario() && $_SESSION['usuari
     <title>Perfil de usuario</title>
     <link rel="stylesheet" href="/view/css/usuario.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 
 </head>
 
@@ -50,6 +51,8 @@ if ($_SESSION['usuario']['id'] !== $usuario->getIdUsuario() && $_SESSION['usuari
                         ?>" alt="Foto usuario">
 
                 </div>
+
+                <?php include "view/componentes/informacion.php"; ?>
 
                 <!-- INFO -->
 

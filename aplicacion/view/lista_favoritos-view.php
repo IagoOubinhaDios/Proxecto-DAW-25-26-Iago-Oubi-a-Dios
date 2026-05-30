@@ -17,6 +17,8 @@ $animales = $data['animales'] ?? [];
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -26,6 +28,8 @@ $animales = $data['animales'] ?? [];
     <main class="listado-de-animales">
 
         <h1>Mis animales favoritos</h1>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <div class="animales-grid">
 
@@ -93,18 +97,6 @@ $animales = $data['animales'] ?? [];
                 <?php endforeach; ?>
 
             <?php endif; ?>
-
-        </div>
-
-        <div class="enlaces">
-
-            <p>
-
-                <a href="javascript:history.back()">
-                    Volver
-                </a>
-
-            </p>
 
         </div>
 

@@ -35,6 +35,8 @@ $permisoModificar =
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -65,6 +67,8 @@ $permisoModificar =
                     <?= $permisoModificar ? 'disabled' : '' ?>>
 
             </div>
+
+            <?php include "view/componentes/informacion.php"; ?>
 
             <!-- ESPECIE Y RAZA -->
 
@@ -104,8 +108,16 @@ $permisoModificar =
                         Sexo
                     </label>
 
-                    <input type="text" name="sexo" value="<?= $animal->getSexo() ?>" class="input-animal"
-                        <?= $permisoModificar ? 'disabled' : '' ?>>
+                    <?php $sexo = strtolower($animal->getSexo()); ?>
+
+                    <select name="sexo" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                        <option value="Macho" <?= $sexo === 'macho' ? 'selected' : '' ?>>
+                            Macho
+                        </option>
+                        <option value="Hembra" <?= $sexo === 'hembra' ? 'selected' : '' ?>>
+                            Hembra
+                        </option>
+                    </select>
 
                 </div>
 
@@ -129,7 +141,7 @@ $permisoModificar =
                 <div class="campo-animal">
 
                     <label class="label-animal">
-                        Peso
+                        Peso (en kg)
                     </label>
 
                     <input type="number" step="0.01" min="0" name="peso" value="<?= $animal->getPeso() ?>"
@@ -140,7 +152,7 @@ $permisoModificar =
                 <div class="campo-animal">
 
                     <label class="label-animal">
-                        Tamaño
+                        Tamaño (en cm)
                     </label>
 
                     <input type="number" step="0.01" min="0" name="tamano" value="<?= $animal->getTamano() ?>"

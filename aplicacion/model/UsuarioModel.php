@@ -308,7 +308,8 @@ class UsuarioModel extends Model
      * @param UsuarioVo $usuario Objeto UsuarioVo con los datos actualizados
      * @return bool True si la actualización se realiza correctamente
      */
-    public static function update(UsuarioVo $usuario): bool {
+    public static function update(UsuarioVo $usuario): bool
+    {
         $sql = 'UPDATE USUARIOS
             SET
                 nombre_usuario = :nombre_usuario,

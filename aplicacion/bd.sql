@@ -1,8 +1,27 @@
+DROP DATABASE IF EXISTS adopciones_animales;
 
-DROP DATABASE IF EXISTS pawtnersfurever;
+CREATE DATABASE adopciones_animales;
 
-CREATE DATABASE pawtnersfurever;
-USE pawtnersfurever;
+USE adopciones_animales;
+
+-- =========================================================
+-- TIPOS USUARIO
+-- =========================================================
+
+CREATE TABLE TIPOS_USUARIO (
+    id_tipo INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
+);
+
+INSERT INTO TIPOS_USUARIO (id_tipo, nombre)
+VALUES
+    (1, 'Administrador'),
+    (2, 'Usuario'),
+    (3, 'Refugio');
+
+-- =========================================================
+-- REFUGIOS
+-- =========================================================
 
 CREATE TABLE REFUGIOS (
     id_refugio INT AUTO_INCREMENT PRIMARY KEY,
@@ -18,36 +37,59 @@ CREATE TABLE REFUGIOS (
     fecha_alta DATETIME NOT NULL
 );
 
-CREATE TABLE TIPOS_USUARIO (
-    id_tipo INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(50) NOT NULL
-);
-
-INSERT INTO TIPOS_USUARIO (id_tipo, nombre)
-VALUES
-(1, 'Administrador'),
-(2, 'Usuario'),
-(3, 'Refugio');
+-- =========================================================
+-- USUARIOS
+-- =========================================================
+-- IMPORTANTE:
+-- TODOS los refugios DEBEN tener cuenta.
+-- Si el usuario es un refugio (id_tipo = 3),
+-- id_refugio NO puede ser NULL.
+--
+-- Si es usuario normal o admin,
+-- id_refugio será NULL.
+-- =========================================================
 
 CREATE TABLE USUARIOS (
     id_usuario INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_usuario VARCHAR(50) NOT NULL,
+
+    nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
+
     nombre VARCHAR(100),
+
     apellidos VARCHAR(150),
+
     email VARCHAR(150) NOT NULL UNIQUE,
+
     contrasena VARCHAR(255) NOT NULL,
+
     telefono VARCHAR(20),
+
     localizacion VARCHAR(150),
+
     id_tipo INT NOT NULL,
+
     estado VARCHAR(50) NOT NULL,
+
     fotografia VARCHAR(255),
+
     fecha_registro DATETIME NOT NULL,
-    premium BOOL NOT NULL,
-    id_refugio INT UNIQUE,
-    
-    FOREIGN KEY (id_tipo) REFERENCES TIPOS_USUARIO(id_tipo),
-    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
+
+    premium BOOLEAN NOT NULL DEFAULT FALSE,
+
+    id_refugio INT NULL UNIQUE,
+
+    FOREIGN KEY (id_tipo)
+    	REFERENCES TIPOS_USUARIO(id_tipo)
+    	ON DELETE CASCADE
+
+    FOREIGN KEY (id_refugio)
+        REFERENCES REFUGIOS(id_refugio)
+        ON DELETE SET NULL
 );
+
+-- =========================================================
+-- ESTADOS ANIMAL
+-- =========================================================
 
 CREATE TABLE ESTADOS_ANIMAL (
     id_estado INT AUTO_INCREMENT PRIMARY KEY,
@@ -56,124 +98,252 @@ CREATE TABLE ESTADOS_ANIMAL (
 
 INSERT INTO ESTADOS_ANIMAL (id_estado, nombre)
 VALUES
-(1, 'Disponible'),
-(2, 'No disponible'),
-(3, 'Adoptado');
+    (1, 'Disponible'),
+    (2, 'No disponible'),
+    (3, 'Adoptado');
+
+-- =========================================================
+-- ANIMALES
+-- =========================================================
 
 CREATE TABLE ANIMALES (
     id_animal INT AUTO_INCREMENT PRIMARY KEY,
+
     nombre VARCHAR(100) NOT NULL,
+
     especie VARCHAR(50) NOT NULL,
+
     raza VARCHAR(100) NOT NULL,
+
     sexo VARCHAR(20) NOT NULL,
+
     edad INT NOT NULL,
+
     tamano DECIMAL(5,2) NOT NULL,
+
     peso DECIMAL(5,2) NOT NULL,
+
     descripcion TEXT,
+
     id_estado INT NOT NULL,
+
     fecha_publicacion DATETIME NOT NULL,
+
     fotografia VARCHAR(255),
+
     id_refugio INT NOT NULL,
 
-    FOREIGN KEY (id_estado) REFERENCES ESTADOS_ANIMAL(id_estado),
-    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio)
+    FOREIGN KEY (id_estado)
+    	REFERENCES ESTADOS_ANIMAL(id_estado)
+    	ON DELETE CASCADE,
+
+    FOREIGN KEY (id_refugio)
+    	REFERENCES REFUGIOS(id_refugio)
+    	ON DELETE CASCADE
 );
+
+-- =========================================================
+-- HISTORIAL ESTADOS ANIMAL
+-- =========================================================
 
 CREATE TABLE HISTORIAL_ESTADOS_ANIMAL (
     id_historial INT AUTO_INCREMENT PRIMARY KEY,
+
     id_estado INT NOT NULL,
+
     id_animal INT NOT NULL,
+
     fecha_cambio DATETIME NOT NULL,
 
-    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
-    FOREIGN KEY (id_estado) REFERENCES ESTADOS_ANIMAL(id_estado)
+    FOREIGN KEY (id_animal)
+        REFERENCES ANIMALES(id_animal)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_estado)
+    	REFERENCES ESTADOS_ANIMAL(id_estado)
+    	ON DELETE CASCADE
 );
+
+-- =========================================================
+-- FAVORITOS
+-- =========================================================
 
 CREATE TABLE FAVORITOS (
     id_favorito INT AUTO_INCREMENT PRIMARY KEY,
+
     id_usuario INT NOT NULL,
+
     id_animal INT NOT NULL,
+
     fecha DATETIME NOT NULL,
 
-    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
-    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
+    FOREIGN KEY (id_usuario)
+        REFERENCES USUARIOS(id_usuario)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_animal)
+        REFERENCES ANIMALES(id_animal)
+        ON DELETE CASCADE
 );
+
+-- =========================================================
+-- MENSAJES
+-- =========================================================
+-- Ahora TODO funciona entre usuarios:
+-- usuarios normales <-> refugios <-> admins
+-- porque TODOS son USUARIOS.
+-- =========================================================
 
 CREATE TABLE MENSAJES (
     id_mensaje INT AUTO_INCREMENT PRIMARY KEY,
+
     contenido TEXT NOT NULL,
+
     fecha_envio DATETIME NOT NULL,
+
     id_usuario_manda INT NOT NULL,
+
     id_usuario_recibe INT NOT NULL,
 
-    FOREIGN KEY (id_usuario_manda) REFERENCES USUARIOS(id_usuario),
-    FOREIGN KEY (id_usuario_recibe) REFERENCES USUARIOS(id_usuario)
+    FOREIGN KEY (id_usuario_manda)
+        REFERENCES USUARIOS(id_usuario)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_usuario_recibe)
+        REFERENCES USUARIOS(id_usuario)
+        ON DELETE CASCADE
 );
+
+-- =========================================================
+-- COMENTARIOS
+-- =========================================================
 
 CREATE TABLE COMENTARIOS (
     id_comentario INT AUTO_INCREMENT PRIMARY KEY,
+
     contenido TEXT NOT NULL,
+
     puntuacion INT NOT NULL,
+
     fecha DATETIME NOT NULL,
+
     id_usuario INT NOT NULL,
+
     id_animal INT NOT NULL,
 
-    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
-    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal)
+    FOREIGN KEY (id_usuario)
+        REFERENCES USUARIOS(id_usuario)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_animal)
+        REFERENCES ANIMALES(id_animal)
+        ON DELETE CASCADE
 );
+
+-- =========================================================
+-- ENFERMEDADES
+-- =========================================================
 
 CREATE TABLE ENFERMEDADES (
     id_enfermedad INT AUTO_INCREMENT PRIMARY KEY,
+
     nombre VARCHAR(100) NOT NULL,
+
     descripcion TEXT,
+
     tratamiento TEXT,
+
     contagiosa BOOLEAN
 );
 
+-- =========================================================
+-- ANIMAL_ENFERMEDAD
+-- =========================================================
+
 CREATE TABLE ANIMAL_ENFERMEDAD (
     id_animal INT NOT NULL,
+
     id_enfermedad INT NOT NULL,
+
     fecha_diagnostico DATE,
+
     estado VARCHAR(50) NOT NULL,
+
     observaciones TEXT,
 
     PRIMARY KEY (id_animal, id_enfermedad),
 
-    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
-    FOREIGN KEY (id_enfermedad) REFERENCES ENFERMEDADES(id_enfermedad)
+    FOREIGN KEY (id_animal)
+        REFERENCES ANIMALES(id_animal)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_enfermedad)
+        REFERENCES ENFERMEDADES(id_enfermedad)
+        ON DELETE CASCADE
 );
 
+-- =========================================================
+-- ESTADOS ADOPCION
+-- =========================================================
+
 CREATE TABLE ESTADOS_ADOPCION (
-   id_estado INT AUTO_INCREMENT PRIMARY KEY,
-   nombre VARCHAR(50) NOT NULL
+    id_estado INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
 );
 
 INSERT INTO ESTADOS_ADOPCION (id_estado, nombre)
 VALUES
-(1, 'Pendiente'),
-(2, 'Aceptada'),
-(3, 'Rechazada'),
-(4, 'Cancelada');
+    (1, 'Pendiente'),
+    (2, 'Aceptada'),
+    (3, 'Rechazada'),
+    (4, 'Cancelada');
+
+-- =========================================================
+-- ADOPCIONES
+-- =========================================================
 
 CREATE TABLE ADOPCIONES (
     id_adopcion INT AUTO_INCREMENT PRIMARY KEY,
+
     id_estado INT NOT NULL,
+
     mensaje TEXT,
+
     nombre VARCHAR(100) NOT NULL,
+
     apellidos VARCHAR(150) NOT NULL,
+
     email VARCHAR(150) NOT NULL,
+
     telefono VARCHAR(20) NOT NULL,
+
     direccion VARCHAR(255) NOT NULL,
+
     codigo_postal VARCHAR(10) NOT NULL,
+
     fecha DATETIME NOT NULL,
+
     id_usuario INT NOT NULL,
+
     id_animal INT NOT NULL,
+
     id_refugio INT NOT NULL,
 
-    FOREIGN KEY (id_usuario) REFERENCES USUARIOS(id_usuario),
-    FOREIGN KEY (id_animal) REFERENCES ANIMALES(id_animal),
-    FOREIGN KEY (id_refugio) REFERENCES REFUGIOS(id_refugio),
-    FOREIGN KEY (id_estado) REFERENCES ESTADOS_ADOPCION(id_estado)
+    FOREIGN KEY (id_usuario)
+        REFERENCES USUARIOS(id_usuario)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_animal)
+        REFERENCES ANIMALES(id_animal)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_refugio)
+        REFERENCES REFUGIOS(id_refugio)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (id_estado)
+    	REFERENCES ESTADOS_ADOPCION(id_estado)
+    	ON DELETE CASCADE
 );
 
 -- REFUGIOS

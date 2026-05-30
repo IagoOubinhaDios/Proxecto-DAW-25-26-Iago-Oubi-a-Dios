@@ -25,6 +25,8 @@ $permisoModificar =
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
@@ -49,6 +51,8 @@ $permisoModificar =
             <!-- Nombre -->
 
             <input type="text" name="nombre" value="<?= $refugio->getNombre() ?>" <?= $permisoModificar ?>>
+
+            <?php include "view/componentes/mensajes.php"; ?>
 
             <!-- Ciudad -->
 
@@ -130,7 +134,7 @@ $permisoModificar =
                 && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio']))
             ): ?>
                 <a class="boton-secundario-refugio"
-                    href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add">
+                    href="/usuarios/<?= $usuario->getIdUsuario() ?>/informacion/add">
                     Mandar mensaje
 
                 </a>

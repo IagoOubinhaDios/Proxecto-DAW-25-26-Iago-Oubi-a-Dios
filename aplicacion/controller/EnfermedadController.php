@@ -37,17 +37,32 @@ class EnfermedadController extends Controller
                 'contagiosa' => $_GET['contagiosa'] ?? null
             ];
 
-            $enfermedades = EnfermedadModel::getFilter($filters);
+            $enfermedades =
+                EnfermedadModel::getFilter($filters);
 
-            if ($enfermedades !== null) {
-                $this->vista->showView("lista_enfermedades", $enfermedades);
-            } else {
-                $this->vista->showView("error_lista");
-            }
+            $this->vista->showView(
+                "lista_enfermedades",
+                [
+                    'enfermedades' => $enfermedades
+                ]
+            );
 
         } catch (\Throwable $th) {
 
-            error_log("EnfermedadController->index() " . $th->getMessage());
+            error_log(
+                "EnfermedadController->index() "
+                . $th->getMessage()
+            );
+
+            $this->vista->showView(
+                "lista_enfermedades",
+                [
+                    'enfermedades' => [],
+                    'errores' => [
+                        'Error al cargar enfermedades'
+                    ]
+                ]
+            );
         }
     }
 
@@ -84,10 +99,27 @@ class EnfermedadController extends Controller
             );
 
             if (!EnfermedadModel::add($enfermedad)) {
-                $this->vista->showView("error_add");
+
+                $this->vista->showView(
+                    "formulario_add_enfermedad",
+                    [
+                        'errores' => [
+                            'No se pudo añadir la enfermedad'
+                        ]
+                    ]
+                );
+
+                return;
             } else {
-                header("Location: /enfermedades");
-                exit();
+                $this->vista->showView(
+                    "lista_enfermedades",
+                    [
+                        'enfermedades' =>
+                            EnfermedadModel::getFilter(),
+                        'success' =>
+                            'Enfermedad añadida correctamente'
+                    ]
+                );
             }
 
         } else {
@@ -134,30 +166,76 @@ class EnfermedadController extends Controller
         if (!EnfermedadModel::add($enfermedad)) {
 
             $this->vista->showView(
-                'error_add',
-                ['No se pudo añadir la enfermedad']
+                "formulario_add_enfermedad",
+                [
+                    'errores' => [
+                        'No se pudo añadir la enfermedad'
+                    ]
+                ]
             );
 
             return;
         }
 
-        header('Location: /enfermedades');
-        exit();
+        $this->vista->showView(
+            "lista_enfermedades",
+            [
+                'enfermedades' =>
+                    EnfermedadModel::getFilter(),
+                'success' =>
+                    'Enfermedad añadida correctamente'
+            ]
+        );
     }
 
     public function show(int $id)
     {
-        $enfermedad = EnfermedadModel::getById($id);
+        try {
 
-        if (!$enfermedad) {
-            $this->vista->showView("error_show");
-            return;
+            $enfermedad =
+                EnfermedadModel::getById($id);
+
+            if (!$enfermedad) {
+
+                $this->vista->showView(
+                    "lista_enfermedades",
+                    [
+                        'enfermedades' =>
+                            EnfermedadModel::getFilter(),
+                        'errores' => [
+                            'Enfermedad no encontrada'
+                        ]
+                    ]
+                );
+
+                return;
+            }
+
+            $this->vista->showView(
+                "enfermedad",
+                [
+                    'enfermedad' => $enfermedad
+                ]
+            );
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "EnfermedadController->show() "
+                . $th->getMessage()
+            );
+
+            $this->vista->showView(
+                "lista_enfermedades",
+                [
+                    'enfermedades' =>
+                        EnfermedadModel::getFilter(),
+                    'errores' => [
+                        'Error al mostrar enfermedad'
+                    ]
+                ]
+            );
         }
-
-        $this->vista->showView(
-            "enfermedad",
-            ['enfermedad' => $enfermedad]
-        );
     }
 
     public function update(int $id)
@@ -166,11 +244,6 @@ class EnfermedadController extends Controller
 
             $enfermedad = EnfermedadModel::getById($id);
 
-            if (!$enfermedad) {
-                $this->vista->showView("error_update");
-                return;
-            }
-
             $data = $_POST;
 
             $nombre = trim($data['nombre'] ?? '');
@@ -178,10 +251,15 @@ class EnfermedadController extends Controller
             $tratamiento = trim($data['tratamiento'] ?? '');
             $contagiosa = (int) ($data['contagiosa'] ?? 0);
 
-            if ($nombre === '' || $descripcion === '') {
-                $this->vista->showView("error_update");
-                return;
-            }
+            $this->vista->showView(
+                "enfermedad",
+                [
+                    'enfermedad' => $enfermedad,
+                    'errores' => [
+                        'Datos inválidos'
+                    ]
+                ]
+            );
 
             $enfermedad->setNombre($nombre);
             $enfermedad->setDescripcion($descripcion);
@@ -189,12 +267,27 @@ class EnfermedadController extends Controller
             $enfermedad->setContagiosa($contagiosa);
 
             if (!EnfermedadModel::update($enfermedad)) {
-                $this->vista->showView("error_update");
+                $this->vista->showView(
+                    "enfermedad",
+                    [
+                        'enfermedad' => $enfermedad,
+                        'errores' => [
+                            'No se pudo modificar la enfermedad'
+                        ]
+                    ]
+                );
                 return;
             }
 
-            header("Location: /enfermedades/" . $id);
-            exit();
+            $this->vista->showView(
+                "enfermedad",
+                [
+                    'enfermedad' =>
+                        EnfermedadModel::getById($id),
+                    'success' =>
+                        'Enfermedad modificada correctamente'
+                ]
+            );
 
         } catch (\Throwable $th) {
 
@@ -203,7 +296,15 @@ class EnfermedadController extends Controller
                 . $th->getMessage()
             );
 
-            $this->vista->showView("error_update");
+            $this->vista->showView(
+                "enfermedad",
+                [
+                    'enfermedad' => $enfermedad,
+                    'errores' => [
+                        'Error al modificar enfermedad'
+                    ]
+                ]
+            );
         }
     }
 
@@ -214,15 +315,28 @@ class EnfermedadController extends Controller
             if (!EnfermedadModel::delete($id)) {
 
                 $this->vista->showView(
-                    "error_delete",
-                    ["No se pudo eliminar la enfermedad"]
+                    "enfermedad",
+                    [
+                        'enfermedad' =>
+                            EnfermedadModel::getById($id),
+                        'errores' => [
+                            'No se pudo eliminar la enfermedad'
+                        ]
+                    ]
                 );
 
                 return;
             }
 
-            header("Location: /enfermedades");
-            exit();
+            $this->vista->showView(
+                "lista_enfermedades",
+                [
+                    'enfermedades' =>
+                        EnfermedadModel::getFilter(),
+                    'success' =>
+                        'Enfermedad eliminada correctamente'
+                ]
+            );
 
         } catch (\Throwable $th) {
 
@@ -232,8 +346,14 @@ class EnfermedadController extends Controller
             );
 
             $this->vista->showView(
-                "error_delete",
-                ["No se pudo eliminar la enfermedad"]
+                "enfermedad",
+                [
+                    'enfermedad' =>
+                        EnfermedadModel::getById($id),
+                    'errores' => [
+                        'Error al eliminar enfermedad'
+                    ]
+                ]
             );
         }
     }

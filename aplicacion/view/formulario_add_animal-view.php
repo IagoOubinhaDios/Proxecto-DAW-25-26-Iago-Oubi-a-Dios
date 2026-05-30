@@ -13,6 +13,7 @@ $estados = $data['estados'];
     <title>Nuevo animal</title>
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 
 </head>
 
@@ -22,8 +23,9 @@ $estados = $data['estados'];
 
     <h1>Añadir animal</h1>
 
-    <form method="POST" enctype="multipart/form-data"
-        action="/refugios/<?= $_SESSION['usuario']['id_refugio'] ?? $_GET['id_refugio'] ?>/animales">
+    <?php include "view/componentes/informacion.php"; ?>
+
+    <form method="POST" enctype="multipart/form-data" action="/animales">
 
         <p>
             Nombre:
@@ -42,7 +44,14 @@ $estados = $data['estados'];
 
         <p>
             Sexo:
-            <input type="text" name="sexo">
+            <select name="sexo" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
+                <option value="Macho">
+                    Macho
+                </option>
+                <option value="Hembra">
+                    Hembra
+                </option>
+            </select>
         </p>
 
         <p>
@@ -51,12 +60,12 @@ $estados = $data['estados'];
         </p>
 
         <p>
-            Tamaño:
+            Tamaño (en cm):
             <input type="number" step="0.01" min="0" name="tamano">
         </p>
 
         <p>
-            Peso:
+            Peso (en kg):
             <input type="number" name="peso" step="0.01" min="0">
         </p>
 
@@ -79,7 +88,7 @@ $estados = $data['estados'];
 
         <p>
 
-            <label>Estado:</label><br>
+            <label>Estado:</label>
 
             <select name="id_estado">
 
@@ -121,14 +130,15 @@ $estados = $data['estados'];
 
             </p>
 
+        <?php else: ?>
+
+            <input type="hidden" name="id_refugio" value="<?= $_SESSION['usuario']['id_refugio'] ?>">
+
         <?php endif; ?>
 
         <button type="submit">
-
             Enviar
-
         </button>
-
     </form>
 
     <?php

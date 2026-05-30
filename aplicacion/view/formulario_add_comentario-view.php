@@ -17,6 +17,8 @@ $errores = $data['errores'] ?? [];
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -28,6 +30,8 @@ $errores = $data['errores'] ?? [];
         <h1 class="titulo-comentario">
             Añadir comentario
         </h1>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <div class="tarjeta-animal-comentario">
 
@@ -64,7 +68,7 @@ $errores = $data['errores'] ?? [];
                     Puntuación (1-5)
                 </label>
 
-                <input type="number" id="puntuacion" name="puntuacion" min="1" max="5" class="input-comentario">
+                <input type="number" id="puntuacion" name="puntuacion" min="0" max="5" class="input-comentario">
 
             </div>
 

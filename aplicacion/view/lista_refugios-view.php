@@ -7,102 +7,84 @@
 
     <title>Lista refugios</title>
 
-    <link rel="stylesheet"
-        href="/view/css/lista_refugios.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/lista_refugios.css?v=<?= time() ?>">
 
-    <link rel="stylesheet"
-        href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 
 </head>
 
 <body>
 
-<?php include "view/componentes/header.php"; ?>
+    <?php include "view/componentes/header.php"; ?>
 
-<h1>Listado de refugios</h1>
+    <h1>Listado de refugios</h1>
 
-<div class="listado-de-refugios">
+    <div class="listado-de-refugios">
 
-    <!-- FILTROS -->
+        <!-- FILTROS -->
 
-    <form method="GET" action="/refugios">
+        <form method="GET" action="/refugios">
 
-        <input
-            type="text"
-            name="nombre"
-            placeholder="Nombre"
-        >
+            <input type="text" name="nombre" placeholder="Nombre">
 
-        <input
-            type="text"
-            name="ciudad"
-            placeholder="Ciudad"
-        >
+            <input type="text" name="ciudad" placeholder="Ciudad">
 
-        <input
-            type="text"
-            name="provincia"
-            placeholder="Provincia"
-        >
+            <input type="text" name="provincia" placeholder="Provincia">
 
-        <input
-            type="text"
-            name="comunidad"
-            placeholder="Comunidad"
-        >
+            <input type="text" name="comunidad" placeholder="Comunidad">
 
-        <button type="submit">
-            Filtrar
-        </button>
+            <button type="submit">
+                Filtrar
+            </button>
 
-    </form>
+        </form>
 
-    <!-- GRID -->
+        <?php include "view/componentes/informacion.php"; ?>
 
-    <div class="refugios-grid">
+        <!-- GRID -->
 
-        <?php foreach ($data as $row): ?>
+        <div class="refugios-grid">
 
-            <div
-                class="refugio-card"
-                onclick="window.location.href='/refugios/<?= $row->getIdRefugio() ?>'"
-            >
+            <?php foreach ($data['refugios'] as $row): ?>
 
-                <img
-                    src="/uploads/<?= $row->getFotografia() ?>"
-                >
+                <div class="refugio-card" onclick="window.location.href='/refugios/<?= $row->getIdRefugio() ?>'">
 
-                <div>
-                    <?= $row->getNombre() ?>
+                    <img src="/uploads/<?= $row->getFotografia() ?>">
+
+                    <div>
+                        <?= $row->getNombre() ?>
+                    </div>
+
                 </div>
 
-            </div>
+            <?php endforeach; ?>
 
-        <?php endforeach; ?>
+        </div>
 
-    </div>
+        <!-- ENLACES -->
 
-    <!-- ENLACES -->
+        <div class="enlaces">
 
-    <div class="enlaces">
+            <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
 
-        <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
+                <a href="/refugios/add">
+                    Añadir refugio
+                </a>
 
-            <a href="/formulario-add-refugio">
-                Añadir refugio
+            <?php endif; ?>
+
+            <a href="/animales">
+                Ver animales
             </a>
 
-        <?php endif; ?>
-
-        <a href="/animales">
-            Ver animales
-        </a>
+        </div>
 
     </div>
 
-</div>
-
-<?php include "view/componentes/footer.php"; ?>
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
+
 </html>

@@ -11,13 +11,13 @@ use controller\HistorialEstadoController;
 use controller\MensajeController;
 use controller\RefugioController;
 use controller\UsuarioController;
-use core\Router;
 
 // --- USUARIOS ---
 
 $router->get(
     '/usuarios',
-    [UsuarioController::class, 'index'], [JwtUserMiddleware::class]
+    [UsuarioController::class, 'index'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
@@ -26,28 +26,32 @@ $router->get(
 );
 
 $router->post(
-    '/usuarios/add',
-    [UsuarioController::class, 'add']
+    '/usuarios',
+    [UsuarioController::class, 'store']
 );
 
 $router->get(
     '/usuarios/{id_usuario}',
-    [UsuarioController::class, 'show']
+    [UsuarioController::class, 'show'],
+    [JwtUserMiddleware::class]
 );
 
 $router->put(
     '/usuarios/{id_usuario}',
-    [UsuarioController::class, 'update']
+    [UsuarioController::class, 'update'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/usuarios/{id_usuario}',
-    [UsuarioController::class, 'update']
+    [UsuarioController::class, 'update'],
+    [JwtUserMiddleware::class]
 );
 
 $router->delete(
     '/usuarios/{id_usuario}',
-    [UsuarioController::class, 'destroy']
+    [UsuarioController::class, 'destroy'],
+    [JwtUserMiddleware::class]
 );
 
 
@@ -57,168 +61,206 @@ $router->delete(
 // API
 $router->get(
     '/usuarios/{id_usuario}/favoritos',
-    [FavoritoController::class, 'index_usuario']
+    [FavoritoController::class, 'index_usuario'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/usuarios/{id_usuario}/favoritos',
-    [FavoritoController::class, 'store']
+    [FavoritoController::class, 'store'],
+    [JwtUserMiddleware::class]
 );
 
 $router->delete(
     '/usuarios/{id_usuario}/favoritos/{id_animal}',
-    [FavoritoController::class, 'destroy']
+    [FavoritoController::class, 'destroy'],
+    [JwtUserMiddleware::class]
 );
 
 // Views
 $router->get(
     '/favoritos',
-    [FavoritoController::class, 'index']
+    [FavoritoController::class, 'index'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/animales/{id_animal}/favorito',
-    [FavoritoController::class, 'addFavorito']
+    [FavoritoController::class, 'addFavorito'],
+    [JwtUserMiddleware::class]
 );
 
 $router->delete(
     '/animales/{id_animal}/favorito',
-    [FavoritoController::class, 'deleteFavorito']
+    [FavoritoController::class, 'deleteFavorito'],
+    [JwtUserMiddleware::class]
 );
 
 // --- REFUGIOS ---
-$router->get('/refugios', [RefugioController::class, 'index']);
-$router->get('/refugios/{id_refugio}', [RefugioController::class, 'show']);
-$router->post('/refugios', [RefugioController::class, 'store']);
-$router->put('/refugios/{id_refugio}', [RefugioController::class, 'update']);
-$router->delete('/refugios/{id_refugio}', [RefugioController::class, 'destroy']);
+$router->get('/refugios', [RefugioController::class, 'index'], [JwtUserMiddleware::class]);
+$router->get('/refugios/add', [RefugioController::class, 'add'], [JwtUserMiddleware::class]);
+$router->get('/refugios/{id_refugio}', [RefugioController::class, 'show'], [JwtUserMiddleware::class]);
+$router->post('/refugios', [RefugioController::class, 'store'], [JwtUserMiddleware::class]);
+$router->put('/refugios/{id_refugio}', [RefugioController::class, 'update'], [JwtUserMiddleware::class]);
+$router->delete('/refugios/{id_refugio}', [RefugioController::class, 'destroy'], [JwtUserMiddleware::class]);
 
 // --- MENSAJES ---
 $router->get(
     '/mensajes/{id_usuario}',
-    [MensajeController::class, 'index']
+    [MensajeController::class, 'index'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/mensajes/show/{id}',
-    [MensajeController::class, 'show']
+    [MensajeController::class, 'show'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/usuarios/{id_usuario}/mensajes/add',
-    [MensajeController::class, 'add']
+    [MensajeController::class, 'add'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/usuarios/{id_usuario}/mensajes/add',
-    [MensajeController::class, 'add']
+    [MensajeController::class, 'add'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/mensajes',
-    [MensajeController::class, 'store']
+    [MensajeController::class, 'store'],
+    [JwtUserMiddleware::class]
 );
 
 $router->delete(
     '/mensajes/{id}',
-    [MensajeController::class, 'destroy']
+    [MensajeController::class, 'destroy'],
+    [JwtUserMiddleware::class]
 );
 
 // --- ANIMALES ---
-$router->get('/animales', [AnimalController::class, 'index']);
-$router->get('/animales/create', [AnimalController::class, 'create']);
-$router->get('/animales/{id_animal}', [AnimalController::class, 'show']);
-$router->get('/refugios/{id_refugio}/animales', [AnimalController::class, 'show_refugio']);
-$router->post('/refugios/{id_refugio}/animales', [AnimalController::class, 'store']);
-$router->put('/animales/{id_animal}', [AnimalController::class, 'update']);
-$router->delete('/animales/{id_animal}', [AnimalController::class, 'destroy']);
+$router->get('/animales', [AnimalController::class, 'index'], [JwtUserMiddleware::class]);
+$router->get('/animales/add', [AnimalController::class, 'create'], [JwtUserMiddleware::class]);
+$router->post('/animales', [AnimalController::class, 'store'], [JwtUserMiddleware::class]);
+$router->get('/animales/{id_animal}', [AnimalController::class, 'show'], [JwtUserMiddleware::class]);
+$router->put('/animales/{id_animal}', [AnimalController::class, 'update'], [JwtUserMiddleware::class]);
+$router->delete('/animales/{id_animal}', [AnimalController::class, 'destroy'], [JwtUserMiddleware::class]);
 
 // Historial de estados
-$router->get('/animales/{id_animal}/historial', [HistorialEstadoController::class, 'show_animal']);
+$router->get('/animales/{id_animal}/historial', [HistorialEstadoController::class, 'show_animal'], [JwtUserMiddleware::class]);
 
 // --- COMENTARIOS ---
-$router->get('/animales/{id_animal}/comentarios', [ComentarioController::class, 'index_animal']);
-$router->get('/comentarios/{id_comentario}', [ComentarioController::class, 'show']);
+$router->get('/animales/{id_animal}/comentarios', [ComentarioController::class, 'index_animal'], [JwtUserMiddleware::class]);
 
-$router->get('/comentarios/add', [ComentarioController::class, 'addComentario']);
-$router->post('/animales/{id_animal}/comentarios', [ComentarioController::class, 'store']);
+$router->get('/animales/{id_animal}/comentarios/add', [ComentarioController::class, 'addComentario'], [JwtUserMiddleware::class]);
+$router->post('/animales/{id_animal}/comentarios', [ComentarioController::class, 'store'], [JwtUserMiddleware::class]);
 
-$router->put('/comentarios/{id_comentario}', [ComentarioController::class, 'update']);
-$router->delete('/comentarios/{id_comentario}', [ComentarioController::class, 'destroy']);
+$router->get(
+    '/animales/{id_animal}/comentarios/{id_comentario}',
+    [ComentarioController::class, 'show'],
+    [JwtUserMiddleware::class]
+);
+
+$router->put(
+    '/animales/{id_animal}/comentarios/{id_comentario}',
+    [ComentarioController::class, 'update'],
+    [JwtUserMiddleware::class]
+);
+
+$router->delete(
+    '/animales/{id_animal}/comentarios/{id_comentario}',
+    [ComentarioController::class, 'destroy'],
+    [JwtUserMiddleware::class]
+);
 
 
 // --- ENFERMEDADES ---
-$router->get('/enfermedades', [EnfermedadController::class, 'index']);
-$router->get('/enfermedades/add',[EnfermedadController::class, 'addEnfermedad']);
-$router->get('/enfermedades/{id}', [EnfermedadController::class, 'show']);
-$router->post('/enfermedades', [EnfermedadController::class, 'store']);
-$router->patch('/enfermedades/{id}', [EnfermedadController::class, 'update']);
-$router->delete('/enfermedades/{id}', [EnfermedadController::class, 'destroy']);
+$router->get('/enfermedades', [EnfermedadController::class, 'index'], [JwtUserMiddleware::class]);
+$router->get('/enfermedades/add', [EnfermedadController::class, 'addEnfermedad'], [JwtUserMiddleware::class]);
+$router->get('/enfermedades/{id}', [EnfermedadController::class, 'show'], [JwtUserMiddleware::class]);
+$router->post('/enfermedades', [EnfermedadController::class, 'store'], [JwtUserMiddleware::class]);
+$router->patch('/enfermedades/{id}', [EnfermedadController::class, 'update'], [JwtUserMiddleware::class]);
+$router->delete('/enfermedades/{id}', [EnfermedadController::class, 'destroy'], [JwtUserMiddleware::class]);
 
 
 // --- ENFERMEDADES DE UN ANIMAL ---
 $router->get(
     '/animales/{id_animal}/enfermedades',
-    [AnimalEnfermedadController::class, 'index']
+    [AnimalEnfermedadController::class, 'index'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/animales/{id_animal}/enfermedades/add',
-    [AnimalEnfermedadController::class, 'add']
+    [AnimalEnfermedadController::class, 'add'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/animales/{id_animal}/enfermedades',
-    [AnimalEnfermedadController::class, 'store']
+    [AnimalEnfermedadController::class, 'store'],
+    [JwtUserMiddleware::class]
 );
 
 $router->delete(
     '/animales/{id_animal}/enfermedades/{id_enfermedad}',
-    [AnimalEnfermedadController::class, 'destroy']
+    [AnimalEnfermedadController::class, 'destroy'],
+    [JwtUserMiddleware::class]
 );
 
 // --- ADOPCIONES ---
 $router->get(
     '/adopciones',
-    [AdopcionController::class, 'index']
+    [AdopcionController::class, 'index'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/adopciones/{id}',
-    [AdopcionController::class, 'show']
+    [AdopcionController::class, 'show'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/adopciones/create/{id_animal}',
-    [AdopcionController::class, 'create']
+    [AdopcionController::class, 'create'],
+    [JwtUserMiddleware::class]
 );
 
 $router->post(
     '/adopciones',
-    [AdopcionController::class, 'store']
+    [AdopcionController::class, 'store'],
+    [JwtUserMiddleware::class]
 );
 
 $router->patch(
     '/adopciones/{id}/estado/{id_estado}',
-    [AdopcionController::class, 'update']
+    [AdopcionController::class, 'update'],
+    [JwtUserMiddleware::class]
 );
 
 $router->delete(
     '/adopciones/{id}',
-    [AdopcionController::class, 'delete']
+    [AdopcionController::class, 'delete'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/refugios/{id_refugio}/adopciones',
-    [AdopcionController::class, 'listarAdopcionesRefugio']
+    [AdopcionController::class, 'listarAdopcionesRefugio'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get(
     '/animales/{id_animal}/adopciones',
-    [AdopcionController::class, 'listarAdopcionesAnimal']
+    [AdopcionController::class, 'listarAdopcionesAnimal'],
+    [JwtUserMiddleware::class]
 );
 
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login']);
 $router->post('/logout', [AuthController::class, 'logout']);
-$router->get('/autenticado', [AuthController::class, 'validateToken']);
+// $router->get('/autenticado', [AuthController::class, 'validateToken']);

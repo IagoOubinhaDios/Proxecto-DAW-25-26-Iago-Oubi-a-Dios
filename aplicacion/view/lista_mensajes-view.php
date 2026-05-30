@@ -17,6 +17,8 @@
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -28,6 +30,8 @@
         Mensajes recibidos
 
     </h1>
+
+    <?php include "view/componentes/informacion.php"; ?>
 
     <main class="listado-mensajes">
 
@@ -43,7 +47,7 @@
 
             <?php else: ?>
 
-                <?php foreach ($data as $row): ?>
+                <?php foreach ($data['mensajes'] as $row): ?>
 
                     <div class="mensaje-card" onclick="window.location.href='/mensajes/show/<?= $row->getIdMensaje() ?>'">
 

@@ -9,6 +9,7 @@ $animal = $data['animal'];
     <title>Nueva adopción</title>
     <link rel="stylesheet" href="/view/css/add_adopcion.css">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 </head>
 
 <body>
@@ -49,6 +50,8 @@ $animal = $data['animal'];
             </div>
 
         </div>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <!-- Errores -->
         <?php if (!empty($errores)): ?>

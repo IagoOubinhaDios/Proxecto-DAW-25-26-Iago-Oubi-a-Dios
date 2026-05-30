@@ -22,6 +22,8 @@ $id_usuario =
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -66,7 +68,7 @@ $id_usuario =
 
                         <div class="puntuacion">
                             Puntuación:
-                            <?= $row->getPuntuacion() ?>
+                            <?= $row->getPuntuacion() != null ? $row->getPuntuacion() : 'Sin puntuación' ?>
                         </div>
 
                         <div class="usuario">

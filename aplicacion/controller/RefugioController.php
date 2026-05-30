@@ -39,12 +39,12 @@ class RefugioController extends Controller
             if ($refugios !== null) {
                 $this->vista->showView(
                     "lista_refugios",
-                    $refugios
+                    ['refugios' => $refugios]
                 );
             } else {
                 $this->vista->showView(
-                    "error_lista",
-                    []
+                    "lista_refugios",
+                    ['refugios' => [],'errores' => ['No se pudo encontrar refugios']]
                 );
             }
 
@@ -81,7 +81,7 @@ class RefugioController extends Controller
             } else {
 
                 $this->vista->showView(
-                    "error"
+                    "lista_refugios", ['refugios' => RefugioModel::getFilter(), 'errores' => ['Refugio no encontrado']]
                 );
             }
 
@@ -91,6 +91,8 @@ class RefugioController extends Controller
                 "RefugioController->show(): "
                 . $th->getMessage()
             );
+
+
         }
     }
 
@@ -99,6 +101,32 @@ class RefugioController extends Controller
     | POST /refugios
     |--------------------------------------------------------------------------
     */
+
+    public function add()
+    {
+        try {
+
+            $this->vista->showView(
+                "formulario_add_refugio"
+            );
+
+        } catch (\Throwable $th) {
+
+            error_log(
+                "RefugioController->add(): "
+                . $th->getMessage()
+            );
+
+            $this->vista->showView(
+                "formulario_add_refugio",
+                [
+                    'errores' => [
+                        'Error al intentar abrir formulario'
+                    ]
+                ]
+            );
+        }
+    }
 
     public function store()
     {
@@ -195,7 +223,7 @@ class RefugioController extends Controller
 
                 $this->vista->showView(
                     "formulario_add_refugio",
-                    $errores
+                    ['errores' => $errores]
                 );
 
                 return;
@@ -235,13 +263,13 @@ class RefugioController extends Controller
             ) {
 
                 $this->vista->showView(
-                    "error_add"
+                    "formulario_add_refugio", ['errores' => ['No se pudo añadir el refugio']]
                 );
 
             } else {
 
-                header(
-                    "Location: /refugios"
+                $this->vista->showView(
+                    "lista_refugios", ['refugios'=> RefugioModel::getFilter(), 'success' => 'Refugio ' . $refugio->getNombre() . ' insertado correctamente' ]
                 );
 
                 exit;
@@ -253,6 +281,10 @@ class RefugioController extends Controller
                 "RefugioController->store(): "
                 . $th->getMessage()
             );
+
+            $this->vista->showView(
+                    "formulario_add_refugio", ['errores' => ['Error al añadir refugio']]
+                );
         }
     }
 
@@ -274,7 +306,7 @@ class RefugioController extends Controller
             if (!$refugioActual) {
 
                 $this->vista->showView(
-                    "error"
+                    "refugio", ['errores' => ['Refugio no encontrado']]
                 );
 
                 return;
@@ -362,23 +394,15 @@ class RefugioController extends Controller
                     $fotografia
                 );
 
-            $ok =
-                RefugioModel::update(
-                    $refugio
-                );
+            $ok = RefugioModel::update($refugio);
 
             if ($ok) {
-
-                header(
-                    "Location: /refugios/"
-                    . $id_refugio
-                );
-
+                $this->vista->showView('refugio', ['success' => 'Refugio modificado correctamente']);
                 exit;
             }
 
             $this->vista->showView(
-                "error"
+                "refugio", ['errores' => ['No se pudo modificar refugio']]
             );
 
         } catch (\Throwable $th) {
@@ -387,6 +411,8 @@ class RefugioController extends Controller
                 "RefugioController->update(): "
                 . $th->getMessage()
             );
+
+            $this->vista->showView('refugio', ['errores' => ['Error al modificar refugio']]);
         }
     }
 
@@ -407,15 +433,17 @@ class RefugioController extends Controller
             ) {
 
                 $this->vista->showView(
-                    "error_delete",
-                    ["No se pudo eliminar"]
+                    "refugio",
+                    ['errores' => ["No se pudo eliminar"]]
                 );
 
             } else {
 
                 $this->vista->showView(
-                    "delete_ok",
-                    ["Refugio"]
+                    "lista_refugios",
+                    [
+                        'refugios' => RefugioModel::getFilter(),
+                        "success" => 'Refugio eliminado correctamente']
                 );
             }
 
@@ -424,6 +452,11 @@ class RefugioController extends Controller
             error_log(
                 "RefugioController->destroy(): "
                 . $th->getMessage()
+            );
+
+            $this->vista->showView(
+                "refugio",
+                ['errores' => ["Error al eliminar"]]
             );
         }
     }

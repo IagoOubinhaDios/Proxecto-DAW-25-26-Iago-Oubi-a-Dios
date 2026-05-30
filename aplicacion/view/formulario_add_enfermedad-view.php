@@ -22,6 +22,8 @@ $errores = $data ?? [];
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -35,6 +37,8 @@ $errores = $data ?? [];
             Añadir enfermedad
 
         </h1>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <?php if (!empty($errores)): ?>
 

@@ -20,6 +20,8 @@ $enfermedades = $data['enfermedades']
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -31,6 +33,8 @@ $enfermedades = $data['enfermedades']
         Enfermedades del animal
 
     </h1>
+
+    <?php include "view/componentes/informacion.php"; ?>
 
     <main class="listado-de-enfermedades">
 

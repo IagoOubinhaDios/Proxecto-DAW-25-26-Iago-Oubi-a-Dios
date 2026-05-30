@@ -60,6 +60,17 @@ class AnimalController extends Controller
 
             error_log("AnimalController->index() " . $th->getMessage());
 
+            $this->vista->showView(
+                "lista_animales",
+                [
+                    'animales' => [],
+                    'refugios' => [],
+                    'estados' => [],
+                    'errores' => [
+                        'Error al mostrar animales'
+                    ]
+                ]
+            );
         }
     }
 
@@ -80,7 +91,15 @@ class AnimalController extends Controller
 
             if (!$animal) {
 
-                Response::notFound();
+                $this->vista->showView(
+                    "lista_animales",
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'errores' => [
+                            'Animal no encontrado'
+                        ]
+                    ]
+                );
 
                 return;
             }
@@ -100,32 +119,55 @@ class AnimalController extends Controller
 
             error_log("AnimalController->show() " . $th->getMessage());
 
+            $this->vista->showView(
+                "animal",
+                [
+                    'animal' => AnimalModel::getById($idAnimal),
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'enfermedades' => EnfermedadModel::getFilter(),
+                    'enfermedades_animal' => AnimalEnfermedadModel::getByAnimal($idAnimal),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
+            );
         }
     }
 
     public function create()
     {
-        $this->vista->showView(
-            "formulario_add_animal",
-            [
-                'refugios' => RefugioModel::getFilter(),
-                'estados' => EstadosAnimalModel::get()
-            ]
-        );
-    }
-
-    public function show_refugio(int $idRefugio)
-    {
         try {
-            $animales = AnimalModel::getByRefugioId($idRefugio);
-            Response::json(array_map(fn($a) => $a->toArray(), $animales), 200);
+
+            $this->vista->showView(
+                "formulario_add_animal",
+                [
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get()
+                ]
+            );
+
         } catch (\Throwable $th) {
-            error_log("AnimalController->show_refugio() " . $th->getMessage());
-            Response::serverError();
+
+            error_log(
+                "AnimalController->create(): "
+                . $th->getMessage()
+            );
+
+            $this->vista->showView(
+                "formulario_add_animal",
+                [
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
+            );
         }
     }
 
-    public function addAnimal()
+    public function store()
     {
         $errores = [];
 
@@ -193,7 +235,11 @@ class AnimalController extends Controller
 
             $id_estado = (int) ($_POST['id_estado'] ?? 0);
 
-            $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
+            if ($_SESSION['usuario']['tipo'] === 3) {
+                $id_refugio = (int) $_SESSION['usuario']['id_refugio'];
+            } else {
+                $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
+            }
 
             /*
             |--------------------------------------------------------------------------
@@ -272,13 +318,17 @@ class AnimalController extends Controller
 
             if (!AnimalModel::add($animal)) {
 
-                $this->vista->showView("error_add");
+                $this->vista->showView("formulario_add_animal", ['errores' => ['Error al añadir animal']]);
 
             } else {
-
                 $this->vista->showView(
-                    "add_ok",
-                    ["Animal"]
+                    "lista_animales",
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'success' => 'Animal ' . $animal->getNombre() . ' insertado correctamente'
+                    ]
                 );
             }
 
@@ -299,7 +349,6 @@ class AnimalController extends Controller
         try {
 
             $animalActual = AnimalModel::getById($idAnimal);
-
             $fotografia = $animalActual->getFotografia();
 
             if (
@@ -345,12 +394,23 @@ class AnimalController extends Controller
 
             if ($ok) {
 
-                header("Location: /animales/$idAnimal");
+                $this->vista->showView(
+                    "animal",
+                    [
+                        'animal' => AnimalModel::getById($idAnimal),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'enfermedades' => EnfermedadModel::getFilter(),
+                        'enfermedades_animal' =>
+                            AnimalEnfermedadModel::getByAnimal($idAnimal),
+                        'success' => 'Animal modificado correctamente'
+                    ]
+                );
 
                 exit;
             }
 
-            $this->vista->showView("error_update");
+            $this->vista->showView("animal", ['errores' => ['No se pudo modificar el animal']]);
 
         } catch (\Throwable $th) {
 
@@ -359,70 +419,98 @@ class AnimalController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error");
-        }
-    }
-
-    public function store(int $idRefugio)
-    {
-        try {
-            $this->request->validate([
-                'nombre' => 'required|string',
-                'especie' => 'required|string',
-                'estado' => 'required'
-            ]);
-            $data = $this->request->body();
-            $data['id_refugio'] = $idRefugio; // Forzar el ID del refugio de la URL
-
-            $animal = AnimalVo::fromArray($data);
-            $animal = AnimalModel::add($animal);
-
-            if (!$animal)
-                throw new Exception("Error al insertar animal");
-            Response::json($animal->toArray(), 201);
-            header("Location: /animales/" . $animal->getIdAnimal());
-            exit;
-        } catch (\Throwable $th) {
-            error_log("AnimalController->store() " . $th->getMessage());
-            Response::serverError();
+            $this->vista->showView(
+                "animal",
+                [
+                    'animal' => AnimalModel::getById($idAnimal),
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'enfermedades' => EnfermedadModel::getFilter(),
+                    'enfermedades_animal' =>
+                        AnimalEnfermedadModel::getByAnimal($idAnimal),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
+            );
         }
     }
 
     public function destroy(int $id)
     {
         try {
-            if (AnimalModel::delete($id)) {
-                Response::json(['mensaje' => "Animal $id eliminado"], 200);
-            } else {
-                Response::notFound();
+
+            $errores = [];
+
+            if ($id <= 0) {
+
+                $errores[] = "ID de animal inválido";
+
+                $this->vista->showView(
+                    "lista_animales",
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'errores' => $errores
+                    ]
+                );
+
+                return;
             }
+
+            if (AnimalModel::delete($id)) {
+
+                $this->vista->showView(
+                    "lista_animales",
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'success' => 'Animal eliminado correctamente'
+                    ]
+                );
+
+                return;
+            }
+
+            $errores[] = "No se pudo eliminar el animal";
+
+            $animal = AnimalModel::getById($id);
+
+            $this->vista->showView(
+                "animal",
+                [
+                    'animal' => $animal,
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'enfermedades' => EnfermedadModel::getFilter(),
+                    'enfermedades_animal' => AnimalEnfermedadModel::getByAnimal($id),
+                    'errores' => $errores
+                ]
+            );
+
         } catch (\Throwable $th) {
-            error_log("AnimalController->destroy() " . $th->getMessage());
-            Response::serverError();
-        }
-    }
 
-    public function deleteAnimal()
-    {
-        $id = $_GET['id'] ?? null;
-
-        if ($id === null || !is_numeric($id)) {
-            $this->vista->showView(
-                "error_delete",
-                ["ID de animal inválido"]
+            error_log(
+                "AnimalController->destroy(): " .
+                $th->getMessage()
             );
-            return;
-        }
 
-        if (!AnimalModel::delete((int) $id)) {
+            $animal = AnimalModel::getById($id);
+
             $this->vista->showView(
-                "error_delete",
-                ["No se pudo eliminar el animal"]
-            );
-        } else {
-            $this->vista->showView(
-                "delete_ok",
-                ["Animal"]
+                "animal",
+                [
+                    'animal' => $animal,
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'enfermedades' => EnfermedadModel::getFilter(),
+                    'enfermedades_animal' => AnimalEnfermedadModel::getByAnimal($id),
+                    'errores' => [
+                        $th->getMessage()
+                    ]
+                ]
             );
         }
     }

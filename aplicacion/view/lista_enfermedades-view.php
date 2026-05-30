@@ -27,6 +27,8 @@ if (
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+
 </head>
 
 <body>
@@ -78,6 +80,8 @@ if (
             </button>
 
         </form>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <!-- GRID -->
         <div class="enfermedades-grid">

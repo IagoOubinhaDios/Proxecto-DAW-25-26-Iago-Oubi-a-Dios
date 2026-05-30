@@ -1,5 +1,5 @@
 <?php
-if ($_SESSION['usuario']['tipo'] !== 1){
+if ($_SESSION['usuario']['tipo'] !== 1) {
     header('Location: /animales');
     exit;
 }
@@ -11,10 +11,7 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
 
@@ -22,15 +19,11 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
     </title>
 
-    <link
-        rel="stylesheet"
-        href="/view/css/lista_usuarios.css?v=<?= time() ?>"
-    >
+    <link rel="stylesheet" href="/view/css/lista_usuarios.css?v=<?= time() ?>">
 
-    <link
-        rel="stylesheet"
-        href="/view/css/layout.css?v=<?= time() ?>"
-    >
+    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>"> 
+    
+    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 
 </head>
 
@@ -48,56 +41,27 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
         <!-- FILTROS -->
 
-        <form
-            method="GET"
-            action="/usuarios"
-            class="formulario-filtros"
-        >
+        <form method="GET" action="/usuarios" class="formulario-filtros">
 
-            <input
-                type="text"
-                name="nombre"
-                placeholder="Nombre"
-                value="<?= htmlspecialchars(
-                    $_GET['nombre'] ?? ''
-                ) ?>"
-            >
+            <input type="text" name="nombre" placeholder="Nombre" value="<?= htmlspecialchars(
+                $_GET['nombre'] ?? ''
+            ) ?>">
 
-            <input
-                type="text"
-                name="apellidos"
-                placeholder="Apellidos"
-                value="<?= htmlspecialchars(
-                    $_GET['apellidos'] ?? ''
-                ) ?>"
-            >
+            <input type="text" name="apellidos" placeholder="Apellidos" value="<?= htmlspecialchars(
+                $_GET['apellidos'] ?? ''
+            ) ?>">
 
-            <input
-                type="text"
-                name="email"
-                placeholder="Email"
-                value="<?= htmlspecialchars(
-                    $_GET['email'] ?? ''
-                ) ?>"
-            >
+            <input type="text" name="email" placeholder="Email" value="<?= htmlspecialchars(
+                $_GET['email'] ?? ''
+            ) ?>">
 
-            <input
-                type="text"
-                name="telefono"
-                placeholder="Teléfono"
-                value="<?= htmlspecialchars(
-                    $_GET['telefono'] ?? ''
-                ) ?>"
-            >
+            <input type="text" name="telefono" placeholder="Teléfono" value="<?= htmlspecialchars(
+                $_GET['telefono'] ?? ''
+            ) ?>">
 
-            <input
-                type="text"
-                name="localizacion"
-                placeholder="Localización"
-                value="<?= htmlspecialchars(
-                    $_GET['localizacion'] ?? ''
-                ) ?>"
-            >
+            <input type="text" name="localizacion" placeholder="Localización" value="<?= htmlspecialchars(
+                $_GET['localizacion'] ?? ''
+            ) ?>">
 
             <!-- TIPO -->
 
@@ -109,46 +73,37 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
                 </option>
 
-                <option
-                    value="1"
-                    <?= (
-                        ($_GET['id_tipo'] ?? '')
-                        == '1'
-                    )
-                        ? 'selected'
-                        : ''
-                    ?>
-                >
+                <option value="1" <?= (
+                    ($_GET['id_tipo'] ?? '')
+                    == '1'
+                )
+                    ? 'selected'
+                    : ''
+                    ?>>
 
                     Administrador
 
                 </option>
 
-                <option
-                    value="2"
-                    <?= (
-                        ($_GET['id_tipo'] ?? '')
-                        == '2'
-                    )
-                        ? 'selected'
-                        : ''
-                    ?>
-                >
+                <option value="2" <?= (
+                    ($_GET['id_tipo'] ?? '')
+                    == '2'
+                )
+                    ? 'selected'
+                    : ''
+                    ?>>
 
                     Usuario
 
                 </option>
 
-                <option
-                    value="3"
-                    <?= (
-                        ($_GET['id_tipo'] ?? '')
-                        == '3'
-                    )
-                        ? 'selected'
-                        : ''
-                    ?>
-                >
+                <option value="3" <?= (
+                    ($_GET['id_tipo'] ?? '')
+                    == '3'
+                )
+                    ? 'selected'
+                    : ''
+                    ?>>
 
                     Refugio
 
@@ -166,46 +121,37 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
                 </option>
 
-                <option
-                    value="activo"
-                    <?= (
-                        ($_GET['estado'] ?? '')
-                        == 'activo'
-                    )
-                        ? 'selected'
-                        : ''
-                    ?>
-                >
+                <option value="activo" <?= (
+                    ($_GET['estado'] ?? '')
+                    == 'activo'
+                )
+                    ? 'selected'
+                    : ''
+                    ?>>
 
                     Activo
 
                 </option>
 
-                <option
-                    value="inactivo"
-                    <?= (
-                        ($_GET['estado'] ?? '')
-                        == 'inactivo'
-                    )
-                        ? 'selected'
-                        : ''
-                    ?>
-                >
+                <option value="inactivo" <?= (
+                    ($_GET['estado'] ?? '')
+                    == 'inactivo'
+                )
+                    ? 'selected'
+                    : ''
+                    ?>>
 
                     Inactivo
 
                 </option>
 
-                <option
-                    value="bloqueado"
-                    <?= (
-                        ($_GET['estado'] ?? '')
-                        == 'bloqueado'
-                    )
-                        ? 'selected'
-                        : ''
-                    ?>
-                >
+                <option value="bloqueado" <?= (
+                    ($_GET['estado'] ?? '')
+                    == 'bloqueado'
+                )
+                    ? 'selected'
+                    : ''
+                    ?>>
 
                     Bloqueado
 
@@ -221,6 +167,8 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
         </form>
 
+        <?php include "view/componentes/informacion.php"; ?>
+
         <!-- GRID -->
 
         <section class="usuarios-grid">
@@ -235,25 +183,21 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
             <?php else: ?>
 
-                <?php foreach ($data as $usuario): ?>
+                <?php foreach ($data['usuarios'] as $usuario): ?>
 
                     <article class="usuario-card">
 
                         <!-- FOTO -->
 
-                        <img
-                            class="usuario-imagen"
-                            src="<?= !empty(
-                                    $usuario->getFotografia()
-                                )
-                                    ? '/uploads/' .
-                                      htmlspecialchars(
-                                          $usuario->getFotografia()
-                                      )
-                                    : '/view/img/UsuarioGenerico.png'
-                                ?>"
-                            alt="Usuario"
-                        >
+                        <img class="usuario-imagen" src="<?= !empty(
+                            $usuario->getFotografia()
+                        )
+                            ? '/uploads/' .
+                            htmlspecialchars(
+                                $usuario->getFotografia()
+                            )
+                            : '/view/img/UsuarioGenerico.png'
+                            ?>" alt="Usuario">
 
                         <!-- NOMBRE -->
 
@@ -346,10 +290,7 @@ if ($_SESSION['usuario']['tipo'] !== 1){
 
                             <!-- VER -->
 
-                            <a
-                                class="boton-ver"
-                                href="/usuarios/<?= $usuario->getIdUsuario() ?>"
-                            >
+                            <a class="boton-ver" href="/usuarios/<?= $usuario->getIdUsuario() ?>">
 
                                 Ver perfil
 
@@ -363,10 +304,7 @@ if ($_SESSION['usuario']['tipo'] !== 1){
                                 != $usuario->getIdUsuario()
                             ): ?>
 
-                                <a
-                                    class="boton-mensaje"
-                                    href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add"
-                                >
+                                <a class="boton-mensaje" href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add">
 
                                     Mensaje
 

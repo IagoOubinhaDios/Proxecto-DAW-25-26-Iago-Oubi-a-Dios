@@ -5,6 +5,7 @@ use view\View;
 use core\Request;
 use core\Response;
 use model\UsuarioModel;
+use model\AnimalModel;
 use model\RefugioModel;
 use model\vo\UsuarioVo;
 use Exception;
@@ -44,9 +45,15 @@ class AuthController extends Controller
     {
         if (isset($_SESSION['usuario'])) {
 
-            header("Location: /animales");
+            $this->vista->showView(
+                "lista_animales",
+                [
+                    'animales' => AnimalModel::getFilter(),
+                    'success' => 'Ya has iniciado sesión'
+                ]
+            );
 
-            exit;
+            return;
         }
 
         $this->vista->showView("login");
@@ -55,15 +62,22 @@ class AuthController extends Controller
     public function login()
     {
         $user = UsuarioModel::getByNombreUsuarioPassword(
-            trim($_POST['nombre_usuario']),
-            trim($_POST['contrasena'])
+            trim($_POST['nombre_usuario'] ?? ''),
+            trim($_POST['contrasena'] ?? '')
         );
 
         if ($user === null) {
 
-            header("Location: /login?error=1");
+            $this->vista->showView(
+                "login",
+                [
+                    'errores' => [
+                        'Usuario o contraseña incorrectos'
+                    ]
+                ]
+            );
 
-            exit;
+            return;
         }
 
         $token = self::createJwt($user, 3600);
@@ -91,16 +105,21 @@ class AuthController extends Controller
 
         if ($user->getIdTipo() == 3) {
 
-            header(
-                "Location: /animales?id_refugio=" . $user->getIdRefugio()
-            );
+            $animales = AnimalModel::getFilter([
+                'id_refugio' => $user->getIdRefugio()
+            ]);
 
         } else {
 
-            header("Location: /animales");
+            $animales = AnimalModel::getFilter();
         }
 
-        exit;
+        $this->vista->showView(
+            "lista_animales",
+            [
+                'animales' => $animales
+            ]
+        );
     }
 
 
@@ -132,31 +151,37 @@ class AuthController extends Controller
             "/"
         );
 
-        $this->vista->showView("login");
+        $this->vista->showView(
+            "login",
+            [
+                'success' => 'Sesión cerrada correctamente'
+            ]
+        );
 
         exit;
     }
 
-    public function validateToken()
+    // public function validateToken()
+    // {
+    //     $token = $this->request->getHeader('Authorization');
+
+    //     if (!isset($token)) {
+    //         Response::json(["messaje" => "Usuario no autenticado."], 401);
+    //         return;
+    //     }
+
+    //     $token = str_replace('Bearer ', '', $token);
+
+    //     try {
+    //         $payload = JWT::decode($token, new Key($this->secretKey, 'HS256'));
+    //         Response::json(["messaje" => "Usuario con id $payload->sub e email $payload->email. Autenticado!!"], 200);
+    //     } catch (Exception $th) {
+    //         Response::json(["messaje" => "Usuario no autenticado."], 401);
+    //     }
+    // }
+
+    private function createJwt(UsuarioVo $vo, $expireSeconds)
     {
-        $token = $this->request->getHeader('Authorization');
-
-        if (!isset($token)) {
-            Response::json(["messaje" => "Usuario no autenticado."], 401);
-            return;
-        }
-
-        $token = str_replace('Bearer ', '', $token);
-
-        try {
-            $payload = JWT::decode($token, new Key($this->secretKey, 'HS256'));
-            Response::json(["messaje" => "Usuario con id $payload->sub e email $payload->email. Autenticado!!"], 200);
-        } catch (Exception $th) {
-            Response::json(["messaje" => "Usuario no autenticado."], 401);
-        }
-    }
-
-    private function createJwt(UsuarioVo $vo, $expireSeconds) {
         $payload = [
             "sub" => $vo->getIdUsuario(),
             "nombre" => $vo->getNombreUsuario(),
