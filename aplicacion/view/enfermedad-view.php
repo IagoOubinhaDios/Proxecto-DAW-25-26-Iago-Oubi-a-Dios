@@ -1,5 +1,10 @@
 <?php
 
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: /animales");
+    exit();
+}
+
 $enfermedad = $data['enfermedad'];
 
 $permisoModificar =
@@ -32,6 +37,10 @@ $permisoModificar =
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -159,7 +168,7 @@ $permisoModificar =
         </form>
 
         <!-- VOLVER -->
-        <a class="boton-secundario" href="javascript:history.back()">
+        <a class="boton-secundario" href="/enfermedades">
 
             Volver
 

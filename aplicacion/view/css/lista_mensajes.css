@@ -1,0 +1,140 @@
+/* BODY */
+
+body {
+    background-color: #eaf4ff;
+    font-family: 'Poppins', sans-serif;
+    color: #1f2937;
+}
+
+
+/* CONTENEDOR */
+
+.listado-mensajes {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem 8rem;
+}
+
+
+/* TITULO */
+
+h1 {
+    text-align: center;
+
+    margin: 2rem 0;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    color: #1e3a8a;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        1px 1px 2px rgba(0, 0, 0, .12);
+}
+
+
+/* LISTA */
+
+.mensajes-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+/* TARJETA */
+
+.mensaje-card {
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 1.5rem;
+
+    border-left: 6px solid #1e3a8a;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .08);
+
+    cursor: pointer;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.mensaje-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, .12);
+}
+
+
+/* CONTENIDO */
+
+.mensaje-contenido {
+    font-size: 1rem;
+    line-height: 1.7;
+
+    margin-bottom: 1rem;
+
+    color: #1f2937;
+
+    overflow-wrap: break-word;
+}
+
+
+/* INFO */
+
+.mensaje-info {
+    font-size: .95rem;
+
+    color: #64748b;
+
+    margin-top: .4rem;
+}
+
+.mensaje-info strong {
+    color: #1e3a8a;
+}
+
+
+/* SIN MENSAJES */
+
+.sin-resultados {
+    background: white;
+
+    padding: 2rem;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    font-size: 1.1rem;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, .08);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .listado-mensajes {
+        padding: 1.5rem .75rem 6rem;
+    }
+
+    .mensaje-card {
+        padding: 1.2rem;
+    }
+
+    .mensaje-contenido {
+        font-size: .95rem;
+    }
+
+}

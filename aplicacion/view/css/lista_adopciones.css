@@ -1,188 +1,187 @@
-/* RESET */
-
-* {
-
-    margin: 0;
-    padding: 0;
-
-    box-sizing: border-box;
-
-}
-
-
-/* BODY */
-
-body {
-
-    background: #434343;
-
-    font-family: Arial, Helvetica, sans-serif;
-
-    color: white;
-
-    padding-top: 81px;
-    padding-bottom: 81px;
-
-}
-
-
 /* CONTENEDOR PRINCIPAL */
 
 .listado-de-adopciones {
-
     width: 100%;
-    max-width: 1200px;
-
+    max-width: 1300px;
     margin: 0 auto;
-
-    padding: 30px 20px 100px;
-
+    padding: 2rem 1rem 8rem;
 }
 
 
 /* TITULO */
 
 h1 {
-
     text-align: center;
+    margin-bottom: 2.5rem;
 
-    margin-bottom: 40px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 1px;
 
+    color: #1e3a8a;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .15);
 }
 
 
 /* GRID */
 
 .adopciones-grid {
-
     display: grid;
 
     grid-template-columns:
-        repeat(auto-fit, minmax(220px, 280px));
+        repeat(auto-fit, minmax(280px, 320px));
 
     justify-content: center;
 
-    gap: 25px;
-
+    gap: 2rem;
 }
 
 
 /* TARJETA */
 
 .adopcion {
-
-    background: #727272;
-
+    background: white;
     border-radius: 20px;
-
-    border: 1px solid #ffaf53;
-
     overflow: hidden;
-
     cursor: pointer;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
 
-    transition: transform 0.3s;
+    width: 100%;
+    height: 430px; /* altura fija más razonable */
 
+    display: flex;
+    flex-direction: column;
 }
 
-
 .adopcion:hover {
+    transform: translateY(-6px);
 
-    transform: translateY(-5px);
-
+    box-shadow:
+        0 12px 24px rgba(0, 0, 0, .12);
 }
 
 
 /* FOTO */
 
 .fotos {
-
     width: 100%;
-    height: 180px;
-
+    height: 220px;
     overflow: hidden;
-
 }
 
-
 .imagen-animal {
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
-
 }
 
 
 /* CONTENIDO */
 
 .nombre {
+    font-size: 1.4rem;
+    font-weight: 700;
 
-    font-size: 20px;
+    color: #1e3a8a;
 
-    font-weight: bold;
-
-    margin: 15px 15px 10px;
-
-    padding-left: 8px;
-
+    padding: 1rem 1rem .5rem;
 }
 
 .raza-subraza,
 .edad,
 .sexo,
 .fecha-adopcion,
+.adoptante,
+.estado-adopcion {
+    padding: 0 .9rem;
+    margin-bottom: .75rem;
+
+    font-size: .95rem;
+}
+
 .adoptante {
+    font-weight: 600;
+}
 
-    font-size: 14px;
 
-    margin: 0 15px 10px;
+/* ESTADOS */
 
-    padding-left: 8px;
+.estado-adopcion {
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0 .9rem;
 
+    font-weight: 700;
+}
+
+.estado-1 {
+    color: #2563eb;
+    /* Pendiente */
+}
+
+.estado-2 {
+    color: #15803d;
+    /* Aceptada */
+}
+
+.estado-3 {
+    color: #b91c1c;
+    /* Denegada */
+}
+
+.estado-4 {
+    color: #d97706;
+    /* Cancelada */
 }
 
 
 /* ENLACES */
 
 .enlaces {
-
-    margin-top: 50px;
+    margin-top: 4rem;
+    margin-bottom: 3rem;
 
     display: flex;
-
     justify-content: center;
-
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
+.enlaces a {
+    background: #1e3a8a;
+    color: white;
 
-p a {
+    padding: .8rem 1.5rem;
 
-    color: #ffaf53;
+    border-radius: 10px;
 
     text-decoration: none;
+    font-weight: 600;
 
-    font-weight: bold;
-
+    transition: .25s;
 }
 
-
-p a:hover {
-
-    text-decoration: underline;
-
+.enlaces a:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 
 /* RESPONSIVE */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     .adopciones-grid {
-
         grid-template-columns: 1fr;
-
     }
 
+    .adopcion {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        margin-bottom: 2rem;
+    }
 }

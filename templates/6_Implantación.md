@@ -7,11 +7,84 @@
   - [2- Manual de usuario](#2--manual-de-usuario)
   - [3- Melloras futuras](#3--melloras-futuras)
 
----
 
 # 1- Manual técnico
 
 ## 1.1- Instalación
+
+Para executar a aplicación nun contorno de produción será necesario dispoñer dun servizo de hosting compatible con PHP e MySQL, así como dun dominio asociado á aplicación.
+
+### Requisitos de hardware
+
+Ao tratarse dunha aplicación web de tamaño reducido, os requisitos mínimos recomendados son:
+
+* 1 vCPU.
+* 1 GB de memoria RAM.
+* Entre 2 e 3 GB de almacenamento SSD.
+* Conectividade permanente a Internet.
+
+### Software necesario
+
+O servidor deberá contar con:
+
+* Sistema operativo Linux.
+* Servidor web Apache.
+* PHP 8.0 ou superior.
+* MySQL.
+* PHPMyAdmin para a administración da base de datos.
+* Certificado SSL para permitir conexións seguras mediante HTTPS.
+* Panel de administración tipo cPanel ou similar.
+
+### Pasos de instalación
+
+1. Contratar un servizo de hosting compatible con PHP e MySQL.
+2. Rexistrar e configurar un dominio para a aplicación (por exemplo, **[www.pawtnersfurever.com](http://www.pawtnersfurever.com)**).
+3. Crear unha base de datos MySQL desde o panel de administración do hosting.
+4. Crear un usuario con permisos completos sobre a base de datos.
+5. Importar o ficheiro SQL incluído no proxecto mediante PHPMyAdmin.
+6. Subir os ficheiros da aplicación ao directorio público do servidor mediante FTP ou o xestor de ficheiros do hosting.
+7. Configurar os parámetros de conexión á base de datos no ficheiro de configuración da aplicación:
+
+   * Host.
+   * Nome da base de datos.
+   * Usuario.
+   * Contrasinal.
+8. Configurar os permisos necesarios para os directorios destinados á subida de imaxes.
+9. Activar o certificado SSL para garantir a comunicación segura mediante HTTPS.
+10. Comprobar o correcto funcionamento da aplicación accedendo ao dominio configurado.
+
+### Usuarios da aplicación
+
+A aplicación contará cos seguintes perfís de usuario:
+
+* **Administrador:** responsable da xestión global da plataforma.
+* **Refuxio ou protectora:** encargado da publicación e administración dos animais.
+* **Usuario adoptante:** poderá consultar animais, gardar favoritos, comentar e solicitar adopcións.
+
+### Diagrama de despregue
+
+A aplicación seguirá unha arquitectura cliente-servidor composta por:
+
+* Cliente web accesible mediante navegador.
+* Servidor Apache con PHP.
+* Base de datos MySQL.
+* Panel de administración PHPMyAdmin.
+* Comunicación segura mediante HTTPS.
+
+### Contorno empregado durante o desenvolvemento
+
+Aínda que o despregue previsto para produción é o descrito anteriormente, durante o desenvolvemento e realización das probas utilizouse un contorno local baseado en:
+
+* XAMPP.
+* Apache.
+* PHP 8.
+* MySQL.
+* PHPMyAdmin.
+
+Este contorno permitiu desenvolver e validar a aplicación sen necesidade de contratar un servizo de hosting durante a fase académica do proxecto.
+
+
+<!-- ## 1.1- Instalación
 
 Para poder executar e continuar o desenvolvemento da aplicación web de adopción de animais será necesario dispoñer dos seguintes requisitos técnicos e seguir os pasos descritos a continuación.
 
@@ -70,9 +143,8 @@ A aplicación seguirá unha arquitectura cliente-servidor:
 - Cliente web accesible desde navegador.
 - Servidor Apache con PHP.
 - Base de datos MySQL.
-- Comunicación mediante protocolo HTTPS.
+- Comunicación mediante protocolo HTTPS. -->
 
----
 
 ## 1.2- Administración do sistema
 
@@ -129,7 +201,6 @@ Os principais tipos de incidencias que poden aparecer son:
 
 Nestes casos revisaranse os rexistros do servidor e realizaranse tarefas de mantemento correctivo.
 
----
 
 # 2- Manual de usuario
 
@@ -183,7 +254,7 @@ Para consultar animais non será necesario, pero si para publicar información o
 
 Cada perfil de animal e de refuxio incluirá a posibilidade de mandar mensaxes ao refuxio correspondente.
 
----
+
 
 # 3- Melloras futuras
 
@@ -191,6 +262,7 @@ No futuro poderían implementarse novas funcionalidades para ampliar as capacida
 
 - Aplicación móbil para Android e iOS.
 - Xeolocalización de refuxios e animais.
+- Posibilidade de que os refuxios leven un rexistro dos estados polos que un animal pasa.
 - Integración con redes sociais.
 - Notificacións por correo electrónico.
 - Integración con clínicas veterinarias.

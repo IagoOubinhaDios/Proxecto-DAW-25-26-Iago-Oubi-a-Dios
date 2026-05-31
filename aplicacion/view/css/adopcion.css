@@ -1,409 +1,194 @@
-/* =========================
-   RESET
-========================= */
-
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* =========================
-   VARIABLES
-========================= */
-
-:root {
-    --color-fondo: #434343;
-    --color-card: #727272;
-    --color-borde: #ffaf53;
-
-    --color-texto: #ffffff;
-    --color-secundario: #d9d9d9;
-
-    --color-boton: #227cd0;
-    --color-boton-hover: #1b65aa;
-
-    --radio: 20px;
-
-    --shadow:
-        0 4px 12px rgba(0, 0, 0, 0.25);
-
-    --transition: 0.3s ease;
-
-    --max-width: 850px;
-}
-
-/* =========================
-   BODY
-========================= */
+/* CONTENEDOR GENERAL */
 
 body {
-    background: var(--color-fondo);
-
-    font-family: Arial, Helvetica, sans-serif;
-
-    color: var(--color-texto);
-
-    min-height: 100vh;
-
-    line-height: 1.5;
+    font-family: 'Poppins', sans-serif;
+    padding-bottom: 140px;
 }
 
-/* =========================
-   CONTENEDOR PRINCIPAL
-========================= */
-
-.detalle-adopcion {
-
-    width: 100%;
-    max-width: var(--max-width);
-
-    margin: 0 auto;
-
-    padding:
-        calc(81px + 30px)
-        20px
-        120px;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 24px;
-}
-
-/* =========================
-   TÍTULO
-========================= */
-
-.titulo-adopcion {
-
+h1 {
     text-align: center;
 
-    font-size: clamp(2rem, 5vw, 2.8rem);
+    margin: 2rem auto;
 
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
 
-    margin-bottom: 10px;
+    color: #1e3a8a;
 }
 
-/* =========================
-   TARJETA
-========================= */
+/* TARJETA */
 
-.tarjeta-adopcion {
+.detalles-adopcion,
+body>p {
+    max-width: 900px;
 
-    background: var(--color-card);
-
-    border: 1px solid var(--color-borde);
-
-    border-radius: var(--radio);
-
-    box-shadow: var(--shadow);
-
-    overflow: hidden;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* =========================
-   CABECERA TARJETA
-========================= */
+/* Si no quieres modificar el HTML,
+   convertimos los párrafos en una tarjeta */
 
-.cabecera-adopcion {
+body>p {
+    background: white;
 
-    padding: 24px;
-
-    background: rgba(0,0,0,0.15);
-
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 12px;
-}
-
-/* =========================
-   NOMBRE ANIMAL
-========================= */
-
-.nombre-animal {
-
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-
-    font-weight: bold;
-
-    color: white;
-}
-
-/* =========================
-   ESTADO
-========================= */
-
-.estado-adopcion {
-
-    width: fit-content;
-
-    padding: 8px 14px;
-
-    border-radius: 999px;
-
-    background: var(--color-borde);
-
-    color: black;
-
-    font-weight: bold;
-
-    font-size: 0.95rem;
-}
-
-/* =========================
-   CONTENIDO
-========================= */
-
-.contenido-adopcion {
-
-    padding: 28px;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 18px;
-}
-
-/* =========================
-   BLOQUES
-========================= */
-
-.bloque-info {
-
-    background: rgba(255,255,255,0.05);
-
-    border-radius: 16px;
-
-    padding: 18px 20px;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 10px;
-}
-
-/* =========================
-   TÍTULOS BLOQUES
-========================= */
-
-.bloque-info h2 {
-
-    font-size: 1.2rem;
-
-    color: var(--color-borde);
-
-    margin-bottom: 4px;
-}
-
-/* =========================
-   TEXTO
-========================= */
-
-.info-linea {
-
-    font-size: 1rem;
-
-    padding-left: 6px;
-}
-
-.info-linea strong {
-
-    color: white;
-}
-
-/* =========================
-   MENSAJE
-========================= */
-
-.mensaje-adopcion {
-
-    background: rgba(0,0,0,0.18);
+    border: 1px solid #dbeafe;
 
     border-radius: 14px;
 
-    padding: 16px;
+    padding: 1rem 1.25rem;
 
-    white-space: pre-wrap;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
 
-    line-height: 1.7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    color: #1f2937;
+
+    line-height: 1.6;
 }
 
-/* =========================
-   BOTONES
-========================= */
+body>p strong {
+    color: #1e3a8a;
+
+    font-weight: 700;
+}
+
+/* MENSAJE */
+
+body>p:nth-of-type(5) {
+    border-left: 5px solid #2563eb;
+}
+
+/* ACCIONES */
 
 .acciones-adopcion {
+    max-width: 900px;
+
+    margin: 1.5rem auto;
 
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
 
-    gap: 16px;
-
-    justify-content: center;
-
-    margin-top: 10px;
+    gap: 1rem;
 }
 
-/* =========================
-   BOTONES
-========================= */
+/* FORMULARIOS DE ACCIÓN */
 
-.boton-adopcion,
+.acciones-adopcion form,
+body>form {
+    max-width: 900px;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* BOTONES */
+
 .boton-secundario {
+    display: flex;
 
-    min-width: 220px;
-    min-height: 58px;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 50px;
 
     border: none;
-    border-radius: var(--radio);
 
-    background: var(--color-boton);
+    border-radius: 12px;
+
+    background: #64748b;
 
     color: white;
 
     text-decoration: none;
 
+    font-family: inherit;
     font-size: 1rem;
-    font-weight: bold;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 12px 20px;
+    font-weight: 600;
+    line-height: 1.2;
 
     cursor: pointer;
 
     transition:
-        background var(--transition),
-        transform var(--transition);
+        background .2s ease,
+        transform .2s ease;
 }
 
-/* HOVER */
-
-.boton-adopcion:hover,
 .boton-secundario:hover {
-
-    background: var(--color-boton-hover);
+    background: #475569;
 
     transform: translateY(-2px);
 }
 
-/* =========================
-   BOTÓN DENEGAR
-========================= */
+/* ACEPTAR */
+
+.acciones-adopcion form:first-child .boton-secundario {
+    background: #16a34a;
+}
+
+.acciones-adopcion form:first-child .boton-secundario:hover {
+    background: #15803d;
+}
+
+/* DENEGAR */
 
 .boton-denegar {
-
-    background: #c0392b;
+    background: #dc2626;
 }
 
 .boton-denegar:hover {
-
-    background: #a93226;
+    background: #b91c1c;
 }
 
-/* =========================
-   BOTÓN CANCELAR
-========================= */
+/* CANCELAR */
 
 .boton-cancelar {
-
-    background: #d68910;
+    background: #f59e0b;
 }
 
 .boton-cancelar:hover {
-
-    background: #b9770e;
+    background: #d97706;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* ENLACE VOLVER */
+
+a.boton-secundario {
+    max-width: 900px;
+
+    margin: 1rem auto;
+
+    display: flex;
+}
+
+/* FOCUS ACCESIBLE */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #2563eb;
+
+    outline-offset: 2px;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
 
-    .detalle-adopcion {
-
-        padding-left: 14px;
-        padding-right: 14px;
+    h1 {
+        margin: 1.5rem 1rem;
     }
 
-    .contenido-adopcion {
-
-        padding: 20px;
+    body>p,
+    .acciones-adopcion,
+    body>form,
+    a.boton-secundario {
+        margin-left: 1rem;
+        margin-right: 1rem;
     }
 
-    .cabecera-adopcion {
-
-        padding: 20px;
-    }
-
-    .acciones-adopcion {
-
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .boton-adopcion,
-    .boton-secundario {
-
-        width: 100%;
-    }
-}
-
-/* =========================
-   RESPONSIVE MÓVIL
-========================= */
-
-@media (max-width: 480px) {
-
-    .titulo-adopcion {
-
-        font-size: 1.8rem;
-    }
-
-    .nombre-animal {
-
-        font-size: 1.5rem;
-    }
-
-    .bloque-info {
-
-        padding: 16px;
-    }
-
-    .info-linea {
-
-        font-size: 0.95rem;
-    }
-
-    .boton-adopcion,
-    .boton-secundario {
-
-        min-height: 54px;
-
-        font-size: 0.95rem;
-    }
-}
-
-/* =========================
-   REDUCCIÓN ANIMACIONES
-========================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    * {
-
-        transition: none !important;
-
-        scroll-behavior: auto !important;
+    body>p {
+        padding: 0.9rem 1rem;
     }
 }

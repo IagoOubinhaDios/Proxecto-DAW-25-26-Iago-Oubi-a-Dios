@@ -23,6 +23,10 @@ $id_usuario =
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -36,9 +40,12 @@ $id_usuario =
 
     <div class="listado-de-comentarios">
 
+        <?php include "view/componentes/informacion.php"; ?>
+
         <div class="foto-animal">
 
-            <img class="imagen-animal" src="/uploads/<?= $animal->getFotografia() ?>" alt="Animal">
+            <img class="imagen-animal" src="/uploads/<?= $animal->getFotografia() ?>"
+                onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
 
         </div>
 
@@ -48,7 +55,7 @@ $id_usuario =
 
         </div>
 
-        <div class="comentarios-grid">
+        <div class="comentarios-flex">
 
             <?php if (empty($comentarios)): ?>
 
@@ -64,7 +71,8 @@ $id_usuario =
 
                 <?php foreach ($comentarios as $row): ?>
 
-                    <div class="comentario-card" onclick="window.location.href='/comentarios/<?= $row->getIdComentario() ?>'">
+                    <div class="comentario-card"
+                        onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>/comentarios/<?= $row->getIdComentario() ?>'">
 
                         <div class="puntuacion">
                             Puntuación:
@@ -74,8 +82,8 @@ $id_usuario =
                         <div class="usuario">
                             Usuario:
                             <?php
-                                $usuario = UsuarioModel::getById((int) $row->getIdUsuario());
-                                echo $usuario->getNombreUsuario();
+                            $usuario = UsuarioModel::getById((int) $row->getIdUsuario());
+                            echo $usuario->getNombreUsuario();
                             ?>
                         </div>
 

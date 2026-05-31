@@ -1,4 +1,3 @@
-
 <header class="cabecera">
 
     <!-- LOGO + TÍTULO -->
@@ -29,18 +28,22 @@
             <div class="usuario-info">
 
                 <strong>
-                    <?= $_SESSION['usuario']['nombre_usuario'] ?>
+                    <?= $_SESSION['usuario']['nombre_usuario'] ?? 'Invitado' ?>
                 </strong>
 
                 <span>
-                    <?= $_SESSION['usuario']['email'] ?>
+                    <?= $_SESSION['usuario']['email'] ?? '' ?>
                 </span>
 
             </div>
 
-            <a href="/usuarios/<?= $_SESSION['usuario']['id'] ?>">
-                Perfil
-            </a>
+            <?php if ($_SESSION['usuario']): ?>
+
+                <a href="/usuarios/<?= $_SESSION['usuario']['id'] ?>">
+                    Perfil
+                </a>
+
+            <?php endif; ?>
 
             <?php if ($_SESSION['usuario']['tipo'] == 3): ?>
                 <a href="/animales?id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
@@ -56,33 +59,38 @@
                 Refugios
             </a>
 
-            <?php if ($_SESSION['usuario']['tipo'] != 2): ?>
-                <a href="<?= $_SESSION['usuario']['id_refugio'] ? '/refugios/' . $_SESSION['usuario']['id_refugio'] . '/adopciones' : '/adopciones' ?>">
-                    Adopciones
+            <?php if ($_SESSION['usuario']): ?>
+
+                <?php if ($_SESSION['usuario']['tipo'] != 2): ?>
+                    <a
+                        href="<?= $_SESSION['usuario']['id_refugio'] ? '/refugios/' . $_SESSION['usuario']['id_refugio'] . '/adopciones' : '/adopciones' ?>">
+                        Adopciones
+                    </a>
+
+                    <a href="/enfermedades">
+                        Enfermedades
+                    </a>
+                <?php endif; ?>
+
+                <?php if ($_SESSION['usuario']['tipo'] != 3): ?>
+
+                    <a href="/usuarios/<?= $_SESSION['usuario']['id'] ?>/favoritos">
+                        Favoritos
+                    </a>
+
+                <?php endif; ?>
+
+                <a href="/mensajes/<?= $_SESSION['usuario']['id'] ?>">
+                    Mensajes
                 </a>
 
-                <a href="/enfermedades">
-                    Enfermedades
-                </a>
-            <?php endif; ?>
+                <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
 
-            <?php if ($_SESSION['usuario']['tipo'] != 3): ?>
+                    <a href="/usuarios">
+                        Usuarios
+                    </a>
 
-                <a href="/usuarios/<?= $_SESSION['usuario']['id'] ?>/favoritos">
-                    Favoritos
-                </a>
-
-            <?php endif; ?>
-
-            <a href="/mensajes/<?= $_SESSION['usuario']['id'] ?>">
-                Mensajes
-            </a>
-
-            <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
-
-                <a href="/usuarios">
-                    Usuarios
-                </a>
+                <?php endif; ?>
 
             <?php endif; ?>
 

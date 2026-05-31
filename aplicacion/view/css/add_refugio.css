@@ -1,276 +1,183 @@
-/* =========================
-   RESET
-========================= */
+/* CONTENEDOR */
 
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.contenedor-formulario {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    padding: 0 20px 140px;
 }
 
-/* =========================
-   VARIABLES
-========================= */
+/* TITULO */
 
-:root {
-    --color-fondo: #434343;
-    --color-header: #164730;
-    --color-boton: #227cd0;
-    --color-boton-hover: #1b65aa;
-    --color-input: #d9d9d9;
-    --color-texto: #ffffff;
-    --color-texto-input: #000000;
-    --color-error: #ffb3b3;
+h1 {
+    text-align: center;
 
-    --radio: 20px;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    margin: 2rem 0;
 
-    --max-width: 420px;
-    --transition: 0.3s ease;
-}
-
-/* =========================
-   BODY
-========================= */
-
-body {
-    background: var(--color-fondo);
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--color-texto);
-
-    min-height: 100vh;
-    line-height: 1.5;
-}
-
-/* =========================
-   CONTENEDOR
-========================= */
-
-.contenedor-refugio {
-    min-height: 100vh;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-
-    padding:
-        calc(81px + 24px)
-        16px
-        120px;
-}
-
-/* =========================
-   TÍTULO
-========================= */
-
-.titulo-refugio {
-    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
 
-    text-align: center;
+    letter-spacing: 1px;
+
+    color: #1e3a8a;
 }
 
-/* =========================
-   FORMULARIO
-========================= */
+/* FORMULARIO */
 
 .formulario-refugio {
-    width: 100%;
-    max-width: var(--max-width);
+    background: white;
 
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
+    border-radius: 20px;
 
-/* =========================
-   GRUPOS
-========================= */
+    padding: 2rem;
 
-.grupo-formulario-refugio {
-    display: flex;
-    flex-direction: column;
-}
-
-/* =========================
-   LABELS
-========================= */
-
-.label-refugio {
-    margin-bottom: 8px;
-
-    font-size: 1rem;
-    font-weight: bold;
-
-    color: var(--color-texto);
-}
-
-/* =========================
-   INPUTS
-========================= */
-
-.input-refugio,
-.textarea-refugio {
-    width: 100%;
-
-    padding: 14px 16px;
-
-    border: 2px solid transparent;
-    border-radius: 16px;
-
-    background: var(--color-input);
-
-    color: var(--color-texto-input);
-
-    font-size: 1rem;
-
-    outline: none;
-
-    transition:
-        border-color var(--transition),
-        transform var(--transition),
-        background var(--transition);
-}
-
-/* =========================
-   TEXTAREA
-========================= */
-
-.textarea-refugio {
-    min-height: 140px;
-
-    resize: vertical;
-
-    line-height: 1.5;
-}
-
-/* =========================
-   FOCUS
-========================= */
-
-.input-refugio:focus,
-.textarea-refugio:focus {
-    border-color: #7ec8ff;
+    border: 1px solid #dbeafe;
 
     box-shadow:
-        0 0 0 4px rgba(126, 200, 255, 0.3);
+        0 4px 12px rgba(0, 0, 0, 0.08);
 
-    background: #efefef;
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
 }
 
-/* =========================
-   BOTONES
-========================= */
+/* CAMPOS */
 
-.contenedor-boton-refugio,
-.contenedor-volver {
-    width: 100%;
-    max-width: var(--max-width);
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
 }
 
-.boton-refugio,
-.boton-volver {
+.campo label {
+    font-weight: 600;
+
+    color: #1f2937;
+}
+
+/* INPUTS */
+
+.campo input,
+.campo textarea {
     width: 100%;
-    min-height: 60px;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    background: white;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.campo textarea {
+    resize: vertical;
+
+    min-height: 120px;
+}
+
+/* FOCUS ACCESIBLE */
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* FILE */
+
+input[type="file"] {
+    padding: 0.7rem;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-principal {
+    width: 100%;
+
+    min-height: 50px;
 
     border: none;
-    border-radius: var(--radio);
 
-    background: var(--color-boton);
+    border-radius: 12px;
+
+    background: #2563eb;
 
     color: white;
 
-    font-size: 1.05rem;
-    font-weight: 800;
-
-    text-decoration: none;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
 
     cursor: pointer;
 
     transition:
-        background var(--transition),
-        transform var(--transition);
-
-    padding: 12px 20px;
-
-    text-align: center;
+        background 0.25s ease,
+        transform 0.2s ease;
 }
 
-/* =========================
-   HOVER
-========================= */
-
-.boton-refugio:hover,
-.boton-volver:hover {
-    background: var(--color-boton-hover);
+.boton-principal:hover {
+    background: #1d4ed8;
 
     transform: translateY(-2px);
 }
 
-/* =========================
-   ACTIVE
-========================= */
+/* VOLVER */
 
-.boton-refugio:active,
-.boton-volver:active {
-    transform: scale(0.98);
+.boton-volver {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 220px;
+
+    margin: 1.5rem auto 0;
+
+    min-height: 48px;
+
+    background: #64748b;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
 }
 
-/* =========================
-   ERRORES
-========================= */
+.boton-volver:hover {
+    background: #475569;
 
-.contenedor-errores {
-    width: 100%;
-    max-width: var(--max-width);
-
-    background: rgba(255, 255, 255, 0.08);
-
-    border: 1px solid rgba(255,255,255,0.15);
-
-    border-radius: 16px;
-
-    padding: 16px;
+    transform: translateY(-2px);
 }
 
-.texto-error {
-    color: var(--color-error);
+/* RESPONSIVE */
 
-    font-size: 0.95rem;
+@media (max-width: 768px) {
 
-    margin-bottom: 6px;
-}
-
-.texto-error:last-child {
-    margin-bottom: 0;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 480px) {
-
-    .titulo-refugio {
-        font-size: 1.6rem;
+    .contenedor-formulario {
+        padding: 0 15px 140px;
     }
 
-    .input-refugio,
-    .textarea-refugio {
-        padding: 12px;
-        font-size: 0.95rem;
-    }
-
-    .boton-refugio,
-    .boton-volver {
-        min-height: 56px;
-        font-size: 1rem;
+    .formulario-refugio {
+        padding: 1.5rem;
     }
 }

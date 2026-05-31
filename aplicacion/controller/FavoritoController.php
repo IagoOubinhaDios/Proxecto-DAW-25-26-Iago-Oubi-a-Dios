@@ -6,6 +6,8 @@ use core\Request;
 use core\Response;
 use model\FavoritoModel;
 use model\AnimalModel;
+use model\EstadosAnimalModel;
+use model\RefugioModel;
 use model\vo\FavoritoVo;
 
 class FavoritoController extends Controller
@@ -25,6 +27,21 @@ class FavoritoController extends Controller
     public function index_usuario(int $idUsuario)
     {
         try {
+
+            if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id'] !== $idUsuario) {
+                $this->vista->showView(
+                    'lista_animales',
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'errores' => [
+                            'No tienes permitido ver los animales favoritos del usuario solicitado'
+                        ]
+                    ]
+                );
+                return;
+            }
 
             $favoritos = FavoritoModel::getByUsuarioId($idUsuario);
 
@@ -90,41 +107,6 @@ class FavoritoController extends Controller
 
             error_log(
                 "FavoritoController->store() " .
-                $th->getMessage()
-            );
-
-            Response::serverError();
-        }
-    }
-
-    public function destroy(int $idUsuario, int $idAnimal)
-    {
-        try {
-
-            $ok = FavoritoModel::delete(
-                $idUsuario,
-                $idAnimal
-            );
-
-            if (!$ok) {
-
-                Response::json(
-                    ['error' => 'No se pudo eliminar'],
-                    400
-                );
-
-                return;
-            }
-
-            Response::json(
-                ['message' => 'Favorito eliminado'],
-                200
-            );
-
-        } catch (\Throwable $th) {
-
-            error_log(
-                "FavoritoController->destroy() " .
                 $th->getMessage()
             );
 

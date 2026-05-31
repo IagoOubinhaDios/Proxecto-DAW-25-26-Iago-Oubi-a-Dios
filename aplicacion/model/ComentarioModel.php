@@ -33,11 +33,9 @@ class ComentarioModel extends Model
 
     public static function getById(int $id): ?ComentarioVo
     {
-        $sql = "SELECT C.*, U.nombre_usuario
-        FROM COMENTARIOS C
-        INNER JOIN USUARIOS U
-        ON C.id_usuario = U.id_usuario
-        WHERE C.id_comentario = :id";
+        $sql = "SELECT *
+        FROM COMENTARIOS
+        WHERE id_comentario = :id";
 
         $db = null;
 

@@ -1,325 +1,257 @@
-/* =========================
-   RESET
-========================= */
-
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* =========================
-   VARIABLES
-========================= */
-
-:root {
-    --color-fondo: #434343;
-    --color-boton: #227cd0;
-    --color-boton-hover: #1b65aa;
-    --color-input: #d9d9d9;
-    --color-texto: #ffffff;
-    --color-texto-input: #000000;
-    --color-error: #ffb3b3;
-
-    --radio: 20px;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-
-    --max-width: 420px;
-    --transition: 0.3s ease;
-}
-
-/* =========================
-   BODY
-========================= */
-
-body {
-    background: var(--color-fondo);
-
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--color-texto);
-
-    min-height: 100vh;
-
-    line-height: 1.5;
-}
-
-/* =========================
-   CONTENEDOR
-========================= */
+/* CONTENEDOR */
 
 .contenedor-mensaje {
-    min-height: 100vh;
+    max-width: 700px;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    margin: 0 auto;
 
-    gap: 24px;
-
-    padding:
-        calc(81px + 24px)
-        16px
-        120px;
+    padding: 0 20px 140px;
 }
 
-/* =========================
-   TÍTULO
-========================= */
+/* TÍTULO */
 
 .titulo-mensaje {
     text-align: center;
 
-    font-size: clamp(1.8rem, 4vw, 2.3rem);
+    margin: 2rem 0;
+
+    font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #1e3a8a;
 }
 
-/* =========================
-   TARJETA REFUGIO
-========================= */
+/* TARJETA USUARIO */
 
 .tarjeta-refugio-mensaje {
-    width: 100%;
-    max-width: var(--max-width);
-
-    background: #5a5a5a;
+    background: white;
 
     border-radius: 20px;
 
-    padding: 24px;
+    padding: 1.5rem;
 
-    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
 
-    text-align: center;
-}
+    border: 1px solid #dbeafe;
 
-.nombre-refugio-mensaje {
-    font-size: 1.4rem;
-    font-weight: bold;
-
-    color: white;
-}
-
-/* =========================
-   FORMULARIO
-========================= */
-
-.formulario-mensaje {
-    width: 100%;
-    max-width: var(--max-width);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
     display: flex;
     flex-direction: column;
 
-    gap: 20px;
+    align-items: center;
+
+    gap: 1rem;
 }
 
-/* =========================
-   GRUPOS
-========================= */
+.imagen-refugio-mensaje {
+    width: 180px;
+    height: 180px;
+
+    overflow: hidden;
+
+    border-radius: 16px;
+}
+
+.imagen-refugio-mensaje img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.nombre-refugio-mensaje {
+    font-size: 1.25rem;
+
+    font-weight: 700;
+
+    color: #1f2937;
+
+    text-align: center;
+}
+
+/* FORMULARIO */
+
+.formulario-mensaje {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 2rem;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
+}
+
+/* CAMPOS */
 
 .grupo-formulario-mensaje {
     display: flex;
     flex-direction: column;
-}
 
-/* =========================
-   LABELS
-========================= */
+    gap: 0.5rem;
+}
 
 .label-mensaje {
-    margin-bottom: 8px;
+    font-weight: 600;
 
-    font-size: 1rem;
-    font-weight: bold;
-
-    color: var(--color-texto);
+    color: #1f2937;
 }
 
-/* =========================
-   INPUTS
-========================= */
+/* TEXTAREA */
 
 .textarea-mensaje {
     width: 100%;
 
-    min-height: 180px;
+    min-height: 160px;
 
-    padding: 14px 16px;
+    padding: 0.9rem 1rem;
 
-    border: 2px solid transparent;
-    border-radius: 16px;
+    border: 1px solid #cbd5e1;
 
-    background: var(--color-input);
-
-    color: var(--color-texto-input);
+    border-radius: 12px;
 
     font-size: 1rem;
 
+    background: white;
+
+    box-sizing: border-box;
+
     resize: vertical;
 
-    outline: none;
-
-    line-height: 1.6;
-
     transition:
-        border-color var(--transition),
-        box-shadow var(--transition),
-        background var(--transition);
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
-
-/* =========================
-   FOCUS
-========================= */
 
 .textarea-mensaje:focus {
-    border-color: #7ec8ff;
+    outline: none;
 
-    box-shadow:
-        0 0 0 4px rgba(126, 200, 255, 0.3);
+    border-color: #2563eb;
 
-    background: #efefef;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* =========================
-   BOTÓN
-========================= */
+/* ERRORES */
 
-.contenedor-boton-mensaje,
-.contenedor-volver {
-    width: 100%;
-    max-width: var(--max-width);
+.contenedor-errores {
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 12px;
+
+    padding: 1rem;
 }
 
-.boton-mensaje,
-.boton-volver {
+.texto-error {
+    margin: 0.3rem 0;
+
+    color: #dc2626;
+
+    font-weight: 500;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.contenedor-boton-mensaje {
+    margin-top: 0.5rem;
+}
+
+.boton-mensaje {
     width: 100%;
-    min-height: 62px;
+
+    min-height: 50px;
 
     border: none;
-    border-radius: var(--radio);
 
-    background: var(--color-boton);
+    border-radius: 12px;
+
+    background: #2563eb;
 
     color: white;
 
-    font-size: 1.1rem;
-    font-weight: 800;
-
-    text-decoration: none;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 1rem;
+    font-weight: 600;
 
     cursor: pointer;
 
     transition:
-        background var(--transition),
-        transform var(--transition);
-
-    padding: 12px 20px;
-
-    text-align: center;
+        background 0.25s ease,
+        transform 0.2s ease;
 }
 
-/* =========================
-   HOVER
-========================= */
-
-.boton-mensaje:hover,
-.boton-volver:hover {
-    background: var(--color-boton-hover);
+.boton-mensaje:hover {
+    background: #1d4ed8;
 
     transform: translateY(-2px);
 }
 
-/* =========================
-   ACTIVE
-========================= */
+/* BOTÓN VOLVER */
 
-.boton-mensaje:active,
-.boton-volver:active {
-    transform: scale(0.98);
+.contenedor-volver {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 1.5rem;
 }
 
-/* =========================
-   ERRORES
-========================= */
+.boton-volver {
+    display: flex;
 
-.contenedor-errores {
-    width: 100%;
+    justify-content: center;
+    align-items: center;
 
-    background: rgba(255, 0, 0, 0.12);
+    width: 220px;
 
-    border: 1px solid rgba(255, 0, 0, 0.25);
+    min-height: 48px;
 
-    border-radius: 16px;
+    background: #64748b;
 
-    padding: 16px;
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
 }
 
-.texto-error {
-    color: var(--color-error);
+.boton-volver:hover {
+    background: #475569;
 
-    font-size: 0.95rem;
-
-    margin-bottom: 6px;
+    transform: translateY(-2px);
 }
 
-.texto-error:last-child {
-    margin-bottom: 0;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
 
-    .boton-mensaje,
-    .boton-volver {
-        font-size: 1rem;
+    .contenedor-mensaje {
+        padding: 0 15px 140px;
     }
 
-    .textarea-mensaje {
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .titulo-mensaje {
-        font-size: 1.6rem;
+    .formulario-mensaje {
+        padding: 1.5rem;
     }
 
-    .boton-mensaje,
-    .boton-volver {
-        min-height: 56px;
-
-        font-size: 1rem;
-    }
-
-    .textarea-mensaje {
-        padding: 12px;
-
-        font-size: 0.95rem;
-    }
-
-    .nombre-refugio-mensaje {
-        font-size: 1.2rem;
-    }
-}
-
-/* =========================
-   REDUCCIÓN DE ANIMACIONES
-========================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    * {
-        transition: none !important;
-        scroll-behavior: auto !important;
+    .imagen-refugio-mensaje {
+        width: 140px;
+        height: 140px;
     }
 }

@@ -1,4 +1,10 @@
 <?php
+
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: /animales");
+    exit();
+}
+
 $refugios = $data['refugios'];
 $estados = $data['estados'];
 ?>
@@ -12,8 +18,13 @@ $estados = $data['estados'];
 
     <title>Nuevo animal</title>
 
+    <link rel="stylesheet" href="/view/css/add_animal.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -21,139 +32,154 @@ $estados = $data['estados'];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Añadir animal</h1>
+    <main class="contenedor-animal">
 
-    <?php include "view/componentes/informacion.php"; ?>
+        <h1 class="titulo-animal">
+            Añadir animal
+        </h1>
 
-    <form method="POST" enctype="multipart/form-data" action="/animales">
+        <?php include "view/componentes/informacion.php"; ?>
 
-        <p>
-            Nombre:
-            <input type="text" name="nombre">
-        </p>
+        <form class="formulario-animal" method="POST" enctype="multipart/form-data" action="/animales">
 
-        <p>
-            Especie:
-            <input type="text" name="especie">
-        </p>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="nombre">
+                    Nombre
+                </label>
 
-        <p>
-            Raza:
-            <input type="text" name="raza">
-        </p>
+                <input class="input-animal" type="text" id="nombre" name="nombre">
+            </div>
 
-        <p>
-            Sexo:
-            <select name="sexo" class="input-animal" <?= $permisoModificar ? 'disabled' : '' ?>>
-                <option value="Macho">
-                    Macho
-                </option>
-                <option value="Hembra">
-                    Hembra
-                </option>
-            </select>
-        </p>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="especie">
+                    Especie
+                </label>
 
-        <p>
-            Edad:
-            <input type="number" name="edad" min="0">
-        </p>
+                <input class="input-animal" type="text" id="especie" name="especie">
+            </div>
 
-        <p>
-            Tamaño (en cm):
-            <input type="number" step="0.01" min="0" name="tamano">
-        </p>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="raza">
+                    Raza
+                </label>
 
-        <p>
-            Peso (en kg):
-            <input type="number" name="peso" step="0.01" min="0">
-        </p>
+                <input class="input-animal" type="text" id="raza" name="raza">
+            </div>
 
-        <p>
-            Descripción:
-            <input type="text" name="descripcion">
-        </p>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="sexo">
+                    Sexo
+                </label>
 
-        <!-- FOTO -->
+                <select class="input-animal" id="sexo" name="sexo">
+                    <option value="Macho">Macho</option>
+                    <option value="Hembra">Hembra</option>
+                </select>
+            </div>
 
-        <p>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="edad">
+                    Edad
+                </label>
 
-            Fotografía:
+                <input class="input-animal" type="number" id="edad" name="edad" min="0">
+            </div>
 
-            <input type="file" name="fotografia" accept="image/*">
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="tamano">
+                    Tamaño (cm)
+                </label>
 
-        </p>
+                <input class="input-animal" type="number" id="tamano" name="tamano" step="0.01" min="0">
+            </div>
 
-        <!-- ESTADO -->
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="peso">
+                    Peso (kg)
+                </label>
 
-        <p>
+                <input class="input-animal" type="number" id="peso" name="peso" step="0.01" min="0">
+            </div>
 
-            <label>Estado:</label>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="descripcion">
+                    Descripción
+                </label>
 
-            <select name="id_estado">
+                <textarea class="textarea-animal" id="descripcion" name="descripcion"></textarea>
+            </div>
 
-                <?php foreach ($estados as $estado): ?>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="fotografia">
+                    Fotografía
+                </label>
 
-                    <option value="<?= $estado->getIdEstado() ?>">
+                <input class="input-animal" type="file" id="fotografia" name="fotografia" accept="image/*">
+            </div>
 
-                        <?= $estado->getNombre() ?>
+            <div class="tarjeta-formulario-animal">
+                <label class="label-animal" for="id_estado">
+                    Estado
+                </label>
 
-                    </option>
+                <select class="input-animal" id="id_estado" name="id_estado">
 
-                <?php endforeach; ?>
+                    <?php foreach ($estados as $estado): ?>
 
-            </select>
-
-        </p>
-
-        <!-- REFUGIO -->
-
-        <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
-
-            <p>
-
-                <label>Refugio:</label><br>
-
-                <select name="id_refugio">
-
-                    <?php foreach ($refugios as $refugio): ?>
-
-                        <option value="<?= $refugio->getIdRefugio() ?>">
-
-                            <?= $refugio->getNombre() ?>
-
+                        <option value="<?= $estado->getIdEstado() ?>">
+                            <?= $estado->getNombre() ?>
                         </option>
 
                     <?php endforeach; ?>
 
                 </select>
+            </div>
 
-            </p>
+            <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
 
-        <?php else: ?>
+                <div class="tarjeta-formulario-animal">
+                    <label class="label-animal" for="id_refugio">
+                        Refugio
+                    </label>
 
-            <input type="hidden" name="id_refugio" value="<?= $_SESSION['usuario']['id_refugio'] ?>">
+                    <select class="input-animal" id="id_refugio" name="id_refugio">
 
-        <?php endif; ?>
+                        <?php foreach ($refugios as $refugio): ?>
 
-        <button type="submit">
-            Enviar
-        </button>
-    </form>
+                            <option value="<?= $refugio->getIdRefugio() ?>">
+                                <?= $refugio->getNombre() ?>
+                            </option>
 
-    <?php
-    if (!empty($errores)) {
+                        <?php endforeach; ?>
 
-        foreach ($errores as $error) {
+                    </select>
+                </div>
 
-            echo "<p style='color:red;'>$error</p>";
-        }
-    }
-    ?>
+            <?php else: ?>
 
-    <a href="/animales">
-        Volver
-    </a>
+                <input type="hidden" name="id_refugio" value="<?= $_SESSION['usuario']['id_refugio'] ?>">
+
+            <?php endif; ?>
+
+            <div class="contenedor-boton-animal">
+
+                <button class="boton-animal" type="submit">
+                    Añadir animal
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="contenedor-volver">
+
+            <a class="boton-volver" href="/animales">
+                Volver
+            </a>
+
+        </div>
+
+    </main>
 
     <?php include "view/componentes/footer.php"; ?>
 

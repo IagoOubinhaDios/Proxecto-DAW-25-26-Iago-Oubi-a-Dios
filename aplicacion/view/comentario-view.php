@@ -3,11 +3,8 @@ $comentario = $data['comentario'];
 $animal = $data['animal'];
 $usuario = $data['usuario'];
 
-$permisoModificar =
-    $_SESSION['usuario']['tipo'] == 1
-    ||
-    $_SESSION['usuario']['id']
-    == $comentario->getIdUsuario();
+$permisoModificar = $_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['id'] == $usuario->getIdUsuario();
+
 ?>
 
 <!DOCTYPE html>
@@ -24,6 +21,10 @@ $permisoModificar =
     <link rel="stylesheet" href="/view/css/add_comentario.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -58,7 +59,7 @@ $permisoModificar =
 
         </div>
 
-        <form class="formulario-comentario" method="POST" action="/comentarios/<?= $comentario->getIdComentario() ?>">
+        <form class="formulario-comentario" method="POST" action="/animales/<?= $comentario->getIdAnimal() ?>/comentarios/<?= $comentario->getIdComentario() ?>">
 
             <input type="hidden" name="_method" value="PUT">
 
@@ -105,7 +106,7 @@ $permisoModificar =
 
         <?php if ($permisoModificar): ?>
 
-            <form method="POST" action="/comentarios/<?= $comentario->getIdComentario() ?>">
+            <form method="POST" action="/animales/<?= $comentario->getIdAnimal() ?>/comentarios/<?= $comentario->getIdComentario() ?>">
 
                 <input type="hidden" name="_method" value="DELETE">
 

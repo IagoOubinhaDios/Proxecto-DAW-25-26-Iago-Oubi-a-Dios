@@ -7,19 +7,44 @@ $estados = $data['estados'];
 $enfermedades = $data['enfermedades'];
 $enfermedades_animal = $data['enfermedades_animal'];
 
-$id_usuario = $_SESSION['usuario']['id'];
+$usuarioLogueado = isset($_SESSION['usuario']);
 
-$esFavorito = FavoritoModel::existe(
-    $id_usuario,
-    $animal->getIdAnimal()
-);
+$id_usuario = $usuarioLogueado
+    ? $_SESSION['usuario']['id']
+    : null;
 
-$permisoModificar =
-    $_SESSION['usuario']['tipo'] == 2 ||
-    (
-        $_SESSION['usuario']['tipo'] == 3 &&
-        $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()
+$esFavorito = false;
+
+if ($usuarioLogueado) {
+    $esFavorito = FavoritoModel::existe(
+        $id_usuario,
+        $animal->getIdAnimal()
     );
+}
+
+$permisoModificar = true;
+
+if ($usuarioLogueado) {
+
+    $permisoModificar =
+        $_SESSION['usuario']['tipo'] == 2 ||
+        (
+            $_SESSION['usuario']['tipo'] == 3 &&
+            $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()
+        );
+}
+
+$permisoModificar = true;
+
+if ($usuarioLogueado) {
+
+    $permisoModificar =
+        $_SESSION['usuario']['tipo'] == 2 ||
+        (
+            $_SESSION['usuario']['tipo'] == 3 &&
+            $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()
+        );
+}
 ?>
 
 <!DOCTYPE html>
@@ -36,6 +61,10 @@ $permisoModificar =
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -47,9 +76,8 @@ $permisoModificar =
 
         <!-- IMAGEN -->
 
-        <img class="imagen-animal" src="<?= $animal->getFotografia()
-            ? '/uploads/' . $animal->getFotografia()
-            : '/uploads/default.png' ?>">
+        <img class="imagen-animal" src="/uploads/<?= $animal->getFotografia() ?>"
+            onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
 
 
         <!-- FORMULARIO -->
@@ -186,8 +214,6 @@ $permisoModificar =
 
             <!-- ENFERMEDADES -->
 
-            <!-- ENFERMEDADES -->
-
             <div class="grupo-animal">
 
                 <label class="label-animal">
@@ -296,58 +322,63 @@ $permisoModificar =
 
         <!-- BOTÓN COMENTARIOS -->
 
-        <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
-            Ver comentarios
-        </a>
 
-        <!-- BOTÓN ADOPTAR -->
+        <?php if ($usuarioLogueado): ?>
 
-        <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
-
-            <a class="boton-secundario" href="/adopciones/create/<?= $animal->getIdAnimal() ?>">
-                Adoptar
+            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
+                Ver comentarios
             </a>
 
-        <?php endif; ?>
+            <!-- BOTÓN ADOPTAR -->
 
-        <!-- VER ADOPCIONES -->
+            <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
 
-        <?php if ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] == $animal->getIdRefugio()): ?>
-            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/adopciones">
-                Ver solicitudes de adopcion
+                <a class="boton-secundario" href="/adopciones/create/<?= $animal->getIdAnimal() ?>">
+                    Adoptar
+                </a>
 
-            </a>
+            <?php endif; ?>
 
-            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades">
-                Ver enfermedades
-            </a>
-        <?php endif; ?>
+            <!-- VER ADOPCIONES -->
 
-        <!-- FAVORITOS -->
+            <?php if ($_SESSION['usuario']['tipo'] == 1 || ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] == $animal->getIdRefugio())): ?>
+                <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/adopciones">
+                    Ver solicitudes de adopcion
 
-        <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
+                </a>
 
-            <?php if (!$esFavorito): ?>
+                <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades">
+                    Ver enfermedades
+                </a>
+            <?php endif; ?>
 
-                <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
+            <!-- FAVORITOS -->
 
-                    <button type="submit" class="boton-secundario">
-                        Añadir a favoritos
-                    </button>
+            <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
 
-                </form>
+                <?php if (!$esFavorito): ?>
 
-            <?php else: ?>
+                    <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
 
-                <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
+                        <button type="submit" class="boton-secundario">
+                            Añadir a favoritos
+                        </button>
 
-                    <input type="hidden" name="_method" value="DELETE">
+                    </form>
 
-                    <button type="submit" class="boton-secundario">
-                        Quitar de favoritos
-                    </button>
+                <?php else: ?>
 
-                </form>
+                    <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
+
+                        <input type="hidden" name="_method" value="DELETE">
+
+                        <button type="submit" class="boton-secundario">
+                            Quitar de favoritos
+                        </button>
+
+                    </form>
+
+                <?php endif; ?>
 
             <?php endif; ?>
 

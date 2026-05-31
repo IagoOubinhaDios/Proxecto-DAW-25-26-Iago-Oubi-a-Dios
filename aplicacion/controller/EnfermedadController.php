@@ -250,17 +250,7 @@ class EnfermedadController extends Controller
             $descripcion = trim($data['descripcion'] ?? '');
             $tratamiento = trim($data['tratamiento'] ?? '');
             $contagiosa = (int) ($data['contagiosa'] ?? 0);
-
-            $this->vista->showView(
-                "enfermedad",
-                [
-                    'enfermedad' => $enfermedad,
-                    'errores' => [
-                        'Datos inválidos'
-                    ]
-                ]
-            );
-
+            
             $enfermedad->setNombre($nombre);
             $enfermedad->setDescripcion($descripcion);
             $enfermedad->setTratamiento($tratamiento);

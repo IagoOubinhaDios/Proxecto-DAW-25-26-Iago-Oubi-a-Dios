@@ -1,209 +1,228 @@
-/* RESET */
-
-* {
-
-    margin: 0;
-    padding: 0;
-
-    box-sizing: border-box;
-
-}
-
-
-/* BODY */
-
-body {
-
-    background: #434343;
-
-    font-family: Arial, Helvetica, sans-serif;
-
-    color: white;
-
-}
-
-
 /* CONTENEDOR PRINCIPAL */
 
 .listado-de-favoritos {
-
     width: 100%;
     max-width: 1200px;
 
     margin: 0 auto;
 
-    padding: 30px 20px 100px;
-
+    padding: 30px 20px 140px;
 }
-
 
 /* TITULO */
 
 h1 {
-
     text-align: center;
 
-    margin-bottom: 40px;
+    margin-bottom: 2.5rem;
 
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: #1e3a8a;
+    text-transform: uppercase;
 }
-
 
 /* GRID */
 
 .animales-grid {
-
     display: grid;
 
-    grid-template-columns: repeat(auto-fit, minmax(220px, 370px));
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 340px));
 
     justify-content: center;
 
-    gap: 25px;
-
+    gap: 1.5rem;
 }
-
 
 /* TARJETA */
 
 .animales {
-
-    background: #727272;
+    background: #ffffff;
 
     border-radius: 20px;
 
-    border: 1px solid #ffaf53;
+    border: 1px solid #dbeafe;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08);
 
     overflow: hidden;
 
     cursor: pointer;
 
     transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 
+    min-height: 370px;
+
+    display: flex;
+    flex-direction: column;
 }
-
 
 .animales:hover {
+    transform: translateY(-4px);
 
-    transform: translateY(-5px);
-
-    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.12);
 }
-
 
 /* FOTO */
 
 .fotos {
-
     width: 100%;
-
-    height: 180px;
+    height: 220px;
 
     overflow: hidden;
-
 }
 
-
 .unsplash-2-l-0-cw-tpc-ch-i {
-
     width: 100%;
     height: 100%;
 
     object-fit: cover;
-
 }
-
 
 /* CONTENIDO */
 
 .nombre {
+    font-size: 1.35rem;
+    font-weight: 700;
 
-    font-size: 20px;
+    color: #1e40af;
 
-    font-weight: bold;
+    margin: 1rem;
 
-    margin: 15px 15px 10px;
+    padding-bottom: 0.75rem;
 
+    border-bottom: 2px solid #dbeafe;
 }
-
 
 .raza-subraza,
 .edad,
 .sexo {
+    font-size: 0.95rem;
 
-    font-size: 14px;
+    color: #4b5563;
 
-    margin: 0 15px 10px;
-
+    margin: 0 1rem 0.75rem;
 }
 
+.edad,
+.sexo {
+    font-weight: 500;
+}
 
 /* MENSAJE VACÍO */
 
-.animales-grid p {
+.animales-grid p,
+.sin-resultados {
+    background: #ffffff;
+
+    border-radius: 20px;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+    padding: 2rem;
 
     text-align: center;
 
-    font-size: 18px;
+    color: #4b5563;
 
-    width: 100%;
-
+    font-size: 1.05rem;
 }
 
-
-/* LINKS */
-
-p a {
-
-    color: #ffaf53;
-
-    text-decoration: none;
-
-    font-weight: bold;
-
-}
-
-
-p a:hover {
-
-    text-decoration: underline;
-
-}
-
-
-/* BOTONES INFERIORES */
+/* ENLACES */
 
 .enlaces {
-
-    margin-top: 50px;
+    margin-top: 3rem;
 
     display: flex;
-
     justify-content: center;
-
-    gap: 30px;
-
     flex-wrap: wrap;
 
+    gap: 1rem;
 }
 
+.enlaces a {
+    min-width: 220px;
+
+    background: #2563eb;
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+
+    padding: 0.9rem 1.5rem;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.enlaces a:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+.boton-eliminar {
+    width: 100%;
+
+    margin-top: 1rem;
+
+    padding: 0.9rem 1rem;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #dc2626;
+
+    color: white;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.boton-eliminar:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
 
 /* RESPONSIVE */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     .listado-de-favoritos {
-
-        padding: 20px 15px 100px;
-
+        padding: 20px 15px 140px;
     }
 
     .animales-grid {
-
         grid-template-columns: 1fr;
-
     }
 
+    .animales {
+        min-height: auto;
+    }
+
+    .fotos {
+        height: 200px;
+    }
 }

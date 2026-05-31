@@ -18,6 +18,10 @@
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
 
 </head>
 
@@ -27,7 +31,7 @@
 
     <h1>
 
-        Mensajes recibidos
+        MENSAJES RECIBIDOS
 
     </h1>
 
@@ -37,7 +41,7 @@
 
         <div class="mensajes-grid">
 
-            <?php if (empty($data)): ?>
+            <?php if (empty($data['mensajes'])): ?>
 
                 <div class="sin-resultados">
 

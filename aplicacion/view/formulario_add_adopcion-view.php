@@ -1,4 +1,8 @@
 <?php
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 3) {
+    header("Location: /animales");
+    exit();
+}
 $animal = $data['animal'];
 ?>
 <!DOCTYPE html>
@@ -7,9 +11,13 @@ $animal = $data['animal'];
 <head>
     <meta charset="UTF-8">
     <title>Nueva adopción</title>
-    <link rel="stylesheet" href="/view/css/add_adopcion.css">
+    <link rel="stylesheet" href="/view/css/add_adopcion.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -26,7 +34,8 @@ $animal = $data['animal'];
         <div class="tarjeta-animal-adopcion">
 
             <div class="imagen-animal-adopcion-contenedor">
-                <img class="imagen-animal-adopcion" src="/uploads/<?= $animal->getFotografia() ?>" />
+                <img class="imagen-animal-adopcion" src="/uploads/<?= $animal->getFotografia() ?>"
+                    onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
             </div>
 
             <div class="info-animal-adopcion">
@@ -185,8 +194,8 @@ $animal = $data['animal'];
         <div class="contenedor-volver">
 
             <a class="boton-volver" href="/animales/<?= $animal->getIdAnimal() ?>">
-
-        </div>
+                Volver
+            </a>
 
         </div>
 

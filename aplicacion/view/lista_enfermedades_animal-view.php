@@ -1,6 +1,11 @@
 <?php
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: /animales");
+    exit();
+}
+$animal = $data['animal'];
 $enfermedades = $data['enfermedades']
-    ?>
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -21,6 +26,10 @@ $enfermedades = $data['enfermedades']
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
 
 </head>
 
@@ -28,13 +37,13 @@ $enfermedades = $data['enfermedades']
 
     <?php include "view/componentes/header.php"; ?>
 
+    <?php include "view/componentes/informacion.php"; ?>
+
     <h1>
 
-        Enfermedades del animal
+        Enfermedades de <?= $animal->getNombre() ?>
 
     </h1>
-
-    <?php include "view/componentes/informacion.php"; ?>
 
     <main class="listado-de-enfermedades">
 
@@ -44,7 +53,7 @@ $enfermedades = $data['enfermedades']
 
                 <div class="sin-resultados">
 
-                    Este animal no tiene enfermedades registradas
+                    <?= $animal->getNombre() ?> no tiene enfermedades registradas ahora mismo
 
                 </div>
 
@@ -98,12 +107,12 @@ $enfermedades = $data['enfermedades']
                         </div>
 
                         <form method="POST"
-                            action="/animales/<?= $data['id_animal'] ?>/enfermedades/<?= $row->getIdEnfermedad() ?>"
+                            action="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/<?= $row->getIdEnfermedad() ?>"
                             onsubmit="return confirm('¿Quitar enfermedad?')">
 
                             <input type="hidden" name="_method" value="DELETE">
 
-                            <button type="submit">
+                            <button type="submit" class="boton-eliminar">
                                 Quitar
                             </button>
 
@@ -119,13 +128,13 @@ $enfermedades = $data['enfermedades']
 
         <div class="enlaces">
 
-            <a class="boton-secundario" href="/animales/<?= $data['id_animal'] ?>/enfermedades/add">
+            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/add">
 
                 Añadir enfermedad
 
             </a>
 
-            <a href="javascript:history.back()">
+            <a href="/animales/<?= $animal->getIdAnimal() ?>">
 
                 Volver
 

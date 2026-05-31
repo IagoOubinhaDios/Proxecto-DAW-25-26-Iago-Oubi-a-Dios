@@ -1,0 +1,193 @@
+/* CONTENEDOR */
+
+.contenedor-animal {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    padding: 0 20px 140px;
+}
+
+/* TÍTULO */
+
+.titulo-animal {
+    text-align: center;
+
+    margin: 2rem 0;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #1e3a8a;
+}
+
+/* FORMULARIO */
+
+.formulario-animal {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 2rem;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
+}
+
+/* CAMPOS */
+
+.tarjeta-formulario-animal {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+}
+
+.label-animal {
+    font-weight: 600;
+
+    color: #1f2937;
+}
+
+/* INPUTS, SELECTS Y TEXTAREA */
+
+.input-animal,
+.textarea-animal {
+    width: 100%;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    background: white;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+.textarea-animal {
+    resize: vertical;
+
+    min-height: 120px;
+}
+
+/* FOCUS */
+
+.input-animal:focus,
+.textarea-animal:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* INPUT FILE */
+
+input[type="file"].input-animal {
+    padding: 0.7rem;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.contenedor-boton-animal {
+    margin-top: 0.5rem;
+}
+
+.boton-animal {
+    width: 100%;
+
+    min-height: 50px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.boton-animal:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+/* BOTÓN VOLVER */
+
+.contenedor-volver {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 1.5rem;
+}
+
+.boton-volver {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 220px;
+
+    min-height: 48px;
+
+    background: #64748b;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.boton-volver:hover {
+    background: #475569;
+
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .contenedor-animal {
+        padding: 0 15px 140px;
+    }
+
+    .formulario-animal {
+        padding: 1.5rem;
+    }
+}

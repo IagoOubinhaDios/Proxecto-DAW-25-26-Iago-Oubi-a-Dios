@@ -1,169 +1,231 @@
-/* RESET */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-/* BODY */
-
-body {
-    background: #434343;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-}
-
-
 /* CONTENEDOR */
 
 .listado-de-enfermedades {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 30px 20px 100px;
+    padding: 30px 20px 140px;
 }
-
 
 /* TITULO */
 
 h1 {
     text-align: center;
-    margin-bottom: 30px;
-}
+    margin-bottom: 2.5rem;
 
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: #1e3a8a;
+    text-transform: uppercase;
+}
 
 /* FORMULARIO */
 
 form {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
     justify-content: center;
-    margin-bottom: 40px;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
 }
-
-
-form input,
-form select,
-form button {
-    padding: 10px 15px;
-    border-radius: 10px;
-    border: none;
-    font-size: 14px;
-}
-
 
 form input,
 form select {
-    background: #d9d9d9;
-    min-width: 180px;
+    min-width: 200px;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+
+    background: white;
+
+    font-family: inherit;
+    font-size: 0.95rem;
 }
 
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.15);
+}
 
 form button {
-    background: #ffaf53;
-    color: black;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
+    padding: 0.9rem 1.5rem;
 
+    border: none;
+    border-radius: 12px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
 
 form button:hover {
-    opacity: 0.85;
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
-
 
 /* GRID */
 
 .enfermedades-grid {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(260px, 1fr)
-    );
-    gap: 25px;
-}
 
+    grid-template-columns:
+        repeat(auto-fit, minmax(300px, 340px));
+
+    justify-content: center;
+
+    gap: 1.5rem;
+}
 
 /* TARJETA */
 
 .enfermedad-card {
-    background: #727272;
-    border-radius: 20px;
-    border: 1px solid #ffaf53;
-    padding: 20px;
-    transition: transform 0.3s;
-    cursor: pointer;
-}
+    background: white;
 
+    border-radius: 20px;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+    padding: 1.4rem;
+
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
 
 .enfermedad-card:hover {
-    transform: translateY(-5px);
-}
+    transform: translateY(-4px);
 
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.12);
+}
 
 /* CONTENIDO */
 
 .nombre {
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
+    font-size: 1.35rem;
+    font-weight: 700;
 
+    color: #1e40af;
+
+    margin-bottom: 1rem;
+
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 0.75rem;
+}
 
 .descripcion {
-    margin-bottom: 15px;
-    line-height: 1.5;
-}
+    flex-grow: 1;
 
+    color: #374151;
+    line-height: 1.7;
+
+    margin-bottom: 1rem;
+}
 
 .tratamiento,
 .contagiosa {
-    margin-bottom: 10px;
-    font-size: 14px;
+    margin-top: 0.5rem;
+
+    color: #4b5563;
+
+    font-size: 0.95rem;
+    line-height: 1.5;
 }
 
+.tratamiento strong,
+.contagiosa strong {
+    color: #111827;
+}
 
 /* SIN RESULTADOS */
 
 .sin-resultados {
-    text-align: center;
-    background: #727272;
-    padding: 30px;
+    background: white;
+
     border-radius: 20px;
-    border: 1px solid #ffaf53;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+    padding: 2rem;
+
+    text-align: center;
+
+    color: #4b5563;
+
+    grid-column: 1 / -1;
 }
 
-
-/* LINKS */
+/* ENLACES */
 
 .enlaces {
-    margin-top: 50px;
+    margin-top: 3rem;
+
     display: flex;
     justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
 }
-
 
 .enlaces a {
-    color: #ffaf53;
-    text-decoration: none;
-    font-weight: bold;
-}
+    width: 240px;
 
+    background: #2563eb;
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+
+    padding: 0.9rem 1.5rem;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
 
 .enlaces a:hover {
-    text-decoration: underline;
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
-
 
 /* RESPONSIVE */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+
+    .listado-de-enfermedades {
+        padding: 20px 15px 140px;
+    }
 
     form {
         flex-direction: column;
@@ -174,7 +236,14 @@ form button:hover {
     form select,
     form button {
         width: 100%;
-        max-width: 300px;
+        max-width: 350px;
     }
 
+    .enfermedades-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .enfermedad-card {
+        min-height: auto;
+    }
 }

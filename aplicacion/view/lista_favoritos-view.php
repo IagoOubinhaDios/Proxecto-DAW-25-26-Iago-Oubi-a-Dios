@@ -1,4 +1,8 @@
 <?php
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 3) {
+    header("Location: /animales");
+    exit();
+}
 $animales = $data['animales'] ?? [];
 ?>
 
@@ -18,6 +22,11 @@ $animales = $data['animales'] ?? [];
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </body>
 
 </head>
 
@@ -27,7 +36,7 @@ $animales = $data['animales'] ?? [];
 
     <main class="listado-de-animales">
 
-        <h1>Mis animales favoritos</h1>
+        <h1>MIS FAVORITOS</h1>
 
         <?php include "view/componentes/informacion.php"; ?>
 
@@ -47,16 +56,10 @@ $animales = $data['animales'] ?? [];
 
                         <div class="fotos">
 
-                            <?php if ($row->getFotografia()): ?>
-
-                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= $row->getFotografia() ?>"
-                                    alt="<?= $row->getNombre() ?>">
-
-                            <?php else: ?>
-
-                                <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/default.png" alt="Sin imagen">
-
-                            <?php endif; ?>
+                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= htmlspecialchars(
+                                $row->getFotografia() ?? 'LogoPawtnersFurever2.png'
+                            ) ?>" alt="Fotografía del animal"
+                                onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
 
                         </div>
 
@@ -86,7 +89,7 @@ $animales = $data['animales'] ?? [];
 
                             <input type="hidden" name="_method" value="DELETE">
 
-                            <button type="submit">
+                            <button type="submit" class="boton-eliminar">
                                 Quitar
                             </button>
 

@@ -27,7 +27,10 @@ $permisoModificar =
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -37,59 +40,119 @@ $permisoModificar =
 
     <div class="refugio">
 
-        <img class="imagen-refugio" src="/uploads/<?= $refugio->getFotografia() ?: 'default.png' ?>">
+        <img class="imagen-refugio" src="/uploads/<?= $refugio->getFotografia() ?? '/uploads/Reefguio.png' ?>"
+            onerror="this.src='/uploads/Refugio.png'">
 
         <!-- UPDATE -->
 
         <form class="formulario-refugio" method="POST" action="/refugios/<?= $refugio->getIdRefugio() ?>"
             enctype="multipart/form-data">
 
-            <!-- SPOOF PUT -->
-
             <input type="hidden" name="_method" value="PUT">
 
-            <!-- Nombre -->
+            <h2><?= htmlspecialchars($refugio->getNombre()) ?></h2>
 
-            <input type="text" name="nombre" value="<?= $refugio->getNombre() ?>" <?= $permisoModificar ?>>
+            <div class="grupo-refugio">
+
+                <label for="nombre">
+                    Nombre del refugio:
+                </label>
+
+                <input id="nombre" type="text" name="nombre" value="<?= htmlspecialchars($refugio->getNombre()) ?>"
+                    <?= $permisoModificar ?>>
+            </div>
 
             <?php include "view/componentes/mensajes.php"; ?>
 
-            <!-- Ciudad -->
+            <div class="grupo-refugio">
 
-            <input type="text" name="ciudad" value="<?= $refugio->getCiudad() ?>" <?= $permisoModificar ?>>
+                <label for="ciudad">
+                    Ciudad:
+                </label>
 
-            <!-- Provincia -->
+                <input id="ciudad" type="text" name="ciudad" value="<?= htmlspecialchars($refugio->getCiudad()) ?>"
+                    <?= $permisoModificar ?>>
+            </div>
 
-            <input type="text" name="provincia" value="<?= $refugio->getProvincia() ?>" <?= $permisoModificar ?>>
+            <div class="grupo-refugio">
 
-            <!-- Dirección -->
+                <label for="provincia">
+                    Provincia:
+                </label>
 
-            <input type="text" name="direccion" value="<?= $refugio->getDireccion() ?>" <?= $permisoModificar ?>>
+                <input id="provincia" type="text" name="provincia"
+                    value="<?= htmlspecialchars($refugio->getProvincia()) ?>" <?= $permisoModificar ?>>
+            </div>
 
-            <!-- Email -->
+            <div class="grupo-refugio">
 
-            <input type="email" name="email" value="<?= $refugio->getEmail() ?>" <?= $permisoModificar ?>>
+                <label for="direccion">
+                    Dirección:
+                </label>
 
-            <!-- Teléfono -->
+                <input id="direccion" type="text" name="direccion"
+                    value="<?= htmlspecialchars($refugio->getDireccion()) ?>" <?= $permisoModificar ?>>
+            </div>
 
-            <input type="text" name="telefono" value="<?= $refugio->getTelefono() ?>" <?= $permisoModificar ?>>
+            <div class="grupo-refugio">
 
-            <!-- Comunidad -->
+                <label for="email">
+                    Correo electrónico:
+                </label>
 
-            <input type="text" name="comunidad" value="<?= $refugio->getComunidad() ?>" <?= $permisoModificar ?>>
+                <input id="email" type="email" name="email" value="<?= htmlspecialchars($refugio->getEmail()) ?>"
+                    <?= $permisoModificar ?>>
+            </div>
 
-            <!-- FOTO -->
+            <div class="grupo-refugio">
 
-            <input type="file" name="fotografia" accept="image/*" <?= $permisoModificar ?>>
+                <label for="telefono">
+                    Teléfono:
+                </label>
 
-            <!-- DESCRIPCIÓN -->
+                <input id="telefono" type="text" name="telefono"
+                    value="<?= htmlspecialchars($refugio->getTelefono()) ?>" <?= $permisoModificar ?>>
+            </div>
 
-            <textarea name="descripcion" <?= $permisoModificar ?>><?= $refugio->getDescripcion() ?></textarea>
+            <div class="grupo-refugio">
 
-            <p>
-                Total animales:
-                <?= $totalAnimales ?>
-            </p>
+                <label for="comunidad">
+                    Comunidad autónoma:
+                </label>
+
+                <input id="comunidad" type="text" name="comunidad"
+                    value="<?= htmlspecialchars($refugio->getComunidad()) ?>" <?= $permisoModificar ?>>
+            </div>
+
+            <div class="grupo-refugio">
+
+                <label for="fotografia">
+                    Fotografía:
+                </label>
+
+                <input id="fotografia" type="file" name="fotografia" accept="image/*" <?= $permisoModificar ?>>
+            </div>
+
+            <div class="grupo-refugio">
+
+                <label for="descripcion">
+                    Descripción:
+                </label>
+
+                <textarea id="descripcion" name="descripcion" <?= $permisoModificar ?>><?= htmlspecialchars($refugio->getDescripcion()) ?></textarea>
+            </div>
+
+            <div class="grupo-refugio">
+
+                <label>
+                    Total de animales:
+                </label>
+
+                <p>
+                    <?= $totalAnimales ?>
+                </p>
+
+            </div>
 
             <?php if ($_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['id_refugio'] == $refugio->getIdRefugio()): ?>
 
@@ -129,12 +192,12 @@ $permisoModificar =
             <?php endif; ?>
 
             <!-- Si es refugio con plan premium y no se lo está mandando a sí mismo-->
-            <?php if ($usuario && ($_SESSION['usuario']['tipo'] === 1 || $_SESSION['usuario']['tipo'] === 2 ||
-                ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true
-                && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio']))
+            <?php if (
+                $usuario && ($_SESSION['usuario']['tipo'] === 1 || $_SESSION['usuario']['tipo'] === 2 ||
+                    ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true
+                        && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio']))
             ): ?>
-                <a class="boton-secundario-refugio"
-                    href="/usuarios/<?= $usuario->getIdUsuario() ?>/informacion/add">
+                <a class="boton-secundario-refugio" href="/usuarios/<?= $usuario->getIdUsuario() ?>/informacion/add">
                     Mandar mensaje
 
                 </a>

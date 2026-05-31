@@ -34,25 +34,18 @@ class AdopcionModel extends Model
 
     public static function getByIdRefugio(int $idRefugio): ?array
     {
-        $sql = "SELECT 
-            A.id_adopcion,
-            A.fecha,
-            A.nombre,
-            A.apellidos,
-
-            AN.nombre AS animal_nombre,
-            AN.especie,
-            AN.raza,
-            AN.edad,
-            AN.sexo,
-            AN.fotografia
+        $sql = "SELECT A.*, AN.nombre AS animal_nombre, AN.especie,AN.raza,AN.edad,AN.sexo,AN.fotografia,
+        EA.nombre AS estado_nombre
 
         FROM ADOPCIONES A
 
         INNER JOIN ANIMALES AN
-            ON A.id_animal = AN.id_animal
+        ON A.id_animal = AN.id_animal
 
-        WHERE A.id_refugio = :id_refugio 
+        INNER JOIN ESTADOS_ADOPCION EA
+        ON A.id_estado = EA.id_estado
+
+        WHERE A.id_refugio = :id_refugio
         AND AN.id_estado != 3
         AND A.id_estado != 4";
 
@@ -89,18 +82,28 @@ class AdopcionModel extends Model
     public static function getByIdAnimal(int $idAnimal): ?array
     {
         $sql = "SELECT
-                AD.*,
-                A.nombre AS animal_nombre,
-                A.especie,
-                A.raza,
-                A.sexo,
-                A.edad,
-                A.fotografia
-            FROM ADOPCIONES AD
-            INNER JOIN ANIMALES A
-                ON AD.id_animal = A.id_animal
-            WHERE AD.id_animal = :id_animal
-            ORDER BY AD.fecha DESC";
+    AD.*,
+
+    A.nombre AS animal_nombre,
+    A.especie,
+    A.raza,
+    A.sexo,
+    A.edad,
+    A.fotografia,
+
+    EA.nombre AS estado_nombre
+
+FROM ADOPCIONES AD
+
+INNER JOIN ANIMALES A
+    ON AD.id_animal = A.id_animal
+
+INNER JOIN ESTADOS_ADOPCION EA
+    ON AD.id_estado = EA.id_estado
+
+WHERE AD.id_animal = :id_animal
+
+ORDER BY AD.fecha DESC";
 
         $db = null;
 

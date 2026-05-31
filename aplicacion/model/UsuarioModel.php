@@ -319,6 +319,7 @@ class UsuarioModel extends Model
                 telefono = :telefono,
                 localizacion = :localizacion,
                 estado = :estado,
+                premium = :premium,
                 fotografia = :fotografia
             WHERE id_usuario = :id_usuario';
 
@@ -370,6 +371,12 @@ class UsuarioModel extends Model
                 ':estado',
                 $usuario->getEstado(),
                 PDO::PARAM_STR
+            );
+
+            $stmt->bindValue(
+                ':premium',
+                $usuario->getPremium(),
+                PDO::PARAM_BOOL
             );
 
             $stmt->bindValue(

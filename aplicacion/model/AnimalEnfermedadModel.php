@@ -9,7 +9,7 @@ use PDOException;
 
 class AnimalEnfermedadModel extends Model
 {
-    public static function getByAnimal(int $idAnimal): array
+    public static function getEnfermedadesByAnimal(int $idAnimal): array
     {
         $sql = '
         SELECT E.*

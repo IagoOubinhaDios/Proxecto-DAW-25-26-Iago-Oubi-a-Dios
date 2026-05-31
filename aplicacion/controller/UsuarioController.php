@@ -191,8 +191,36 @@ class UsuarioController extends Controller
                 if (move_uploaded_file($nombreTmp, $rutaDestino)) {
                     $fotografia = "usuarios/" . $nombreArchivo;
                 }
-            } /* |-------------------------------------------------------------------------- | NUEVO USUARIO |-------------------------------------------------------------------------- */
-            $usuario = new UsuarioVo($id_usuario, trim($_POST['nombre_usuario'] ?? ''), trim($_POST['nombre'] ?? ''), trim($_POST['apellidos'] ?? ''), trim($_POST['email'] ?? ''), $usuarioActual->getContrasena(), trim($_POST['telefono'] ?? ''), trim($_POST['localizacion'] ?? ''), $usuarioActual->getIdTipo(), trim($_POST['estado'] ?? ''), $fotografia, $usuarioActual->getFechaRegistro(), $usuarioActual->getPremium(), $usuarioActual->getIdRefugio()); /* |-------------------------------------------------------------------------- | UPDATE |-------------------------------------------------------------------------- */
+            }
+
+            $esAdmin = $_SESSION['usuario']['tipo'] == 1;
+
+            $usuario = new UsuarioVo(
+                $id_usuario,
+                trim($_POST['nombre_usuario'] ?? ''),
+                trim($_POST['nombre'] ?? ''),
+                trim($_POST['apellidos'] ?? ''),
+                trim($_POST['email'] ?? ''),
+                $usuarioActual->getContrasena(),
+                trim($_POST['telefono'] ?? ''),
+                trim($_POST['localizacion'] ?? ''),
+                $usuarioActual->getIdTipo(),
+
+                $esAdmin
+                ? trim($_POST['estado'] ?? 'activo')
+                : $usuarioActual->getEstado(),
+
+                $fotografia,
+
+                $usuarioActual->getFechaRegistro(),
+
+                $esAdmin
+                ? (bool) ($_POST['premium'] ?? 0)
+                : $usuarioActual->getPremium(),
+
+                $usuarioActual->getIdRefugio()
+            );
+
             if (!UsuarioModel::update($usuario)) {
                 $this->vista->showView(
                     "usuario",
@@ -205,9 +233,11 @@ class UsuarioController extends Controller
                 );
                 return;
             }
-            // $_SESSION['usuario']['nombre_usuario'] = $usuario->getNombreUsuario();
-            // $_SESSION['usuario']['email'] = $usuario->getEmail();
-            // $_SESSION['usuario']['fotografia'] = $usuario->getFotografia();
+            $_SESSION['usuario']['nombre_usuario'] = $usuario->getNombreUsuario();
+            $_SESSION['usuario']['email'] = $usuario->getEmail();
+            $_SESSION['usuario']['fotografia'] = $usuario->getFotografia();
+            $_SESSION['usuario']['tipo'] == $usuario->getIdTipo();
+            $_SESSION['usuario']['premium'] == $usuario->getPremium();
             $this->vista->showView(
                 "usuario",
                 [
@@ -227,18 +257,69 @@ class UsuarioController extends Controller
                 ]
             );
         }
-    } /* |-------------------------------------------------------------------------- | DELETE |-------------------------------------------------------------------------- */
+    }
     public function destroy(int $id_usuario)
     {
         try {
             if (!UsuarioModel::delete($id_usuario)) {
-                $this->vista->showView("error_delete");
+                $this->vista->showView(
+                    "usuario",
+                    [
+                        'usuario' => UsuarioModel::getById($id_usuario),
+                        'errores' => [
+                            'No se pudo borrar el usuario'
+                        ]
+                    ]
+                );
             } else {
-                $this->vista->showView("delete_ok", ["Usuario"]);
+                if ($_SESSION['usuario']['id'] == $id_usuario) {
+                    $_SESSION = [];
+
+                    if (ini_get('session.use_cookies')) {
+
+                        $params = session_get_cookie_params();
+
+                        setcookie(
+                            session_name(),
+                            '',
+                            time() - 42000,
+                            $params['path'],
+                            $params['domain'],
+                            $params['secure'],
+                            $params['httponly']
+                        );
+                    }
+
+                    session_destroy();
+
+                    $this->vista->showView(
+                        "login",
+                        [
+                            'success' => 'Usuario eliminado correctamente'
+                        ]
+                    );
+                    return;
+                }
+                $this->vista->showView(
+                    "usuario",
+                    [
+                        'usuario' => UsuarioModel::getById($id_usuario),
+                        'success' => 'Usuario eliminado correctamente'
+                    ]
+                );
+
             }
         } catch (\Throwable $th) {
             error_log("UsuarioController->destroy() " . $th->getMessage());
-            $this->vista->showView("error_delete");
+            $this->vista->showView(
+                "usuario",
+                [
+                    'usuario' => UsuarioModel::getById($id_usuario),
+                    'errores' => [
+                        'Error al eliminar el usuario'
+                    ]
+                ]
+            );
         }
     }
 }

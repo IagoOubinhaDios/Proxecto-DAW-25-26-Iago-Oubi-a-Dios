@@ -1,6 +1,6 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: /");
+    header("Location: /animales");
     exit();
 }
 $adopcion = $data['adopcion'];
@@ -18,6 +18,10 @@ $estado = $data['estado'];
     <link rel="stylesheet" href="/view/css/adopcion.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -92,7 +96,7 @@ $estado = $data['estado'];
         </form>
     <?php endif; ?>
 
-    <a class="boton-secundario" href="javascript:history.back()">Volver</a>
+    <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/adopciones">Volver</a>
 
     <?php include "view/componentes/footer.php"; ?>
 

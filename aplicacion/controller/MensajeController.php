@@ -30,6 +30,20 @@ class MensajeController extends Controller
     {
         try {
 
+            if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id'] !== $id_usuario) {
+                $this->vista->showView(
+                    'lista_mensajes',
+                    [
+                        'mensajes' => [],
+                        'errores' => [
+                            'No tienes permitido ver los mensajes de otros usuarios'
+                        ]
+                    ]
+                );
+
+                return;
+            }
+
             $registros =
                 MensajeModel::getByUsuarioRecibe(
                     $id_usuario
@@ -321,9 +335,9 @@ class MensajeController extends Controller
                             MensajeModel::getByUsuarioRecibe(
                                 $idUsuarioManda
                             ),
-                        'success' => 
+                        'success' =>
                             'Mensaje enviado correctamente'
-                        
+
                     ]
                 );
             }
@@ -381,9 +395,9 @@ class MensajeController extends Controller
                             MensajeModel::getByUsuarioRecibe(
                                 $_SESSION['usuario']['id']
                             ),
-                        'success' => 
+                        'success' =>
                             'Mensaje eliminado correctamente'
-                        
+
                     ]
                 );
             }

@@ -12,6 +12,11 @@
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </body>
 
 </head>
 
@@ -19,7 +24,7 @@
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de refugios</h1>
+    <h1>REFUGIOS</h1>
 
     <div class="listado-de-refugios">
 
@@ -51,10 +56,34 @@
 
                 <div class="refugio-card" onclick="window.location.href='/refugios/<?= $row->getIdRefugio() ?>'">
 
-                    <img src="/uploads/<?= $row->getFotografia() ?>">
+                    <div class="foto-refugio">
 
-                    <div>
-                        <?= $row->getNombre() ?>
+                        <img class="imagen-refugio"
+                            src="/uploads/<?= $row->getFotografia() ?: 'Refugio.png' ?>"
+                            alt="<?= htmlspecialchars($row->getNombre()) ?>"
+                            onerror="this.src='/uploads/Refugio.png'">
+
+                    </div>
+
+                    <div class="nombre">
+                        <?= htmlspecialchars($row->getNombre()) ?>
+                    </div>
+
+                    <div class="ciudad-provincia">
+                        <?= htmlspecialchars($row->getCiudad()) ?>
+                        (<?= htmlspecialchars($row->getProvincia()) ?>)
+                    </div>
+
+                    <div class="comunidad">
+                        <?= htmlspecialchars($row->getComunidad()) ?>
+                    </div>
+
+                    <div class="telefono">
+                        <?= htmlspecialchars($row->getTelefono() ?: 'No disponible') ?>
+                    </div>
+
+                    <div class="email">
+                        <?= htmlspecialchars($row->getEmail()) ?>
                     </div>
 
                 </div>
@@ -74,10 +103,6 @@
                 </a>
 
             <?php endif; ?>
-
-            <a href="/animales">
-                Ver animales
-            </a>
 
         </div>
 

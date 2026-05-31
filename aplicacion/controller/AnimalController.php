@@ -6,8 +6,8 @@ use core\Response;
 use model\AnimalModel;
 use model\EnfermedadModel;
 use model\AnimalEnfermedadModel;
-use model\vo\AnimalVo;
 use model\RefugioModel;
+use model\vo\AnimalVo;
 use model\EstadosAnimalModel;
 use Exception;
 
@@ -87,7 +87,7 @@ class AnimalController extends Controller
             $enfermedades = EnfermedadModel::getFilter();
 
             $enfermedades_animal =
-                AnimalEnfermedadModel::getByAnimal($idAnimal);
+                AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal);
 
             if (!$animal) {
 
@@ -126,7 +126,7 @@ class AnimalController extends Controller
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
-                    'enfermedades_animal' => AnimalEnfermedadModel::getByAnimal($idAnimal),
+                    'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
                     'errores' => [
                         $th->getMessage()
                     ]
@@ -402,7 +402,7 @@ class AnimalController extends Controller
                         'estados' => EstadosAnimalModel::get(),
                         'enfermedades' => EnfermedadModel::getFilter(),
                         'enfermedades_animal' =>
-                            AnimalEnfermedadModel::getByAnimal($idAnimal),
+                            AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
                         'success' => 'Animal modificado correctamente'
                     ]
                 );
@@ -427,7 +427,7 @@ class AnimalController extends Controller
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
                     'enfermedades_animal' =>
-                        AnimalEnfermedadModel::getByAnimal($idAnimal),
+                        AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
                     'errores' => [
                         $th->getMessage()
                     ]
@@ -485,7 +485,7 @@ class AnimalController extends Controller
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
-                    'enfermedades_animal' => AnimalEnfermedadModel::getByAnimal($id),
+                    'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($id),
                     'errores' => $errores
                 ]
             );
@@ -506,7 +506,7 @@ class AnimalController extends Controller
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
-                    'enfermedades_animal' => AnimalEnfermedadModel::getByAnimal($id),
+                    'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($id),
                     'errores' => [
                         $th->getMessage()
                     ]

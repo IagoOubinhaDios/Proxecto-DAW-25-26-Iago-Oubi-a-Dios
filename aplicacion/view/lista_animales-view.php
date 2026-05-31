@@ -8,9 +8,13 @@ $animales = $data['animales'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
-    <link rel="stylesheet" href="/view/css/lista_animales.css">
+    <link rel="stylesheet" href="/view/css/lista_animales.css?v= <?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v= <?= time() ?>">
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -98,8 +102,10 @@ $animales = $data['animales'];
 
                     <div class="fotos">
 
-                        <img class="unsplash-2-l-0-cw-tpc-ch-i" src="uploads/<?= $row->getFotografia() ?>"
-                            alt="<?= $row->getNombre() ?>">
+                        <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= htmlspecialchars(
+                            $row->getFotografia() ?? 'LogoPawtnersFurever2.png'
+                        ) ?>" alt="Fotografía del animal"
+                            onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
 
                     </div>
 
@@ -125,13 +131,17 @@ $animales = $data['animales'];
 
         </div>
 
-        <div class="enlaces">
-            <p>
-                <a href="/animales/add">
-                    Añadir nuevo animal
-                </a>
-            </p>
-        </div>
+        <?php if ($_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['tipo'] == 3): ?>
+
+            <div class="enlaces">
+                <p>
+                    <a href="/animales/add">
+                        Añadir nuevo animal
+                    </a>
+                </p>
+            </div>
+
+        <?php endif; ?>
 
         </div>
 

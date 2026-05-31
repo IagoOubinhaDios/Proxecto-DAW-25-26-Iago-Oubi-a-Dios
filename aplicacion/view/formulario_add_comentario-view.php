@@ -1,4 +1,10 @@
 <?php
+
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 3) {
+    header("Location: /animales");
+    exit();
+}
+
 $animal = $data['animal'];
 $id_usuario = $_SESSION['usuario']['id'];
 $errores = $data['errores'] ?? [];
@@ -18,6 +24,10 @@ $errores = $data['errores'] ?? [];
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -37,7 +47,8 @@ $errores = $data['errores'] ?? [];
 
             <div class="imagen-animal-comentario-contenedor">
 
-                <img class="imagen-animal-comentario" src="/uploads/<?= $animal->getFotografia() ?>">
+                <img class="imagen-animal-comentario" src="/uploads/<?= $animal->getFotografia() ?>"
+                    onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
 
             </div>
 
@@ -102,7 +113,7 @@ $errores = $data['errores'] ?? [];
 
         <div class="contenedor-volver">
 
-            <a class="boton-volver" href="/animales/<?= $animal->getIdAnimal() ?>">
+            <a class="boton-volver" href="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
                 Volver
             </a>
 

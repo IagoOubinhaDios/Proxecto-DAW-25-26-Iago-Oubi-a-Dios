@@ -266,7 +266,7 @@ class ComentarioController extends Controller
         }
     }
 
-    public function show(int $idComentario, int $idAnimal)
+    public function show(int $idAnimal, int $idComentario)
     {
         try {
 
@@ -321,7 +321,7 @@ class ComentarioController extends Controller
         }
     }
 
-    public function update(int $idComentario, int $idAnimal)
+    public function update(int $idAnimal, int $idComentario)
     {
         try {
 
@@ -356,7 +356,7 @@ class ComentarioController extends Controller
                             ComentarioModel::getById($idComentario),
                         'animal' =>
                             AnimalModel::getById(
-                                $comentarioActual->getIdAnimal()
+                                $idAnimal
                             ),
                         'usuario' =>
                             UsuarioModel::getById(
@@ -377,7 +377,7 @@ class ComentarioController extends Controller
                         $comentarioActual,
                     'animal' =>
                         AnimalModel::getById(
-                            $comentarioActual->getIdAnimal()
+                            $idAnimal
                         ),
                     'usuario' =>
                         UsuarioModel::getById(
@@ -401,6 +401,14 @@ class ComentarioController extends Controller
                 [
                     'comentario' =>
                         ComentarioModel::getById($idComentario),
+                    'animal' =>
+                        AnimalModel::getById(
+                            $idAnimal
+                        ),
+                    'usuario' =>
+                        UsuarioModel::getById(
+                            $comentarioActual->getIdUsuario()
+                        ),
                     'errores' => [
                         'Error al modificar comentario'
                     ]
@@ -409,12 +417,11 @@ class ComentarioController extends Controller
         }
     }
 
-    public function destroy(int $idComentario)
+    public function destroy(int $idAnimal, int $idComentario)
     {
         try {
 
             $comentario = ComentarioModel::getById($idComentario);
-            $idAnimal = $comentario->getIdAnimal();
 
             if (!ComentarioModel::delete($idComentario)) {
 
@@ -442,7 +449,7 @@ class ComentarioController extends Controller
                 "lista_comentarios",
                 [
                     'comentarios' =>
-                        ComentarioModel::getByAnimal($idAnimal),
+                        ComentarioModel::getByAnimal($comentario->getIdAnimal()),
                     'animal' =>
                         AnimalModel::getById($idAnimal),
                     'success' =>

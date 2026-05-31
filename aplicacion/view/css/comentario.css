@@ -1,96 +1,280 @@
-/* /view/css/comentario.css */
+/* CONTENEDOR */
 
-.comentario {
-
-    width: 90%;
+.contenedor-comentario {
     max-width: 900px;
 
-    margin: 40px auto;
+    margin: 0 auto;
+
+    padding: 2rem 1rem 140px;
 
     display: flex;
     flex-direction: column;
 
-    gap: 20px;
+    gap: 1.5rem;
 }
 
-.imagen-animal {
+/* TÍTULO */
 
+.titulo-comentario {
+    text-align: center;
+
+    margin: 0;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    color: #1e3a8a;
+}
+
+/* TARJETA ANIMAL */
+
+.tarjeta-animal-comentario {
+    background: white;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 24px;
+
+    padding: 1.5rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1rem;
+}
+
+.imagen-animal-comentario-contenedor {
+    width: 220px;
+    height: 220px;
+}
+
+.imagen-animal-comentario {
     width: 100%;
-    max-height: 400px;
+    height: 100%;
 
     object-fit: cover;
 
-    border-radius: 20px;
+    border-radius: 18px;
+
+    border: 1px solid #dbeafe;
 }
+
+.nombre-animal-comentario {
+    font-size: 1.25rem;
+
+    font-weight: 700;
+
+    color: #1e3a8a;
+
+    text-align: center;
+}
+
+/* FORMULARIO */
 
 .formulario-comentario {
+    background: white;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 24px;
+
+    padding: 2rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 
     display: flex;
     flex-direction: column;
 
-    gap: 20px;
+    gap: 1.5rem;
 }
 
-.grupo-comentario,
-.grupo-descripcion {
+/* CAMPOS */
 
+.grupo-formulario-comentario {
     display: flex;
     flex-direction: column;
 
-    gap: 10px;
+    gap: .5rem;
 }
 
 .label-comentario {
+    font-weight: 600;
 
-    font-weight: bold;
-
-    font-size: 18px;
+    color: #1f2937;
 }
+
+/* INPUTS */
 
 .input-comentario,
 .textarea-comentario {
-
     width: 100%;
 
-    padding: 12px;
+    padding: .9rem 1rem;
 
-    border-radius: 10px;
+    border: 1px solid #cbd5e1;
 
-    border: 1px solid #ccc;
+    border-radius: 12px;
 
-    font-size: 16px;
+    background: white;
+
+    color: #111827;
+
+    font-size: 1rem;
+
+    font-family: inherit;
 
     box-sizing: border-box;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
 }
 
 .textarea-comentario {
+    resize: vertical;
 
     min-height: 180px;
-
-    resize: vertical;
 }
 
-.contenedor-boton {
+/* FOCUS */
 
+.input-comentario:focus,
+.textarea-comentario:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+
+/* DISABLED */
+/* Misma apariencia que habilitado */
+
+.input-comentario:disabled,
+.textarea-comentario:disabled {
+    opacity: 1;
+
+    background: white;
+
+    color: #111827;
+
+    border: 1px solid #cbd5e1;
+
+    cursor: default;
+
+    -webkit-text-fill-color: #111827;
+}
+
+/* BOTONES */
+
+.boton-comentario,
+.boton-volver {
     display: flex;
 
     justify-content: center;
-}
+    align-items: center;
 
-.boton-comentario,
-.boton-secundario {
+    width: 100%;
 
-    padding: 12px 20px;
+    min-height: 50px;
 
     border: none;
 
-    border-radius: 10px;
-
-    cursor: pointer;
+    border-radius: 12px;
 
     text-decoration: none;
 
-    text-align: center;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
 
-    font-size: 16px;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-comentario {
+    background: #2563eb;
+
+    color: white;
+}
+
+.boton-comentario:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+/* VOLVER */
+
+.boton-volver {
+    background: #64748b;
+
+    color: white;
+}
+
+.boton-volver:hover {
+    background: #475569;
+
+    transform: translateY(-2px);
+}
+
+/* CONTENEDORES BOTONES */
+
+.contenedor-boton-comentario,
+.contenedor-volver {
+    width: 100%;
+}
+
+/* FORMULARIO ELIMINAR */
+
+.contenedor-comentario > form:not(.formulario-comentario) {
+    width: 100%;
+}
+
+.contenedor-comentario > form:not(.formulario-comentario) .boton-comentario {
+    background: #dc2626;
+}
+
+.contenedor-comentario > form:not(.formulario-comentario) .boton-comentario:hover {
+    background: #b91c1c;
+}
+
+/* ACCESIBILIDAD */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+
+    outline-offset: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .contenedor-comentario {
+        padding: 1rem 1rem 140px;
+    }
+
+    .formulario-comentario,
+    .tarjeta-animal-comentario {
+        padding: 1.5rem;
+    }
+
+    .imagen-animal-comentario-contenedor {
+        width: 180px;
+        height: 180px;
+    }
 }

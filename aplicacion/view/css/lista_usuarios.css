@@ -1,305 +1,258 @@
-/* =========================
-   RESET
-========================= */
+/* CONTENEDOR */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.contenedor-usuarios {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 140px;
 }
 
-/*
-|--------------------------------------------------------------------------
-| GRID
-|--------------------------------------------------------------------------
-*/
+/* TITULO */
 
-.usuarios-grid {
+h1 {
+    text-align: center;
+    margin-bottom: 2.5rem;
 
-    display: grid;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 1px;
 
-    grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
-
-    gap: 20px;
+    color: #1e3a8a;
+    text-transform: uppercase;
 }
 
-/*
-|--------------------------------------------------------------------------
-| CARD
-|--------------------------------------------------------------------------
-*/
+/* FILTROS */
 
-.usuario-card {
+.formulario-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+
+    margin-bottom: 2.5rem;
+}
+
+.formulario-filtros input,
+.formulario-filtros select {
+    min-width: 180px;
+
+    padding: 0.85rem 1rem;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
 
     background: white;
 
-    border-radius: 18px;
+    font-size: 0.95rem;
+}
+
+.formulario-filtros button {
+    padding: 0.85rem 1.5rem;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #2563eb;
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.25s ease;
+}
+
+.formulario-filtros button:hover {
+    background: #1d4ed8;
+}
+
+/* GRID */
+
+.usuarios-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 340px));
+
+    justify-content: center;
+
+    gap: 1.5rem;
+}
+
+/* TARJETA */
+
+.usuario-card {
+    background: white;
+
+    border-radius: 20px;
+
+    border: 1px solid #dbeafe;
 
     overflow: hidden;
 
     box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.08);
+        0 4px 12px rgba(0, 0, 0, 0.08);
 
     transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    padding-bottom: 1.25rem;
 
     display: flex;
-
     flex-direction: column;
 
-    max-width: 320px;
-
-    width: 100%;
-
-    margin: 0 auto;
+    min-height: 560px;
 }
 
 .usuario-card:hover {
-
     transform: translateY(-4px);
 
     box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.12);
+        0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
-/*
-|--------------------------------------------------------------------------
-| IMAGEN
-|--------------------------------------------------------------------------
-*/
+/* FOTO */
 
 .usuario-imagen {
-
     width: 100%;
-
-    aspect-ratio: 1 / 1;
-
-    overflow: hidden;
-
-    background: #f3f4f6;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-}
-
-.usuario-imagen img {
-
-    width: 100%;
-
-    height: 100%;
+    height: 260px;
 
     object-fit: cover;
 
-    object-position: center;
+    background: #eff6ff;
 
     display: block;
 }
 
-/*
-|--------------------------------------------------------------------------
-| CONTENIDO
-|--------------------------------------------------------------------------
-*/
+/* NOMBRE USUARIO */
 
-.usuario-contenido {
-
-    padding: 18px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-}
-
-.usuario-nombre {
-
-    font-size: 1.2rem;
-
+.usuario-card h2 {
+    font-size: 1.35rem;
     font-weight: 700;
 
-    color: #222;
+    color: #1e40af;
 
-    margin: 0;
+    text-align: center;
 
-    line-height: 1.3;
-
-    word-break: break-word;
+    margin: 1rem;
 }
 
-.usuario-username {
-
-    color: #6b7280;
-
-    font-size: 0.9rem;
-
-    margin: 0;
-}
+/* INFORMACIÓN */
 
 .usuario-info {
+    margin: 0.35rem 1.25rem;
 
-    display: flex;
+    font-size: 0.95rem;
 
-    flex-direction: column;
+    color: #4b5563;
 
-    gap: 6px;
-
-    color: #374151;
-
-    font-size: 0.92rem;
+    line-height: 1.5;
 }
 
-.usuario-info span {
-
-    word-break: break-word;
+.usuario-info strong {
+    color: #111827;
 }
 
-/*
-|--------------------------------------------------------------------------
-| BADGES
-|--------------------------------------------------------------------------
-*/
-
-.badges {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 8px;
-
-    margin-top: 6px;
-}
-
-.badge {
-
-    padding: 6px 10px;
-
-    border-radius: 999px;
-
-    font-size: 0.75rem;
-
-    font-weight: 700;
-}
-
-/*
-|--------------------------------------------------------------------------
-| BOTONES
-|--------------------------------------------------------------------------
-*/
+/* ACCIONES */
 
 .acciones-usuario {
+    margin-top: auto;
+
+    padding: 1rem 1.25rem 0;
 
     display: flex;
-
     flex-direction: column;
 
-    gap: 10px;
-
-    margin-top: 12px;
+    gap: 0.75rem;
 }
 
-.acciones-usuario a,
-.acciones-usuario button {
-
+.boton-ver,
+.boton-mensaje {
     width: 100%;
 
-    min-height: 42px;
+    min-height: 46px;
 
-    border: none;
-
-    border-radius: 10px;
-
-    display: inline-flex;
-
+    display: flex;
     align-items: center;
-
     justify-content: center;
 
     text-decoration: none;
 
-    font-size: 0.92rem;
+    border-radius: 12px;
 
-    font-weight: 700;
-
-    cursor: pointer;
+    font-weight: 600;
 
     transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
+        background 0.25s ease,
+        transform 0.2s ease;
 }
 
 .boton-ver {
-
     background: #2563eb;
-
     color: white;
 }
 
-.boton-ver:hover,
-.boton-ver:focus {
-
+.boton-ver:hover {
     background: #1d4ed8;
-
     transform: translateY(-2px);
 }
 
 .boton-mensaje {
-
     background: #16a34a;
-
     color: white;
 }
 
-.boton-mensaje:hover,
-.boton-mensaje:focus {
-
+.boton-mensaje:hover {
     background: #15803d;
-
     transform: translateY(-2px);
 }
 
-/*
-|--------------------------------------------------------------------------
-| RESPONSIVE
-|--------------------------------------------------------------------------
-*/
+/* SIN RESULTADOS */
+
+.sin-resultados {
+    text-align: center;
+
+    background: white;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 20px;
+
+    padding: 2rem;
+
+    color: #6b7280;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
 
-    .usuarios-grid {
-
-        grid-template-columns:
-            repeat(auto-fit, minmax(200px, 1fr));
-
-        gap: 16px;
+    .contenedor-usuarios {
+        padding: 20px 15px 140px;
     }
 
-    .usuario-card {
-
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 480px) {
-
     .usuarios-grid {
-
         grid-template-columns: 1fr;
     }
 
     .usuario-card {
-
-        max-width: 100%;
+        min-height: auto;
     }
 
-    .usuario-contenido {
+    .usuario-imagen {
+        height: 220px;
+    }
 
-        padding: 16px;
+    .formulario-filtros {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .formulario-filtros input,
+    .formulario-filtros select,
+    .formulario-filtros button {
+        width: 100%;
+        max-width: 350px;
     }
 }

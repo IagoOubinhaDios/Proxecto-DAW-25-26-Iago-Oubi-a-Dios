@@ -1,8 +1,9 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: /");
+    header("Location: /animales");
     exit();
 }
+
 $adopciones = $data['adopciones'];
 ?>
 
@@ -20,6 +21,10 @@ $adopciones = $data['adopciones'];
     <link rel="stylesheet" href="/view/css/lista_adopciones.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -27,7 +32,7 @@ $adopciones = $data['adopciones'];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Listado de adopciones</h1>
+    <h1>ADOPCIONES</h1>
 
     <?php include "view/componentes/informacion.php"; ?>
 
@@ -41,7 +46,10 @@ $adopciones = $data['adopciones'];
 
                     <div class="fotos">
 
-                        <img class="imagen-animal" src="/uploads/<?= $row['fotografia'] ?>" alt="<?= $row['animal_nombre'] ?>">
+                        <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= htmlspecialchars(
+                            $row['fotografia'] ?? 'LogoPawtnersFurever2.png'
+                        ) ?>" alt="Fotografía del animal"
+                            onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
 
                     </div>
 
@@ -55,24 +63,14 @@ $adopciones = $data['adopciones'];
                         <?= $row['raza'] ?>
                     </div>
 
-                    <div class="edad">
-                        Edad:
-                        <?= $row['edad'] ?> años
-                    </div>
-
-                    <div class="sexo">
-                        Sexo:
-                        <?= $row['sexo'] ?>
-                    </div>
-
-                    <div class="fecha-adopcion">
-                        Fecha:
-                        <?= $row['fecha'] ?>
-                    </div>
-
                     <div class="adoptante">
                         <?= $row['nombre'] ?>
                         <?= $row['apellidos'] ?>
+                    </div>
+
+                    <div class="estado-adopcion estado-<?= $row['id_estado'] ?>">
+                        Estado:
+                        <?= htmlspecialchars($row['estado_nombre']) ?>
                     </div>
 
                 </div>

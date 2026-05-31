@@ -5,6 +5,9 @@ use core\Request;
 use core\Response;
 use model\AnimalEnfermedadModel;
 use model\EnfermedadModel;
+use model\AnimalModel;
+use model\RefugioModel;
+use model\EstadosAnimalModel;
 use model\vo\AnimalEnfermedadVo;
 
 class AnimalEnfermedadController extends Controller
@@ -22,7 +25,7 @@ class AnimalEnfermedadController extends Controller
         try {
 
             $registros =
-                AnimalEnfermedadModel::getByAnimal(
+                AnimalEnfermedadModel::getEnfermedadesByAnimal(
                     $idAnimal
                 );
 
@@ -49,8 +52,27 @@ class AnimalEnfermedadController extends Controller
     {
         try {
 
+            $animal = AnimalModel::getById($idAnimal);
+
+            if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()) {
+                $this->vista->showView(
+                    'animal',
+                    [
+                        'animal' => $animal,
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'enfermedades' => EnfermedadModel::getFilter(),
+                        'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($animal->getIdAnimal()),
+                        'errores' => [
+                            'No tienes permitido ver las enfermedades de este animal'
+                        ]
+                    ]
+                );
+                return;
+            }
+
             $registros =
-                AnimalEnfermedadModel::getByAnimal(
+                AnimalEnfermedadModel::getEnfermedadesByAnimal(
                     $idAnimal
                 );
 
@@ -58,7 +80,7 @@ class AnimalEnfermedadController extends Controller
                 'lista_enfermedades_animal',
                 [
                     'enfermedades' => $registros,
-                    'id_animal' => $idAnimal
+                    'animal' => $animal
                 ]
             );
 
@@ -73,7 +95,7 @@ class AnimalEnfermedadController extends Controller
                 'lista_enfermedades_animal',
                 [
                     'enfermedades' => [],
-                    'id_animal' => $idAnimal,
+                    'animal' => $animal,
                     'errores' => [
                         $th->getMessage()
                     ]
@@ -150,14 +172,16 @@ class AnimalEnfermedadController extends Controller
                 return;
             }
 
+            $animal = AnimalModel::getById($idAnimal);
+
             $this->vista->showView(
                 'lista_enfermedades_animal',
                 [
                     'enfermedades' =>
-                        AnimalEnfermedadModel::getByAnimal(
+                        AnimalEnfermedadModel::getEnfermedadesByAnimal(
                             $idAnimal
                         ),
-                    'id_animal' => $idAnimal,
+                    'animal' => $animal,
                     'success' =>
                         'Enfermedad añadida correctamente'
                 ]
@@ -205,7 +229,7 @@ class AnimalEnfermedadController extends Controller
             }
 
             $enfermedadesAnimal =
-                AnimalEnfermedadModel::getByAnimal(
+                AnimalEnfermedadModel::getEnfermedadesByAnimal(
                     $id_animal
                 );
 
@@ -327,15 +351,15 @@ class AnimalEnfermedadController extends Controller
                     return;
                 }
 
+                $animal = AnimalModel::getById($id_animal);
+
                 $this->vista->showView(
                     "lista_enfermedades_animal",
                     [
                         'enfermedades' =>
-                            AnimalEnfermedadModel::getByAnimal(
-                                $id_animal
-                            ),
-                        'id_animal' =>
-                            $id_animal,
+                            AnimalEnfermedadModel::getEnfermedadesByAnimal($id_animal),
+                        'animal' =>
+                            $animal,
                         'success' =>
                             'Enfermedad añadida correctamente'
                     ]
@@ -389,15 +413,17 @@ class AnimalEnfermedadController extends Controller
                 )
             ) {
 
+                $animal = AnimalModel::getById($idAnimal);
+
                 $this->vista->showView(
                     "lista_enfermedades_animal",
                     [
                         'enfermedades' =>
-                            AnimalEnfermedadModel::getByAnimal(
+                            AnimalEnfermedadModel::getEnfermedadesByAnimal(
                                 $idAnimal
                             ),
-                        'id_animal' =>
-                            $idAnimal,
+                        'animal' =>
+                            $animal,
                         'success' =>
                             'Enfermedad eliminada correctamente'
                     ]
@@ -406,15 +432,17 @@ class AnimalEnfermedadController extends Controller
                 return;
             }
 
+            $animal = AnimalModel::getById($idAnimal);
+
             $this->vista->showView(
                 "lista_enfermedades_animal",
                 [
                     'enfermedades' =>
-                        AnimalEnfermedadModel::getByAnimal(
+                        AnimalEnfermedadModel::getEnfermedadesByAnimal(
                             $idAnimal
                         ),
-                    'id_animal' =>
-                        $idAnimal,
+                    'animal' =>
+                        $animal,
                     'errores' => [
                         'No se pudo eliminar la enfermedad'
                     ]
@@ -428,15 +456,17 @@ class AnimalEnfermedadController extends Controller
                 . $th->getMessage()
             );
 
+            $animal = AnimalModel::getById($idAnimal);
+
             $this->vista->showView(
                 "lista_enfermedades_animal",
                 [
                     'enfermedades' =>
-                        AnimalEnfermedadModel::getByAnimal(
+                        AnimalEnfermedadModel::getEnfermedadesByAnimal(
                             $idAnimal
                         ),
-                    'id_animal' =>
-                        $idAnimal,
+                    'animal' =>
+                        $animal,
                     'errores' => [
                         'Error al eliminar enfermedad de animal'
                     ]

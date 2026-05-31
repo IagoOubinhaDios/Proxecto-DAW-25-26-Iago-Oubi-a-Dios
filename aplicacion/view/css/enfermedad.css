@@ -1,190 +1,274 @@
-/* RESET */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-/* BODY */
-
-body {
-    background: #434343;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-}
-
-
 /* CONTENEDOR */
 
 .detalle-enfermedad {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 20px 100px;
-}
+    max-width: 900px;
 
+    margin: 0 auto;
+
+    padding: 2rem 1rem 140px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5rem;
+}
 
 /* FORMULARIO */
 
 .formulario-enfermedad {
-    background: #727272;
-    border-radius: 20px;
-    border: 1px solid #ffaf53;
-    padding: 40px;
+    background: white;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 24px;
+
+    padding: 2rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
     display: flex;
     flex-direction: column;
-    gap: 30px;
+
+    gap: 1.5rem;
 }
 
-
-/* TITULO */
+/* TÍTULO */
 
 .titulo-enfermedad {
-    width: 100%;
+    margin-bottom: .5rem;
 }
-
 
 .input-titulo-enfermedad {
     width: 100%;
-    background: transparent;
+
     border: none;
-    border-bottom: 2px solid #ffaf53;
-    color: white;
-    font-size: 38px;
-    font-weight: bold;
-    padding: 10px 0;
-    outline: none;
+
+    background: transparent;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+
+    font-weight: 800;
+
+    text-align: center;
+
+    color: #1e3a8a;
+
+    padding: 0;
 }
 
-
-.input-titulo-enfermedad:disabled {
-    opacity: 1;
-    cursor: default;
-}
-
-
-/* GRUPOS */
+/* CAMPOS */
 
 .grupo-enfermedad {
     display: flex;
+
     flex-direction: column;
-    gap: 12px;
+
+    gap: .5rem;
 }
-
-
-/* LABELS */
 
 .label-enfermedad {
-    color: #ffaf53;
-    font-size: 18px;
-    font-weight: bold;
-}
+    font-weight: 600;
 
+    color: #1f2937;
+}
 
 /* INPUTS */
 
 .input-enfermedad,
 .textarea-enfermedad {
     width: 100%;
-    background: #d9d9d9;
-    border: none;
+
+    padding: .9rem 1rem;
+
+    border: 1px solid #cbd5e1;
+
     border-radius: 12px;
-    padding: 15px;
-    font-size: 16px;
-    color: black;
-    outline: none;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 1rem;
+
+    font-family: inherit;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
 }
 
-
-.input-enfermedad:disabled,
-.textarea-enfermedad:disabled {
-    opacity: 1;
-    color: black;
-    cursor: default;
-}
-
-
-/* TEXTAREA */
+/* TEXTAREAS */
 
 .textarea-enfermedad {
-    min-height: 150px;
     resize: vertical;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.5;
+
+    min-height: 180px;
 }
 
+/* FOCUS */
 
-/* SELECT */
+.input-enfermedad:focus,
+.textarea-enfermedad:focus,
+.input-titulo-enfermedad:focus {
+    outline: none;
 
-select.input-enfermedad {
-    cursor: pointer;
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
 }
 
+/* DISABLED */
+/* Mantener mismo aspecto visual */
 
-/* BOTON */
+.input-enfermedad:disabled,
+.textarea-enfermedad:disabled,
+.input-titulo-enfermedad:disabled,
+select:disabled {
+    opacity: 1;
+
+    background: white;
+
+    color: #111827;
+
+    border: 1px solid #cbd5e1;
+
+    cursor: default;
+
+    -webkit-text-fill-color: #111827;
+}
+
+/* SELECT DESHABILITADO */
+
+select:disabled {
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    -moz-appearance: none;
+}
+
+/* CONTENEDOR BOTÓN */
 
 .contenedor-boton {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-}
-
-
-.boton-enfermedad {
-    background: #ffaf53;
-    color: black;
-    border: none;
-    border-radius: 14px;
-    padding: 14px 40px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-
-.boton-enfermedad:hover {
-    opacity: 0.85;
-    transform: translateY(-2px);
-}
-
-
-/* BOTON VOLVER */
-
-.boton-secundario {
-    display: inline-block;
-    margin-top: 35px;
-    color: #ffaf53;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 18px;
-    text-align: center;
     width: 100%;
 }
 
+/* BOTÓN PRINCIPAL */
 
-.boton-secundario:hover {
-    text-decoration: underline;
+.boton-enfermedad {
+    width: 100%;
+
+    min-height: 52px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
 }
 
+.boton-enfermedad:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+/* FORMULARIO ELIMINAR */
+
+.detalle-enfermedad > form:not(.formulario-enfermedad) {
+    width: 100%;
+}
+
+/* BOTONES SECUNDARIOS */
+
+.boton-secundario {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 50px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #64748b;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.boton-secundario:hover {
+    background: #475569;
+
+    transform: translateY(-2px);
+}
+
+/* ELIMINAR */
+
+.boton-denegar {
+    background: #dc2626;
+}
+
+.boton-denegar:hover {
+    background: #b91c1c;
+}
+
+/* ACCESIBILIDAD */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+
+    outline-offset: 2px;
+}
 
 /* RESPONSIVE */
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
+
+    .detalle-enfermedad {
+        padding: 1rem 1rem 140px;
+    }
 
     .formulario-enfermedad {
-        padding: 25px;
+        padding: 1.5rem;
     }
 
     .input-titulo-enfermedad {
-        font-size: 28px;
+        font-size: 2rem;
     }
-
-    .input-enfermedad,
-    .textarea-enfermedad {
-        font-size: 15px;
-    }
-
 }

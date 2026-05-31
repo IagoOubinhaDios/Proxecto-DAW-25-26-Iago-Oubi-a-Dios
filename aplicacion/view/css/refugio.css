@@ -1,397 +1,236 @@
-/* RESET */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-/* BODY */
-
-body {
-    background: #434343;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    min-height: 100vh;
-}
-
-.refugio,
-.refugio * {
-  box-sizing: border-box;
-}
+/* CONTENEDOR */
 
 .refugio {
-  background: #434343;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-  padding: 100px 16px 120px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
+    max-width: 900px;
 
-/* FLECHA */
-.maki-arrow {
-  width: 45px;
-  height: 45px;
-  position: fixed;
-  left: 16px;
-  top: 100px;
-  overflow: visible;
-  z-index: 1100;
-}
+    margin: 0 auto;
 
-/* CABECERA */
-.cabecera {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-}
+    padding: 2rem 1rem 140px;
 
-.cabecera2 {
-  background: #164730;
-  width: 100%;
-  height: 81px;
-}
+    display: flex;
+    flex-direction: column;
 
-.pawtners-furever {
-  color: #ffffff;
-  text-align: center;
-  font-family: "JacquesFrancois-Regular", sans-serif;
-  font-size: clamp(24px, 5vw, 32px);
-  font-weight: 400;
-  position: absolute;
-  left: 50%;
-  top: 16px;
-  transform: translateX(-50%);
-  width: 70%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fluent-animal-cat-28-regular {
-  width: 59px;
-  height: 59px;
-  position: absolute;
-  left: 3px;
-  top: 11px;
-  overflow: visible;
-}
-
-.unsplash-7-tu-5-jj-aw-py-u {
-  border-radius: 100px;
-  width: 63px;
-  height: 65px;
-  position: absolute;
-  right: 10px;
-  top: 8px;
-  object-fit: cover;
-}
-
-/* FOOTER */
-.pie {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  z-index: 1000;
-}
-
-.pie2 {
-  width: 100%;
-  height: 81px;
-  overflow: visible;
-}
-
-.iconosmenu,
-.mingcute-facebook-line,
-.logos-twitter,
-.ic-outline-email {
-  position: fixed;
-  bottom: 18px;
-  overflow: visible;
-}
-
-.iconosmenu {
-  left: 20px;
-  width: 48px;
-  height: 48px;
-}
-
-.mingcute-facebook-line {
-  right: 110px;
-  width: 54px;
-  height: 54px;
-}
-
-.logos-twitter {
-  right: 60px;
-  width: 43px;
-  height: 35px;
-}
-
-.ic-outline-email {
-  right: 10px;
-  width: 48px;
-  height: 48px;
-}
-
-.group {
-  width: 83.33%;
-  height: 90.89%;
-  position: absolute;
-  right: 8.33%;
-  left: 8.33%;
-  bottom: 0.78%;
-  top: 8.33%;
-  overflow: visible;
+    gap: 1.5rem;
 }
 
 /* IMAGEN */
 
 .imagen-refugio {
     width: 100%;
-    max-width: 440px;
-    height: auto;
-    max-height: 300px;
+
+    max-height: 450px;
+
     object-fit: cover;
-    border-radius: 0 0 20px 20px;
+
+    border-radius: 24px;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 /* FORMULARIO */
 
 .formulario-refugio {
-    width: 100%;
-    max-width: 420px;
+    background: white;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 24px;
+
+    padding: 2rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 20px;
+
+    gap: 1.25rem;
 }
 
-/* TITULO */
+/* INPUTS Y TEXTAREA */
 
-.titulo-refugio {
+.formulario-refugio input,
+.formulario-refugio textarea {
     width: 100%;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #1f2937;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+
+    box-sizing: border-box;
 }
 
-.input-titulo-refugio {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    text-align: center;
-    font-family: "Inter-ExtraBold", sans-serif;
-    font-size: clamp(22px, 4vw, 24px);
-    font-weight: 800;
-    outline: none;
-}
+.formulario-refugio textarea {
+    min-height: 160px;
 
-/* INPUTS */
-
-.input-refugio,
-.textarea-refugio {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 16px;
-    background: #d9d9d9;
-    color: #000000;
-    font-size: 16px;
-    outline: none;
-}
-
-/* GRUPOS */
-
-.grupo-ciudad-provincia,
-.grupo-direccion,
-.grupo-email,
-.grupo-telefono,
-.grupo-comunidad,
-.grupo-descripcion {
-    width: 100%;
-}
-
-.grupo-ciudad-provincia {
-    display: flex;
-    gap: 12px;
-}
-
-.grupo-ciudad-provincia .input-refugio {
-    flex: 1;
-}
-
-/* DESCRIPCIÓN */
-
-.titulo-descripcion {
-    color: #ffffff;
-    text-align: center;
-    font-family: "Inter-ExtraBold", sans-serif;
-    font-size: clamp(22px, 4vw, 24px);
-    font-weight: 800;
-}
-
-.textarea-refugio {
-    min-height: 180px;
     resize: vertical;
-    line-height: 1.5;
 }
 
-/* TOTAL */
+/* FOCUS */
 
-.texto-total-animales {
-    color: #ffffff;
-    font-size: 18px;
-    text-align: center;
+.formulario-refugio input:focus,
+.formulario-refugio textarea:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-/* BOTÓN */
+/* DISABLED (igual visualmente) */
 
-.contenedor-boton {
+.formulario-refugio input:disabled,
+.formulario-refugio textarea:disabled {
+    background: white;
+
+    color: #1f2937;
+
+    opacity: 1;
+
+    cursor: default;
+
+    -webkit-text-fill-color: #1f2937;
+}
+
+/* FILE */
+
+input[type="file"] {
+    padding: 0.7rem;
+}
+
+/* TOTAL ANIMALES */
+
+.formulario-refugio p {
+    margin: 0;
+
+    padding: 1rem;
+
+    background: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 12px;
+
+    color: #1e3a8a;
+
+    font-weight: 600;
+}
+
+/* BOTONES */
+
+.formulario-refugio button,
+.boton-secundario-refugio,
+.refugio > div > a,
+.refugio > div > form button {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
     width: 100%;
-}
 
-.boton-refugio {
-    width: 100%;
-    height: 62px;
-    background: #227cd0;
+    min-height: 50px;
+
     border: none;
-    border-radius: 20px;
-    color: #ffffff;
-    font-family: "Inter-ExtraBold", sans-serif;
-    font-size: 20px;
-    font-weight: 800;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
     cursor: pointer;
-    transition: 0.3s;
+
+    transition:
+        background .25s ease,
+        transform .2s ease;
+
+    box-sizing: border-box;
 }
 
-.boton-refugio:hover {
-    opacity: 0.85;
+.formulario-refugio button:hover,
+.boton-secundario-refugio:hover,
+.refugio > div > a:hover,
+.refugio > div > form button:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
 }
 
-/* GRUPOS FORMULARIO */
+/* BORRAR */
 
-.grupo-formulario-refugio {
-    width: 100%;
+.refugio > div > form button {
+    background: #dc2626;
+}
+
+.refugio > div > form button:hover {
+    background: #b91c1c;
+}
+
+/* ENLACES */
+
+.refugio > div {
     display: flex;
+
     flex-direction: column;
-    gap: 8px;
+
+    gap: 1rem;
 }
 
-/* LABELS */
-
-.label-refugio {
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: bold;
-    padding-left: 5px;
+.refugio > div form {
+    margin: 0;
 }
 
-/* BOTONES SECUNDARIOS */
+/* ACCESIBILIDAD */
 
-.contenedor-botones-secundarios {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+
+    outline-offset: 2px;
 }
-
-/* BOTÓN SECUNDARIO */
-
-.boton-secundario-refugio {
-    width: 100%;
-    height: 62px;
-    background: #227cd0;
-    border: none;
-    border-radius: 20px;
-    color: #ffffff;
-    font-family: "Inter-ExtraBold", sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.3s;
-}
-
-/* HOVER */
-
-.boton-secundario-refugio:hover {
-    opacity: 0.85;
-}
-
-/* .flecha-regreso {
-    width: 100%;
-    height: 62px;
-
-    background: #227cd0;
-    border-radius: 20px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    text-decoration: none;
-
-    transition: 0.3s;
-}
-
-.flecha-regreso i {
-    font-size: 32px !important;
-    color: #ffffff !important;
-}
-
-.flecha-regreso:link,
-.flecha-regreso:visited,
-.flecha-regreso:hover,
-.flecha-regreso:active {
-    color: #ffffff;
-    text-decoration: none;
-}
-
-.flecha-regreso:hover {
-    opacity: 0.85;
-} */
 
 /* RESPONSIVE */
 
 @media (max-width: 768px) {
 
-    .boton-secundario-refugio {
-        font-size: 18px;
+    .refugio {
+        padding: 1rem 1rem 140px;
     }
 
-    .input-titulo-refugio {
-        font-size: 22px;
+    .formulario-refugio {
+        padding: 1.5rem;
     }
 
-    .boton-refugio {
-        font-size: 18px;
+    .imagen-refugio {
+        max-height: 300px;
     }
-
-}
-
-@media (max-width: 480px) {
-
-    .grupo-ciudad-provincia {
-        flex-direction: column;
-    }
-
-    .input-titulo-refugio {
-        font-size: 20px;
-    }
-
-    .input-refugio,
-    .textarea-refugio {
-        font-size: 16px;
-    }
-
 }

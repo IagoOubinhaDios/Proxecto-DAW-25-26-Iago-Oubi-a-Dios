@@ -1,12 +1,7 @@
 <?php
 
-if (
-    !isset($_SESSION['usuario']) ||
-    $_SESSION['usuario']['tipo'] == 2
-) {
-
-    header("Location: /");
-
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: /animales");
     exit();
 }
 
@@ -23,11 +18,15 @@ if (
 
     <title>Lista de enfermedades</title>
 
-    <link rel="stylesheet" href="/view/css/lista_enfermedades.css">
+    <link rel="stylesheet" href="/view/css/lista_enfermedades.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -37,7 +36,7 @@ if (
 
     <h1>
 
-        Listado de enfermedades
+        ENFERMEDADES
 
     </h1>
 
@@ -86,7 +85,7 @@ if (
         <!-- GRID -->
         <div class="enfermedades-grid">
 
-            <?php if (empty($data)): ?>
+            <?php if (empty($data['enfermedades'])): ?>
 
                 <div class="sin-resultados">
 
@@ -96,7 +95,7 @@ if (
 
             <?php else: ?>
 
-                <?php foreach ($data as $row): ?>
+                <?php foreach ($data['enfermedades'] as $row): ?>
 
                     <div class="enfermedad-card" onclick="window.location.href='/enfermedades/<?= $row->getIdEnfermedad() ?>'">
 
@@ -158,16 +157,6 @@ if (
 
                 <a href="/enfermedades/add">
                     Añadir enfermedad
-                </a>
-
-            </p>
-
-            <p>
-
-                <a href="javascript:history.back()">
-
-                    Volver
-
                 </a>
 
             </p>

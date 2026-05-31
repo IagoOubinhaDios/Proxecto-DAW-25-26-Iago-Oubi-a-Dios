@@ -14,20 +14,24 @@ if (isset($_SESSION['usuario'])) {
     <link rel="stylesheet" href="/view/css/login.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <header class="cabecera"></header>
-    <div class="login">
+    <main class="login">
 
         <!-- CABECERA -->
 
-        <div class="cabecera">
-            <img class="vector" src="vector0.svg" />
+        <div class="cabecera-login">
+            <img class="vector" src="view/img/LogoPawtnersFurever3.png" />
 
             <div class="nombre_aplicacion">
-                Pawtners <br>
-                Furever
+                <p>Pawtners</p>
+                <p>Furever</p>
             </div>
         </div>
 
@@ -44,20 +48,14 @@ if (isset($_SESSION['usuario'])) {
 
                 <label>Usuario</label>
 
-                <input
-                    type="text"
-                    name="nombre_usuario"
-                    required>
+                <input type="text" name="nombre_usuario" required>
 
 
                 <!-- PASSWORD -->
 
                 <label>Contraseña</label>
 
-                <input
-                    type="password"
-                    name="contrasena"
-                    required>
+                <input type="password" name="contrasena" required>
 
 
                 <!-- BOTON -->
@@ -65,6 +63,8 @@ if (isset($_SESSION['usuario'])) {
                 <button type="submit">
                     Login
                 </button>
+
+                <a class="btn-register" href="/animales">Entrar como invitado</a>
 
                 <a class="btn-register" href="/usuarios/add">Registrarse</a>
 
@@ -77,7 +77,7 @@ if (isset($_SESSION['usuario'])) {
 
         </div>
 
-    </div>
+    </main>
 
     <?php include "view/componentes/footer.php"; ?>
 

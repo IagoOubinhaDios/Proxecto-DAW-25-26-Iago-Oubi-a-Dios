@@ -1,5 +1,10 @@
 <?php
 
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
+    header("Location: /animales");
+    exit();
+}
+
 $enfermedades =
     $data['enfermedades'] ?? [];
 
@@ -24,6 +29,10 @@ $errores =
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -33,14 +42,14 @@ $errores =
 
     <main class="listado-de-enfermedades">
 
+        <h1>
+
+            Añadir enfermedad al animal
+
+        </h1>
+
         <form method="POST" action="/animales/<?= $data['id_animal'] ?>/enfermedades"
             class="formulario-animal-enfermedad">
-
-            <h1>
-
-                Añadir enfermedad al animal
-
-            </h1>
 
             <?php include "view/componentes/informacion.php"; ?>
 
@@ -130,7 +139,7 @@ $errores =
 
             <div class="enlaces-formulario">
 
-                <a href="javascript:history.back()">
+                <a href="/animales/<?= $data['id_animal'] ?>/enfermedades">
 
                     Volver
 

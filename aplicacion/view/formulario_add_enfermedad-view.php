@@ -1,6 +1,6 @@
 <?php
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: /");
+    header("Location: /animales");
     exit();
 }
 
@@ -23,6 +23,10 @@ $errores = $data ?? [];
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -39,24 +43,6 @@ $errores = $data ?? [];
         </h1>
 
         <?php include "view/componentes/informacion.php"; ?>
-
-        <?php if (!empty($errores)): ?>
-
-            <div class="errores-formulario">
-
-                <ul>
-
-                    <?php foreach ($errores as $error): ?>
-
-                        <li><?= $error ?></li>
-
-                    <?php endforeach; ?>
-
-                </ul>
-
-            </div>
-
-        <?php endif; ?>
 
         <form method="POST" action="/enfermedades">
 
@@ -87,6 +73,8 @@ $errores = $data ?? [];
                 Añadir enfermedad
 
             </button>
+
+            <a href="/enfermedades">Volver</a>
 
         </form>
 

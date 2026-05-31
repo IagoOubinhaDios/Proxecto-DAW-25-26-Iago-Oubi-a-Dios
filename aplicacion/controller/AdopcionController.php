@@ -6,6 +6,7 @@ use core\Request;
 use core\Response;
 use model\AdopcionModel;
 use model\AnimalModel;
+use model\EstadosAnimalModel;
 use model\EstadosAdopcionModel;
 use model\RefugioModel;
 use model\UsuarioModel;
@@ -34,16 +35,44 @@ class AdopcionController extends Controller
 
             $adopciones = AdopcionModel::getFilter($filters);
 
-            $this->vista->showView(
-                "lista_adopciones",
-                ['adopciones' => $adopciones]
-            );
+            if ($adopciones !== null) {
+
+                $this->vista->showView(
+                    "lista_adopciones",
+                    [
+                        'adopciones' => $adopciones,
+                        'estados' => EstadosAnimalModel::get(),
+                    ]
+                );
+
+            } else {
+
+                $this->vista->showView(
+                    "lista_adopciones",
+                    [
+                        'adopciones' => [],
+                        'estados' => EstadosAnimalModel::get(),
+                        'errores' => [
+                            'No se pudieron cargar las solicitudes de adopción'
+                        ]
+                    ]
+                );
+            }
 
         } catch (\Throwable $th) {
 
             error_log("AdopcionController->index() " . $th->getMessage());
 
-            $this->vista->showView("error_lista");
+            $this->vista->showView(
+                "lista_adopciones",
+                [
+                    'adopciones' => [],
+                    'estados' => EstadosAnimalModel::get(),
+                    'errores' => [
+                        'Error al mostrar las solicitudes de adopción'
+                    ]
+                ]
+            );
         }
     }
 
@@ -51,11 +80,30 @@ class AdopcionController extends Controller
     {
         try {
 
+            $animal = AnimalModel::getById($idAnimal);
+
+            if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()) {
+                $this->vista->showView(
+                    'lista_animales',
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'errores' => [
+                            'No tienes permitido ver las solicitudes de adopción del animal solicitado'
+                        ]
+                    ]
+                );
+                return;
+            }
+
             $adopciones = AdopcionModel::getByIdAnimal($idAnimal);
 
             $this->vista->showView(
                 "lista_adopciones",
-                ['adopciones' => $adopciones]
+                [
+                    'adopciones' => $adopciones
+                ]
             );
 
         } catch (\Throwable $th) {
@@ -65,13 +113,36 @@ class AdopcionController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_lista");
+            $this->vista->showView(
+                "lista_adopciones",
+                [
+                    'adopciones' => [],
+                    'errores' => [
+                        'Error al cargar las solicitudes de adopción del animal'
+                    ]
+                ]
+            );
         }
     }
 
     public function listarAdopcionesRefugio(int $idRefugio)
     {
         try {
+
+            if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id_refugio'] !== $idRefugio) {
+                $this->vista->showView(
+                    'lista_animales',
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'errores' => [
+                            'No tienes permitido ver las solicitudes de adopción del refugio solicitado'
+                        ]
+                    ]
+                );
+                return;
+            }
 
             $adopciones = AdopcionModel::getByIdRefugio($idRefugio);
 
@@ -87,7 +158,15 @@ class AdopcionController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_lista");
+            $this->vista->showView(
+                "lista_adopciones",
+                [
+                    'adopciones' => [],
+                    'errores' => [
+                        'Error al cargar las solicitudes de adopción del refugio'
+                    ]
+                ]
+            );
         }
     }
 
@@ -98,7 +177,16 @@ class AdopcionController extends Controller
             $adopcion = AdopcionModel::getById($id);
 
             if ($adopcion === null) {
-                $this->vista->showView("error_lista");
+                $this->vista->showView(
+                    "lista_adopciones",
+                    [
+                        'adopciones' => AdopcionModel::getFilter(),
+                        'errores' => [
+                            'Solicitud de adopción no encontrada'
+                        ]
+                    ]
+                );
+
                 return;
             }
 
@@ -134,8 +222,13 @@ class AdopcionController extends Controller
             );
 
             $this->vista->showView(
-                "error_lista",
-                [$th->getMessage()]
+                "lista_adopciones",
+                [
+                    'adopciones' => AdopcionModel::getFilter(),
+                    'errores' => [
+                        'Error al mostrar la solicitud de adopción'
+                    ]
+                ]
             );
         }
     }
@@ -148,8 +241,13 @@ class AdopcionController extends Controller
 
             if (!$animal) {
                 $this->vista->showView(
-                    "error",
-                    ["Animal no válido"]
+                    "lista_animales",
+                    [
+                        'animales' => AnimalModel::getFilter(),
+                        'errores' => [
+                            'Animal no válido'
+                        ]
+                    ]
                 );
 
                 return;
@@ -167,7 +265,15 @@ class AdopcionController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_lista");
+            $this->vista->showView(
+                "lista_animales",
+                [
+                    'animales' => AnimalModel::getFilter(),
+                    'errores' => [
+                        'Error al cargar el formulario de adopción'
+                    ]
+                ]
+            );
         }
     }
 
@@ -199,12 +305,28 @@ class AdopcionController extends Controller
 
             AdopcionModel::add($adopcion);
 
-            header(
-                "Location: /animales/" .
-                $animal->getIdAnimal()
-            );
+            if (!AdopcionModel::add($adopcion)) {
 
-            exit;
+                $this->vista->showView(
+                    "formulario_add_adopcion",
+                    [
+                        'animal' => $animal,
+                        'errores' => [
+                            'No se pudo registrar la solicitud de adopción'
+                        ]
+                    ]
+                );
+
+                return;
+            }
+
+            $this->vista->showView(
+                "animal",
+                [
+                    'animal' => $animal,
+                    'success' => 'Solicitud de adopción enviada correctamente'
+                ]
+            );
 
         } catch (\Throwable $th) {
 
@@ -213,7 +335,15 @@ class AdopcionController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_add");
+            $this->vista->showView(
+                "formulario_add_adopcion",
+                [
+                    'animal' => $animal ?? null,
+                    'errores' => [
+                        'Error al registrar la solicitud de adopción'
+                    ]
+                ]
+            );
         }
     }
 
@@ -226,8 +356,12 @@ class AdopcionController extends Controller
             if (!$adopcion) {
 
                 $this->vista->showView(
-                    "error_update",
-                    ["La adopción no existe"]
+                    "adopcion",
+                    [
+                        'errores' => [
+                            'La adopción no existe'
+                        ]
+                    ]
                 );
 
                 return;
@@ -241,8 +375,13 @@ class AdopcionController extends Controller
             if (!$ok) {
 
                 $this->vista->showView(
-                    "error_update",
-                    ["No se pudo actualizar"]
+                    "adopcion",
+                    [
+                        'adopcion' => $adopcion,
+                        'errores' => [
+                            'No se pudo actualizar la adopción'
+                        ]
+                    ]
                 );
 
                 return;
@@ -254,18 +393,45 @@ class AdopcionController extends Controller
                     $adopcion->getIdAnimal(),
                     3
                 );
-            } 
-            
+            }
+
             if ($id_estado == 4) {
+
                 AnimalModel::updateEstado(
                     $adopcion->getIdAnimal(),
                     1
                 );
             }
 
-            header("Location: /adopciones/$id");
+            $mensaje = match ($id_estado) {
+                2 => 'Solicitud de adopción aceptada correctamente',
+                3 => 'Solicitud de adopción denegada correctamente',
+                4 => 'Adopción cancelada correctamente',
+                default => 'Estado actualizado correctamente'
+            };
 
-            exit;
+            $adopcionActualizada =
+                AdopcionModel::getById($id);
+
+            $this->vista->showView(
+                "adopcion",
+                [
+                    'adopcion' => $adopcionActualizada,
+                    'animal' => AnimalModel::getById(
+                        $adopcionActualizada->getIdAnimal()
+                    ),
+                    'refugio' => RefugioModel::getById(
+                        $adopcionActualizada->getIdRefugio()
+                    ),
+                    'usuario' => UsuarioModel::getById(
+                        $adopcionActualizada->getIdUsuario()
+                    ),
+                    'estado' => EstadosAdopcionModel::getById(
+                        $adopcionActualizada->getIdEstado()
+                    ),
+                    'success' => $mensaje
+                ]
+            );
 
         } catch (\Throwable $th) {
 
@@ -274,7 +440,14 @@ class AdopcionController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_update");
+            $this->vista->showView(
+                "adopcion",
+                [
+                    'errores' => [
+                        'Error al actualizar la adopción'
+                    ]
+                ]
+            );
         }
     }
 
@@ -287,22 +460,43 @@ class AdopcionController extends Controller
             if (!$adopcion) {
 
                 $this->vista->showView(
-                    "error_delete",
-                    ["La adopción no existe"]
+                    "lista_adopciones",
+                    [
+                        'adopciones' => AdopcionModel::getFilter(),
+                        'errores' => [
+                            'La adopción no existe'
+                        ]
+                    ]
                 );
 
                 return;
             }
 
-            AdopcionModel::delete($id);
+            if (!AdopcionModel::delete($id)) {
+                $this->vista->showView(
+                    "adopcion",
+                    [
+                        'adopcion' => $adopcion,
+                        'errores' => [
+                            'No se pudo eliminar la adopción'
+                        ]
+                    ]
+                );
 
-            header(
-                "Location: /refugios/" .
-                $adopcion->getIdRefugio() .
-                "/adopciones"
-            );
-
-            exit;
+                return;
+            } else {
+                $this->vista->showView(
+                    "lista_adopciones",
+                    [
+                        'adopciones' =>
+                            AdopcionModel::getByIdRefugio(
+                                $adopcion->getIdRefugio()
+                            ),
+                        'success' =>
+                            'Adopción eliminada correctamente'
+                    ]
+                );
+            }
 
         } catch (\Throwable $th) {
 
@@ -311,7 +505,15 @@ class AdopcionController extends Controller
                 $th->getMessage()
             );
 
-            $this->vista->showView("error_delete");
+            $this->vista->showView(
+                "lista_adopciones",
+                [
+                    'adopciones' => AdopcionModel::getById($id),
+                    'errores' => [
+                        'Error al eliminar la adopción'
+                    ]
+                ]
+            );
         }
     }
 }

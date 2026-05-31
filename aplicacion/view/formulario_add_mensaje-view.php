@@ -1,10 +1,7 @@
 <?php
 
-$usuarioRecibe =
-    $data['usuario_recibe'] ?? null;
-
-$errores =
-    $data['errores'] ?? [];
+$usuarioRecibe = $data['usuario_recibe'] ?? null;
+$errores = $data['errores'] ?? [];
 
 ?>
 
@@ -26,6 +23,10 @@ $errores =
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
 
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -115,7 +116,7 @@ $errores =
 
         <div class="contenedor-volver">
 
-            <a class="boton-volver" href="javascript:history.back()">
+            <a class="boton-volver" href="/mensajes/<?= $_SESSION['usuario']['id'] ?>">
 
                 Volver
 

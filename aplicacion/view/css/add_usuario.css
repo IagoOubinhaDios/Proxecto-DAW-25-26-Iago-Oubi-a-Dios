@@ -1,0 +1,213 @@
+/* CONTENEDOR */
+
+.contenedor-formulario-usuario {
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    padding: 0 20px 140px;
+}
+
+/* TARJETA */
+
+.formulario-card {
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 2rem;
+
+    border: 1px solid #dbeafe;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* TÍTULO */
+
+.formulario-card h1 {
+    text-align: center;
+
+    margin: 0 0 2rem;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    color: #1e3a8a;
+}
+
+/* FORMULARIO */
+
+.formulario-usuario {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
+}
+
+/* CAMPOS */
+
+.grupo-formulario {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+}
+
+.grupo-formulario label {
+    font-weight: 600;
+
+    color: #1f2937;
+}
+
+/* INPUTS */
+
+.grupo-formulario input,
+.grupo-formulario select,
+.grupo-formulario textarea {
+    width: 100%;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    background: white;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario select:focus,
+.grupo-formulario textarea:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* INPUT FILE */
+
+.grupo-formulario input[type="file"] {
+    padding: 0.7rem;
+}
+
+/* BOTONES */
+
+.acciones-formulario {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+
+    margin-top: 0.5rem;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-guardar {
+    width: 100%;
+
+    min-height: 50px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.boton-guardar:hover {
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+}
+
+/* BOTÓN VOLVER */
+
+.boton-volver {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 220px;
+
+    min-height: 48px;
+
+    margin: 0 auto;
+
+    background: #64748b;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        transform 0.2s ease;
+}
+
+.boton-volver:hover {
+    background: #475569;
+
+    transform: translateY(-2px);
+}
+
+/* CAMPO REFUGIO */
+
+#campo-refugio {
+    animation: fadeIn 0.25s ease;
+}
+
+/* ANIMACIÓN */
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .contenedor-formulario-usuario {
+        padding: 0 15px 140px;
+    }
+
+    .formulario-card {
+        padding: 1.5rem;
+    }
+}

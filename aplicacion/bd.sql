@@ -143,28 +143,6 @@ CREATE TABLE ANIMALES (
 );
 
 -- =========================================================
--- HISTORIAL ESTADOS ANIMAL
--- =========================================================
-
-CREATE TABLE HISTORIAL_ESTADOS_ANIMAL (
-    id_historial INT AUTO_INCREMENT PRIMARY KEY,
-
-    id_estado INT NOT NULL,
-
-    id_animal INT NOT NULL,
-
-    fecha_cambio DATETIME NOT NULL,
-
-    FOREIGN KEY (id_animal)
-        REFERENCES ANIMALES(id_animal)
-        ON DELETE CASCADE,
-
-    FOREIGN KEY (id_estado)
-    	REFERENCES ESTADOS_ANIMAL(id_estado)
-    	ON DELETE CASCADE
-);
-
--- =========================================================
 -- FAVORITOS
 -- =========================================================
 
@@ -426,3 +404,127 @@ VALUES
 ('Thor', 'Perro', 'Mastín', 'Macho', 5, 78, 42, 'Muy tranquilo.', 1, NOW(), 'thor2.jpg', 10),
 ('Mara', 'Perro', 'Podenco', 'Hembra', 4, 52, 18, 'Muy ágil.', 1, NOW(), 'mara.jpg', 10),
 ('Romeo', 'Gato', 'Maine Coon', 'Macho', 3, 35, 7, 'Muy sociable.', 1, NOW(), 'romeo.jpg', 10);
+
+-- ENFERMEDADES
+INSERT INTO ENFERMEDADES (nombre, descripcion, tratamiento, contagiosa)
+VALUES
+(
+    'Moquillo',
+    'Enfermedad vírica grave que afecta principalmente a perros.',
+    'Tratamiento de soporte y control de síntomas.',
+    TRUE
+),
+(
+    'Parvovirosis',
+    'Infección viral que provoca vómitos y diarreas severas.',
+    'Fluidoterapia y cuidados intensivos.',
+    TRUE
+),
+(
+    'Leishmaniosis',
+    'Enfermedad parasitaria transmitida por flebótomos.',
+    'Tratamiento farmacológico de larga duración.',
+    FALSE
+),
+(
+    'Sarna',
+    'Enfermedad cutánea causada por ácaros.',
+    'Antiparasitarios y cuidados dermatológicos.',
+    TRUE
+),
+(
+    'Otitis',
+    'Inflamación o infección del oído.',
+    'Limpieza y medicación específica.',
+    FALSE
+),
+(
+    'Artritis',
+    'Inflamación de las articulaciones.',
+    'Antiinflamatorios y control del peso.',
+    FALSE
+),
+(
+    'Displasia de cadera',
+    'Alteración en la articulación de la cadera.',
+    'Fisioterapia, medicación o cirugía.',
+    FALSE
+),
+(
+    'Conjuntivitis',
+    'Inflamación de la conjuntiva ocular.',
+    'Colirios y tratamiento según la causa.',
+    TRUE
+),
+(
+    'Gingivitis',
+    'Inflamación de las encías.',
+    'Higiene dental y tratamiento veterinario.',
+    FALSE
+),
+(
+    'Insuficiencia renal',
+    'Pérdida progresiva de la función renal.',
+    'Dieta específica y medicación.',
+    FALSE
+),
+(
+    'Diabetes',
+    'Trastorno metabólico relacionado con la glucosa.',
+    'Administración de insulina y dieta.',
+    FALSE
+),
+(
+    'Obesidad',
+    'Exceso de peso corporal.',
+    'Control alimentario y ejercicio.',
+    FALSE
+),
+(
+    'Anemia',
+    'Disminución de glóbulos rojos en sangre.',
+    'Tratamiento según la causa subyacente.',
+    FALSE
+),
+(
+    'Hepatitis',
+    'Inflamación del hígado.',
+    'Medicación y dieta específica.',
+    TRUE
+),
+(
+    'Rabia',
+    'Enfermedad vírica mortal que afecta al sistema nervioso.',
+    'No tiene tratamiento efectivo.',
+    TRUE
+),
+(
+    'Tos de las perreras',
+    'Enfermedad respiratoria infecciosa.',
+    'Reposo y medicación sintomática.',
+    TRUE
+),
+(
+    'Dermatitis alérgica',
+    'Reacción inflamatoria de la piel por alergias.',
+    'Antihistamínicos y control de alérgenos.',
+    FALSE
+),
+(
+    'Cataratas',
+    'Opacidad del cristalino que afecta a la visión.',
+    'Cirugía en casos avanzados.',
+    FALSE
+),
+(
+    'Epilepsia',
+    'Trastorno neurológico que provoca convulsiones.',
+    'Tratamiento anticonvulsivo.',
+    FALSE
+),
+(
+    'Hipotiroidismo',
+    'Producción insuficiente de hormonas tiroideas.',
+    'Suplementación hormonal.',
+    FALSE
+);

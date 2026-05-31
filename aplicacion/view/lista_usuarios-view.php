@@ -24,6 +24,10 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
     <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>"> 
     
     <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
 
 </head>
 
@@ -173,7 +177,7 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
         <section class="usuarios-grid">
 
-            <?php if (empty($data)): ?>
+            <?php if (empty($data['usuarios'])): ?>
 
                 <div class="sin-resultados">
 
@@ -255,35 +259,6 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
                         </div>
 
-                        <div class="usuario-info">
-
-                            <strong>
-
-                                Localización:
-
-                            </strong>
-
-                            <?= htmlspecialchars(
-                                $usuario->getLocalizacion()
-                                ?? 'No especificada'
-                            ) ?>
-
-                        </div>
-
-                        <div class="usuario-info">
-
-                            <strong>
-
-                                Estado:
-
-                            </strong>
-
-                            <?= htmlspecialchars(
-                                $usuario->getEstado()
-                            ) ?>
-
-                        </div>
-
                         <!-- ACCIONES -->
 
                         <div class="acciones-usuario">
@@ -321,18 +296,6 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
             <?php endif; ?>
 
         </section>
-
-        <!-- VOLVER -->
-
-        <div class="enlaces">
-
-            <a href="javascript:history.back()">
-
-                Volver
-
-            </a>
-
-        </div>
 
     </main>
 
