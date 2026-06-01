@@ -168,7 +168,7 @@ $permisoModificar =
 
         <div>
 
-            <a href="/refugios/<?= $refugio->getIdRefugio() ?>/animales">
+            <a href="/animales?id_refugio=<?= $refugio->getIdRefugio() ?>">
                 Ver animales
             </a>
 
