@@ -16,7 +16,6 @@ class AdopcionVo implements Vo
     private ?string $fecha;
     private ?int $idUsuario;
     private ?int $idAnimal;
-    private ?int $idRefugio;
 
     public function __construct(
         ?int $idAdopcion,
@@ -30,8 +29,7 @@ class AdopcionVo implements Vo
         ?string $codigoPostal,
         ?string $fecha,
         ?int $idUsuario,
-        ?int $idAnimal,
-        ?int $idRefugio
+        ?int $idAnimal
     ) {
         $this->idAdopcion = $idAdopcion;
         $this->idEstado = $idEstado;
@@ -45,7 +43,6 @@ class AdopcionVo implements Vo
         $this->fecha = $fecha;
         $this->idUsuario = $idUsuario;
         $this->idAnimal = $idAnimal;
-        $this->idRefugio = $idRefugio;
     }
 
     public function toArray(): array
@@ -62,8 +59,7 @@ class AdopcionVo implements Vo
             'codigo_postal' => $this->codigoPostal,
             'fecha' => $this->fecha,
             'id_usuario' => $this->idUsuario,
-            'id_animal' => $this->idAnimal,
-            'id_refugio' => $this->idRefugio
+            'id_animal' => $this->idAnimal
         ];
     }
 
@@ -81,8 +77,7 @@ class AdopcionVo implements Vo
             $data['codigo_postal'],
             $data['fecha'],
             (int) $data['id_usuario'],
-            (int) $data['id_animal'],
-            (int) $data['id_refugio']
+            (int) $data['id_animal']
         );
     }
 
@@ -213,16 +208,6 @@ class AdopcionVo implements Vo
     public function setIdAnimal(?int $id): self
     {
         $this->idAnimal = $id;
-        return $this;
-    }
-
-    public function getIdRefugio(): ?int
-    {
-        return $this->idRefugio;
-    }
-    public function setIdRefugio(?int $id): self
-    {
-        $this->idRefugio = $id;
         return $this;
     }
 }

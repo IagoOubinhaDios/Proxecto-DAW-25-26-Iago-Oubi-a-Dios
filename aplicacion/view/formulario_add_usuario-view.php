@@ -162,25 +162,19 @@ $refugios = $data['refugios'] ?? [];
 
                     <select name="id_tipo" id="id_tipo" required>
 
-                        <option value="2">
-
-                            Usuario
-
-                        </option>
-
                         <option value="1">
 
                             Administrador
 
                         </option>
 
-                        <option value="3">
+                        <option value="2">
 
-                            Refugio
+                            Usuario
 
                         </option>
 
-                        <option value="4">
+                        <option value="3">
 
                             Refugio
 

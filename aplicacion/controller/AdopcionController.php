@@ -25,7 +25,6 @@ class AdopcionController extends Controller
     public function index()
     {
         try {
-
             $filters = [
                 'id_usuario' => $_GET['id_usuario'] ?? null,
                 'id_animal' => $_GET['id_animal'] ?? null,
@@ -36,7 +35,6 @@ class AdopcionController extends Controller
             $adopciones = AdopcionModel::getFilter($filters);
 
             if ($adopciones !== null) {
-
                 $this->vista->showView(
                     "lista_adopciones",
                     [
@@ -44,9 +42,7 @@ class AdopcionController extends Controller
                         'estados' => EstadosAnimalModel::get(),
                     ]
                 );
-
             } else {
-
                 $this->vista->showView(
                     "lista_adopciones",
                     [
@@ -60,7 +56,6 @@ class AdopcionController extends Controller
             }
 
         } catch (\Throwable $th) {
-
             error_log("AdopcionController->index() " . $th->getMessage());
 
             $this->vista->showView(
@@ -79,7 +74,6 @@ class AdopcionController extends Controller
     public function listarAdopcionesAnimal(int $idAnimal)
     {
         try {
-
             $animal = AnimalModel::getById($idAnimal);
 
             if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id_refugio'] !== $animal->getIdRefugio()) {
@@ -107,11 +101,7 @@ class AdopcionController extends Controller
             );
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->listarAdopcionesAnimal() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->listarAdopcionesAnimal() " . $th->getMessage());
 
             $this->vista->showView(
                 "lista_adopciones",
@@ -128,7 +118,6 @@ class AdopcionController extends Controller
     public function listarAdopcionesRefugio(int $idRefugio)
     {
         try {
-
             if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id_refugio'] !== $idRefugio) {
                 $this->vista->showView(
                     'lista_animales',
@@ -152,11 +141,7 @@ class AdopcionController extends Controller
             );
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->listarAdopcionesRefugio() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->listarAdopcionesRefugio() " . $th->getMessage());
 
             $this->vista->showView(
                 "lista_adopciones",
@@ -173,7 +158,6 @@ class AdopcionController extends Controller
     public function show(int $id)
     {
         try {
-
             $adopcion = AdopcionModel::getById($id);
 
             if ($adopcion === null) {
@@ -186,25 +170,14 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             }
 
-            $animal = AnimalModel::getById(
-                $adopcion->getIdAnimal()
-            );
-
-            $refugio = RefugioModel::getById(
-                $adopcion->getIdRefugio()
-            );
-
-            $usuario = UsuarioModel::getById(
-                $adopcion->getIdUsuario()
-            );
-
-            $estado = EstadosAdopcionModel::getById(
-                $adopcion->getIdEstado()
-            );
+            $animal = AnimalModel::getById($adopcion->getIdAnimal());
+            
+            $refugio = RefugioModel::getById($animal->getIdRefugio());
+            $usuario = UsuarioModel::getById($adopcion->getIdUsuario());
+            $estado = EstadosAdopcionModel::getById($adopcion->getIdEstado());
 
             $this->vista->showView("adopcion", [
                 'adopcion' => $adopcion,
@@ -215,11 +188,7 @@ class AdopcionController extends Controller
             ]);
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->show() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->show() " . $th->getMessage());
 
             $this->vista->showView(
                 "lista_adopciones",
@@ -236,7 +205,6 @@ class AdopcionController extends Controller
     public function create(int $idAnimal)
     {
         try {
-
             $animal = AnimalModel::getById($idAnimal);
 
             if (!$animal) {
@@ -249,7 +217,6 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             }
 
@@ -259,11 +226,7 @@ class AdopcionController extends Controller
             );
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->create() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->create() " . $th->getMessage());
 
             $this->vista->showView(
                 "lista_animales",
@@ -280,12 +243,8 @@ class AdopcionController extends Controller
     public function store()
     {
         try {
-
             $id_usuario = $_SESSION['usuario']['id'];
-
-            $animal = AnimalModel::getById(
-                (int) $_POST['id_animal']
-            );
+            $animal = AnimalModel::getById((int) $_POST['id_animal']);
 
             $adopcion = new AdopcionVo(
                 null,
@@ -299,14 +258,12 @@ class AdopcionController extends Controller
                 trim($_POST['codigo_postal']),
                 $_POST['fecha'],
                 $id_usuario,
-                (int) $_POST['id_animal'],
-                $animal->getIdRefugio()
+                (int) $_POST['id_animal']
             );
 
-            AdopcionModel::add($adopcion);
+            $resultado = AdopcionModel::add($adopcion);
 
-            if (!AdopcionModel::add($adopcion)) {
-
+            if (!$resultado) {
                 $this->vista->showView(
                     "formulario_add_adopcion",
                     [
@@ -316,7 +273,6 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             }
 
@@ -329,11 +285,7 @@ class AdopcionController extends Controller
             );
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->store() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->store() " . $th->getMessage());
 
             $this->vista->showView(
                 "formulario_add_adopcion",
@@ -350,11 +302,9 @@ class AdopcionController extends Controller
     public function update(int $id, int $id_estado)
     {
         try {
-
             $adopcion = AdopcionModel::getById($id);
 
             if (!$adopcion) {
-
                 $this->vista->showView(
                     "adopcion",
                     [
@@ -363,17 +313,12 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             }
 
-            $ok = AdopcionModel::updateEstado(
-                $id,
-                $id_estado
-            );
+            $ok = AdopcionModel::updateEstado($id, $id_estado);
 
             if (!$ok) {
-
                 $this->vista->showView(
                     "adopcion",
                     [
@@ -383,24 +328,15 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             }
 
             if ($id_estado == 2) {
-
-                AnimalModel::updateEstado(
-                    $adopcion->getIdAnimal(),
-                    3
-                );
+                AnimalModel::updateEstado($adopcion->getIdAnimal(), 3);
             }
 
             if ($id_estado == 4) {
-
-                AnimalModel::updateEstado(
-                    $adopcion->getIdAnimal(),
-                    1
-                );
+                AnimalModel::updateEstado($adopcion->getIdAnimal(), 1);
             }
 
             $mensaje = match ($id_estado) {
@@ -410,35 +346,23 @@ class AdopcionController extends Controller
                 default => 'Estado actualizado correctamente'
             };
 
-            $adopcionActualizada =
-                AdopcionModel::getById($id);
+            $adopcionActualizada = AdopcionModel::getById($id);
+            $animal = AnimalModel::getById($adopcionActualizada->getIdAnimal());
 
             $this->vista->showView(
                 "adopcion",
                 [
                     'adopcion' => $adopcionActualizada,
-                    'animal' => AnimalModel::getById(
-                        $adopcionActualizada->getIdAnimal()
-                    ),
-                    'refugio' => RefugioModel::getById(
-                        $adopcionActualizada->getIdRefugio()
-                    ),
-                    'usuario' => UsuarioModel::getById(
-                        $adopcionActualizada->getIdUsuario()
-                    ),
-                    'estado' => EstadosAdopcionModel::getById(
-                        $adopcionActualizada->getIdEstado()
-                    ),
+                    'animal' => $animal,
+                    'refugio' => RefugioModel::getById($animal->getIdRefugio()),
+                    'usuario' => UsuarioModel::getById($adopcionActualizada->getIdUsuario()),
+                    'estado' => EstadosAdopcionModel::getById($adopcionActualizada->getIdEstado()),
                     'success' => $mensaje
                 ]
             );
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->update() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->update() " . $th->getMessage());
 
             $this->vista->showView(
                 "adopcion",
@@ -454,11 +378,9 @@ class AdopcionController extends Controller
     public function delete(int $id)
     {
         try {
-
             $adopcion = AdopcionModel::getById($id);
 
             if (!$adopcion) {
-
                 $this->vista->showView(
                     "lista_adopciones",
                     [
@@ -468,9 +390,10 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             }
+
+            $animal = AnimalModel::getById($adopcion->getIdAnimal());
 
             if (!AdopcionModel::delete($id)) {
                 $this->vista->showView(
@@ -482,33 +405,24 @@ class AdopcionController extends Controller
                         ]
                     ]
                 );
-
                 return;
             } else {
                 $this->vista->showView(
                     "lista_adopciones",
                     [
-                        'adopciones' =>
-                            AdopcionModel::getByIdRefugio(
-                                $adopcion->getIdRefugio()
-                            ),
-                        'success' =>
-                            'Adopción eliminada correctamente'
+                        'adopciones' => AdopcionModel::getByIdRefugio($animal->getIdRefugio()),
+                        'success' => 'Adopción eliminada correctamente'
                     ]
                 );
             }
 
         } catch (\Throwable $th) {
-
-            error_log(
-                "AdopcionController->delete() " .
-                $th->getMessage()
-            );
+            error_log("AdopcionController->delete() " . $th->getMessage());
 
             $this->vista->showView(
                 "lista_adopciones",
                 [
-                    'adopciones' => AdopcionModel::getById($id),
+                    'adopciones' => AdopcionModel::getFilter(),
                     'errores' => [
                         'Error al eliminar la adopción'
                     ]

@@ -1,3 +1,7 @@
+<?php
+use model\UsuarioModel;
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -81,7 +85,7 @@
                                 Usuario:
                             </strong>
 
-                            <?= $row->getIdUsuarioManda() ?>
+                            <?= UsuarioModel::get($row->getIdUsuarioManda())->getNombreUsuario() ?>
 
                         </div>
 

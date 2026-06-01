@@ -1,13 +1,14 @@
 <?php
-if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
-    header("Location: /animales");
-    exit();
-}
+
 $adopcion = $data['adopcion'];
 $animal = $data['animal'];
 $refugio = $data['refugio'];
 $usuario = $data['usuario'];
 $estado = $data['estado'];
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2 || ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] != $animal->getIdRefugio())) {
+    header("Location: /animales");
+    exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -85,7 +86,7 @@ $estado = $data['estado'];
 
     <?php endif; ?>
 
-    <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
+    <?php if ($_SESSION['usuario']['tipo'] == 1 || ($_SESSION['usuario']['id_refugio'] == $animal->getIdRefugio() && $adopcion->getIdEstado() == 4)): ?>
         <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>"
             onsubmit="return confirm('¿Eliminar adopción?')">
             <input type="hidden" name="_method" value="DELETE">
@@ -96,7 +97,7 @@ $estado = $data['estado'];
         </form>
     <?php endif; ?>
 
-    <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/adopciones">Volver</a>
+    <a class="boton-secundario" href="<?= $_SESSION['usuario']['id_refugio'] ? '/refugios/' . $_SESSION['usuario']['id_refugio'] : '' ?>/adopciones">Volver</a>
 
     <?php include "view/componentes/footer.php"; ?>
 

@@ -10,7 +10,10 @@ class AdopcionModel extends Model
 {
     public static function getById(int $id): ?AdopcionVo
     {
-        $sql = "SELECT * FROM ADOPCIONES WHERE id_adopcion = :id_adopcion";
+        $sql = "SELECT A.*, AN.id_refugio 
+                FROM ADOPCIONES A
+                INNER JOIN ANIMALES AN ON A.id_animal = AN.id_animal
+                WHERE A.id_adopcion = :id_adopcion";
         $db = null;
 
         try {
@@ -34,136 +37,70 @@ class AdopcionModel extends Model
 
     public static function getByIdRefugio(int $idRefugio): ?array
     {
-        $sql = "SELECT A.*, AN.nombre AS animal_nombre, AN.especie,AN.raza,AN.edad,AN.sexo,AN.fotografia,
-        EA.nombre AS estado_nombre
-
-        FROM ADOPCIONES A
-
-        INNER JOIN ANIMALES AN
-        ON A.id_animal = AN.id_animal
-
-        INNER JOIN ESTADOS_ADOPCION EA
-        ON A.id_estado = EA.id_estado
-
-        WHERE A.id_refugio = :id_refugio
-        AND AN.id_estado != 3
-        AND A.id_estado != 4";
+        $sql = "SELECT A.*, AN.id_refugio, AN.nombre AS animal_nombre, AN.especie, AN.raza, AN.edad, AN.sexo, AN.fotografia,
+                       EA.nombre AS estado_nombre
+                FROM ADOPCIONES A
+                INNER JOIN ANIMALES AN ON A.id_animal = AN.id_animal
+                INNER JOIN ESTADOS_ADOPCION EA ON A.id_estado = EA.id_estado
+                WHERE AN.id_refugio = :id_refugio";
 
         $db = null;
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
-
-            $stmt->bindValue(
-                ':id_refugio',
-                $idRefugio,
-                PDO::PARAM_INT
-            );
-
+            $stmt->bindValue(':id_refugio', $idRefugio, PDO::PARAM_INT);
             $stmt->execute();
 
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         } catch (PDOException $e) {
-
             error_log($e->getMessage());
-
             return null;
-
         } finally {
-
             $db = null;
         }
     }
 
     public static function getByIdAnimal(int $idAnimal): ?array
     {
-        $sql = "SELECT
-    AD.*,
-
-    A.nombre AS animal_nombre,
-    A.especie,
-    A.raza,
-    A.sexo,
-    A.edad,
-    A.fotografia,
-
-    EA.nombre AS estado_nombre
-
-FROM ADOPCIONES AD
-
-INNER JOIN ANIMALES A
-    ON AD.id_animal = A.id_animal
-
-INNER JOIN ESTADOS_ADOPCION EA
-    ON AD.id_estado = EA.id_estado
-
-WHERE AD.id_animal = :id_animal
-
-ORDER BY AD.fecha DESC";
+        $sql = "SELECT AD.*, A.id_refugio, A.nombre AS animal_nombre, A.especie, A.raza, A.sexo, A.edad, A.fotografia,
+                       EA.nombre AS estado_nombre
+                FROM ADOPCIONES AD
+                INNER JOIN ANIMALES A ON AD.id_animal = A.id_animal
+                INNER JOIN ESTADOS_ADOPCION EA ON AD.id_estado = EA.id_estado
+                WHERE AD.id_animal = :id_animal
+                ORDER BY AD.fecha DESC";
 
         $db = null;
-
         $results = [];
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
-
-            $stmt->bindValue(
-                ':id_animal',
-                $idAnimal,
-                PDO::PARAM_INT
-            );
-
+            $stmt->bindValue(':id_animal', $idAnimal, PDO::PARAM_INT);
             $stmt->execute();
 
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-
                 $results[] = $row;
-
             }
 
             return $results;
 
         } catch (PDOException $e) {
-
             error_log($e->getMessage());
-
             return null;
-
         } finally {
-
             $db = null;
-
         }
     }
 
     public static function getFilter(array $filters = []): ?array
     {
-        $sql = "
-        SELECT
-            AD.*,
-
-            A.nombre AS animal_nombre,
-            A.especie,
-            A.raza,
-            A.sexo,
-            A.edad,
-            A.fotografia
-
-        FROM ADOPCIONES AD
-
-        INNER JOIN ANIMALES A
-            ON AD.id_animal = A.id_animal
-
-        WHERE 1=1
-    ";
+        $sql = "SELECT AD.*, A.id_refugio, A.nombre AS animal_nombre, A.especie, A.raza, A.sexo, A.edad, A.fotografia
+                FROM ADOPCIONES AD
+                INNER JOIN ANIMALES A ON AD.id_animal = A.id_animal
+                WHERE 1=1";
 
         $params = [];
 
@@ -178,7 +115,7 @@ ORDER BY AD.fecha DESC";
         }
 
         if (!empty($filters['id_refugio'])) {
-            $sql .= " AND AD.id_refugio = :id_refugio";
+            $sql .= " AND A.id_refugio = :id_refugio";
             $params[':id_refugio'] = $filters['id_refugio'];
         }
 
@@ -188,13 +125,10 @@ ORDER BY AD.fecha DESC";
         }
 
         $sql .= " ORDER BY AD.fecha DESC";
-
         $db = null;
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
 
             foreach ($params as $key => $value) {
@@ -202,17 +136,12 @@ ORDER BY AD.fecha DESC";
             }
 
             $stmt->execute();
-
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         } catch (PDOException $e) {
-
             error_log($e->getMessage());
-
             return null;
-
         } finally {
-
             $db = null;
         }
     }
@@ -220,16 +149,14 @@ ORDER BY AD.fecha DESC";
     public static function add(AdopcionVo $adopcion): ?AdopcionVo
     {
         $sql = "INSERT INTO ADOPCIONES
-        (id_estado,mensaje,nombre,apellidos,email,telefono,direccion,codigo_postal,fecha,id_usuario,id_animal,id_refugio)
-        VALUES
-        (1,:mensaje,:nombre,:apellidos,:email,:telefono,:direccion,:codigo_postal,:fecha,:id_usuario,:id_animal,:id_refugio)";
+                (id_estado, mensaje, nombre, apellidos, email, telefono, direccion, codigo_postal, fecha, id_usuario, id_animal)
+                VALUES
+                (1, :mensaje, :nombre, :apellidos, :email, :telefono, :direccion, :codigo_postal, :fecha, :id_usuario, :id_animal)";
 
         $db = null;
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
 
             $stmt->bindValue(':mensaje', $adopcion->getMensaje(), PDO::PARAM_STR);
@@ -242,10 +169,8 @@ ORDER BY AD.fecha DESC";
             $stmt->bindValue(':fecha', $adopcion->getFecha(), PDO::PARAM_STR);
             $stmt->bindValue(':id_usuario', $adopcion->getIdUsuario(), PDO::PARAM_INT);
             $stmt->bindValue(':id_animal', $adopcion->getIdAnimal(), PDO::PARAM_INT);
-            $stmt->bindValue(':id_refugio', $adopcion->getIdRefugio(), PDO::PARAM_INT);
 
             $stmt->execute();
-
             $adopcion->setIdAdopcion((int) $db->lastInsertId());
 
             return $adopcion;
@@ -259,34 +184,20 @@ ORDER BY AD.fecha DESC";
 
     public static function updateEstado(int $id_adopcion, int $id_estado): bool
     {
-
         $sql = "UPDATE ADOPCIONES
-            SET id_estado = :id_estado
-            WHERE id_adopcion = :id_adopcion";
+                SET id_estado = :id_estado
+                WHERE id_adopcion = :id_adopcion";
         $db = null;
 
         try {
             $db = self::getConnection();
             $stmt = $db->prepare($sql);
-            $stmt->bindValue(
-                ':id_estado',
-                $id_estado,
-                PDO::PARAM_INT
-            );
-
-            $stmt->bindValue(
-                ':id_adopcion',
-                $id_adopcion,
-                PDO::PARAM_INT
-            );
+            $stmt->bindValue(':id_estado', $id_estado, PDO::PARAM_INT);
+            $stmt->bindValue(':id_adopcion', $id_adopcion, PDO::PARAM_INT);
 
             return $stmt->execute();
         } catch (PDOException $e) {
-            error_log(
-                "AdopcionModel::updateEstado() " .
-                $e->getMessage()
-            );
-
+            error_log("AdopcionModel::updateEstado() " . $e->getMessage());
             return false;
         } finally {
             $db = null;
@@ -295,33 +206,20 @@ ORDER BY AD.fecha DESC";
 
     public static function delete(int $id): bool
     {
-        $sql = "DELETE FROM ADOPCIONES
-            WHERE id_adopcion = :id_adopcion";
-
+        $sql = "DELETE FROM ADOPCIONES WHERE id_adopcion = :id_adopcion";
         $db = null;
 
         try {
-
             $db = self::getConnection();
-
             $stmt = $db->prepare($sql);
-
-            $stmt->bindValue(
-                ':id_adopcion',
-                $id,
-                PDO::PARAM_INT
-            );
+            $stmt->bindValue(':id_adopcion', $id, PDO::PARAM_INT);
 
             return $stmt->execute();
 
         } catch (PDOException $e) {
-
             error_log($e->getMessage());
-
             return false;
-
         } finally {
-
             $db = null;
         }
     }

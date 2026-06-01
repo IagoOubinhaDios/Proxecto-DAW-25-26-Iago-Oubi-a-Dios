@@ -6,8 +6,6 @@
   - [3- Sitios oficiais do software utilizado](#3--sitios-oficiais-do-software-utilizado)
   - [4- Normas ou documentos legais](#4--normas-ou-documentos-legais)
 
-> *EXPLICACIÓN:* Neste apartado incluirás todas as referencias empregadas: webs, libros, etc. Este anexo débese ir cubrindo a medida que se vaia desenvolvendo o proxecto.
-
 ## 1- Sitios web de documentación técnica
 - [Documentación Oficial de PHP](https://www.php.net/docs.php)
 - [Manual de referencia de MySQL](https://dev.mysql.com/doc/refman/8.0/en/)
@@ -26,6 +24,20 @@
 - [CodeWebNow - Guía patrón MVC en PHP](https://codewebnow.com/blog/guia-patron-mvc-php/)
 
 ## 3- Sitios oficiais do software utilizado
+- [XAMPP](https://www.apachefriends.org/)
+- [Apache HTTP Server](https://httpd.apache.org/)
+- [PHP](https://www.php.net/)
+- [MySQL](https://www.mysql.com/)
+- [phpMyAdmin](https://www.phpmyadmin.net/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Mozilla Firefox](https://www.mozilla.org/firefox/)
+- [Git](https://git-scm.com/)
+- [GitHub](https://github.com/)
+
+- [HTML5 (MDN Web Docs)](https://developer.mozilla.org/docs/Web/HTML)
+- [CSS3 (MDN Web Docs)](https://developer.mozilla.org/docs/Web/CSS)
+- [JavaScript (MDN Web Docs)](https://developer.mozilla.org/docs/Web/JavaScript)
+- [Google Fonts](https://fonts.google.com/)
 
 
 ## 4- Normas ou documentos legais

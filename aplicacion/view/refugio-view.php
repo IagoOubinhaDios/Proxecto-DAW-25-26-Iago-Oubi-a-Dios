@@ -40,7 +40,7 @@ $permisoModificar =
 
     <div class="refugio">
 
-        <img class="imagen-refugio" src="/uploads/<?= $refugio->getFotografia() ?? '/uploads/Reefguio.png' ?>"
+        <img class="imagen-refugio" src="/uploads/<?= $refugio->getFotografia() ?? '/uploads/Refugio.png' ?>"
             onerror="this.src='/uploads/Refugio.png'">
 
         <!-- UPDATE -->
@@ -197,7 +197,7 @@ $permisoModificar =
                     ($_SESSION['usuario']['tipo'] === 3 && $_SESSION['usuario']['premium'] === true
                         && $refugio->getIdRefugio() !== $_SESSION['usuario']['id_refugio']))
             ): ?>
-                <a class="boton-secundario-refugio" href="/usuarios/<?= $usuario->getIdUsuario() ?>/informacion/add">
+                <a class="boton-secundario-refugio" href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add">
                     Mandar mensaje
 
                 </a>

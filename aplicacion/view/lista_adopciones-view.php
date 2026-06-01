@@ -11,11 +11,8 @@ $adopciones = $data['adopciones'];
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Lista de adopciones</title>
 
     <link rel="stylesheet" href="/view/css/lista_adopciones.css?v=<?= time() ?>">
@@ -25,7 +22,6 @@ $adopciones = $data['adopciones'];
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-
 </head>
 
 <body>
@@ -40,37 +36,44 @@ $adopciones = $data['adopciones'];
 
         <div class="adopciones-grid">
 
+            <?php if (empty($adopciones)): ?>
+
+                <p class="sin-resultados">
+
+                    No hay solicitudes de adopción registradas
+
+                </p>
+
+            <?php endif; ?>
+
             <?php foreach ($adopciones as $row): ?>
 
-                <div class="adopcion" onclick="window.location.href='/adopciones/<?= $row['id_adopcion'] ?>'">
+                <div class="adopcion" onclick="window.location.href='/adopciones/<?= (int) $row['id_adopcion'] ?>'">
 
                     <div class="fotos">
-
-                        <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= htmlspecialchars(
+                        <img class="imagen-animal" src="/uploads/<?= htmlspecialchars(
                             $row['fotografia'] ?? 'LogoPawtnersFurever2.png'
-                        ) ?>" alt="Fotografía del animal"
-                            onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
-
+                        ) ?>" alt="Fotografía del animal" onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
                     </div>
 
                     <div class="nombre">
-                        <?= $row['animal_nombre'] ?>
+                        <?= htmlspecialchars($row['animal_nombre']) ?>
                     </div>
 
                     <div class="raza-subraza">
-                        <?= $row['especie'] ?>
+                        <?= htmlspecialchars($row['especie']) ?>
                         -
-                        <?= $row['raza'] ?>
+                        <?= htmlspecialchars($row['raza']) ?>
                     </div>
 
                     <div class="adoptante">
-                        <?= $row['nombre'] ?>
-                        <?= $row['apellidos'] ?>
+                        <span>Adoptante:</span>
+                        <?= htmlspecialchars($row['nombre']) ?>     <?= htmlspecialchars($row['apellidos']) ?>
                     </div>
 
-                    <div class="estado-adopcion estado-<?= $row['id_estado'] ?>">
+                    <div class="estado-adopcion estado-<?= (int) $row['id_estado'] ?>">
                         Estado:
-                        <?= htmlspecialchars($row['estado_nombre']) ?>
+                        <?= isset($row['estado_nombre']) ? htmlspecialchars($row['estado_nombre']) : 'Ver detalles' ?>
                     </div>
 
                 </div>
@@ -80,17 +83,9 @@ $adopciones = $data['adopciones'];
         </div>
 
         <div class="enlaces">
-
             <p>
-
-                <a href="/animales">
-
-                    Volver
-
-                </a>
-
+                <a class="boton-secundario" href="/animales">Volver</a>
             </p>
-
         </div>
 
     </main>

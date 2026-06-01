@@ -50,9 +50,8 @@ $errores = $data['errores'] ?? [];
 
                 <div class="imagen-refugio-mensaje">
 
-                    <img src="/uploads/usuarios/<?= htmlspecialchars(
-                        $usuarioRecibe->getFotografia()
-                    ) ?>" alt="Foto usuario">
+                    <img class="imagen-refugio" src="/uploads/<?= $usuarioRecibe->getFotografia() ?? '/uploads/Refugio.png' ?>"
+                        onerror="this.src='/uploads/Refugio.png'">
 
                 </div>
 

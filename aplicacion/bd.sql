@@ -1,8 +1,8 @@
-DROP DATABASE IF EXISTS adopciones_animales;
+DROP DATABASE IF EXISTS pawtnersfurever;
 
-CREATE DATABASE adopciones_animales;
+CREATE DATABASE pawtnersfurever;
 
-USE adopciones_animales;
+USE pawtnersfurever;
 
 -- =========================================================
 -- TIPOS USUARIO
@@ -80,7 +80,7 @@ CREATE TABLE USUARIOS (
 
     FOREIGN KEY (id_tipo)
     	REFERENCES TIPOS_USUARIO(id_tipo)
-    	ON DELETE CASCADE
+    	ON DELETE CASCADE,
 
     FOREIGN KEY (id_refugio)
         REFERENCES REFUGIOS(id_refugio)
@@ -305,18 +305,12 @@ CREATE TABLE ADOPCIONES (
 
     id_animal INT NOT NULL,
 
-    id_refugio INT NOT NULL,
-
     FOREIGN KEY (id_usuario)
         REFERENCES USUARIOS(id_usuario)
         ON DELETE CASCADE,
 
     FOREIGN KEY (id_animal)
         REFERENCES ANIMALES(id_animal)
-        ON DELETE CASCADE,
-
-    FOREIGN KEY (id_refugio)
-        REFERENCES REFUGIOS(id_refugio)
         ON DELETE CASCADE,
 
     FOREIGN KEY (id_estado)
