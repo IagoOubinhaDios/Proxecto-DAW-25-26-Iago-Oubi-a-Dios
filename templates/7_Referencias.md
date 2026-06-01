@@ -9,6 +9,11 @@
 > *EXPLICACIÓN:* Neste apartado incluirás todas as referencias empregadas: webs, libros, etc. Este anexo débese ir cubrindo a medida que se vaia desenvolvendo o proxecto.
 
 ## 1- Sitios web de documentación técnica
+- [Documentación Oficial de PHP](https://www.php.net/docs.php)
+- [Manual de referencia de MySQL](https://dev.mysql.com/doc/refman/8.0/en/)
+- [MDN Web Docs (Mozilla Developer Network)](https://developer.mozilla.org)
+- [Documentación Oficial de Apache HTTP Server](https://httpd.apache.org/docs/)
+- [W3Schools Web Tutorials](https://www.w3schools.com)
 
 ## 2- Fontes de interes
 - [Diagramas UML - Casos de uso](https://diagramasuml.com/casos-de-uso/)
@@ -22,6 +27,10 @@
 
 ## 3- Sitios oficiais do software utilizado
 
+
 ## 4- Normas ou documentos legais
+- [Agencia Española de Protección de Datos (AEPD)](https://www.aepd.es)
+- [BOE.es - BOE-A-2018-16673 Ley Orgánica 3/2018 (LOPDGDD)](https://www.boe.es/buscar/doc.php?id=BOE-A-2018-16673)
+- [BOE.es - BOE-A-2002-13758 Ley de Servicios de la Sociedad de la Información (LSSI-CE)](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)
 
 [**<-Anterior**](../../README.md)
