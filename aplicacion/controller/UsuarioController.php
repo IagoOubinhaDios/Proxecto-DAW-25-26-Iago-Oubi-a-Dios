@@ -233,11 +233,13 @@ class UsuarioController extends Controller
                 );
                 return;
             }
-            $_SESSION['usuario']['nombre_usuario'] = $usuario->getNombreUsuario();
-            $_SESSION['usuario']['email'] = $usuario->getEmail();
-            $_SESSION['usuario']['fotografia'] = $usuario->getFotografia();
-            $_SESSION['usuario']['tipo'] == $usuario->getIdTipo();
-            $_SESSION['usuario']['premium'] == $usuario->getPremium();
+            if ($_SESSION['usuario']['id'] == $id_usuario) {
+                $_SESSION['usuario']['nombre_usuario'] = $usuario->getNombreUsuario();
+                $_SESSION['usuario']['email'] = $usuario->getEmail();
+                $_SESSION['usuario']['fotografia'] = $usuario->getFotografia();
+                $_SESSION['usuario']['tipo'] == $usuario->getIdTipo();
+                $_SESSION['usuario']['premium'] == $usuario->getPremium();
+            }
             $this->vista->showView(
                 "usuario",
                 [
