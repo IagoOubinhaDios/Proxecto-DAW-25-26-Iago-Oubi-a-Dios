@@ -40,8 +40,8 @@ $permisoModificar =
 
     <div class="refugio">
 
-        <img class="imagen-refugio" src="/uploads/<?= $refugio->getFotografia() ?? '/uploads/Refugio.png' ?>"
-            onerror="this.src='/uploads/Refugio.png'">
+        <img class="imagen-refugio" src="<?= $refugio->getFotografia() ? '/uploads/' . $refugio->getFotografia() : '/view/img/Refugio.png' ?>"
+            onerror="this.src='/view/img/Refugio.png'">
 
         <!-- UPDATE -->
 

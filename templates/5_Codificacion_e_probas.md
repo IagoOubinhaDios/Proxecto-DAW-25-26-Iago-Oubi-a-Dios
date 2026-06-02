@@ -92,4 +92,4 @@ Tratándose dunha aplicación con rexistro e autenticación de usuarios, prestou
 
 As probas realizadas permitiron comprobar o correcto funcionamento da aplicación en condicións normais e ante situacións de erro. Os problemas detectados foron corrixidos mediante validacións adicionais, melloras na xestión de permisos, tratamento de excepcións e revisión da lóxica da aplicación, conseguindo un sistema máis robusto, seguro e fiable.
 
-[**<-Anterior**](../../README.md)
+[**<-Anterior**](../README.md)

@@ -51,9 +51,9 @@ $adopciones = $data['adopciones'];
                 <div class="adopcion" onclick="window.location.href='/adopciones/<?= (int) $row['id_adopcion'] ?>'">
 
                     <div class="fotos">
-                        <img class="imagen-animal" src="/uploads/<?= htmlspecialchars(
-                            $row['fotografia'] ?? 'LogoPawtnersFurever2.png'
-                        ) ?>" alt="Fotografía del animal" onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
+                        <img class="imagen-animal" src="<?= htmlspecialchars(
+                            '/uploads/' .$row['fotografia'] ?? '/view/img/LogoPawtnersFurever2.png'
+                        ) ?>" alt="Fotografía del animal" onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
                     </div>
 
                     <div class="nombre">

@@ -81,7 +81,60 @@ Aínda que o despregue previsto para produción é o descrito anteriormente, dur
 * MySQL.
 * PHPMyAdmin.
 
-Este contorno permitiu desenvolver e validar a aplicación sen necesidade de contratar un servizo de hosting durante a fase académica do proxecto.
+Este contorno permitiu desenvolver e validar a aplicación sen necesidade de contratar un servizo de hosting durante a fase académica do proxecto. A continuación, añadirase o proceso de instalación no contorno: 
+
+### Requisitos de hardware
+
+Para o desenvolvemento e execución local da aplicación recoméndase:
+
+- Procesador: Intel i3 ou superior.
+- Memoria RAM: mínimo 4 GB.
+- Almacenamento: mínimo 10 GB libres.
+- Conexión a internet para descargar dependencias e realizar probas.
+
+### Software necesario
+
+As ferramentas necesarias para executar a aplicación son:
+
+- Sistema operativo: Windows, Linux ou macOS.
+- XAMPP: entorno local que inclúe:
+  - Apache.
+  - PHP 8 ou superior.
+  - MySQL.
+  - PHPMyAdmin.
+- Navegador web actualizado (Google Chrome, Firefox ou Edge).
+- Editor de código como Visual Studio Code.
+
+### Pasos de instalación
+1. Descargar e instalar XAMPP.
+2. Iniciar os servizos Apache e MySQL desde o panel de control de XAMPP.
+3. Copiar o proxecto no directorio: htdocs/
+4. Acceder a PHPMyAdmin desde: http://localhost/phpmyadmin
+5. Crear unha base de datos chamada: pawtnersfurever
+6. Importar o ficheiro `.sql` incluído no proxecto para crear as táboas e datos iniciais.
+7. Configurar os parámetros de conexión á base de datos no ficheiro de configuración da aplicación:
+   Host: localhost
+   Usuario: root
+   Contrasinal:
+   Base de datos: pawtnersfurever
+8. Acceder á aplicación desde o navegador: http://localhost/pawtnersfurever
+
+### Usuarios da aplicación
+
+A aplicación contará inicialmente cos seguintes tipos de usuarios:
+
+- **Administrador**: encargado da xestión global da plataforma.
+- **Protectora ou refuxio**: poderá publicar e administrar animais.
+- **Usuario adoptante**: poderá consultar animais e enviar solicitudes de contacto.
+
+### Diagrama de despregue
+
+A aplicación seguirá unha arquitectura cliente-servidor:
+
+- Cliente web accesible desde navegador.
+- Servidor Apache con PHP.
+- Base de datos MySQL.
+- Comunicación mediante protocolo HTTPS.
 
 
 
@@ -193,6 +246,23 @@ Para consultar animais non será necesario, pero si para publicar información o
 
 Cada perfil de animal e de refuxio incluirá a posibilidade de mandar mensaxes ao refuxio correspondente.
 
+### Usuarios para pruebas
+
+Co fi nde facilitar as probar da aplicación, púxose no código que se ao entrar ao login non hai mínimo un usuario creado de cada tipo (administrador, usuario e refuxio), se cree automáticamente. Los datos de dichos usuarios para iniciar sesión son:
+
+- Administrador:
+  - __Nome de usuario__: **admin**
+  - __Contrasinal__: **abc**
+
+- Usuario estándar:
+  - __Nome de usuario__: **ioubina**
+  - __Contrasinal__: **abc**
+
+- Administrador:
+  - __Nome de usuario__: **pfelices**
+  - __Contrasinal__: **abc**
+  - __Refuxio asociado__: **Patas Felices** (co documento SQL pra crear a base de datos adxuntado xunto ao proxecto, créanse varios refuxios pra axilizar o proceso de probas, sendo este refuxio un deles)
+
 
 
 # 3- Melloras futuras
@@ -209,4 +279,4 @@ No futuro poderían implementarse novas funcionalidades para ampliar as capacida
 
 Estas melloras permitirían aumentar a utilidade da plataforma e mellorar a experiencia dos usuarios.
 
-[**<-Anterior**](../../README.md)
+[**<-Anterior**](../README.md)

@@ -45,4 +45,4 @@
 - [BOE.es - BOE-A-2018-16673 Ley Orgánica 3/2018 (LOPDGDD)](https://www.boe.es/buscar/doc.php?id=BOE-A-2018-16673)
 - [BOE.es - BOE-A-2002-13758 Ley de Servicios de la Sociedad de la Información (LSSI-CE)](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)
 
-[**<-Anterior**](../../README.md)
+[**<-Anterior**](../README.md)

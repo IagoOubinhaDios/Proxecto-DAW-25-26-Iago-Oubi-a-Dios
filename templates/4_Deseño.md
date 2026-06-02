@@ -129,4 +129,4 @@ Finalmente, en el siguiente proyecto de Figma mostramos algunos mockups de como 
 
 [**Prototipo de deseño**](https://www.figma.com/design/Gj8wNKwD8QMWkCQejskb0f/Mockups-Proyecto?node-id=0-1&t=DFrxq5SxdXSLbUOL-1)
 
-[**<-Anterior**](../../README.md)
+[**<-Anterior**](../README.md)

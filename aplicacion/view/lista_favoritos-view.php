@@ -56,10 +56,10 @@ $animales = $data['animales'] ?? [];
 
                         <div class="fotos">
 
-                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="/uploads/<?= htmlspecialchars(
-                                $row->getFotografia() ?? 'LogoPawtnersFurever2.png'
+                            <img class="unsplash-2-l-0-cw-tpc-ch-i" src="<?= htmlspecialchars(
+                                '/uploads/' . $row->getFotografia() ?? '/view/img/LogoPawtnersFurever2.png'
                             ) ?>" alt="Fotografía del animal"
-                                onerror="this.onerror=null;this.src='/uploads/LogoPawtnersFurever2.png';">
+                                onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
 
                         </div>
 

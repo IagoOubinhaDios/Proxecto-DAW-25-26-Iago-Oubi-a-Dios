@@ -303,9 +303,9 @@ class UsuarioController extends Controller
                     return;
                 }
                 $this->vista->showView(
-                    "usuario",
+                    "lista_usuarios",
                     [
-                        'usuario' => UsuarioModel::getById($id_usuario),
+                        'usuarios' => UsuarioModel::getFilter(),
                         'success' => 'Usuario eliminado correctamente'
                     ]
                 );

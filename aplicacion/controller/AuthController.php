@@ -15,34 +15,18 @@ use Firebase\JWT\Key;
 class AuthController extends Controller
 {
     private Request $request;
-    // private string $secretKey;
-    private $secretKey = "sad98723hjnd0912.si237dh1209dhEHDFRJWI2d2..3";
 
     public function __construct()
     {
         parent::__construct();
         $this->request = new Request();
-        // $this->secretKey = $_ENV['JWT_SECRET_KEY'];
     }
-
-    // public function login(){
-    //     $this->request->validate([
-    //         'email'=>'string|required|max:256',
-    //         'contrasena'=>'string|required|max:256',
-    //         ]);
-    //     $data = $this->request->body();
-    //     $user = UsuarioModel::getByEmailPassword($data['email'], $data['contrasena']);
-    //     if($user ===null){
-    //         Response::json(['message'=>'No autenticado. Revise credenciales.'],401);
-    //         return;
-    //     }
-    //     $token = self::createJwt($user, 3600);
-    //     Response::json(['token'=> $token], 200);
-
-    // }
 
     public function showLogin()
     {
+
+        $this->crearUsuariosPorDefecto();
+
         if (isset($_SESSION['usuario'])) {
 
             $this->vista->showView(
@@ -59,8 +43,68 @@ class AuthController extends Controller
         $this->vista->showView("login");
     }
 
+    private function crearUsuariosPorDefecto(): void
+    {
+        $tipos = [
+            1 => [
+                'nombre_usuario' => 'admin',
+                'nombre' => 'Administrador',
+                'apellidos' => 'Sistema',
+                'email' => 'admin@gmail.com',
+                'telefono' => '600000000',
+                'localizacion' => 'Rua Chasan, 9'
+            ],
+            2 => [
+                'nombre_usuario' => 'ioubina',
+                'nombre' => 'Iago',
+                'apellidos' => 'Oubinha Dios',
+                'email' => 'usuario@gmail.com',
+                'telefono' => '644037250',
+                'localizacion' => 'Rua Chasan, 19'
+            ],
+            3 => [
+                'nombre_usuario' => 'pfelices',
+                'email' => 'refugio@gmail.com',
+                'telefono' => '698227713',
+                'localizacion' => 'Calle San Andrés, 17',
+                'id_refugio' => 1
+            ]
+        ];
+
+        foreach ($tipos as $idTipo => $datos) {
+
+            $usuarios = UsuarioModel::getFilter([
+                'id_tipo' => $idTipo
+            ]);
+
+            if (!empty($usuarios)) {
+                continue;
+            }
+
+            $usuario = new UsuarioVo(
+                null,
+                $datos['nombre_usuario'],
+                $datos['nombre'] ?? '',
+                $datos['apellidos'] ?? '',
+                $datos['email'] ?? '',
+                'abc',
+                $datos['telefono'],
+                $datos['localizacion'] ?? '',
+                $idTipo,
+                'Activo',
+                null,
+                date('Y-m-d H:i:s'),
+                false,
+                $datos['id_refugio'] ?? null
+            );
+
+            UsuarioModel::add($usuario);
+        }
+    }
+
     public function login()
     {
+
         $user = UsuarioModel::getByNombreUsuarioPassword(
             trim($_POST['nombre_usuario'] ?? ''),
             trim($_POST['contrasena'] ?? '')

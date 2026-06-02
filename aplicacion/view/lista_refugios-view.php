@@ -59,9 +59,8 @@
                     <div class="foto-refugio">
 
                         <img class="imagen-refugio"
-                            src="/uploads/<?= $row->getFotografia() ?: 'Refugio.png' ?>"
-                            alt="<?= htmlspecialchars($row->getNombre()) ?>"
-                            onerror="this.src='/uploads/Refugio.png'">
+                            src="<?= $row->getFotografia() ? '/uploads/' . $row->getFotografia() : '/view/img/Refugio.png' ?>"
+                            onerror="this.src='/view/img/Refugio.png'">
 
                     </div>
 

@@ -162,12 +162,6 @@ $refugios = $data['refugios'] ?? [];
 
                     <select name="id_tipo" id="id_tipo" required>
 
-                        <option value="1">
-
-                            Administrador
-
-                        </option>
-
                         <option value="2">
 
                             Usuario
