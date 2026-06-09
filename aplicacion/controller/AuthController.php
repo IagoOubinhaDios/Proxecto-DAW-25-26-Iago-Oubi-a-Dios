@@ -33,7 +33,7 @@ class AuthController extends Controller
                 "lista_animales",
                 [
                     'animales' => AnimalModel::getFilter(),
-                    'success' => 'Ya has iniciado sesión'
+                    'success' => 'Sesión iniciada'
                 ]
             );
 
