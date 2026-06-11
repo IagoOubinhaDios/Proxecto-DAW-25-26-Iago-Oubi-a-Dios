@@ -409,22 +409,30 @@ class MensajeController extends Controller
                 . $th->getMessage()
             );
 
+            $datos = [
+                'errores' => [
+                    'Error al eliminar el mensaje'
+                ]
+            ];
+
+            if ($mensaje !== null) {
+
+                $datos['mensaje'] = $mensaje;
+
+                $datos['usuario_manda'] =
+                    UsuarioModel::get(
+                        $mensaje->getIdUsuarioManda()
+                    );
+
+                $datos['usuario_recibe'] =
+                    UsuarioModel::get(
+                        $mensaje->getIdUsuarioRecibe()
+                    );
+            }
+
             $this->vista->showView(
                 "mensaje",
-                [
-                    'mensaje' => $mensaje,
-                    'usuario_manda' =>
-                        UsuarioModel::get(
-                            $mensaje->getIdUsuarioManda()
-                        ),
-                    'usuario_recibe' =>
-                        UsuarioModel::get(
-                            $mensaje->getIdUsuarioRecibe()
-                        ),
-                    'errores' => [
-                        'Error al eliminar el mensaje'
-                    ]
-                ]
+                $datos
             );
         }
     }

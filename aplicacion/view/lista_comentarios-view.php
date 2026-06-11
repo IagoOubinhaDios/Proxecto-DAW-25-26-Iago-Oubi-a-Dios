@@ -101,9 +101,13 @@ $id_usuario =
 
         <div class="acciones">
 
-            <a href="/animales/<?= $animal->getIdAnimal() ?>/comentarios/add" class="boton">
-                Añadir comentario
-            </a>
+            <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
+
+                <a href="/animales/<?= $animal->getIdAnimal() ?>/comentarios/add" class="boton">
+                    Añadir comentario
+                </a>
+
+            <?php endif; ?>
 
         </div>
 

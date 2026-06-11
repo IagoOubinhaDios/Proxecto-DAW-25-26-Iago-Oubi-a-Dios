@@ -196,16 +196,12 @@ class MensajeModel extends Model
     |--------------------------------------------------------------------------
     */
 
-    public static function delete(
-        int $id
-    ): bool {
-
+    public static function delete(int $id): bool
+    {
         $sql = 'DELETE FROM MENSAJES
-                WHERE id_mensaje = :id_mensaje';
+            WHERE id_mensaje = :id_mensaje';
 
         $db = null;
-
-        $result = false;
 
         try {
 
@@ -219,22 +215,19 @@ class MensajeModel extends Model
                 PDO::PARAM_INT
             );
 
-            $result =
-                $stmt->execute();
+            $stmt->execute();
+
+            return $stmt->rowCount() > 0;
 
         } catch (PDOException $e) {
 
-            error_log(
-                $e->getMessage()
-            );
+            error_log($e->getMessage());
 
-            $result = false;
+            return false;
 
         } finally {
 
             $db = null;
         }
-
-        return $result;
     }
 }

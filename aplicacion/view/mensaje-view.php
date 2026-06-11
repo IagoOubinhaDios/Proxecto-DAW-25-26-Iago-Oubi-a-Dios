@@ -125,25 +125,6 @@ if ($_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() &&
 
                 </div>
 
-                <div class="mensaje-bloque">
-
-                    <strong>
-
-                        Usuario que recibe
-
-                    </strong>
-
-                    <p>
-
-                        <?= htmlspecialchars(
-                            $usuarioRecibe?->getNombreUsuario()
-                            ?? 'Desconocido'
-                        ) ?>
-
-                    </p>
-
-                </div>
-
                 <div class="acciones-mensaje-view">
 
                     <!-- RESPONDER -->
@@ -156,7 +137,7 @@ if ($_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() &&
 
                     <!-- ELIMINAR -->
 
-                    <form method="POST" action="/mensajes/<?= $_SESSION['usuario']['id'] ?>"
+                    <form method="POST" action="/mensajes/<?= $mensaje->getIdMensaje() ?>"
                         onsubmit="return confirm('¿Eliminar mensaje?')">
 
                         <input type="hidden" name="_method" value="DELETE">
