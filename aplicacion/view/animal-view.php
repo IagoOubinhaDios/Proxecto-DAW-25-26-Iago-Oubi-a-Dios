@@ -331,7 +331,7 @@ if ($usuarioLogueado) {
 
             <!-- BOTÓN ADOPTAR -->
 
-            <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() !== 3): ?>
+            <?php if ($_SESSION['usuario']['tipo'] !== 3 && $animal->getIdEstado() === 1): ?>
 
                 <a class="boton-secundario" href="/adopciones/create/<?= $animal->getIdAnimal() ?>">
                     Adoptar

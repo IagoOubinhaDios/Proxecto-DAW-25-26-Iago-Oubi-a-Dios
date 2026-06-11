@@ -154,18 +154,22 @@ $permisoModificar =
 
         </form>
 
-        <form method="POST" action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>"
-            onsubmit="return confirm('¿Eliminar enfermedad?')">
+        <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
 
-            <input type="hidden" name="_method" value="DELETE">
+            <form method="POST" action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>"
+                onsubmit="return confirm('¿Eliminar enfermedad?')">
 
-            <button type="submit" class="boton-secundario boton-denegar">
+                <input type="hidden" name="_method" value="DELETE">
 
-                Eliminar
+                <button type="submit" class="boton-secundario boton-denegar">
 
-            </button>
+                    Eliminar
 
-        </form>
+                </button>
+
+            </form>
+
+        <?php endif; ?>
 
         <!-- VOLVER -->
         <a class="boton-secundario" href="/enfermedades">

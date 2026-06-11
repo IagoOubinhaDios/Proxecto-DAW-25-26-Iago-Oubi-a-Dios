@@ -9,8 +9,10 @@ $usuarioManda =
 $usuarioRecibe =
     $data['usuario_recibe'] ?? null;
 
-if ($_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() && 
-    $_SESSION['usuario']['id'] !== $usuarioRecibe->getIdUsuario()) {
+if (
+    $_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() &&
+    $_SESSION['usuario']['id'] !== $usuarioRecibe->getIdUsuario()
+) {
     header('Location: /animales');
     exit;
 }
@@ -40,7 +42,8 @@ if ($_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() &&
     <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </body>
 
 </head>
 
@@ -137,18 +140,22 @@ if ($_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() &&
 
                     <!-- ELIMINAR -->
 
-                    <form method="POST" action="/mensajes/<?= $mensaje->getIdMensaje() ?>"
-                        onsubmit="return confirm('¿Eliminar mensaje?')">
+                    <?php if ($_SESSION['usuario']['tipo'] === 1 || $_SESSION['usuario']['id'] === $mensaje->getIdUsuarioManda()): ?>
 
-                        <input type="hidden" name="_method" value="DELETE">
+                        <form method="POST" action="/mensajes/<?= $mensaje->getIdMensaje() ?>"
+                            onsubmit="return confirm('¿Eliminar mensaje?')">
 
-                        <button type="submit" class="boton-eliminar">
+                            <input type="hidden" name="_method" value="DELETE">
 
-                            Eliminar
+                            <button type="submit" class="boton-eliminar">
 
-                        </button>
+                                Eliminar
 
-                    </form>
+                            </button>
+
+                        </form>
+
+                    <?php endif; ?>
 
                     <!-- VOLVER -->
 
