@@ -18,12 +18,13 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
     <title>Lista de enfermedades</title>
 
-    <link rel="stylesheet" href="/view/css/lista_enfermedades.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/lista_enfermedades.css">
 
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css">
 
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">

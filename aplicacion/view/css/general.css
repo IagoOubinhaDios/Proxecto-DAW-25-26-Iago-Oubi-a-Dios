@@ -1,3 +1,4 @@
+
 /* =========================
    RESET
 ========================= */
@@ -17,8 +18,8 @@
 ========================= */
 
 body {
-    background-color: #cde3ff;;
-    color: #1f2937;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
     line-height: 1.5;
 }
 
@@ -45,7 +46,7 @@ h1 {
     font-size: clamp(2.2rem, 5vw, 3.5rem);
     font-weight: 800;
 
-    color: #1e3a8a;
+    color: var(--color-primario);
 
     margin: 2rem 0;
 

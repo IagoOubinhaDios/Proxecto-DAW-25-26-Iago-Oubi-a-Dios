@@ -21,13 +21,13 @@ $permisoModificar =
 
     <title>Refugio</title>
 
-    <link rel="stylesheet" href="/view/css/refugio.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/refugio.css">
 
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css">
 
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +40,8 @@ $permisoModificar =
 
     <div class="refugio">
 
-        <img class="imagen-refugio" src="<?= $refugio->getFotografia() ? '/uploads/' . $refugio->getFotografia() : '/view/img/Refugio.png' ?>"
+        <img class="imagen-refugio"
+            src="<?= $refugio->getFotografia() ? '/uploads/' . $refugio->getFotografia() : '/view/img/Refugio.png' ?>"
             onerror="this.src='/view/img/Refugio.png'">
 
         <!-- UPDATE -->

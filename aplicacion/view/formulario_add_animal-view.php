@@ -18,10 +18,11 @@ $estados = $data['estados'];
 
     <title>Nuevo animal</title>
 
-    <link rel="stylesheet" href="/view/css/add_animal.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/formulario.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -32,97 +33,97 @@ $estados = $data['estados'];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <main class="contenedor-animal">
+    <main class="contenedor">
 
-        <h1 class="titulo-animal">
+        <h1 class="titulo-pagina">
             Añadir animal
         </h1>
 
         <?php include "view/componentes/informacion.php"; ?>
 
-        <form class="formulario-animal" method="POST" enctype="multipart/form-data" action="/animales">
+        <form class="formulario" method="POST" enctype="multipart/form-data" action="/animales">
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="nombre">
                     Nombre
                 </label>
 
-                <input class="input-animal" type="text" id="nombre" name="nombre">
+                <input class="input" type="text" id="nombre" name="nombre" required>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="especie">
                     Especie
                 </label>
 
-                <input class="input-animal" type="text" id="especie" name="especie">
+                <input class="input" type="text" id="especie" name="especie" required>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="raza">
                     Raza
                 </label>
 
-                <input class="input-animal" type="text" id="raza" name="raza">
+                <input class="input" type="text" id="raza" name="raza" required>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="sexo">
                     Sexo
                 </label>
 
-                <select class="input-animal" id="sexo" name="sexo">
+                <select class="select" id="sexo" name="sexo">
                     <option value="Macho">Macho</option>
                     <option value="Hembra">Hembra</option>
                 </select>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="edad">
                     Edad
                 </label>
 
-                <input class="input-animal" type="number" id="edad" name="edad" min="0">
+                <input class="input" type="number" id="edad" name="edad" min="0" required>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="tamano">
                     Tamaño (cm)
                 </label>
 
-                <input class="input-animal" type="number" id="tamano" name="tamano" step="0.01" min="0">
+                <input class="input" type="number" id="tamano" name="tamano" step="0.01" min="0" required>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="peso">
                     Peso (kg)
                 </label>
 
-                <input class="input-animal" type="number" id="peso" name="peso" step="0.01" min="0">
+                <input class="input" type="number" id="peso" name="peso" step="0.01" min="0" required>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="descripcion">
                     Descripción
                 </label>
 
-                <textarea class="textarea-animal" id="descripcion" name="descripcion"></textarea>
+                <textarea class="textarea" id="descripcion" name="descripcion"></textarea>
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="fotografia">
                     Fotografía
                 </label>
 
-                <input class="input-animal" type="file" id="fotografia" name="fotografia" accept="image/*">
+                <input class="input" type="file" id="fotografia" name="fotografia" accept="image/*">
             </div>
 
-            <div class="tarjeta-formulario-animal">
+            <div class="grupo-formulario">
                 <label class="label-animal" for="id_estado">
                     Estado
                 </label>
 
-                <select class="input-animal" id="id_estado" name="id_estado">
+                <select class="select" id="id_estado" name="id_estado">
 
                     <?php foreach ($estados as $estado): ?>
 
@@ -137,12 +138,12 @@ $estados = $data['estados'];
 
             <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
 
-                <div class="tarjeta-formulario-animal">
+                <div class="grupo-formulario">
                     <label class="label-animal" for="id_refugio">
                         Refugio
                     </label>
 
-                    <select class="input-animal" id="id_refugio" name="id_refugio">
+                    <select class="select" id="id_refugio" name="id_refugio">
 
                         <?php foreach ($refugios as $refugio): ?>
 
@@ -163,7 +164,7 @@ $estados = $data['estados'];
 
             <div class="contenedor-boton-animal">
 
-                <button class="boton-animal" type="submit">
+                <button class="boton boton-primario" type="submit">
                     Añadir animal
                 </button>
 
@@ -173,7 +174,7 @@ $estados = $data['estados'];
 
         <div class="contenedor-volver">
 
-            <a class="boton-volver" href="/animales">
+            <a class="boton boton-secundario" href="/animales">
                 Volver
             </a>
 

@@ -19,12 +19,11 @@ $errores = $data['errores'] ?? [];
 
     <title>Nuevo comentario</title>
 
-    <link rel="stylesheet" href="/view/css/add_comentario.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/formulario.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -35,24 +34,24 @@ $errores = $data['errores'] ?? [];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <div class="contenedor-comentario">
+    <div class="contenedor">
 
-        <h1 class="titulo-comentario">
+        <h1 class="titulo">
             Añadir comentario
         </h1>
 
         <?php include "view/componentes/informacion.php"; ?>
 
-        <div class="tarjeta-animal-comentario">
+        <div class="tarjeta">
 
-            <div class="imagen-animal-comentario-contenedor">
+            <div class="imagen-cuadrada">
 
-                <img class="imagen-animal-comentario" src="/uploads/<?= $animal->getFotografia() ?>"
+                <img class="imagen-animal" src="/uploads/<?= $animal->getFotografia() ?>"
                     onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
 
             </div>
 
-            <div class="nombre-animal-comentario">
+            <div class="nombre">
 
                 <?= $animal->getNombre() ?>
 
@@ -60,26 +59,26 @@ $errores = $data['errores'] ?? [];
 
         </div>
 
-        <form class="formulario-comentario" method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
+        <form class="formulario" method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
 
-            <div class="grupo-formulario-comentario">
+            <div class="grupo-formulario">
 
-                <label class="label-comentario" for="contenido">
+                <label class="label" for="contenido">
                     Comentario
                 </label>
 
-                <textarea id="contenido" name="contenido" class="textarea-comentario"
-                    placeholder="Escribe aquí tu comentario..."></textarea>
+                <textarea id="contenido" name="contenido" class="textarea"
+                    placeholder="Escribe aquí tu comentario..." required></textarea>
 
             </div>
 
-            <div class="grupo-formulario-comentario">
+            <div class="grupo-formulario">
 
-                <label class="label-comentario" for="puntuacion">
+                <label class="label" for="puntuacion">
                     Puntuación (1-5)
                 </label>
 
-                <input type="number" id="puntuacion" name="puntuacion" min="0" max="5" class="input-comentario">
+                <input type="number" id="puntuacion" name="puntuacion" min="0" max="5" class="input">
 
             </div>
 
@@ -101,9 +100,9 @@ $errores = $data['errores'] ?? [];
 
             <?php endif; ?>
 
-            <div class="contenedor-boton-comentario">
+            <div class="contenedor-boton">
 
-                <button type="submit" class="boton-comentario">
+                <button type="submit" class="boton boton-primario">
                     Enviar comentario
                 </button>
 
@@ -113,7 +112,7 @@ $errores = $data['errores'] ?? [];
 
         <div class="contenedor-volver">
 
-            <a class="boton-volver" href="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
+            <a class="boton boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/comentarios">
                 Volver
             </a>
 

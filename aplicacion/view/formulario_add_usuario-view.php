@@ -20,12 +20,11 @@ $refugios = $data['refugios'] ?? [];
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/add_usuario.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/formulario.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -36,271 +35,259 @@ $refugios = $data['refugios'] ?? [];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <main class="contenedor-formulario-usuario">
+    <main class="contenedor">
 
-        <h1>
+        <h1 class="titulo-pagina">
 
             Crear usuario
 
         </h1>
 
+        <?php include "view/componentes/informacion.php"; ?>
 
-        <div class="formulario-card">
+        <form method="POST"
+            action="/usuarios"
+            enctype="multipart/form-data"
+            class="formulario">
 
+            <!-- NOMBRE USUARIO -->
 
-            <?php include "view/componentes/informacion.php"; ?>
+            <div class="grupo-formulario">
 
-            <form method="POST" action="/usuarios" enctype="multipart/form-data" class="formulario-usuario">
+                <label for="nombre_usuario">
 
-                <!-- NOMBRE USUARIO -->
+                    Nombre de usuario
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="text"
+                    id="nombre_usuario"
+                    name="nombre_usuario"
+                    required>
 
-                        Nombre de usuario
+            </div>
 
-                    </label>
+            <!-- NOMBRE -->
 
-                    <input type="text" name="nombre_usuario" required>
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="nombre">
 
-                <!-- NOMBRE -->
+                    Nombre
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="text"
+                    id="nombre"
+                    name="nombre">
 
-                        Nombre
+            </div>
 
-                    </label>
+            <!-- APELLIDOS -->
 
-                    <input type="text" name="nombre">
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="apellidos">
 
-                <!-- APELLIDOS -->
+                    Apellidos
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="text"
+                    id="apellidos"
+                    name="apellidos">
 
-                        Apellidos
+            </div>
 
-                    </label>
+            <!-- EMAIL -->
 
-                    <input type="text" name="apellidos">
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="email">
 
-                <!-- EMAIL -->
+                    Email
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    required>
 
-                        Email
+            </div>
 
-                    </label>
+            <!-- CONTRASEÑA -->
 
-                    <input type="email" name="email" required>
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="contrasena">
 
-                <!-- CONTRASEÑA -->
+                    Contraseña
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="password"
+                    id="contrasena"
+                    name="contrasena"
+                    required>
 
-                        Contraseña
+            </div>
 
-                    </label>
+            <!-- TELEFONO -->
 
-                    <input type="password" name="contrasena" required>
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="telefono">
 
-                <!-- TELEFONO -->
+                    Teléfono
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="text"
+                    id="telefono"
+                    name="telefono">
 
-                        Teléfono
+            </div>
 
-                    </label>
+            <!-- LOCALIZACION -->
 
-                    <input type="text" name="telefono">
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="localizacion">
 
-                <!-- LOCALIZACION -->
+                    Localización
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <input class="input"
+                    type="text"
+                    id="localizacion"
+                    name="localizacion">
 
-                        Localización
+            </div>
 
-                    </label>
+            <!-- TIPO -->
 
-                    <input type="text" name="localizacion">
+            <div class="grupo-formulario">
 
-                </div>
+                <label for="id_tipo">
 
-                <!-- TIPO -->
+                    Tipo de usuario
 
-                <div class="grupo-formulario">
+                </label>
 
-                    <label>
+                <select class="select"
+                    name="id_tipo"
+                    id="id_tipo"
+                    required>
 
-                        Tipo de usuario
+                    <option value="2">
 
-                    </label>
+                        Usuario
 
-                    <select name="id_tipo" id="id_tipo" required>
+                    </option>
 
-                        <option value="2">
+                    <option value="3">
 
-                            Usuario
+                        Refugio
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- FOTO -->
+
+            <div class="grupo-formulario">
+
+                <label for="fotografia">
+
+                    Fotografía
+
+                </label>
+
+                <input class="input"
+                    type="file"
+                    id="fotografia"
+                    name="fotografia"
+                    accept="image/*">
+
+            </div>
+
+            <!-- REFUGIO -->
+
+            <div class="grupo-formulario"
+                id="campo-refugio"
+                style="display: none;">
+
+                <label for="id_refugio">
+
+                    Refugio asociado
+
+                </label>
+
+                <select class="select"
+                    name="id_refugio"
+                    id="id_refugio">
+
+                    <?php foreach ($refugios as $refugio): ?>
+
+                        <option value="<?= $refugio->getIdRefugio() ?>">
+
+                            <?= htmlspecialchars(
+                                $refugio->getNombre()
+                            ) ?>
 
                         </option>
 
-                        <option value="3">
+                    <?php endforeach; ?>
 
-                            Refugio
+                </select>
 
-                        </option>
+            </div>
 
-                    </select>
+            <?php if (!empty($errores)): ?>
 
-                </div>
+                <div class="contenedor-errores">
 
-                <!-- ESTADO -->
+                    <?php foreach ($errores as $error): ?>
 
-                <!-- <div class="grupo-formulario">
+                        <p class="texto-error">
 
-                    <label>
+                            <?= htmlspecialchars($error) ?>
 
-                        Estado
+                        </p>
 
-                    </label>
-
-                    <select name="estado" required>
-
-                        <option value="activo">
-
-                            Activo
-
-                        </option>
-
-                        <option value="inactivo">
-
-                            Inactivo
-
-                        </option>
-
-                        <option value="bloqueado">
-
-                            Bloqueado
-
-                        </option>
-
-                    </select>
-
-                </div> -->
-
-                <!-- PREMIUM -->
-
-                <!-- <div class="grupo-formulario">
-
-                    <label>
-
-                        Premium
-
-                    </label>
-
-                    <select name="premium">
-
-                        <option value="0">
-
-                            No
-
-                        </option>
-
-                        <option value="1">
-
-                            Sí
-
-                        </option>
-
-                    </select>
-
-                </div> -->
-
-                <!-- FOTO -->
-
-                <div class="grupo-formulario">
-
-                    <label>
-
-                        Fotografía
-
-                    </label>
-
-                    <input type="file" name="fotografia" accept="image/*">
+                    <?php endforeach; ?>
 
                 </div>
 
-                <!-- REFUGIO -->
+            <?php endif; ?>
 
-                <div class="grupo-formulario" id="campo-refugio" style="display:none;">
+            <button type="submit"
+                class="boton boton-primario">
 
-                    <label>
+                Crear usuario
 
-                        Refugio asociado
+            </button>
 
-                    </label>
+        </form>
 
-                    <select name="id_refugio">
+        <div class="contenedor-volver">
 
-                        <?php foreach ($refugios as $refugio): ?>
+            <a href="/login"
+                class="boton boton-secundario">
 
-                            <option value="<?= $refugio->getIdRefugio() ?>">
+                Volver
 
-                                <?= htmlspecialchars(
-                                    $refugio->getNombre()
-                                ) ?>
-
-                            </option>
-
-                        <?php endforeach; ?>
-
-                    </select>
-
-                </div>
-
-                <!-- BOTONES -->
-
-                <div class="acciones-formulario">
-
-                    <button type="submit" class="boton-guardar">
-
-                        Crear usuario
-
-                    </button>
-
-                    <a href="/login" class="boton-volver">
-
-                        Volver
-
-                    </a>
-
-                </div>
-
-            </form>
+            </a>
 
         </div>
 
@@ -318,9 +305,9 @@ $refugios = $data['refugios'] ?? [];
 
         function toggleRefugio() {
 
-            if (tipoUsuario.value == '3') {
+            if (tipoUsuario.value === '3') {
 
-                campoRefugio.style.display = 'block';
+                campoRefugio.style.display = 'flex';
 
             } else {
 

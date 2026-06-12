@@ -1,0 +1,60 @@
+:root {
+
+    /* FUENTES */
+
+    --fuente-principal:  Arial, Helvetica, sans-serif;
+    --fuente-h1: 'Poppins', sans-serif;
+
+    /* COLORES PRINCIPALES */
+
+    --color-fondo: #cde3ff;
+
+    --color-primario: #2563eb;
+    --color-primario-hover: #1d4ed8;
+
+    --color-secundario: #64748b;
+    --color-secundario-hover: #475569;
+
+    /* COLORES DE TEXTO */
+
+    --color-titulo: #1e3a8a;
+    --color-texto: #1f2937;
+    --color-texto-secundario: #4b5563;
+
+    /* COLORES DE FONDO */
+    --color-tarjeta: #ffffff;
+
+    /* BORDES */
+
+    --color-borde: #cbd5e1;
+    --color-borde-suave: #dbeafe;
+
+    /* ERRORES */
+
+    --color-error-fondo: #fef2f2;
+    --color-error-borde: #fecaca;
+    --color-error-texto: #dc2626;
+
+    /* SOMBRAS */
+
+    --sombra-tarjeta:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* RADIOS */
+
+    --radio-pequeno: 12px;
+    --radio-mediano: 16px;
+    --radio-grande: 20px;
+
+    /* ESPACIADOS */
+
+    --espaciado-xs: 0.5rem;
+    --espaciado-sm: 1rem;
+    --espaciado-md: 1.5rem;
+    --espaciado-lg: 2rem;
+
+    /* TRANSICIONES */
+
+    --transicion-rapida: 0.2s ease;
+    --transicion-normal: 0.25s ease;
+}

@@ -13,12 +13,11 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
     <title>Nuevo refugio</title>
 
-    <link rel="stylesheet" href="/view/css/add_refugio.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/formulario.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -29,105 +28,181 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>Añadir refugio</h1>
+    <main class="contenedor">
 
-    <?php include "view/componentes/informacion.php"; ?>
+        <h1 class="titulo-pagina">
 
-    <main class="contenedor-formulario">
+            Añadir refugio
 
-        <form class="formulario-refugio" method="POST" action="/refugios" enctype="multipart/form-data">
+        </h1>
 
-            <div class="campo">
+        <?php include "view/componentes/informacion.php"; ?>
+
+        <form class="formulario"
+            method="POST"
+            action="/refugios"
+            enctype="multipart/form-data">
+
+            <div class="grupo-formulario">
 
                 <label for="nombre">
+
                     Nombre del refugio
+
                 </label>
 
-                <input id="nombre" type="text" name="nombre" required>
+                <input class="input"
+                    id="nombre"
+                    type="text"
+                    name="nombre"
+                    required>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="descripcion">
+
                     Descripción
+
                 </label>
 
-                <textarea id="descripcion" name="descripcion" rows="4"></textarea>
+                <textarea class="textarea"
+                    id="descripcion"
+                    name="descripcion"></textarea>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="email">
+
                     Correo electrónico
+
                 </label>
 
-                <input id="email" type="email" name="email" required>
+                <input class="input"
+                    id="email"
+                    type="email"
+                    name="email"
+                    required>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="telefono">
+
                     Teléfono
+
                 </label>
 
-                <input id="telefono" type="text" name="telefono">
+                <input class="input"
+                    id="telefono"
+                    type="text"
+                    name="telefono">
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="direccion">
+
                     Dirección
+
                 </label>
 
-                <input id="direccion" type="text" name="direccion" required>
+                <input class="input"
+                    id="direccion"
+                    type="text"
+                    name="direccion"
+                    required>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="ciudad">
+
                     Ciudad
+
                 </label>
 
-                <input id="ciudad" type="text" name="ciudad" required>
+                <input class="input"
+                    id="ciudad"
+                    type="text"
+                    name="ciudad"
+                    required>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="provincia">
+
                     Provincia
+
                 </label>
 
-                <input id="provincia" type="text" name="provincia" required>
+                <input class="input"
+                    id="provincia"
+                    type="text"
+                    name="provincia"
+                    required>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="comunidad">
+
                     Comunidad autónoma
+
                 </label>
 
-                <input id="comunidad" type="text" name="comunidad" required>
+                <input class="input"
+                    id="comunidad"
+                    type="text"
+                    name="comunidad"
+                    required>
 
             </div>
 
-            <div class="campo">
+            <div class="grupo-formulario">
 
                 <label for="fotografia">
+
                     Fotografía
+
                 </label>
 
-                <input id="fotografia" type="file" name="fotografia" accept="image/*">
+                <input class="input"
+                    id="fotografia"
+                    type="file"
+                    name="fotografia"
+                    accept="image/*">
 
             </div>
 
-            <button class="boton-principal" type="submit">
+            <?php if (!empty($errores)): ?>
+
+                <div class="contenedor-errores">
+
+                    <?php foreach ($errores as $error): ?>
+
+                        <p class="texto-error">
+
+                            <?= htmlspecialchars($error) ?>
+
+                        </p>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            <?php endif; ?>
+
+            <button class="boton boton-primario" type="submit">
 
                 Crear refugio
 
@@ -135,29 +210,18 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
         </form>
 
-        <a class="boton-volver" href="/refugios">
+        <div class="contenedor-volver">
 
-            Volver
+            <a class="boton boton-secundario"
+                href="/refugios">
 
-        </a>
+                Volver
+
+            </a>
+
+        </div>
 
     </main>
-
-    <?php if (!empty($errores)): ?>
-
-        <?php foreach ($errores as $error): ?>
-
-            <p style="color:red;">
-                <?= $error ?>
-            </p>
-
-        <?php endforeach; ?>
-
-    <?php endif; ?>
-
-    <a href="/refugios">
-        Volver
-    </a>
 
     <?php include "view/componentes/footer.php"; ?>
 

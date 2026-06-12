@@ -19,12 +19,13 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/lista_usuarios.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/lista_usuarios.css">
 
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>"> 
+    <link rel="stylesheet" href="/view/css/layout.css"> 
     
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>

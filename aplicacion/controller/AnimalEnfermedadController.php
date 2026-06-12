@@ -173,6 +173,15 @@ class AnimalEnfermedadController extends Controller
             }
 
             $animal = AnimalModel::getById($idAnimal);
+            // $enfermedades_animal = AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal);
+
+            // if (!empty($enfermedades_animal) && $animal->getIdEstado() === 1) {
+            //     $animal->setIdEstado(2);
+            //     AnimalModel::update($animal);
+            // } else if (empty($enfermedades_animal) && $animal->getIdEstado() === 2) {
+            //     $animal->setIdEstado(1);
+            //     AnimalModel::update($animal);
+            // }
 
             $this->vista->showView(
                 'lista_enfermedades_animal',
@@ -414,6 +423,15 @@ class AnimalEnfermedadController extends Controller
             ) {
 
                 $animal = AnimalModel::getById($idAnimal);
+                // $enfermedades_animal = AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal);
+
+                // if (!empty($enfermedades_animal) && $animal->getIdEstado() === 1) {
+                //     $animal->setIdEstado(2);
+                //     AnimalModel::update($animal);
+                // } else if (empty($enfermedades_animal) && $animal->getIdEstado() === 2) {
+                //     $animal->setIdEstado(1);
+                //     AnimalModel::update($animal);
+                // }
 
                 $this->vista->showView(
                     "lista_enfermedades_animal",

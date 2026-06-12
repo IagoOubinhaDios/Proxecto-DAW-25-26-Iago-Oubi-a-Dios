@@ -18,12 +18,11 @@ $errores = $data ?? [];
         Nueva enfermedad
     </title>
 
-    <link rel="stylesheet" href="/view/css/add_enfermedad.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/layout.css?v=<?= time() ?>">
-
-    <link rel="stylesheet" href="/view/css/informacion.css?v=<?= time() ?>">
-    <link rel="stylesheet" href="/view/css/general.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/formulario.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -34,9 +33,9 @@ $errores = $data ?? [];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <main class="contenedor-enfermedad">
+    <main class="contenedor">
 
-        <h1 class="titulo-enfermedad">
+        <h1 class="titulo-pagina">
 
             Añadir enfermedad
 
@@ -44,39 +43,125 @@ $errores = $data ?? [];
 
         <?php include "view/componentes/informacion.php"; ?>
 
-        <form method="POST" action="/enfermedades">
+        <?php if (!empty($errores)): ?>
 
-            <input type="text" name="nombre" placeholder="Nombre">
+            <div class="contenedor-errores">
 
-            <textarea name="descripcion" placeholder="Descripción"></textarea>
+                <?php foreach ($errores as $error): ?>
 
-            <textarea name="tratamiento" placeholder="Tratamiento"></textarea>
+                    <p class="texto-error">
 
-            <select name="contagiosa">
+                        <?= htmlspecialchars($error) ?>
 
-                <option value="1">
+                    </p>
 
-                    Sí
+                <?php endforeach; ?>
 
-                </option>
+            </div>
 
-                <option value="0">
+        <?php endif; ?>
 
-                    No
+        <form class="formulario" method="POST" action="/enfermedades">
 
-                </option>
+            <div class="grupo-formulario">
 
-            </select>
+                <label for="nombre">
 
-            <button type="submit">
+                    Nombre
+
+                </label>
+
+                <input
+                    class="input"
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Nombre de la enfermedad" required>
+
+            </div>
+
+            <div class="grupo-formulario">
+
+                <label for="descripcion">
+
+                    Descripción
+
+                </label>
+
+                <textarea
+                    class="textarea"
+                    id="descripcion"
+                    name="descripcion"
+                    placeholder="Describe la enfermedad"></textarea>
+
+            </div>
+
+            <div class="grupo-formulario">
+
+                <label for="tratamiento">
+
+                    Tratamiento
+
+                </label>
+
+                <textarea
+                    class="textarea"
+                    id="tratamiento"
+                    name="tratamiento"
+                    placeholder="Indica el tratamiento recomendado"></textarea>
+
+            </div>
+
+            <div class="grupo-formulario">
+
+                <label for="contagiosa">
+
+                    ¿Es contagiosa?
+
+                </label>
+
+                <select
+                    class="select"
+                    id="contagiosa"
+                    name="contagiosa">
+
+                    <option value="1">
+
+                        Sí
+
+                    </option>
+
+                    <option value="0">
+
+                        No
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                type="submit"
+                class="boton boton-primario">
 
                 Añadir enfermedad
 
             </button>
 
-            <a href="/enfermedades">Volver</a>
-
         </form>
+
+        <div class="contenedor-volver">
+
+            <a
+                class="boton boton-secundario"
+                href="/enfermedades">
+
+                Volver
+
+            </a>
+
+        </div>
 
     </main>
 
