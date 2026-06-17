@@ -19,16 +19,14 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/lista_usuarios.css">
-
-    <link rel="stylesheet" href="/view/css/layout.css"> 
-    
-    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/listado.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 </head>
 
@@ -176,7 +174,7 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
         <!-- GRID -->
 
-        <section class="usuarios-grid">
+        <section class="tarjetas-grid">
 
             <?php if (empty($data['usuarios'])): ?>
 
@@ -190,81 +188,36 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
                 <?php foreach ($data['usuarios'] as $usuario): ?>
 
-                    <article class="usuario-card">
+                    <article class="tarjeta-listado">
 
-                        <!-- FOTO -->
+                        <div class="imagen-contenedor">
 
-                        <img class="usuario-imagen" src="<?= !empty(
-                            $usuario->getFotografia()
-                        )
-                            ? '/uploads/' .
-                            htmlspecialchars(
-                                $usuario->getFotografia()
-                            )
-                            : '/view/img/UsuarioGenerico.png'
-                            ?>" alt="Usuario">
+                            <img src="<?= !empty($usuario->getFotografia())
+                                ? '/uploads/' . htmlspecialchars($usuario->getFotografia())
+                                : '/view/img/UsuarioGenerico.png' ?>" alt="Usuario">
 
-                        <!-- NOMBRE -->
+                        </div>
 
-                        <h2>
-
-                            <?= htmlspecialchars(
-                                $usuario->getNombreUsuario()
-                            ) ?>
-
+                        <h2 class="nombre">
+                            <?= htmlspecialchars($usuario->getNombreUsuario()) ?>
                         </h2>
 
-                        <!-- INFO -->
+                        <p class="detalle">
+                            <strong>Nombre:</strong>
+                            <?= htmlspecialchars($usuario->getNombre() ?? 'Sin nombre') ?>
+                        </p>
 
-                        <div class="usuario-info">
+                        <p class="detalle">
+                            <strong>Apellidos:</strong>
+                            <?= htmlspecialchars($usuario->getApellidos() ?? 'Sin apellidos') ?>
+                        </p>
 
-                            <strong>
-
-                                Nombre:
-
-                            </strong>
-
-                            <?= htmlspecialchars(
-                                $usuario->getNombre()
-                                ?? 'Sin nombre'
-                            ) ?>
-
-                        </div>
-
-                        <div class="usuario-info">
-
-                            <strong>
-
-                                Apellidos:
-
-                            </strong>
-
-                            <?= htmlspecialchars(
-                                $usuario->getApellidos()
-                                ?? 'Sin apellidos'
-                            ) ?>
-
-                        </div>
-
-                        <div class="usuario-info">
-
-                            <strong>
-
-                                Email:
-
-                            </strong>
-
-                            <?= htmlspecialchars(
-                                $usuario->getEmail()
-                            ) ?>
-
-                        </div>
-
-                        <!-- ACCIONES -->
+                        <p class="detalle-secundario">
+                            <strong>Email:</strong>
+                            <?= htmlspecialchars($usuario->getEmail()) ?>
+                        </p>
 
                         <div class="acciones-usuario">
-
-                            <!-- VER -->
 
                             <a class="boton-ver" href="/usuarios/<?= $usuario->getIdUsuario() ?>">
 
@@ -272,12 +225,9 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
                             </a>
 
-                            <!-- MENSAJE -->
-
                             <?php if (
                                 isset($_SESSION['usuario']) &&
-                                $_SESSION['usuario']['id']
-                                != $usuario->getIdUsuario()
+                                $_SESSION['usuario']['id'] != $usuario->getIdUsuario()
                             ): ?>
 
                                 <a class="boton-mensaje" href="/usuarios/<?= $usuario->getIdUsuario() ?>/mensajes/add">

@@ -17,7 +17,7 @@ use model\UsuarioModel;
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/lista_mensajes.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 

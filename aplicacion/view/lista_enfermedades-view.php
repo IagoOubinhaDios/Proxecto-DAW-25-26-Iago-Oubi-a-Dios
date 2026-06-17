@@ -18,7 +18,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
     <title>Lista de enfermedades</title>
 
-    <link rel="stylesheet" href="/view/css/lista_enfermedades.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 

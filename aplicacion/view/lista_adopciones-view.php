@@ -15,7 +15,7 @@ $adopciones = $data['adopciones'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de adopciones</title>
 
-    <link rel="stylesheet" href="/view/css/lista_adopciones.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
@@ -29,64 +29,103 @@ $adopciones = $data['adopciones'];
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>ADOPCIONES</h1>
+    <main class="listado">
 
-    <?php include "view/componentes/informacion.php"; ?>
+        <div class="cabecera-listado">
 
-    <main class="listado-de-adopciones">
+            <h1 class="titulo-pagina">
 
-        <div class="adopciones-grid">
+                Adopciones
 
-            <?php if (empty($adopciones)): ?>
-
-                <p class="sin-resultados">
-
-                    No hay solicitudes de adopción registradas
-
-                </p>
-
-            <?php endif; ?>
-
-            <?php foreach ($adopciones as $row): ?>
-
-                <div class="adopcion" onclick="window.location.href='/adopciones/<?= (int) $row['id_adopcion'] ?>'">
-
-                    <div class="fotos">
-                        <img class="imagen-animal" src="<?= htmlspecialchars(
-                            '/uploads/' .$row['fotografia'] ?? '/view/img/LogoPawtnersFurever2.png'
-                        ) ?>" alt="Fotografía del animal" onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
-                    </div>
-
-                    <div class="nombre">
-                        <?= htmlspecialchars($row['animal_nombre']) ?>
-                    </div>
-
-                    <div class="raza-subraza">
-                        <?= htmlspecialchars($row['especie']) ?>
-                        -
-                        <?= htmlspecialchars($row['raza']) ?>
-                    </div>
-
-                    <div class="adoptante">
-                        <span>Adoptante:</span>
-                        <?= htmlspecialchars($row['nombre']) ?>     <?= htmlspecialchars($row['apellidos']) ?>
-                    </div>
-
-                    <div class="estado-adopcion estado-<?= (int) $row['id_estado'] ?>">
-                        Estado:
-                        <?= isset($row['estado_nombre']) ? htmlspecialchars($row['estado_nombre']) : 'Ver detalles' ?>
-                    </div>
-
-                </div>
-
-            <?php endforeach; ?>
+            </h1>
 
         </div>
 
+        <?php include "view/componentes/informacion.php"; ?>
+
+        <?php if (empty($adopciones)): ?>
+
+            <div class="tarjeta-listado">
+
+                <p class="texto-listado">
+
+                    No hay solicitudes de adopción registradas.
+
+                </p>
+
+            </div>
+
+        <?php else: ?>
+
+            <div class="tarjetas-grid">
+
+                <?php foreach ($adopciones as $row): ?>
+
+                    <article class="tarjeta-listado"
+                        onclick="window.location.href='/adopciones/<?= (int) $row['id_adopcion'] ?>'">
+
+                        <div class="imagen-contenedor">
+
+                            <img
+                                src="<?= htmlspecialchars(
+                                    !empty($row['fotografia'])
+                                        ? '/uploads/' . $row['fotografia']
+                                        : '/view/img/LogoPawtnersFurever2.png'
+                                ) ?>"
+                                alt="Fotografía del animal"
+                                onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
+
+                        </div>
+
+                        <div class="nombre">
+
+                            <?= htmlspecialchars($row['animal_nombre']) ?>
+
+                        </div>
+
+                        <div class="detalle">
+
+                            <?= htmlspecialchars($row['especie']) ?>
+                            -
+                            <?= htmlspecialchars($row['raza']) ?>
+
+                        </div>
+
+                        <div class="detalle-secundario">
+
+                            <strong>Adoptante:</strong>
+
+                            <?= htmlspecialchars($row['nombre']) ?>
+                            <?= htmlspecialchars($row['apellidos']) ?>
+
+                        </div>
+
+                        <div class="detalle-secundario">
+
+                            <strong>Estado:</strong>
+
+                            <?= isset($row['estado_nombre'])
+                                ? htmlspecialchars($row['estado_nombre'])
+                                : 'Ver detalles' ?>
+
+                        </div>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
+
         <div class="enlaces">
-            <p>
-                <a class="boton-secundario" href="/animales">Volver</a>
-            </p>
+
+            <a href="/animales">
+
+                Volver
+
+            </a>
+
         </div>
 
     </main>

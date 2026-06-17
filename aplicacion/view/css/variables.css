@@ -24,6 +24,19 @@
     /* COLORES DE FONDO */
     --color-tarjeta: #ffffff;
 
+    --color-exito: #16a34a;
+    --color-exito-hover: #15803d;
+
+    --color-peligro: #dc2626;
+    --color-peligro-hover: #b91c1c;
+
+    --color-advertencia: #f59e0b;
+    --color-advertencia-hover: #d97706;
+
+    --color-info-fondo: #eff6ff;
+    --color-info-borde: #bfdbfe;
+    --color-info-texto: #1d4ed8;
+
     /* BORDES */
 
     --color-borde: #cbd5e1;
@@ -57,4 +70,23 @@
 
     --transicion-rapida: 0.2s ease;
     --transicion-normal: 0.25s ease;
+
+    /* SOMBRAS */
+
+    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --sombra-media: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    /* TAMAÑOS */
+    
+    --ancho-contenido: 900px;
+    --ancho-contenido-lg: 1000px;
+
+    /* ALTURAS */
+    
+    --altura-boton: 50px;
+    --altura-boton-lg: 52px;
+
+    /* PADDING INFERIOR */
+
+    --padding-footer: 140px;
 }

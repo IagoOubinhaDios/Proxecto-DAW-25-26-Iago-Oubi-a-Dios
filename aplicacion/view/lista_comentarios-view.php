@@ -18,7 +18,7 @@ $id_usuario =
 
     <title>Lista de comentarios</title>
 
-    <link rel="stylesheet" href="/view/css/lista_comentarios.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 

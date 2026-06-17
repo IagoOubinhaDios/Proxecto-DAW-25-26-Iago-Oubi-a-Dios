@@ -8,7 +8,8 @@ $animales = $data['animales'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
-    <link rel="stylesheet" href="/view/css/lista_animales.css">
+    <!-- <link rel="stylesheet" href="/view/css/lista_animales.css"> -->
+     <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
@@ -19,13 +20,22 @@ $animales = $data['animales'];
 </head>
 
 <body>
+
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>ANIMALES</h1>
+    <main class="listado">
 
-    <?php include "view/componentes/informacion.php"; ?>
+        <div class="cabecera-listado">
 
-    <main class="listado-de-animales">
+            <h1 class="titulo-pagina">
+
+                Animales
+
+            </h1>
+
+        </div>
+
+        <?php include "view/componentes/informacion.php"; ?>
 
         <form method="GET" action="/animales">
 
@@ -40,9 +50,25 @@ $animales = $data['animales'];
 
             <!-- Sexo -->
             <select name="sexo">
-                <option value="">Todos los sexos</option>
-                <option value="macho">Macho</option>
-                <option value="hembra">Hembra</option>
+
+                <option value="">
+
+                    Todos los sexos
+
+                </option>
+
+                <option value="macho">
+
+                    Macho
+
+                </option>
+
+                <option value="hembra">
+
+                    Hembra
+
+                </option>
+
             </select>
 
             <!-- Edad mínima -->
@@ -65,12 +91,19 @@ $animales = $data['animales'];
 
             <!-- Estado -->
             <select name="id_estado">
-                <option value="">Todos los estados</option>
+
+                <option value="">
+
+                    Todos los estados
+
+                </option>
 
                 <?php foreach ($data['estados'] as $estado): ?>
 
                     <option value="<?= $estado->getIdEstado() ?>">
+
                         <?= $estado->getNombre() ?>
+
                     </option>
 
                 <?php endforeach; ?>
@@ -79,74 +112,109 @@ $animales = $data['animales'];
 
             <!-- Refugio -->
             <select name="id_refugio">
-                <option value="">Todos los refugios</option>
+
+                <option value="">
+
+                    Todos los refugios
+
+                </option>
 
                 <?php foreach ($data['refugios'] as $refugio): ?>
 
                     <option value="<?= $refugio->getIdRefugio() ?>">
+
                         <?= $refugio->getNombre() ?>
+
                     </option>
 
                 <?php endforeach; ?>
 
             </select>
 
-            <button type="submit">Filtrar</button>
+            <button type="submit">
+
+                Filtrar
+
+            </button>
 
         </form>
 
-        <div class="animales-grid">
+        <div class="tarjetas-grid">
 
             <?php foreach ($animales as $row): ?>
 
-                <div class="animales" onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>'">
+                <article class="tarjeta-listado"
+                    onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>'">
 
-                    <div class="fotos">
+                    <div class="imagen-contenedor">
 
-                        <img class="unsplash-2-l-0-cw-tpc-ch-i" src="<?= htmlspecialchars(
-                            '/uploads/' . $row->getFotografia() ?? '/view/img/LogoPawtnersFurever2.png'
-                        ) ?>" alt="Fotografía del animal"
+                        <img
+                            src="<?= htmlspecialchars(
+                                !empty($row->getFotografia())
+                                    ? '/uploads/' . $row->getFotografia()
+                                    : '/view/img/LogoPawtnersFurever2.png'
+                            ) ?>"
+                            alt="Fotografía del animal"
                             onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
 
                     </div>
 
                     <div class="nombre">
-                        <?= $row->getNombre() ?>
+
+                        <?= htmlspecialchars($row->getNombre()) ?>
+
                     </div>
 
-                    <div class="raza-subraza">
-                        <?= $row->getEspecie() ?> - <?= $row->getRaza() ?>
+                    <div class="detalle">
+
+                        <?= htmlspecialchars($row->getEspecie()) ?>
+                        -
+                        <?= htmlspecialchars($row->getRaza()) ?>
+
                     </div>
 
-                    <div class="edad">
-                        Edad: <?= $row->getEdad() ?> años
+                    <div class="detalle-secundario">
+
+                        Edad:
+                        <?= htmlspecialchars($row->getEdad()) ?>
+                        años
+
                     </div>
 
-                    <div class="sexo">
-                        Sexo: <?= $row->getSexo() ?>
+                    <div class="detalle-secundario">
+
+                        Sexo:
+                        <?= htmlspecialchars($row->getSexo()) ?>
+
                     </div>
 
-                </div>
+                </article>
 
             <?php endforeach; ?>
 
         </div>
 
-        <?php if ($_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['tipo'] == 3): ?>
+        <?php if (
+            isset($_SESSION['usuario']) &&
+            ($_SESSION['usuario']['tipo'] == 1 ||
+             $_SESSION['usuario']['tipo'] == 3)
+        ): ?>
 
             <div class="enlaces">
-                <p>
-                    <a href="/animales/add">
-                        Añadir nuevo animal
-                    </a>
-                </p>
+
+                <a href="/animales/add">
+
+                    Añadir nuevo animal
+
+                </a>
+
             </div>
 
         <?php endif; ?>
 
-        </div>
+    </main>
 
-        <?php include "view/componentes/footer.php"; ?>
+    <?php include "view/componentes/footer.php"; ?>
 
 </body>
 

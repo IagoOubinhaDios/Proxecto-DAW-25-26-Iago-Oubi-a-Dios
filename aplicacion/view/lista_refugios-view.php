@@ -7,10 +7,8 @@
 
     <title>Lista refugios</title>
 
-    <link rel="stylesheet" href="/view/css/lista_refugios.css">
-
+    <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
-
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/general.css">

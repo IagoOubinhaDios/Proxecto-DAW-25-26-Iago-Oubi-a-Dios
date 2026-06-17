@@ -17,7 +17,7 @@ $animales = $data['animales'] ?? [];
 
     <title>Favoritos</title>
 
-    <link rel="stylesheet" href="/view/css/lista_favoritos.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 
