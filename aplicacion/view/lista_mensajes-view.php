@@ -11,22 +11,19 @@ use model\UsuarioModel;
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-
-        Lista de mensajes
-
-    </title>
+    <title>Lista de mensajes</title>
 
     <link rel="stylesheet" href="/view/css/listado.css">
-
     <link rel="stylesheet" href="/view/css/layout.css">
-
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/general.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
 
 </head>
 
@@ -34,33 +31,38 @@ use model\UsuarioModel;
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>
+    <main class="listado">
 
-        MENSAJES RECIBIDOS
+        <div class="cabecera-listado">
 
-    </h1>
+            <h1 class="titulo-pagina">
 
-    <?php include "view/componentes/informacion.php"; ?>
+                Mensajes recibidos
 
-    <main class="listado-mensajes">
+            </h1>
 
-        <div class="mensajes-grid">
+        </div>
 
-            <?php if (empty($data['mensajes'])): ?>
+        <?php include "view/componentes/informacion.php"; ?>
 
-                <div class="sin-resultados">
+        <?php if (empty($data['mensajes'])): ?>
 
-                    No tienes mensajes
+            <div class="mensaje-vacio">
 
-                </div>
+                No tienes mensajes
 
-            <?php else: ?>
+            </div>
+
+        <?php else: ?>
+
+            <div class="tarjetas-grid tarjetas-mensajes">
 
                 <?php foreach ($data['mensajes'] as $row): ?>
 
-                    <div class="mensaje-card" onclick="window.location.href='/mensajes/show/<?= $row->getIdMensaje() ?>'">
+                    <article class="tarjeta-listado"
+                        onclick="window.location.href='/mensajes/show/<?= $row->getIdMensaje() ?>'">
 
-                        <div class="mensaje-contenido">
+                        <div class="detalle">
 
                             <?= nl2br(htmlspecialchars(
                                 $row->getContenido()
@@ -68,11 +70,9 @@ use model\UsuarioModel;
 
                         </div>
 
-                        <div class="mensaje-info">
+                        <div class="detalle-secundario">
 
-                            <strong>
-                                Fecha:
-                            </strong>
+                            <strong>Fecha:</strong>
 
                             <?= htmlspecialchars(
                                 $row->getFechaEnvio()
@@ -80,23 +80,25 @@ use model\UsuarioModel;
 
                         </div>
 
-                        <div class="mensaje-info">
+                        <div class="detalle-secundario">
 
-                            <strong>
-                                Usuario:
-                            </strong>
+                            <strong>Enviado por:</strong>
 
-                            <?= UsuarioModel::get($row->getIdUsuarioManda())->getNombreUsuario() ?>
+                            <?= htmlspecialchars(
+                                UsuarioModel::get(
+                                    $row->getIdUsuarioManda()
+                                )->getNombreUsuario()
+                            ) ?>
 
                         </div>
 
-                    </div>
+                    </article>
 
                 <?php endforeach; ?>
 
-            <?php endif; ?>
+            </div>
 
-        </div>
+        <?php endif; ?>
 
     </main>
 

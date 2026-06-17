@@ -18,12 +18,10 @@ $id_usuario =
 
     <title>Lista de comentarios</title>
 
-    <link rel="stylesheet" href="/view/css/listado.css">
-
-    <link rel="stylesheet" href="/view/css/layout.css">
-
-    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,11 +58,11 @@ $id_usuario =
 
             <?php if (empty($comentarios)): ?>
 
-                <p class="sin-resultados">
+                <div class="mensaje-vacio">
 
                     No hay comentarios registrados
 
-                </p>
+                </div>
 
             <?php else: ?>
 

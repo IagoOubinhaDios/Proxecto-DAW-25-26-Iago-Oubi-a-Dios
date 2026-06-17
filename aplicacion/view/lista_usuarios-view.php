@@ -15,12 +15,12 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
     <title>
 
-        Lista de usuarios
+        LISTA DE USUARIOS
 
     </title>
 
     <link rel="stylesheet" href="/view/css/variables.css">
-    <link rel="stylesheet" href="/view/css/listado.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/general.css">

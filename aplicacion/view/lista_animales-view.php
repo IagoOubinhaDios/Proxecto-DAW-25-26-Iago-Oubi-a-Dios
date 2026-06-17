@@ -8,11 +8,10 @@ $animales = $data['animales'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de animales</title>
-    <!-- <link rel="stylesheet" href="/view/css/lista_animales.css"> -->
-     <link rel="stylesheet" href="/view/css/listado.css">
-    <link rel="stylesheet" href="/view/css/layout.css">
-    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
+    <!-- <link rel="stylesheet" href="/view/css/informacion.css"> -->
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +28,7 @@ $animales = $data['animales'];
 
             <h1 class="titulo-pagina">
 
-                Animales
+                ANIMALES
 
             </h1>
 

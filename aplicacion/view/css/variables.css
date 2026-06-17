@@ -2,7 +2,7 @@
 
     /* FUENTES */
 
-    --fuente-principal:  Arial, Helvetica, sans-serif;
+    --fuente-principal: Arial, Helvetica, sans-serif;
     --fuente-h1: 'Poppins', sans-serif;
 
     /* COLORES PRINCIPALES */
@@ -14,6 +14,8 @@
 
     --color-secundario: #64748b;
     --color-secundario-hover: #475569;
+
+    --color-cerrar-sesion: #dc2626;
 
     /* COLORES DE TEXTO */
 
@@ -37,6 +39,10 @@
     --color-info-borde: #bfdbfe;
     --color-info-texto: #1d4ed8;
 
+    --color-header: #164730;
+    --color-dropdown-info: #f5f5f5;
+    --color-dropdown-hover: #eeeeee;
+
     /* BORDES */
 
     --color-borde: #cbd5e1;
@@ -47,11 +53,6 @@
     --color-error-fondo: #fef2f2;
     --color-error-borde: #fecaca;
     --color-error-texto: #dc2626;
-
-    /* SOMBRAS */
-
-    --sombra-tarjeta:
-        0 4px 12px rgba(0, 0, 0, 0.08);
 
     /* RADIOS */
 
@@ -72,21 +73,35 @@
     --transicion-normal: 0.25s ease;
 
     /* SOMBRAS */
-
+    --sombra-tarjeta:
+        0 4px 12px rgba(0, 0, 0, 0.08);
     --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.06);
     --sombra-media: 0 8px 24px rgba(0, 0, 0, 0.08);
 
     /* TAMAÑOS */
-    
+
     --ancho-contenido: 900px;
     --ancho-contenido-lg: 1000px;
+    --tam-icono-social: 38px;
+    --tam-icono-social-mobile: 34px;
+    --tam-logo: 58px;
+    --tam-avatar: 56px;
+    --tam-avatar-mobile: 48px;
 
     /* ALTURAS */
-    
+
+    --altura-header: 81px;
     --altura-boton: 50px;
     --altura-boton-lg: 52px;
 
     /* PADDING INFERIOR */
 
     --padding-footer: 140px;
+
+    /* HEADER / FOOTER */
+    
+    --radio-dropdown: 16px;
+
+    --z-header: 5000;
+    --z-footer: 5000;
 }

@@ -7,10 +7,10 @@
 
     <title>Lista refugios</title>
 
+    <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/informacion.css">
-    <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,9 +23,17 @@
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>REFUGIOS</h1>
+    <main class="listado">
 
-    <div class="listado-de-refugios">
+        <div class="cabecera-listado">
+
+            <h1 class="titulo-pagina">
+
+                REFUGIOS
+
+            </h1>
+
+        </div>
 
         <!-- FILTROS -->
 
@@ -40,71 +48,100 @@
             <input type="text" name="comunidad" placeholder="Comunidad">
 
             <button type="submit">
+
                 Filtrar
+
             </button>
 
         </form>
 
         <?php include "view/componentes/informacion.php"; ?>
 
-        <!-- GRID -->
+        <?php if (empty($data['refugios'])): ?>
 
-        <div class="refugios-grid">
+            <div class="mensaje-vacio">
 
-            <?php foreach ($data['refugios'] as $row): ?>
+                No hay refugios registrados.
 
-                <div class="refugio-card" onclick="window.location.href='/refugios/<?= $row->getIdRefugio() ?>'">
+            </div>
 
-                    <div class="foto-refugio">
+        <?php else: ?>
 
-                        <img class="imagen-refugio"
-                            src="<?= $row->getFotografia() ? '/uploads/' . $row->getFotografia() : '/view/img/Refugio.png' ?>"
-                            onerror="this.src='/view/img/Refugio.png'">
+            <div class="tarjetas-grid">
 
-                    </div>
+                <?php foreach ($data['refugios'] as $row): ?>
 
-                    <div class="nombre">
-                        <?= htmlspecialchars($row->getNombre()) ?>
-                    </div>
+                    <article class="tarjeta-listado" onclick="window.location.href='/refugios/<?= $row->getIdRefugio() ?>'">
 
-                    <div class="ciudad-provincia">
-                        <?= htmlspecialchars($row->getCiudad()) ?>
-                        (<?= htmlspecialchars($row->getProvincia()) ?>)
-                    </div>
+                        <div class="imagen-contenedor">
 
-                    <div class="comunidad">
-                        <?= htmlspecialchars($row->getComunidad()) ?>
-                    </div>
+                            <img src="<?= $row->getFotografia()
+                                ? '/uploads/' . htmlspecialchars($row->getFotografia())
+                                : '/view/img/Refugio.png' ?>" alt="<?= htmlspecialchars($row->getNombre()) ?>"
+                                onerror="this.src='/view/img/Refugio.png'">
 
-                    <div class="telefono">
-                        <?= htmlspecialchars($row->getTelefono() ?: 'No disponible') ?>
-                    </div>
+                        </div>
 
-                    <div class="email">
-                        <?= htmlspecialchars($row->getEmail()) ?>
-                    </div>
+                        <div class="nombre">
 
-                </div>
+                            <?= htmlspecialchars($row->getNombre()) ?>
 
-            <?php endforeach; ?>
+                        </div>
 
-        </div>
+                        <div class="detalle">
 
-        <!-- ENLACES -->
+                            <?= htmlspecialchars($row->getCiudad()) ?>
+                            (<?= htmlspecialchars($row->getProvincia()) ?>)
+
+                        </div>
+
+                        <div class="detalle-secundario">
+
+                            <?= htmlspecialchars($row->getComunidad()) ?>
+
+                        </div>
+
+                        <div class="detalle-secundario">
+
+                            <strong>Teléfono:</strong>
+
+                            <?= htmlspecialchars(
+                                $row->getTelefono() ?: 'No disponible'
+                            ) ?>
+
+                        </div>
+
+                        <div class="detalle-secundario">
+
+                            <strong>Email:</strong>
+
+                            <?= htmlspecialchars($row->getEmail()) ?>
+
+                        </div>
+
+                    </article>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
 
         <div class="enlaces">
 
             <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
 
                 <a href="/refugios/add">
+
                     Añadir refugio
+
                 </a>
 
             <?php endif; ?>
 
         </div>
 
-    </div>
+    </main>
 
     <?php include "view/componentes/footer.php"; ?>
 

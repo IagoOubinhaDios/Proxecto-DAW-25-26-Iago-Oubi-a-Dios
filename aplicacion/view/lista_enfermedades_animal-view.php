@@ -5,7 +5,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 }
 $animal = $data['animal'];
 $enfermedades = $data['enfermedades']
-?>
+    ?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -21,16 +21,15 @@ $enfermedades = $data['enfermedades']
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/listado.css">
 
-    <link rel="stylesheet" href="/view/css/layout.css">
-
-    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"></body>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    </body>
 
 </head>
 
@@ -38,49 +37,50 @@ $enfermedades = $data['enfermedades']
 
     <?php include "view/componentes/header.php"; ?>
 
-    <?php include "view/componentes/informacion.php"; ?>
+    <main class="listado">
 
-    <h1>
+        <div class="cabecera-listado">
 
-        Enfermedades de <?= $animal->getNombre() ?>
+            <h1 class="titulo-pagina">
 
-    </h1>
+                Enfermedades de <?= htmlspecialchars($animal->getNombre()) ?>
 
-    <main class="listado-de-enfermedades">
+            </h1>
 
-        <div class="enfermedades-grid">
+        </div>
 
-            <?php if (empty($enfermedades)): ?>
+        <?php include "view/componentes/informacion.php"; ?>
 
-                <div class="sin-resultados">
+        <?php if (empty($enfermedades)): ?>
 
-                    <?= $animal->getNombre() ?> no tiene enfermedades registradas ahora mismo
+            <div class="mensaje-vacio">
 
-                </div>
+                <?= htmlspecialchars($animal->getNombre()) ?>
+                no tiene enfermedades registradas ahora mismo
 
-            <?php else: ?>
+            </div>
+
+        <?php else: ?>
+
+            <div class="tarjetas-grid">
 
                 <?php foreach ($enfermedades as $row): ?>
 
-                    <div class="enfermedad-card">
+                    <article class="tarjeta-listado sin-imagen">
 
                         <div class="nombre">
 
-                            <?= htmlspecialchars(
-                                $row->getNombre()
-                            ) ?>
+                            <?= htmlspecialchars($row->getNombre()) ?>
 
                         </div>
 
-                        <div class="descripcion">
+                        <div class="detalle">
 
-                            <?= htmlspecialchars(
-                                $row->getDescripcion()
-                            ) ?>
+                            <?= htmlspecialchars($row->getDescripcion()) ?>
 
                         </div>
 
-                        <div class="tratamiento">
+                        <div class="detalle-secundario">
 
                             <strong>Tratamiento:</strong>
 
@@ -97,7 +97,7 @@ $enfermedades = $data['enfermedades']
 
                         </div>
 
-                        <div class="contagiosa">
+                        <div class="detalle-secundario">
 
                             <strong>Contagiosa:</strong>
 
@@ -107,29 +107,35 @@ $enfermedades = $data['enfermedades']
 
                         </div>
 
-                        <form method="POST"
-                            action="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/<?= $row->getIdEnfermedad() ?>"
-                            onsubmit="return confirm('¿Quitar enfermedad?')">
+                        <div class="acciones-usuario">
 
-                            <input type="hidden" name="_method" value="DELETE">
+                            <form method="POST"
+                                action="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/<?= $row->getIdEnfermedad() ?>"
+                                onsubmit="return confirm('¿Quitar enfermedad?')">
 
-                            <button type="submit" class="boton-eliminar">
-                                Quitar
-                            </button>
+                                <input type="hidden" name="_method" value="DELETE">
 
-                        </form>
+                                <button type="submit" class="boton-ver">
 
-                    </div>
+                                    Quitar
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
 
                 <?php endforeach; ?>
 
-            <?php endif; ?>
+            </div>
 
-        </div>
+        <?php endif; ?>
 
         <div class="enlaces">
 
-            <a class="boton-secundario" href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/add">
+            <a href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/add">
 
                 Añadir enfermedad
 

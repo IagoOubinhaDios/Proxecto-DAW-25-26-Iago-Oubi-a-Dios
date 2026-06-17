@@ -1,5 +1,18 @@
 @import url("variables.css");
 
+/* =========================
+   BODY
+========================= */
+
+body {
+    width: min(1200px, 95%);
+    margin: 0 auto;
+    padding-bottom: 150px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
+}
+
 /* CONTENEDORES */
 
 .contenedor {

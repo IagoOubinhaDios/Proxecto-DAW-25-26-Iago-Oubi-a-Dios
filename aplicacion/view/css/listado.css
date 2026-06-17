@@ -1,8 +1,16 @@
+@import url("variables.css");
+
+/* =========================
+   BODY
+========================= */
+
 body {
     width: min(1200px, 95%);
     margin: 0 auto;
-
     padding-bottom: 150px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.5;
 }
 
 /* =========================
@@ -139,7 +147,8 @@ form button:active {
 .tarjeta-listado {
     width: 260px;
 
-    height: 500px;
+    min-height: 250px;
+    height: auto;
 
     background: var(--color-tarjeta);
 
@@ -168,6 +177,13 @@ form button:active {
 .tarjeta-listado:focus-within {
     outline: 3px solid #93c5fd;
     outline-offset: 3px;
+}
+
+.tarjeta-mensaje {
+    width: 100%;
+
+    min-height: 250px;
+    height: auto;
 }
 
 /* =========================
@@ -422,6 +438,55 @@ form button:active {
 }
 
 /* =========================
+   SIN RESULTADOS
+========================= */
+
+.mensaje-vacio {
+    width: 100%;
+    display: block;
+    background-color: white;
+    text-align: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    border-radius: var(--radio-mediano);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+/* =========================
+   MENSAJES
+========================= */
+
+.tarjetas-mensajes {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--espaciado-md);
+
+    width: 100%;
+}
+
+.tarjetas-mensajes .tarjeta-listado {
+    width: 100%;
+    max-width: none;
+
+    min-height: auto;
+    height: auto;
+
+    padding: var(--espaciado-md);
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.tarjetas-mensajes .detalle {
+    margin-bottom: var(--espaciado-md);
+
+    line-height: 1.6;
+
+    color: var(--color-texto);
+}
+
+/* =========================
    RESPONSIVE
 ========================= */
 
@@ -446,5 +511,9 @@ form button:active {
 
     .tarjeta-listado .nombre {
         font-size: 1.3rem;
+    }
+
+    .tarjetas-mensajes {
+        grid-template-columns: 1fr;
     }
 }

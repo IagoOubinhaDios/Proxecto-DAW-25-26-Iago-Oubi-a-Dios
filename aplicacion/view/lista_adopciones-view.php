@@ -4,7 +4,8 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
     exit();
 }
 
-$adopciones = $data['adopciones'];
+$adopciones = $data['adopciones'] ?? [];
+$estados = $data['estados'] ?? [];
 ?>
 
 <!DOCTYPE html>
@@ -15,10 +16,10 @@ $adopciones = $data['adopciones'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de adopciones</title>
 
+    <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/informacion.css">
-    <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +36,7 @@ $adopciones = $data['adopciones'];
 
             <h1 class="titulo-pagina">
 
-                Adopciones
+                ADOPCIONES
 
             </h1>
 
@@ -45,14 +46,8 @@ $adopciones = $data['adopciones'];
 
         <?php if (empty($adopciones)): ?>
 
-            <div class="tarjeta-listado">
-
-                <p class="texto-listado">
-
-                    No hay solicitudes de adopción registradas.
-
-                </p>
-
+            <div class="mensaje-vacio">
+                No hay solicitudes de adopción registradas.
             </div>
 
         <?php else: ?>
@@ -66,13 +61,11 @@ $adopciones = $data['adopciones'];
 
                         <div class="imagen-contenedor">
 
-                            <img
-                                src="<?= htmlspecialchars(
-                                    !empty($row['fotografia'])
-                                        ? '/uploads/' . $row['fotografia']
-                                        : '/view/img/LogoPawtnersFurever2.png'
-                                ) ?>"
-                                alt="Fotografía del animal"
+                            <img src="<?= htmlspecialchars(
+                                !empty($row['fotografia'])
+                                ? '/uploads/' . $row['fotografia']
+                                : '/view/img/LogoPawtnersFurever2.png'
+                            ) ?>" alt="Fotografía del animal"
                                 onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
 
                         </div>
@@ -104,8 +97,8 @@ $adopciones = $data['adopciones'];
 
                             <strong>Estado:</strong>
 
-                            <?= isset($row['estado_nombre'])
-                                ? htmlspecialchars($row['estado_nombre'])
+                            <?= isset($row['id_estado'])
+                                ? htmlspecialchars($estados[$row['id_estado'] - 1]->getNombre())
                                 : 'Ver detalles' ?>
 
                         </div>

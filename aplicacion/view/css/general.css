@@ -1,3 +1,4 @@
+@import url('variables.css');
 
 /* =========================
    RESET
@@ -11,16 +12,6 @@
 
 :root {
     font-family: Arial, Helvetica, sans-serif;
-}
-
-/* =========================
-   BODY
-========================= */
-
-body {
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-    line-height: 1.5;
 }
 
 /* =========================
@@ -53,4 +44,133 @@ h1 {
     letter-spacing: 1px;
 
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================
+   MENSAJES DE ÉXITO Y ERROR
+   ========================== */
+
+.success,
+.errors {
+    width: 100%;
+    max-width: var(--ancho-contenido);
+
+    margin: var(--espaciado-sm) auto;
+
+    padding:
+        var(--espaciado-sm)
+        calc(var(--espaciado-sm) + 0.25rem);
+
+    border-radius: var(--radio-pequeno);
+
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    box-sizing: border-box;
+
+    box-shadow: var(--sombra-suave);
+}
+
+/* ==========================
+   ÉXITO
+   ========================== */
+
+.success {
+    background: #dcfce7;
+    border: 1px solid var(--color-exito);
+    color: var(--color-exito);
+}
+
+.success::before {
+    content: "✓";
+
+    flex-shrink: 0;
+
+    width: 1.75rem;
+    height: 1.75rem;
+
+    border-radius: 50%;
+
+    background: var(--color-exito);
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+}
+
+/* ==========================
+   ERROR
+   ========================== */
+
+.errors {
+    background: var(--color-error-fondo);
+    border: 1px solid var(--color-error-borde);
+    color: var(--color-error-texto);
+}
+
+.errors::before {
+    content: "✕";
+
+    flex-shrink: 0;
+
+    width: 1.75rem;
+    height: 1.75rem;
+
+    border-radius: 50%;
+
+    background: var(--color-peligro);
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: bold;
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media (max-width: 768px) {
+
+    .success,
+    .errors {
+        font-size: 0.95rem;
+
+        padding:
+            calc(var(--espaciado-sm) * 0.9)
+            var(--espaciado-sm);
+
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .success,
+    .errors {
+        font-size: 0.9rem;
+
+        padding: 0.8rem;
+
+        gap: var(--espaciado-xs);
+    }
+
+    .success::before,
+    .errors::before {
+        width: 1.5rem;
+        height: 1.5rem;
+
+        font-size: 0.85rem;
+    }
 }

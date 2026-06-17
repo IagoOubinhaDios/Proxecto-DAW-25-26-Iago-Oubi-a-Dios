@@ -6,7 +6,7 @@ use core\Request;
 use core\Response;
 use model\AdopcionModel;
 use model\AnimalModel;
-use model\EstadosAnimalModel;
+// use model\EstadosAnimalModel;
 use model\EstadosAdopcionModel;
 use model\RefugioModel;
 use model\UsuarioModel;
@@ -39,7 +39,7 @@ class AdopcionController extends Controller
                     "lista_adopciones",
                     [
                         'adopciones' => $adopciones,
-                        'estados' => EstadosAnimalModel::get(),
+                        'estados' => EstadosAdopcionModel::get(),
                     ]
                 );
             } else {
@@ -47,7 +47,7 @@ class AdopcionController extends Controller
                     "lista_adopciones",
                     [
                         'adopciones' => [],
-                        'estados' => EstadosAnimalModel::get(),
+                        'estados' => EstadosAdopcionModel::get(),
                         'errores' => [
                             'No se pudieron cargar las solicitudes de adopción'
                         ]
@@ -62,7 +62,7 @@ class AdopcionController extends Controller
                 "lista_adopciones",
                 [
                     'adopciones' => [],
-                    'estados' => EstadosAnimalModel::get(),
+                    'estados' => EstadosAdopcionModel::get(),
                     'errores' => [
                         'Error al mostrar las solicitudes de adopción'
                     ]
@@ -82,7 +82,7 @@ class AdopcionController extends Controller
                     [
                         'animales' => AnimalModel::getFilter(),
                         'refugios' => RefugioModel::getFilter(),
-                        'estados' => EstadosAnimalModel::get(),
+                        'estados' => EstadosAdopcionModel::get(),
                         'errores' => [
                             'No tienes permitido ver las solicitudes de adopción del animal solicitado'
                         ]
@@ -124,7 +124,7 @@ class AdopcionController extends Controller
                     [
                         'animales' => AnimalModel::getFilter(),
                         'refugios' => RefugioModel::getFilter(),
-                        'estados' => EstadosAnimalModel::get(),
+                        'estados' => EstadosAdopcionModel::get(),
                         'errores' => [
                             'No tienes permitido ver las solicitudes de adopción del refugio solicitado'
                         ]

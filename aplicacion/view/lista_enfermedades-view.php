@@ -18,12 +18,9 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
     <title>Lista de enfermedades</title>
 
-    <link rel="stylesheet" href="/view/css/listado.css">
-
-    <link rel="stylesheet" href="/view/css/layout.css">
-
-    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">
+    <link rel="stylesheet" href="/view/css/listado.css">
+    <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,28 +32,30 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>
+    <main class="listado">
 
-        ENFERMEDADES
+        <div class="cabecera-listado">
 
-    </h1>
+            <h1 class="titulo-pagina">
 
-    <main class="listado-de-enfermedades">
+                ENFERMEDADES
+
+            </h1>
+
+        </div>
 
         <!-- FILTROS -->
+
         <form method="GET" action="/enfermedades">
 
             <input type="hidden" name="controller" value="EnfermedadController">
 
             <input type="hidden" name="action" value="index">
 
-            <!-- Nombre -->
             <input type="text" name="nombre" placeholder="Nombre">
 
-            <!-- Tratamiento -->
             <input type="text" name="tratamiento" placeholder="Tratamiento">
 
-            <!-- Contagiosa -->
             <select name="contagiosa">
 
                 <option value="">
@@ -83,40 +82,36 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
         <?php include "view/componentes/informacion.php"; ?>
 
-        <!-- GRID -->
-        <div class="enfermedades-grid">
+        <?php if (empty($data['enfermedades'])): ?>
 
-            <?php if (empty($data['enfermedades'])): ?>
+            <div class="mensaje-vacio">
 
-                <div class="sin-resultados">
+                No hay enfermedades con esos filtros
 
-                    No hay enfermedades con esos filtros
+            </div>
 
-                </div>
+        <?php else: ?>
 
-            <?php else: ?>
+            <div class="tarjetas-grid">
 
                 <?php foreach ($data['enfermedades'] as $row): ?>
 
-                    <div class="enfermedad-card" onclick="window.location.href='/enfermedades/<?= $row->getIdEnfermedad() ?>'">
+                    <article class="tarjeta-listado"
+                        onclick="window.location.href='/enfermedades/<?= $row->getIdEnfermedad() ?>'">
 
                         <div class="nombre">
 
-                            <?= htmlspecialchars(
-                                $row->getNombre()
-                            ) ?>
+                            <?= htmlspecialchars($row->getNombre()) ?>
 
                         </div>
 
-                        <div class="descripcion">
+                        <div class="detalle">
 
-                            <?= htmlspecialchars(
-                                $row->getDescripcion()
-                            ) ?>
+                            <?= htmlspecialchars($row->getDescripcion()) ?>
 
                         </div>
 
-                        <div class="tratamiento">
+                        <div class="detalle-secundario">
 
                             <strong>Tratamiento:</strong>
 
@@ -128,12 +123,11 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
                             <?= $tratamiento !== ''
                                 ? htmlspecialchars($tratamiento)
-                                : 'Sin tratamiento'
-                                ?>
+                                : 'Sin tratamiento' ?>
 
                         </div>
 
-                        <div class="contagiosa">
+                        <div class="detalle-secundario">
 
                             <strong>Contagiosa:</strong>
 
@@ -143,24 +137,21 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
 
                         </div>
 
-                    </div>
+                    </article>
 
                 <?php endforeach; ?>
 
-            <?php endif; ?>
+            </div>
 
-        </div>
+        <?php endif; ?>
 
-        <!-- ENLACES -->
         <div class="enlaces">
 
-            <p>
+            <a href="/enfermedades/add">
 
-                <a href="/enfermedades/add">
-                    Añadir enfermedad
-                </a>
+                Añadir enfermedad
 
-            </p>
+            </a>
 
         </div>
 
