@@ -1,3 +1,5 @@
+@import url('variables.css');
+
 /* =========================
    HEADER
 ========================= */
@@ -49,9 +51,9 @@
 
 .titulo-app {
 
-    color: var(--color-blanco);
+    color: white;
 
-    font-family: var(--fuente-h1);
+    font-family: white;
 
     font-size: clamp(1.3rem, 4vw, 2rem);
 
@@ -94,7 +96,7 @@
 
     object-fit: cover;
 
-    border: 2px solid var(--color-blanco);
+    border: 2px solid white;
 }
 
 /* =========================
@@ -110,7 +112,7 @@
 
     width: 240px;
 
-    background: var(--color-dropdown-fondo);
+    background: var(--color-dropdown-info);
 
     color: var(--color-negro);
 
@@ -183,9 +185,9 @@
     left: 0;
 
     width: 100%;
-    height: var(--altura-footer);
+    height: var(--altura-header);
 
-    background: var(--color-footer);
+    background-color: var(--color-header);
 
     display: flex;
     justify-content: flex-end;
@@ -195,7 +197,7 @@
 
     padding-right: 20px;
 
-    z-index: var(--z-footer);
+    z-index: var(--z-header);
 }
 
 /* ICONOS */
@@ -211,6 +213,32 @@
 body {
 
     padding-top: var(--altura-header);
+}
+
+.form-logout {
+    margin: 0;
+}
+
+.form-logout button {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    background: none;
+    border: none;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    font-size: inherit;
+    font-family: inherit;
+
+    transition: var(--transicion-rapida);
+}
+
+.form-logout button:hover {
+    background: var(--color-dropdown-hover);
 }
 
 /* =========================

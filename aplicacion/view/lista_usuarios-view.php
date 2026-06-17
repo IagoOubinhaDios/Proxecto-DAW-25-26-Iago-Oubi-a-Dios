@@ -15,7 +15,7 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
     <title>
 
-        LISTA DE USUARIOS
+        Lista de usuarios
 
     </title>
 
@@ -38,7 +38,7 @@ if ($_SESSION['usuario']['tipo'] !== 1) {
 
         <h1>
 
-            Usuarios
+            USUARIOS
 
         </h1>
 

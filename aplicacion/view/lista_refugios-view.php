@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <title>Lista refugios</title>
+    <title>Lista de refugios</title>
 
     <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/listado.css">

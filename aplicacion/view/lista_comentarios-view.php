@@ -1,10 +1,10 @@
 <?php
 use model\UsuarioModel;
+
 $comentarios = $data['comentarios'] ?? [];
 $animal = $data['animal'] ?? null;
 
-$id_usuario =
-    $_SESSION['usuario']['id'] ?? null;
+$id_usuario = $_SESSION['usuario']['id'] ?? null;
 ?>
 
 <!DOCTYPE html>
@@ -21,11 +21,13 @@ $id_usuario =
     <link rel="stylesheet" href="/view/css/variables.css">
     <link rel="stylesheet" href="/view/css/listado.css">
     <link rel="stylesheet" href="/view/css/layout.css">
-    <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/general.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
 
 </head>
 
@@ -33,92 +35,115 @@ $id_usuario =
 
     <?php include "view/componentes/header.php"; ?>
 
-    <h1>
-        COMENTARIOS
-    </h1>
+    <main class="listado">
 
-    <div class="listado-de-comentarios">
+        <div class="cabecera-listado">
+
+            <h1 class="titulo-pagina">
+
+                Comentarios de <?= htmlspecialchars($animal->getNombre()) ?>
+
+            </h1>
+
+        </div>
 
         <?php include "view/componentes/informacion.php"; ?>
 
-        <div class="foto-animal">
+        <div class="imagen-contenedor"
+            style="max-width:260px; margin:0 auto var(--espaciado-lg); border-radius:var(--radio-mediano);">
 
-            <img class="imagen-animal" src="/uploads/<?= $animal->getFotografia() ?>"
-                onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
+            <img
+                src="<?= !empty($animal->getFotografia())
+                    ? '/uploads/' . htmlspecialchars($animal->getFotografia())
+                    : '/view/img/LogoPawtnersFurever2.png' ?>"
+                alt="<?= htmlspecialchars($animal->getNombre()) ?>"
+                onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png';">
 
         </div>
 
-        <div class="nombre-animal">
+        <?php if (empty($comentarios)): ?>
 
-            <?= $animal->getNombre() ?>
+            <div class="mensaje-vacio">
 
-        </div>
+                No hay comentarios registrados
 
-        <div class="comentarios-flex">
+            </div>
 
-            <?php if (empty($comentarios)): ?>
+        <?php else: ?>
 
-                <div class="mensaje-vacio">
-
-                    No hay comentarios registrados
-
-                </div>
-
-            <?php else: ?>
-
-                <!-- lista_comentarios.php -->
+            <div class="tarjetas-grid tarjetas-mensajes">
 
                 <?php foreach ($comentarios as $row): ?>
 
-                    <div class="comentario-card"
+                    <article
+                        class="tarjeta-listado"
                         onclick="window.location.href='/animales/<?= $row->getIdAnimal() ?>/comentarios/<?= $row->getIdComentario() ?>'">
 
-                        <div class="puntuacion">
-                            Puntuación:
-                            <?= $row->getPuntuacion() != null ? $row->getPuntuacion() : 'Sin puntuación' ?>
+                        <div class="detalle-secundario">
+
+                            <strong>Puntuación:</strong>
+
+                            <?= $row->getPuntuacion() !== null
+                                ? htmlspecialchars($row->getPuntuacion())
+                                : 'Sin puntuación' ?>
+
                         </div>
 
-                        <div class="usuario">
-                            Usuario:
+                        <div class="detalle">
+
+                            <strong>Usuario:</strong>
+
                             <?php
-                            $usuario = UsuarioModel::getById((int) $row->getIdUsuario());
-                            echo $usuario->getNombreUsuario();
+                            $usuario = UsuarioModel::getById(
+                                (int) $row->getIdUsuario()
+                            );
+
+                            echo htmlspecialchars(
+                                $usuario->getNombreUsuario()
+                            );
                             ?>
+
                         </div>
 
-                        <div class="contenido">
-                            <?= $row->getContenido() ?>
+                        <div class="detalle">
+
+                            <?= nl2br(
+                                htmlspecialchars(
+                                    $row->getContenido()
+                                )
+                            ) ?>
+
                         </div>
 
-                    </div>
+                    </article>
 
                 <?php endforeach; ?>
 
-            <?php endif; ?>
+            </div>
 
-        </div>
+        <?php endif; ?>
 
-        <div class="acciones">
+        <div class="enlaces">
 
             <?php if ($_SESSION['usuario']['tipo'] !== 3): ?>
 
-                <a href="/animales/<?= $animal->getIdAnimal() ?>/comentarios/add" class="boton">
+                <a href="/animales/<?= $animal->getIdAnimal() ?>/comentarios/add">
+
                     Añadir comentario
+
                 </a>
 
             <?php endif; ?>
 
-        </div>
-
-        <p>
-
             <a href="/animales/<?= $animal->getIdAnimal() ?>">
+
                 Volver
+
             </a>
 
-        </p>
+        </div>
 
-    </div>
+    </main>
 
     <?php include "view/componentes/footer.php"; ?>
 

@@ -1,9 +1,11 @@
 <header class="cabecera">
 
-    <!-- LOGO + TÍTULO -->
     <div class="branding" onclick="window.location.href='/animales'">
 
-        <img class="logo" src="/view/img/LogoPawtnersFurever.png" alt="Logo PawtnersFurever">
+        <img
+            class="logo"
+            src="/view/img/LogoPawtnersFurever.png"
+            alt="Logo PawtnersFurever">
 
         <div class="titulo-app">
             PawtnersFurever
@@ -11,65 +13,80 @@
 
     </div>
 
-    <!-- MENÚ USUARIO -->
     <div class="menu-usuario">
 
-        <button type="button" class="boton-usuario" id="botonUsuario">
+        <button
+            type="button"
+            class="boton-usuario"
+            id="botonUsuario">
 
-            <img class="icono-usuario" src="<?= $_SESSION['usuario']['fotografia'] != null
-                && $_SESSION['usuario']['fotografia'] != ''
-                ? '/uploads/' . $_SESSION['usuario']['fotografia']
-                : '/view/img/UsuarioGenerico.png?v=' . time() ?>" alt="Usuario">
+            <img
+                class="icono-usuario"
+                src="<?= !empty($_SESSION['usuario']['fotografia'])
+                    ? '/uploads/' . $_SESSION['usuario']['fotografia']
+                    : '/view/img/UsuarioGenerico.png' ?>"
+                alt="Usuario">
 
         </button>
 
-        <div class="dropdown-usuario" id="dropdownUsuario">
+        <div
+            class="dropdown-usuario"
+            id="dropdownUsuario">
 
             <div class="usuario-info">
 
                 <strong>
-                    <?= $_SESSION['usuario']['nombre_usuario'] ?? 'Invitado' ?>
+                    <?= htmlspecialchars(
+                        $_SESSION['usuario']['nombre_usuario']
+                        ?? 'Invitado'
+                    ) ?>
                 </strong>
 
                 <span>
-                    <?= $_SESSION['usuario']['email'] ?? '' ?>
+                    <?= htmlspecialchars(
+                        $_SESSION['usuario']['email']
+                        ?? ''
+                    ) ?>
                 </span>
 
             </div>
 
-            <?php if ($_SESSION['usuario']): ?>
+            <?php if (isset($_SESSION['usuario'])): ?>
 
                 <a href="/usuarios/<?= $_SESSION['usuario']['id'] ?>">
                     Perfil
                 </a>
 
-            <?php endif; ?>
+                <?php if ($_SESSION['usuario']['tipo'] == 3): ?>
 
-            <?php if ($_SESSION['usuario']['tipo'] == 3): ?>
-                <a href="/animales?id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
-                    Animales
+                    <a href="/animales?id_refugio=<?= $_SESSION['usuario']['id_refugio'] ?>">
+                        Animales
+                    </a>
+
+                <?php else: ?>
+
+                    <a href="/animales">
+                        Animales
+                    </a>
+
+                <?php endif; ?>
+
+                <a href="/refugios">
+                    Refugios
                 </a>
-            <?php else: ?>
-                <a href="/animales">
-                    Animales
-                </a>
-            <?php endif; ?>
-
-            <a href="/refugios">
-                Refugios
-            </a>
-
-            <?php if ($_SESSION['usuario']): ?>
 
                 <?php if ($_SESSION['usuario']['tipo'] != 2): ?>
-                    <a
-                        href="<?= $_SESSION['usuario']['id_refugio'] ? '/refugios/' . $_SESSION['usuario']['id_refugio'] . '/adopciones' : '/adopciones' ?>">
+
+                    <a href="<?= $_SESSION['usuario']['id_refugio']
+                        ? '/refugios/' . $_SESSION['usuario']['id_refugio'] . '/adopciones'
+                        : '/adopciones' ?>">
                         Adopciones
                     </a>
 
                     <a href="/enfermedades">
                         Enfermedades
                     </a>
+
                 <?php endif; ?>
 
                 <?php if ($_SESSION['usuario']['tipo'] != 3): ?>
@@ -84,7 +101,7 @@
                     Mensajes
                 </a>
 
-                <?php if ($_SESSION['usuario']['tipo'] === 1): ?>
+                <?php if ($_SESSION['usuario']['tipo'] == 1): ?>
 
                     <a href="/usuarios">
                         Usuarios
@@ -92,11 +109,20 @@
 
                 <?php endif; ?>
 
-            <?php endif; ?>
+                <form
+                    method="POST"
+                    action="/logout"
+                    class="form-logout">
 
-            <form method="POST" action="/logout">
-                <button type="submit">Cerrar sesión</button>
-            </form>
+                    <button
+                        type="submit"
+                        class="cerrar-sesion">
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+            <?php endif; ?>
 
         </div>
 
