@@ -1,33 +1,28 @@
 services:
-  php:
-    image: bitnami/php-fpm:latest
+  web:
+    build: .
     ports:
-      - 9000:9000
+      - "80:80"
     volumes:
-      - .:/app
-      - ./configuracion_php.ini:/opt/bitnami/php/etc/conf.d/configuracion_php.ini
-  apache:
-    image: bitnami/apache:latest
-    ports:
-      - 80:8080
-    volumes:
-      - ./apache-vhost/myapp.conf:/vhosts/myapp.conf:ro
-      - .:/app
-    depends_on:
-      - php
+      - .:/var/www/html
+
   mariadb:
-    image: docker.io/bitnami/mariadb:latest
+    image: mariadb:11
+    restart: unless-stopped
     environment:
-      - MARIADB_ROOT_PASSWORD=bitnami
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pawtnersfurever
     volumes:
-      - 'mariadb_data:/bitnami'
+      - mariadb_data:/var/lib/mysql
+
   phpmyadmin:
-    image: docker.io/bitnami/phpmyadmin:latest
+    image: phpmyadmin:latest
     ports:
-      - '8000:8080'
+      - "8000:80"
+    environment:
+      PMA_HOST: mariadb
     depends_on:
       - mariadb
 
 volumes:
   mariadb_data:
-    driver: local
