@@ -73,12 +73,6 @@ $router->delete(
     [JwtUserMiddleware::class]
 );
 
-// $router->get(
-//     '/favoritos',
-//     [FavoritoController::class, 'index'],
-//     [JwtUserMiddleware::class]
-// );
-
 $router->post(
     '/animales/{id_animal}/favorito',
     [FavoritoController::class, 'addFavorito'],

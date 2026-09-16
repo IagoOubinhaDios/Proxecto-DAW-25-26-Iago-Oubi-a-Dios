@@ -7,6 +7,7 @@ use core\Response;
 use model\UsuarioModel;
 use model\AnimalModel;
 use model\RefugioModel;
+use model\EstadosAnimalModel;
 use model\vo\UsuarioVo;
 use Exception;
 use Firebase\JWT\JWT;
@@ -33,7 +34,8 @@ class AuthController extends Controller
                 "lista_animales",
                 [
                     'animales' => AnimalModel::getFilter(),
-                    'success' => 'Sesión iniciada'
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get()
                 ]
             );
 
@@ -158,10 +160,15 @@ class AuthController extends Controller
             $animales = AnimalModel::getFilter();
         }
 
+        $refugios = RefugioModel::getFilter();
+        $estados = EstadosAnimalModel::get();
+
         $this->vista->showView(
             "lista_animales",
             [
-                'animales' => $animales
+                'animales' => $animales,
+                'refugios' => $refugios,
+                'estados' => $estados
             ]
         );
     }

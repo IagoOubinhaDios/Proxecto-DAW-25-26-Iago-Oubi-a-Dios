@@ -1,11 +1,11 @@
 <?php
 use model\FavoritoModel;
 
-$animal = $data['animal'];
-$refugios = $data['refugios'];
-$estados = $data['estados'];
-$enfermedades = $data['enfermedades'];
-$enfermedades_animal = $data['enfermedades_animal'];
+$animal = $data['animal'] ?? null;
+$refugios = $data['refugios'] ?? [];
+$estados = $data['estados'] ?? [];
+$enfermedades = $data['enfermedades'] ?? [];
+$enfermedades_animal = $data['enfermedades_animal'] ?? [];
 
 $usuarioLogueado = isset($_SESSION['usuario']);
 
@@ -56,7 +56,7 @@ if ($usuarioLogueado) {
 
     <title>Animal</title>
 
-    <link rel="stylesheet" href="/view/css/animal.css">
+    <link rel="stylesheet" href="/view/css/detalle.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 
@@ -80,19 +80,16 @@ if ($usuarioLogueado) {
         <img class="imagen-animal" src="/uploads/<?= $animal->getFotografia() ?>"
             onerror="this.src='/view/img/LogoPawtnersFurever2.png'">
 
-
-        <!-- FORMULARIO -->
-
-        <form class="formulario-animal" method="POST" action="/animales/<?= $animal->getIdAnimal() ?>"
+        <form class="formulario" method="POST" action="/animales/<?= $animal->getIdAnimal() ?>"
             enctype="multipart/form-data">
 
             <input type="hidden" name="_method" value="PUT">
 
             <!-- NOMBRE -->
 
-            <div class="titulo-animal">
+            <div class="titulo">
 
-                <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo-animal"
+                <input type="text" name="nombre" value="<?= $animal->getNombre() ?>" class="input-titulo"
                     <?= $permisoModificar ? 'disabled' : '' ?>>
 
             </div>

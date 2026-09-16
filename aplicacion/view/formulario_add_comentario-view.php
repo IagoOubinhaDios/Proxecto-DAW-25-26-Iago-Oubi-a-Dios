@@ -5,8 +5,8 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 3) {
     exit();
 }
 
-$animal = $data['animal'];
-$id_usuario = $_SESSION['usuario']['id'];
+$animal = $data['animal'] ?? [];
+$id_usuario = $_SESSION['usuario']['id'] ?? null;
 $errores = $data['errores'] ?? [];
 ?>
 

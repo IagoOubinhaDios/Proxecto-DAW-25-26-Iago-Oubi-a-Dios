@@ -5,6 +5,7 @@
     --fuente-principal: Arial, Helvetica, sans-serif;
     --fuente-h1: 'Poppins', sans-serif;
 
+
     /* COLORES PRINCIPALES */
 
     --color-fondo: #cde3ff;
@@ -15,7 +16,11 @@
     --color-secundario: #64748b;
     --color-secundario-hover: #475569;
 
+    --color-boton: #4579e9;
+    --color-boton-hover: #345dce;
+
     --color-cerrar-sesion: #dc2626;
+
 
     /* COLORES DE TEXTO */
 
@@ -23,7 +28,12 @@
     --color-texto: #1f2937;
     --color-texto-secundario: #4b5563;
 
+    --color-blanco: #ffffff;
+    --color-negro: #111827;
+
+
     /* COLORES DE FONDO */
+
     --color-tarjeta: #ffffff;
 
     --color-exito: #16a34a;
@@ -43,10 +53,12 @@
     --color-dropdown-info: #fdfdfd;
     --color-dropdown-hover: #dddddd;
 
+
     /* BORDES */
 
     --color-borde: #cbd5e1;
     --color-borde-suave: #dbeafe;
+
 
     /* ERRORES */
 
@@ -54,11 +66,18 @@
     --color-error-borde: #fecaca;
     --color-error-texto: #dc2626;
 
+
     /* RADIOS */
 
     --radio-pequeno: 12px;
     --radio-mediano: 16px;
     --radio-grande: 20px;
+
+    --radio-formulario: 24px;
+    --radio-pequeno-mensaje: 14px;
+    --radio-imagen: 18px;
+    --radio-pildora: 999px;
+
 
     /* ESPACIADOS */
 
@@ -67,36 +86,51 @@
     --espaciado-md: 1.5rem;
     --espaciado-lg: 2rem;
 
+
     /* TRANSICIONES */
 
     --transicion-rapida: 0.2s ease;
     --transicion-normal: 0.25s ease;
 
+
     /* SOMBRAS */
+
     --sombra-tarjeta:
         0 4px 12px rgba(0, 0, 0, 0.08);
-    --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.06);
-    --sombra-media: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    --sombra-suave:
+        0 4px 12px rgba(0, 0, 0, 0.06);
+
+    --sombra-media:
+        0 8px 24px rgba(0, 0, 0, 0.08);
+
 
     /* TAMAÑOS */
 
     --ancho-contenido: 900px;
     --ancho-contenido-lg: 1000px;
+
     --tam-icono-social: 38px;
     --tam-icono-social-mobile: 34px;
+
     --tam-logo: 58px;
+
     --tam-avatar: 56px;
     --tam-avatar-mobile: 48px;
+
 
     /* ALTURAS */
 
     --altura-header: 81px;
+
     --altura-boton: 50px;
     --altura-boton-lg: 52px;
+
 
     /* PADDING INFERIOR */
 
     --padding-footer: 140px;
+
 
     /* HEADER / FOOTER */
 

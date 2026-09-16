@@ -21,7 +21,7 @@ $permisoModificar =
 
     <title>Refugio</title>
 
-    <link rel="stylesheet" href="/view/css/refugio.css">
+    <link rel="stylesheet" href="/view/css/detalle.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 
@@ -51,19 +51,14 @@ $permisoModificar =
 
             <input type="hidden" name="_method" value="PUT">
 
-            <h2><?= htmlspecialchars($refugio->getNombre()) ?></h2>
+            <!-- NOMBRE -->
 
-            <div class="grupo-refugio">
+            <div class="titulo">
 
-                <label for="nombre">
-                    Nombre del refugio:
-                </label>
+                <input type="text" name="nombre" value="<?= $refugio->getNombre() ?>" class="input-titulo"
+                    <?= $permisoModificar ? 'disabled' : '' ?>>
 
-                <input id="nombre" type="text" name="nombre" value="<?= htmlspecialchars($refugio->getNombre()) ?>"
-                    <?= $permisoModificar ?>>
             </div>
-
-            <?php include "view/componentes/mensajes.php"; ?>
 
             <div class="grupo-refugio">
 

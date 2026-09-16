@@ -3,8 +3,8 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
     header("Location: /animales");
     exit();
 }
-$animal = $data['animal'];
-$enfermedades = $data['enfermedades']
+$animal = $data['animal'] ?? [];
+$enfermedades = $data['enfermedades'] ?? [];
     ?>
 <!DOCTYPE html>
 <html lang="es">

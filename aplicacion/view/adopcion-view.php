@@ -1,10 +1,10 @@
 <?php
 
-$adopcion = $data['adopcion'];
-$animal = $data['animal'];
-$refugio = $data['refugio'];
-$usuario = $data['usuario'];
-$estado = $data['estado'];
+$adopcion = $data['adopcion'] ?? [];
+$animal = $data['animal'] ?? [];
+$refugio = $data['refugio'] ?? [];
+$usuario = $data['usuario'] ?? [];
+$estado = $data['estado'] ?? [];
 if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2 || ($_SESSION['usuario']['tipo'] == 3 && $_SESSION['usuario']['id_refugio'] != $animal->getIdRefugio())) {
     header("Location: /animales");
     exit();
@@ -16,7 +16,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2 || ($_SESS
 <head>
     <meta charset="UTF-8">
     <title>Adopción</title>
-    <link rel="stylesheet" href="/view/css/adopcion.css">
+    <link rel="stylesheet" href="/view/css/detalle.css">
     <link rel="stylesheet" href="/view/css/layout.css">
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">

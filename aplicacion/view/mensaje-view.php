@@ -1,13 +1,13 @@
 <?php
 
 $mensaje =
-    $data['mensaje'] ?? null;
+    $data['mensaje'] ?? [];
 
 $usuarioManda =
-    $data['usuario_manda'] ?? null;
+    $data['usuario_manda'] ?? [];
 
 $usuarioRecibe =
-    $data['usuario_recibe'] ?? null;
+    $data['usuario_recibe'] ?? [];
 
 if (
     $_SESSION['usuario']['id'] !== $usuarioManda->getIdUsuario() &&
@@ -34,7 +34,7 @@ if (
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/mensaje.css">
+    <link rel="stylesheet" href="/view/css/detalle.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 

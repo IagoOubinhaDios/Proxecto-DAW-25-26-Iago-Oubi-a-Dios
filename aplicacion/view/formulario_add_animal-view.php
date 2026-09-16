@@ -5,8 +5,8 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
     exit();
 }
 
-$refugios = $data['refugios'];
-$estados = $data['estados'];
+$refugios = $data['refugios'] ?? [];
+$estados = $data['estados'] ?? [];
 ?>
 
 <!DOCTYPE html>

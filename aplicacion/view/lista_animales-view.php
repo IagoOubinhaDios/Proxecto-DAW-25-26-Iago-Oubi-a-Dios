@@ -1,5 +1,7 @@
 <?php
-$animales = $data['animales'];
+$animales = $data['animales'] ?? [];
+$refugios = $data['refugios'] ?? [];
+$estados = $data['estados'] ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -97,7 +99,7 @@ $animales = $data['animales'];
 
                 </option>
 
-                <?php foreach ($data['estados'] as $estado): ?>
+                <?php foreach ($estados as $estado): ?>
 
                     <option value="<?= $estado->getIdEstado() ?>">
 
@@ -118,7 +120,7 @@ $animales = $data['animales'];
 
                 </option>
 
-                <?php foreach ($data['refugios'] as $refugio): ?>
+                <?php foreach ($refugios as $refugio): ?>
 
                     <option value="<?= $refugio->getIdRefugio() ?>">
 

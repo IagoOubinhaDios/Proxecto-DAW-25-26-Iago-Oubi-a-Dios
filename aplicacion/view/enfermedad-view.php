@@ -5,7 +5,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['tipo'] == 2) {
     exit();
 }
 
-$enfermedad = $data['enfermedad'];
+$enfermedad = $data['enfermedad'] ?? [];
 
 $permisoModificar =
     (
@@ -32,7 +32,7 @@ $permisoModificar =
 
     </title>
 
-    <link rel="stylesheet" href="/view/css/enfermedad.css">
+    <link rel="stylesheet" href="/view/css/detalle.css">
 
     <link rel="stylesheet" href="/view/css/layout.css">
 
@@ -59,11 +59,11 @@ $permisoModificar =
             <input type="hidden" name="id_enfermedad" value="<?= $enfermedad->getIdEnfermedad() ?>">
 
             <!-- TITULO -->
-            <div class="titulo-enfermedad">
+            <div class="titulo">
 
                 <input type="text" name="nombre" value="<?= htmlspecialchars(
                     $enfermedad->getNombre()
-                ) ?>" class="input-titulo-enfermedad" <?= !$permisoModificar
+                ) ?>" class="input-titulo" <?= !$permisoModificar
                      ? 'disabled'
                      : '' ?>>
 

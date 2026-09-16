@@ -2,7 +2,7 @@
 use model\UsuarioModel;
 
 $comentarios = $data['comentarios'] ?? [];
-$animal = $data['animal'] ?? null;
+$animal = $data['animal'] ?? [];
 
 $id_usuario = $_SESSION['usuario']['id'] ?? null;
 ?>

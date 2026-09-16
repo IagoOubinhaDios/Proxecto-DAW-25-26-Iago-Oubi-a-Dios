@@ -1,7 +1,7 @@
 <?php
-$comentario = $data['comentario'];
-$animal = $data['animal'];
-$usuario = $data['usuario'];
+$comentario = $data['comentario'] ?? [];
+$animal = $data['animal'] ?? [];
+$usuario = $data['usuario'] ?? [];
 
 $permisoModificar = $_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['id'] == $usuario->getIdUsuario();
 
@@ -18,7 +18,7 @@ $permisoModificar = $_SESSION['usuario']['tipo'] == 1 || $_SESSION['usuario']['i
 
     <link rel="stylesheet" href="/view/css/layout.css">
 
-    <link rel="stylesheet" href="/view/css/add_comentario.css">
+    <link rel="stylesheet" href="/view/css/detalle.css">
 
     <link rel="stylesheet" href="/view/css/informacion.css">
     <link rel="stylesheet" href="/view/css/variables.css">

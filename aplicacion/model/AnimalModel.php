@@ -116,37 +116,38 @@ class AnimalModel extends Model
         }
 
         // Edad mínima
-        if ($filters['edad_min'] !== null && $filters['edad_min'] !== '') {
+        // Edad mínima
+        if (($filters['edad_min'] ?? '') !== '') {
             $sql .= " AND A.edad >= :edad_min";
             $params[':edad_min'] = $filters['edad_min'];
         }
 
         // Edad máxima
-        if ($filters['edad_max'] !== null && $filters['edad_max'] !== '') {
+        if (($filters['edad_max'] ?? '') !== '') {
             $sql .= " AND A.edad <= :edad_max";
             $params[':edad_max'] = $filters['edad_max'];
         }
 
         // Peso mínimo
-        if ($filters['peso_min'] !== null && $filters['peso_min'] !== '') {
+        if (($filters['peso_min'] ?? '') !== '') {
             $sql .= " AND A.peso >= :peso_min";
             $params[':peso_min'] = $filters['peso_min'];
         }
 
         // Peso máximo
-        if ($filters['peso_max'] !== null && $filters['peso_max'] !== '') {
+        if (($filters['peso_max'] ?? '') !== '') {
             $sql .= " AND A.peso <= :peso_max";
             $params[':peso_max'] = $filters['peso_max'];
         }
 
         // Tamaño mínimo
-        if ($filters['tamano_min'] !== null && $filters['tamano_min'] !== '') {
+        if (($filters['tamano_min'] ?? '') !== '') {
             $sql .= " AND A.tamano >= :tamano_min";
             $params[':tamano_min'] = $filters['tamano_min'];
         }
 
         // Tamaño máximo
-        if ($filters['tamano_max'] !== null && $filters['tamano_max'] !== '') {
+        if (($filters['tamano_max'] ?? '') !== '') {
             $sql .= " AND A.tamano <= :tamano_max";
             $params[':tamano_max'] = $filters['tamano_max'];
         }
