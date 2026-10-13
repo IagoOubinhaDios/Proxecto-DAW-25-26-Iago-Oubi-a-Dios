@@ -38,13 +38,13 @@ class RefugioController extends Controller
 
             if ($refugios !== null) {
                 $this->vista->showView(
-                    "lista_refugios",
-                    ['refugios' => $refugios]
+                    "listado",
+                    ['tipo' => 'refugios', 'refugios' => $refugios]
                 );
             } else {
                 $this->vista->showView(
-                    "lista_refugios",
-                    ['refugios' => [], 'errores' => ['No se pudo encontrar refugios']]
+                    "listado",
+                    ['tipo' => 'refugios', 'refugios' => [], 'errores' => ['No se pudo encontrar refugios']]
                 );
             }
 
@@ -76,16 +76,16 @@ class RefugioController extends Controller
                     [
                         'tipo' => 'refugio',
                         'refugio' => $data['refugio'],
-                        'total_animales' => $data['total_animales'],
-                        'usuario' => $data['usuario']
+                        'total_animales' => $data['total_animales']
                     ]
                 );
 
             } else {
 
                 $this->vista->showView(
-                    "lista_refugios",
+                    "listado",
                     [
+                        'tipo' => 'refugios',
                         'refugios' => RefugioModel::getFilter(),
                         'errores' => ['Refugio no encontrado']
                     ]
@@ -191,36 +191,13 @@ class RefugioController extends Controller
 
             $fotografia = null;
 
-            if (
-                isset($_FILES['fotografia']) &&
-                $_FILES['fotografia']['error']
-                === UPLOAD_ERR_OK
-            ) {
+            if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] === UPLOAD_ERR_OK) {
+                $nombreTmp = $_FILES['fotografia']['tmp_name'];
+                $nombreArchivo = time() . "_" . basename($_FILES['fotografia']['name']);
+                $rutaDestino = __DIR__ . "/../uploads/refugios/" . $nombreArchivo;
 
-                $nombreTmp =
-                    $_FILES['fotografia']['tmp_name'];
-
-                $nombreArchivo =
-                    time() . "_" .
-                    basename(
-                        $_FILES['fotografia']['name']
-                    );
-
-                $rutaDestino =
-                    __DIR__
-                    . "/../uploads/refugios/"
-                    . $nombreArchivo;
-
-                if (
-                    move_uploaded_file(
-                        $nombreTmp,
-                        $rutaDestino
-                    )
-                ) {
-
-                    $fotografia =
-                        "refugios/"
-                        . $nombreArchivo;
+                if (move_uploaded_file($nombreTmp, $rutaDestino)) {
+                    $fotografia = $nombreArchivo;
                 }
             }
 
@@ -275,8 +252,12 @@ class RefugioController extends Controller
             } else {
 
                 $this->vista->showView(
-                    "lista_refugios",
-                    ['refugios' => RefugioModel::getFilter(), 'success' => 'Refugio ' . $refugio->getNombre() . ' insertado correctamente']
+                    "listado",
+                    [
+                        'tipo' => 'refugios', 
+                        'refugios' => RefugioModel::getFilter(), 
+                        'success' => 'Refugio ' . $refugio->getNombre() . ' insertado correctamente'
+                    ]
                 );
 
                 exit;
@@ -450,8 +431,9 @@ class RefugioController extends Controller
             } else {
 
                 $this->vista->showView(
-                    "lista_refugios",
+                    "listado",
                     [
+                        'tipo' => 'refugios',
                         'refugios' => RefugioModel::getFilter(),
                         "success" => 'Refugio eliminado correctamente'
                     ]

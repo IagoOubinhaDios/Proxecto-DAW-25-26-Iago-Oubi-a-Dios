@@ -193,7 +193,7 @@ $titulo = match ($tipo) {
 
             <img class="detalle-imagen imagen-animal"
                  src="<?= !empty($animal->getFotografia())
-                     ? '/uploads/' . htmlspecialchars($animal->getFotografia())
+                     ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
                      : '/view/img/LogoPawtnersFurever2.png' ?>"
                  onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png'"
                  alt="Fotografía del animal">
@@ -205,7 +205,7 @@ $titulo = match ($tipo) {
                 <input type="hidden" name="_method" value="PUT">
 
                 <div class="detalle-titulo">
-                    <input class="detalle-input input-titulo" type="text" name="nombre"
+                    <input class="detalle-nombre" type="text" name="nombre"
                            value="<?= htmlspecialchars($animal->getNombre()) ?>"
                            <?= $permisoModificar ? 'disabled' : '' ?>>
                 </div>
@@ -471,7 +471,7 @@ $titulo = match ($tipo) {
                 <div class="detalle-tarjeta detalle-animal-comentario">
                     <img class="detalle-imagen imagen-animal-comentario"
                          src="<?= !empty($animal->getFotografia())
-                             ? '/uploads/' . htmlspecialchars($animal->getFotografia())
+                             ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
                              : '/view/img/LogoPawtnersFurever2.png' ?>"
                          onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png'"
                          alt="Fotografía del animal">
@@ -532,7 +532,7 @@ $titulo = match ($tipo) {
                            value="<?= $enfermedad->getIdEnfermedad() ?>">
 
                     <div class="detalle-titulo">
-                        <input class="detalle-input input-titulo" type="text" name="nombre"
+                        <input class="detalle-nombre" type="text" name="nombre"
                                value="<?= htmlspecialchars($enfermedad->getNombre()) ?>"
                                <?= !$permisoModificar ? 'disabled' : '' ?>>
                     </div>
@@ -650,7 +650,7 @@ $titulo = match ($tipo) {
             <section class="detalle-tarjeta">
                 <img class="detalle-imagen imagen-refugio"
                      src="<?= $refugio->getFotografia()
-                         ? '/uploads/' . htmlspecialchars($refugio->getFotografia())
+                         ? '/uploads/refugios/' . htmlspecialchars($refugio->getFotografia())
                          : '/view/img/Refugio.png' ?>"
                      onerror="this.onerror=null;this.src='/view/img/Refugio.png'"
                      alt="Fotografía del refugio">
@@ -661,7 +661,7 @@ $titulo = match ($tipo) {
                     <input type="hidden" name="_method" value="PUT">
 
                     <div class="detalle-titulo">
-                        <input class="detalle-input input-titulo" type="text" name="nombre"
+                        <input class="detalle-nombre" type="text" name="nombre"
                                value="<?= htmlspecialchars($refugio->getNombre()) ?>"
                                <?= $permisoModificar ? 'disabled' : '' ?>>
                     </div>
@@ -788,7 +788,7 @@ $titulo = match ($tipo) {
                     <div class="detalle-grupo usuario-imagen">
                         <img class="detalle-imagen"
                              src="<?= !empty($usuario->getFotografia())
-                                 ? '/uploads/' . htmlspecialchars($usuario->getFotografia())
+                                 ? '/uploads/usuarios/' . htmlspecialchars($usuario->getFotografia())
                                  : '/view/img/UsuarioGenerico.png' ?>"
                              onerror="this.onerror=null;this.src='/view/img/UsuarioGenerico.png'"
                              alt="Foto de usuario">
