@@ -112,7 +112,7 @@ class RefugioController extends Controller
         try {
 
             $this->vista->showView(
-                "formulario_add_refugio"
+                "formulario", ['tipo' => 'refugio']
             );
 
         } catch (\Throwable $th) {
@@ -123,8 +123,9 @@ class RefugioController extends Controller
             );
 
             $this->vista->showView(
-                "formulario_add_refugio",
+                "formulario",
                 [
+                    'tipo' => 'refugio',
                     'errores' => [
                         'Error al intentar abrir formulario'
                     ]
@@ -204,8 +205,8 @@ class RefugioController extends Controller
             if (!empty($errores)) {
 
                 $this->vista->showView(
-                    "formulario_add_refugio",
-                    ['errores' => $errores]
+                    "formulario",
+                    ['tipo' => 'refugio', 'errores' => $errores]
                 );
 
                 return;
@@ -245,8 +246,8 @@ class RefugioController extends Controller
             ) {
 
                 $this->vista->showView(
-                    "formulario_add_refugio",
-                    ['errores' => ['No se pudo añadir el refugio']]
+                    "formulario",
+                    ['tipo' => 'refugio', 'errores' => ['No se pudo añadir el refugio']]
                 );
 
             } else {
@@ -271,8 +272,8 @@ class RefugioController extends Controller
             );
 
             $this->vista->showView(
-                "formulario_add_refugio",
-                ['errores' => ['Error al añadir refugio']]
+                "formulario",
+                ['tipo' => 'refugio', 'errores' => ['Error al añadir refugio']]
             );
         }
     }
@@ -338,9 +339,7 @@ class RefugioController extends Controller
                     )
                 ) {
 
-                    $fotografia =
-                        "refugios/"
-                        . $nombreArchivo;
+                    $fotografia = $nombreArchivo;
                 }
             }
 
@@ -387,7 +386,16 @@ class RefugioController extends Controller
             $ok = RefugioModel::update($refugio);
 
             if ($ok) {
-                $this->vista->showView('refugio', ['success' => 'Refugio modificado correctamente']);
+                $data = RefugioModel::get($id_refugio);
+                $this->vista->showView(
+                    'detalle', 
+                    [
+                        'tipo' => 'refugio', 
+                        'refugio' => $data['refugio'], 
+                        'total_animales' => $data['total_animales'],  
+                        'success' => 'Refugio modificado correctamente'
+                    ]
+                );
                 exit;
             }
 
@@ -403,7 +411,7 @@ class RefugioController extends Controller
                 . $th->getMessage()
             );
 
-            $this->vista->showView('refugio', ['errores' => ['Error al modificar refugio']]);
+            $this->vista->showView('detalle', ['tipo' => 'refugio', 'errores' => ['Error al modificar refugio']]);
         }
     }
 

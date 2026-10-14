@@ -444,12 +444,12 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                                 onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>/comentarios/<?= (int) $row->getIdComentario() ?>'">
 
                                 <p class="detalle">
-                                    Usuario:
+                                    <strong>Usuario:</strong>
                                     <?= $esc($nombreUsuario) ?>
                                 </p>
 
                                 <p class="detalle">
-                                    Puntuación:
+                                    <strong>Puntuación:</strong>
                                     <?= $esc($row->getPuntuacion() ?? 'Sin puntuación') ?>
                                 </p>
 
