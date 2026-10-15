@@ -50,6 +50,8 @@ switch ($tipo) {
         $action = '/animales';
         $boton = 'Guardar animal';
 
+        $volver = '/animales';
+
         $opcionesEstados = [];
 
         foreach ($estados as $estado) {
@@ -187,6 +189,9 @@ switch ($tipo) {
         $idAnimal = $data['id_animal'] ??
             $obtener($animal, ['getIdAnimal', 'getId']);
 
+        
+        $volver = '/animales/' . rawurlencode((string) $idAnimal);
+
         $campos = [
             [
                 'name' => 'id_animal',
@@ -256,6 +261,8 @@ switch ($tipo) {
         $action = '/animales/' . rawurlencode((string) $idAnimal)
             . '/enfermedades';
         $boton = 'Guardar enfermedad';
+        $volver = '/animales/' . rawurlencode((string) $idAnimal)
+            . '/enfermedades';
 
         $opcionesEnfermedades = [];
 
@@ -308,6 +315,8 @@ switch ($tipo) {
         $action = '/animales/' . rawurlencode((string) $idAnimal)
             . '/comentarios';
         $boton = 'Publicar comentario';
+        $volver = '/animales/' . rawurlencode((string) $idAnimal)
+            . '/comentarios';
 
         $campos = [
             [
@@ -337,6 +346,7 @@ switch ($tipo) {
         $titulo = 'Añadir enfermedad';
         $action = '/enfermedades';
         $boton = 'Guardar enfermedad';
+        $volver = '/login';
 
         $campos = [
             [
@@ -400,6 +410,7 @@ switch ($tipo) {
         $titulo = 'Añadir refugio';
         $action = '/refugios';
         $boton = 'Guardar refugio';
+        $volver = '/refugios';
 
         $campos = [
             [
@@ -462,96 +473,99 @@ switch ($tipo) {
        AÑADIR USUARIO
        ===================================== */
 
-    // case 'usuario':
-    //     $titulo = 'Añadir usuario';
-    //     $action = '/usuarios';
-    //     $boton = 'Guardar usuario';
+    case 'usuario':
+        $titulo = 'Añadir usuario';
+        $action = '/usuarios';
+        $boton = 'Guardar usuario';
+        $volver = '/login';
 
-    //     $opcionesRefugios = [];
+        $opcionesRefugios = [];
 
-    //     foreach ($refugios as $refugio) {
-    //         $opcionesRefugios[] = [
-    //             'value' => $obtener(
-    //                 $refugio,
-    //                 ['getIdRefugio', 'getId']
-    //             ),
-    //             'label' => $obtener(
-    //                 $refugio,
-    //                 ['getNombre', 'getNombreRefugio']
-    //             )
-    //         ];
-    //     }
+        foreach ($refugios as $refugio) {
+            $opcionesRefugios[] = [
+                'value' => $obtener(
+                    $refugio,
+                    ['getIdRefugio', 'getId']
+                ),
+                'label' => $obtener(
+                    $refugio,
+                    ['getNombre', 'getNombreRefugio']
+                )
+            ];
+        }
 
-    //     $campos = [
-    //         [
-    //             'name' => 'nombre_usuario',
-    //             'label' => 'Nombre de usuario',
-    //             'type' => 'text',
-    //             'required' => true
-    //         ],
-    //         [
-    //             'name' => 'nombre',
-    //             'label' => 'Nombre',
-    //             'type' => 'text',
-    //             'required' => true
-    //         ],
-    //         [
-    //             'name' => 'apellidos',
-    //             'label' => 'Apellidos',
-    //             'type' => 'text',
-    //             'required' => true
-    //         ],
-    //         [
-    //             'name' => 'email',
-    //             'label' => 'Correo electrónico',
-    //             'type' => 'email',
-    //             'required' => true
-    //         ],
-    //         [
-    //             'name' => 'password',
-    //             'label' => 'Contraseña',
-    //             'type' => 'password',
-    //             'required' => true
-    //         ],
-    //         [
-    //             'name' => 'telefono',
-    //             'label' => 'Teléfono',
-    //             'type' => 'tel'
-    //         ],
-    //         [
-    //             'name' => 'ubicacion',
-    //             'label' => 'Ubicación',
-    //             'type' => 'text'
-    //         ],
-    //         [
-    //             'name' => 'id_tipo',
-    //             'label' => 'Tipo de usuario',
-    //             'type' => 'select',
-    //             'required' => true,
-    //             'options' => [
-    //                 ['value' => '2', 'label' => 'Usuario'],
-    //                 ['value' => '3', 'label' => 'Refugio']
-    //             ]
-    //         ],
-    //         [
-    //             'name' => 'fotografia',
-    //             'label' => 'Fotografía',
-    //             'type' => 'file',
-    //             'accept' => 'image/*'
-    //         ]
-    //     ];
+        $campos = [
+            [
+                'name' => 'nombre_usuario',
+                'label' => 'Nombre de usuario',
+                'type' => 'text',
+                'required' => true
+            ],
+            [
+                'name' => 'nombre',
+                'label' => 'Nombre',
+                'type' => 'text',
+                'required' => true
+            ],
+            [
+                'name' => 'apellidos',
+                'label' => 'Apellidos',
+                'type' => 'text',
+                'required' => false
+            ],
+            [
+                'name' => 'email',
+                'label' => 'Correo electrónico',
+                'type' => 'email',
+                'required' => true
+            ],
+            [
+                'name' => 'contrasena',
+                'label' => 'Contraseña',
+                'type' => 'password',
+                'required' => true
+            ],
+            [
+                'name' => 'telefono',
+                'label' => 'Teléfono',
+                'type' => 'tel'
+            ],
+            [
+                'name' => 'ubicacion',
+                'label' => 'Ubicación',
+                'type' => 'text'
+            ],
+            [
+                'name' => 'id_tipo',
+                'label' => 'Tipo de usuario',
+                'type' => 'select',
+                'required' => true,
+                'options' => [
+                    ['value' => '2', 'label' => 'Usuario'],
+                    ['value' => '3', 'label' => 'Refugio']
+                ]
+            ],
+            [
+                'name' => 'fotografia',
+                'label' => 'Fotografía',
+                'type' => 'file',
+                'accept' => 'image/*'
+            ]
+        ];
 
-    //     if (!empty($opcionesRefugios)) {
-    //         $campos[] = [
-    //             'name' => 'id_refugio',
-    //             'label' => 'Refugio asociado',
-    //             'type' => 'select',
-    //             'options' => $opcionesRefugios,
-    //             'placeholder' => 'Selecciona un refugio'
-    //         ];
-    //     }
+        if (!empty($opcionesRefugios)) {
+            $campos[] = [
+                'name' => 'id_refugio',
+                'label' => 'Refugio asociado',
+                'type' => 'select',
+                'options' => $opcionesRefugios,
+                'placeholder' => 'Selecciona un refugio',
+                'id' => 'id_refugio',
+                'container_id' => 'campo-refugio'
+            ];
+        }
 
-    //     break;
+        break;
 
     default:
         http_response_code(404);
@@ -588,7 +602,11 @@ $boton = $data['boton'] ?? $boton;
 
 <body>
 
-    <?php include_once 'view/componentes/header.php'; ?>
+    <?php if ($tipo === 'usuario'): ?>
+        <header class="cabecera"></header>
+    <?php else: ?>
+        <?php include_once 'view/componentes/header.php'; ?>
+    <?php endif; ?>
 
     <main class="contenedor">
     <h1 class="titulo-pagina">
@@ -679,7 +697,12 @@ $boton = $data['boton'] ?? $boton;
             }
             ?>
 
-            <div class="grupo-formulario">
+            <div class="grupo-formulario" 
+                <?php if (!empty($campo['container_id'])): ?> 
+                    id="<?= $esc($campo['container_id']) ?>"
+                    style="display: none;"
+                <?php endif; ?>
+            >
                 <label for="<?= $esc($id) ?>">
                     <?= $esc($etiqueta) ?>
                     <?php if ($obligatorio): ?>
@@ -751,9 +774,17 @@ $boton = $data['boton'] ?? $boton;
                 <?= $esc($boton) ?>
             </button>
         </div>
+
+        <?php if (!empty($volver)): ?>
+            <a href="<?= $esc($volver) ?>" class="boton boton-secundario">Volver</a>
+        <?php endif; ?>
     </form>
 
     <?php include_once 'view/componentes/footer.php'; ?>
+
+    <?php if ($tipo === 'usuario'): ?>
+        <script src="/view/scripts/usuario.js"></script>
+    <?php endif; ?>
 
     </main>
 </body>
