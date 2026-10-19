@@ -112,7 +112,8 @@ class RefugioController extends Controller
         try {
 
             $this->vista->showView(
-                "formulario", ['tipo' => 'refugio']
+                "formulario",
+                ['tipo' => 'refugio']
             );
 
         } catch (\Throwable $th) {
@@ -190,12 +191,28 @@ class RefugioController extends Controller
             |--------------------------------------------------------------------------
             */
 
+
             $fotografia = null;
 
-            if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] === UPLOAD_ERR_OK) {
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
                 $nombreTmp = $_FILES['fotografia']['tmp_name'];
-                $nombreArchivo = time() . "_" . basename($_FILES['fotografia']['name']);
-                $rutaDestino = __DIR__ . "/../uploads/refugios/" . $nombreArchivo;
+
+                $nombreArchivo =
+                    time() . "_" .
+                    basename($_FILES['fotografia']['name']);
+
+                // Ruta física: backend/uploads/refugios/
+                $directorio =
+                    dirname(__DIR__, 2) . "/uploads/refugios/";
+
+                if (!is_dir($directorio)) {
+                    mkdir($directorio, 0755, true);
+                }
+
+                $rutaDestino = $directorio . $nombreArchivo;
 
                 if (move_uploaded_file($nombreTmp, $rutaDestino)) {
                     $fotografia = $nombreArchivo;
@@ -203,7 +220,6 @@ class RefugioController extends Controller
             }
 
             if (!empty($errores)) {
-
                 $this->vista->showView(
                     "formulario",
                     ['tipo' => 'refugio', 'errores' => $errores]
@@ -211,6 +227,7 @@ class RefugioController extends Controller
 
                 return;
             }
+
 
             /*
             |--------------------------------------------------------------------------
@@ -255,8 +272,8 @@ class RefugioController extends Controller
                 $this->vista->showView(
                     "listado",
                     [
-                        'tipo' => 'refugios', 
-                        'refugios' => RefugioModel::getFilter(), 
+                        'tipo' => 'refugios',
+                        'refugios' => RefugioModel::getFilter(),
                         'success' => 'Refugio ' . $refugio->getNombre() . ' insertado correctamente'
                     ]
                 );
@@ -309,39 +326,34 @@ class RefugioController extends Controller
             |--------------------------------------------------------------------------
             */
 
-            $fotografia =
-                $refugioActual->getFotografia();
+
+            $fotografia = $refugioActual->getFotografia();
 
             if (
                 isset($_FILES['fotografia']) &&
-                $_FILES['fotografia']['error']
-                === UPLOAD_ERR_OK
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
             ) {
-
-                $nombreTmp =
-                    $_FILES['fotografia']['tmp_name'];
+                $nombreTmp = $_FILES['fotografia']['tmp_name'];
 
                 $nombreArchivo =
                     time() . "_" .
-                    basename(
-                        $_FILES['fotografia']['name']
-                    );
+                    basename($_FILES['fotografia']['name']);
 
-                $rutaDestino =
-                    __DIR__
-                    . "/../uploads/refugios/"
-                    . $nombreArchivo;
+                // Ruta física: backend/uploads/refugios/
+                $directorio =
+                    dirname(__DIR__, 2) . "/uploads/refugios/";
 
-                if (
-                    move_uploaded_file(
-                        $nombreTmp,
-                        $rutaDestino
-                    )
-                ) {
+                if (!is_dir($directorio)) {
+                    mkdir($directorio, 0755, true);
+                }
 
+                $rutaDestino = $directorio . $nombreArchivo;
+
+                if (move_uploaded_file($nombreTmp, $rutaDestino)) {
                     $fotografia = $nombreArchivo;
                 }
             }
+
 
             /*
             |--------------------------------------------------------------------------
@@ -388,11 +400,11 @@ class RefugioController extends Controller
             if ($ok) {
                 $data = RefugioModel::get($id_refugio);
                 $this->vista->showView(
-                    'detalle', 
+                    'detalle',
                     [
-                        'tipo' => 'refugio', 
-                        'refugio' => $data['refugio'], 
-                        'total_animales' => $data['total_animales'],  
+                        'tipo' => 'refugio',
+                        'refugio' => $data['refugio'],
+                        'total_animales' => $data['total_animales'],
                         'success' => 'Refugio modificado correctamente'
                     ]
                 );
@@ -433,7 +445,7 @@ class RefugioController extends Controller
 
                 $this->vista->showView(
                     "detalle",
-                    ['tipo' => 'refugio','errores' => ["No se pudo eliminar"]]
+                    ['tipo' => 'refugio', 'errores' => ["No se pudo eliminar"]]
                 );
 
             } else {

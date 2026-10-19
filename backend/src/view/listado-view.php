@@ -63,14 +63,12 @@ $esc = static function ($valor): string {
     return htmlspecialchars((string) ($valor ?? ''), ENT_QUOTES, 'UTF-8');
 };
 
-
-
 $foto = static function ($fotografia, $tipoFoto): string {
     $fotografia = trim((string) ($fotografia ?? ''));
 
     $fotoPredeterminada = $tipoFoto === 'animales'
-        ? '/view/img/LogoPawtnersFurever2.png'
-        : '/view/img/Refugio.png';
+        ? '/assets/img/LogoPawtnersFurever2.png'
+        : '/assets/img/Refugio.png';
 
     if ($fotografia === '') {
         return $fotoPredeterminada;
@@ -78,18 +76,22 @@ $foto = static function ($fotografia, $tipoFoto): string {
 
     $nombreArchivo = basename($fotografia);
 
-    $rutaRelativa = 'uploads/' . $tipoFoto . '/' . $nombreArchivo;
-
-    $rutaFisica = dirname(__DIR__) . '/' . $rutaRelativa;
+    // Ruta física: backend/uploads/...
+    $rutaFisica = dirname(__DIR__, 2)
+        . '/uploads/'
+        . $tipoFoto
+        . '/'
+        . $nombreArchivo;
 
     if (is_file($rutaFisica)) {
-        return '/' . $rutaRelativa;
+        return '/uploads/'
+            . $tipoFoto
+            . '/'
+            . rawurlencode($nombreArchivo);
     }
 
     return $fotoPredeterminada;
 };
-
-
 
 $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDefecto = '') {
     if (is_array($usuario)) {
@@ -120,11 +122,11 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
         <?= $esc($titulo) ?>
     </title>
 
-    <link rel="stylesheet" href="/view/css/variables.css">
-    <link rel="stylesheet" href="/view/css/layout.css">
-    <link rel="stylesheet" href="/view/css/general.css">
-    <link rel="stylesheet" href="/view/css/listado.css">
-    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/listado.css">
+    <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +136,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
 <body>
 
-    <?php include_once 'view/componentes/header.php'; ?>
+    <?php include __DIR__ . '/componentes/header.php'; ?>
 
     <main class="listado">
 
@@ -152,7 +154,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             </h1>
         </div>
 
-        <?php include 'view/componentes/informacion.php'; ?>
+        <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
         <?php
         switch ($tipo) {
@@ -974,7 +976,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                                     ? $fotografia
                                     : '/uploads/' . ltrim((string) $fotografia, '/')
                                 )
-                                : '/view/img/UsuarioGenerico.png';
+                                : '/assets/img/UsuarioGenerico.png';
                             ?>
 
                             <article class="tarjeta-listado">
@@ -1049,7 +1051,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
     </main>
 
-    <?php include_once 'view/componentes/footer.php'; ?>
+    <?php include __DIR__ . '/componentes/footer.php'; ?>
 
 </body>
 

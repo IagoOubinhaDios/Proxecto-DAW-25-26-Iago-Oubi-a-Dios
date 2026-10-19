@@ -4,7 +4,7 @@
 
         <img
             class="logo"
-            src="/view/img/LogoPawtnersFurever.png"
+            src="/assets/img/LogoPawtnersFurever.png"
             alt="Logo PawtnersFurever">
 
         <div class="titulo-app">
@@ -24,7 +24,7 @@
                 class="icono-usuario"
                 src="<?= !empty($_SESSION['usuario']['fotografia'])
                     ? '/uploads/' . $_SESSION['usuario']['fotografia']
-                    : '/view/img/UsuarioGenerico.png' ?>"
+                    : '/assets/img/UsuarioGenerico.png' ?>"
                 alt="Usuario">
 
         </button>

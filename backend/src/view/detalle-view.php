@@ -165,15 +165,15 @@ $titulo = match ($tipo) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $titulo ?></title>
 
-    <link rel="stylesheet" href="/view/css/variables.css">
-    <link rel="stylesheet" href="/view/css/general.css">
-    <link rel="stylesheet" href="/view/css/layout.css">
-    <link rel="stylesheet" href="/view/css/informacion.css">
-    <link rel="stylesheet" href="/view/css/detalle.css">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/informacion.css">
+    <link rel="stylesheet" href="/css/detalle.css">
 
     <?php if ($tipo === 'usuario'): ?>
         <!-- Mantener temporalmente hasta migrar sus estilos a detalle.css -->
-        <link rel="stylesheet" href="/view/css/usuario.css">
+        <link rel="stylesheet" href="/css/usuario.css">
     <?php endif; ?>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,7 +183,7 @@ $titulo = match ($tipo) {
 </head>
 
 <body>
-<?php include "view/componentes/header.php"; ?>
+<?php include __DIR__ . '/componentes/header.php'; ?>
 
 <?php switch ($tipo):
     
@@ -194,8 +194,8 @@ $titulo = match ($tipo) {
             <img class="detalle-imagen imagen-animal"
                  src="<?= !empty($animal->getFotografia())
                      ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
-                     : '/view/img/LogoPawtnersFurever2.png' ?>"
-                 onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png'"
+                     : '/assets/img/LogoPawtnersFurever2.png' ?>"
+                 onerror="this.onerror=null;this.src='/assets/img/LogoPawtnersFurever2.png'"
                  alt="Fotografía del animal">
 
             <form class="detalle-formulario" method="POST"
@@ -210,7 +210,7 @@ $titulo = match ($tipo) {
                            <?= $permisoModificar ? 'disabled' : '' ?>>
                 </div>
 
-                <?php include "view/componentes/informacion.php"; ?>
+                <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                 <div class="detalle-grupo-doble">
                     <div class="detalle-grupo">
@@ -392,7 +392,7 @@ $titulo = match ($tipo) {
             <section class="detalle-tarjeta">
                 <h1 class="detalle-titulo">Detalles de la adopción</h1>
 
-                <?php include "view/componentes/informacion.php"; ?>
+                <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                 <div class="detalle-info">
                     <p><strong>Animal:</strong> <?= htmlspecialchars($animal->getNombre()) ?></p>
@@ -466,14 +466,14 @@ $titulo = match ($tipo) {
                     Comentario de <?= htmlspecialchars($usuario->getNombreUsuario()) ?>
                 </h1>
 
-                <?php include "view/componentes/informacion.php"; ?>
+                <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                 <div class="detalle-tarjeta detalle-animal-comentario">
                     <img class="detalle-imagen imagen-animal-comentario"
                          src="<?= !empty($animal->getFotografia())
                              ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
-                             : '/view/img/LogoPawtnersFurever2.png' ?>"
-                         onerror="this.onerror=null;this.src='/view/img/LogoPawtnersFurever2.png'"
+                             : '/assets/img/LogoPawtnersFurever2.png' ?>"
+                         onerror="this.onerror=null;this.src='/assets/img/LogoPawtnersFurever2.png'"
                          alt="Fotografía del animal">
                     <p><?= htmlspecialchars($animal->getNombre()) ?></p>
                 </div>
@@ -537,7 +537,7 @@ $titulo = match ($tipo) {
                                <?= !$permisoModificar ? 'disabled' : '' ?>>
                     </div>
 
-                    <?php include "view/componentes/informacion.php"; ?>
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                     <div class="detalle-grupo">
                         <label class="detalle-label">Descripción</label>
@@ -594,7 +594,7 @@ $titulo = match ($tipo) {
                 <section class="detalle-tarjeta">
                     <h1 class="detalle-titulo">Mensaje</h1>
 
-                    <?php include "view/componentes/informacion.php"; ?>
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                     <div class="detalle-grupo mensaje-bloque">
                         <strong>Contenido</strong>
@@ -651,8 +651,8 @@ $titulo = match ($tipo) {
                 <img class="detalle-imagen imagen-refugio"
                      src="<?= $refugio->getFotografia()
                          ? '/uploads/refugios/' . htmlspecialchars($refugio->getFotografia())
-                         : '/view/img/Refugio.png' ?>"
-                     onerror="this.onerror=null;this.src='/view/img/Refugio.png'"
+                         : '/assets/img/Refugio.png' ?>"
+                     onerror="this.onerror=null;this.src='/assets/img/Refugio.png'"
                      alt="Fotografía del refugio">
 
                 <form class="detalle-formulario" method="POST"
@@ -666,7 +666,7 @@ $titulo = match ($tipo) {
                                <?= $permisoModificar ? 'disabled' : '' ?>>
                     </div>
 
-                    <?php include "view/componentes/informacion.php"; ?>
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                     <div class="detalle-grupo">
                         <label class="detalle-label" for="ciudad">Ciudad</label>
@@ -789,12 +789,12 @@ $titulo = match ($tipo) {
                         <img class="detalle-imagen"
                              src="<?= !empty($usuario->getFotografia())
                                  ? '/uploads/usuarios/' . htmlspecialchars($usuario->getFotografia())
-                                 : '/view/img/UsuarioGenerico.png' ?>"
-                             onerror="this.onerror=null;this.src='/view/img/UsuarioGenerico.png'"
+                                 : '/assets/img/UsuarioGenerico.png' ?>"
+                             onerror="this.onerror=null;this.src='/assets/img/UsuarioGenerico.png'"
                              alt="Foto de usuario">
                     </div>
 
-                    <?php include "view/componentes/informacion.php"; ?>
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                     <div class="detalle-info usuario-info">
                         <h1 class="detalle-titulo"><?= htmlspecialchars($usuario->getNombreUsuario()) ?></h1>
@@ -928,7 +928,7 @@ $titulo = match ($tipo) {
 
 <?php endswitch; ?>
 
-<?php include "view/componentes/footer.php"; ?>
+<?php include __DIR__ . '/componentes/footer.php'; ?>
 </body>
 </html>
 

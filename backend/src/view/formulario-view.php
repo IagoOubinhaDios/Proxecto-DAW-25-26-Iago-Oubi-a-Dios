@@ -588,11 +588,11 @@ $boton = $data['boton'] ?? $boton;
         <?= $esc($titulo) ?>
     </title>
 
-    <link rel="stylesheet" href="/view/css/variables.css">
-    <link rel="stylesheet" href="/view/css/layout.css">
-    <link rel="stylesheet" href="/view/css/general.css">
-    <link rel="stylesheet" href="/view/css/formulario.css">
-    <link rel="stylesheet" href="/view/css/informacion.css">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/formulario.css">
+    <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -605,7 +605,7 @@ $boton = $data['boton'] ?? $boton;
     <?php if ($tipo === 'usuario'): ?>
         <header class="cabecera"></header>
     <?php else: ?>
-        <?php include_once 'view/componentes/header.php'; ?>
+        <?php include __DIR__ . '/componentes/header.php'; ?>
     <?php endif; ?>
 
     <main class="contenedor">
@@ -627,7 +627,7 @@ $boton = $data['boton'] ?? $boton;
             ['getFotografia']
         );
 
-        $rutaLogo = '/view/img/LogoPawtnersFurever2.png';
+        $rutaLogo = '/assets/img/LogoPawtnersFurever2.png';
 
         $rutaImagen = !empty($fotoAnimal)
             ? '/uploads/animales/' . basename((string) $fotoAnimal)
@@ -780,10 +780,10 @@ $boton = $data['boton'] ?? $boton;
         <?php endif; ?>
     </form>
 
-    <?php include_once 'view/componentes/footer.php'; ?>
+    <?php include __DIR__ . '/componentes/footer.php'; ?>
 
     <?php if ($tipo === 'usuario'): ?>
-        <script src="/view/scripts/usuario.js"></script>
+        <script src="/js/usuario.js"></script>
     <?php endif; ?>
 
     </main>

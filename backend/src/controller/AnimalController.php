@@ -188,24 +188,28 @@ class AnimalController extends Controller
             |--------------------------------------------------------------------------
             */
 
+
             $fotografia = null;
 
             if (
                 isset($_FILES['fotografia']) &&
                 $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
             ) {
-
-                $nombreTmp =
-                    $_FILES['fotografia']['tmp_name'];
+                $nombreTmp = $_FILES['fotografia']['tmp_name'];
 
                 $nombreArchivo =
                     time() . "_" .
                     basename($_FILES['fotografia']['name']);
 
-                $rutaDestino =
-                    __DIR__ .
-                    "/../uploads/animales/" .
-                    $nombreArchivo;
+                // Ruta física: backend/uploads/animales/
+                $directorio =
+                    dirname(__DIR__, 2) . "/uploads/animales/";
+
+                if (!is_dir($directorio)) {
+                    mkdir($directorio, 0755, true);
+                }
+
+                $rutaDestino = $directorio . $nombreArchivo;
 
                 if (
                     move_uploaded_file(
@@ -213,12 +217,11 @@ class AnimalController extends Controller
                         $rutaDestino
                     )
                 ) {
-
-                    // guardar SOLO animales/foto.jpg
-                    $fotografia =
-                        "animales/" . $nombreArchivo;
+                    // Ruta relativa que se guarda en la base de datos
+                    $fotografia = "animales/" . $nombreArchivo;
                 }
             }
+
 
             /*
             |--------------------------------------------------------------------------
@@ -366,23 +369,32 @@ class AnimalController extends Controller
             if (
                 isset($_FILES['fotografia']) &&
                 $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
-            ) {
+            )
+                if (
+                    isset($_FILES['fotografia']) &&
+                    $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+                ) {
+                    $nombreTmp = $_FILES['fotografia']['tmp_name'];
 
-                $nombreTmp = $_FILES['fotografia']['tmp_name'];
+                    $nombreArchivo =
+                        time() . "_" .
+                        basename($_FILES['fotografia']['name']);
 
-                $nombreArchivo =
-                    time() . "_" .
-                    basename($_FILES['fotografia']['name']);
+                    // Ruta física: backend/uploads/animales/
+                    $directorio =
+                        dirname(__DIR__, 2) . "/uploads/animales/";
 
-                $rutaDestino =
-                    __DIR__ .
-                    "/../uploads/animales/" .
-                    $nombreArchivo;
+                    if (!is_dir($directorio)) {
+                        mkdir($directorio, 0755, true);
+                    }
 
-                if (move_uploaded_file($nombreTmp, $rutaDestino)) {
-                    $fotografia = $nombreArchivo;
+                    $rutaDestino = $directorio . $nombreArchivo;
+
+                    if (move_uploaded_file($nombreTmp, $rutaDestino)) {
+                        $fotografia = $nombreArchivo;
+                    }
                 }
-            }
+
 
             $animal = new AnimalVo();
 

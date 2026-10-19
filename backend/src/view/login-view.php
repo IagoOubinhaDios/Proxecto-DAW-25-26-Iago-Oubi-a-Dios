@@ -11,11 +11,11 @@ if (isset($_SESSION['usuario'])) {
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-    <link rel="stylesheet" href="/view/css/login.css">
-    <link rel="stylesheet" href="/view/css/layout.css">
-    <link rel="stylesheet" href="/view/css/informacion.css">
-    <link rel="stylesheet" href="/view/css/variables.css">
-    <link rel="stylesheet" href="/view/css/general.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/informacion.css">
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/general.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -74,13 +74,13 @@ if (isset($_SESSION['usuario'])) {
 
             <!-- ERROR -->
 
-            <?php include "view/componentes/informacion.php"; ?>
+            <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
         </div>
 
     </main>
 
-    <?php include "view/componentes/footer.php"; ?>
+    <?php include __DIR__ . '/componentes/footer.php'; ?>
 
 </body>
 
