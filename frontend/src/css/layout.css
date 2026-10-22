@@ -1,18 +1,14 @@
-@import url('variables.css');
 
 /* =========================
    HEADER
 ========================= */
 
 .cabecera {
-
-    position: fixed;
-
+    position: sticky;
     top: 0;
-    left: 0;
 
     width: 100%;
-    height: var(--altura-header);
+    min-height: var(--altura-header);
 
     background: var(--color-header);
 
@@ -28,11 +24,9 @@
 ========================= */
 
 .branding {
-
     display: flex;
     align-items: center;
-
-    gap: 12px;
+    gap: 0.75rem;
 
     cursor: pointer;
 }
@@ -40,25 +34,19 @@
 /* LOGO */
 
 .logo {
-
     width: var(--tam-logo);
     height: var(--tam-logo);
-
     object-fit: contain;
 }
 
 /* TÍTULO */
 
 .titulo-app {
-
     color: white;
-
-    font-family: white;
-
+    font-family: var(--fuente-marca);
     font-size: clamp(1.3rem, 4vw, 2rem);
-
     font-weight: 700;
-
+    line-height: 1.2;
     white-space: nowrap;
 }
 
@@ -67,33 +55,27 @@
 ========================= */
 
 .menu-usuario {
-
+    font-family: var(--fuente-menu);
     position: absolute;
-
-    top: 12px;
-    right: 12px;
+    top: 0.75rem;
+    right: 0.75rem;
 }
 
 /* BOTÓN */
 
 .boton-usuario {
-
     background: transparent;
-
     border: none;
-
     cursor: pointer;
 }
 
 /* ICONO */
 
 .icono-usuario {
-
     width: var(--tam-avatar);
     height: var(--tam-avatar);
 
     border-radius: 50%;
-
     object-fit: cover;
 
     border: 2px solid white;
@@ -104,72 +86,59 @@
 ========================= */
 
 .dropdown-usuario {
-
     position: absolute;
-
-    top: 70px;
+    top: calc(100% + 0.5rem);
     right: 0;
 
-    width: 240px;
+    width: 15rem;
 
     background: var(--color-dropdown-info);
-
     color: var(--color-negro);
 
     border-radius: var(--radio-dropdown);
-
     overflow: hidden;
 
     display: none;
-
     flex-direction: column;
 
     box-shadow: var(--sombra-media);
 }
 
 .dropdown-usuario.activo {
-
     display: flex;
 }
 
 /* INFO */
 
 .usuario-info {
-
     padding: var(--espaciado-md);
 
     background: var(--color-dropdown-info);
 
     display: flex;
     flex-direction: column;
-
-    gap: 4px;
+    gap: var(--espaciado-xs);
 }
 
 /* LINKS */
 
 .dropdown-usuario a {
-
-    padding: 14px 16px;
+    padding: 0.875rem 1rem;
 
     text-decoration: none;
-
     color: var(--color-negro);
 
-    transition: var(--transicion-rapida);
+    transition: background var(--transicion-rapida);
 }
 
 .dropdown-usuario a:hover {
-
     background: var(--color-dropdown-hover);
 }
 
 /* LOGOUT */
 
 .cerrar-sesion {
-
     color: var(--color-cerrar-sesion) !important;
-
     font-weight: 700;
 }
 
@@ -178,14 +147,13 @@
 ========================= */
 
 .footer-app {
-
-    position: fixed;
-
+    position: sticky;
     bottom: 0;
-    left: 0;
 
     width: 100%;
-    height: var(--altura-header);
+    min-height: var(--altura-header);
+
+    margin-top: auto;
 
     background-color: var(--color-header);
 
@@ -193,9 +161,8 @@
     justify-content: flex-end;
     align-items: center;
 
-    gap: 18px;
-
-    padding-right: 20px;
+    gap: 1.125rem;
+    padding: 0.5rem 1.25rem;
 
     z-index: var(--z-header);
 }
@@ -203,16 +170,9 @@
 /* ICONOS */
 
 .social {
-
     width: var(--tam-icono-social);
     height: var(--tam-icono-social);
-
     object-fit: contain;
-}
-
-body {
-
-    padding-top: var(--altura-header);
 }
 
 .form-logout {
@@ -221,20 +181,18 @@ body {
 
 .form-logout button {
     width: 100%;
-
-    padding: 14px 16px;
+    padding: 0.875rem 1rem;
 
     background: none;
     border: none;
 
     text-align: left;
-
     cursor: pointer;
 
     font-size: inherit;
     font-family: inherit;
 
-    transition: var(--transicion-rapida);
+    transition: background var(--transicion-rapida);
 }
 
 .form-logout button:hover {
@@ -245,17 +203,18 @@ body {
    RESPONSIVE
 ========================= */
 
-@media (max-width: 480px) {
-
+@media (max-width: 30rem) {
     .icono-usuario {
-
         width: var(--tam-avatar-mobile);
         height: var(--tam-avatar-mobile);
     }
 
     .social {
-
         width: var(--tam-icono-social-mobile);
         height: var(--tam-icono-social-mobile);
+    }
+
+    .titulo-app {
+        font-size: clamp(1rem, 4vw, 1.3rem);
     }
 }

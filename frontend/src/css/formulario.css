@@ -1,47 +1,30 @@
 
 /* ========================================
-   CONFIGURACIÓN GENERAL
-   ======================================== */
-
-body {
-    width: min(1200px, 95%);
-    margin: 0 auto;
-    padding-bottom: 150px;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-    line-height: 1.5;
-    font-family: var(--fuente-principal);
-}
-
-* {
-    box-sizing: border-box;
-}
-
-/* ========================================
    CONTENEDORES
-   ======================================== */
+======================================== */
 
 .contenedor {
     width: 100%;
-    max-width: 700px;
+    max-width: 43.75rem;
     margin: 0 auto;
-    padding: 1.5rem 20px 5rem;
+    padding: 1.5rem 1.25rem 5rem;
 }
 
 .titulo-pagina {
     margin: 2rem 0;
     color: var(--color-titulo);
-    font-family: var(--fuente-h1);
+    font-family: var(--fuente-titulos);
     font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 /* ========================================
    TARJETAS
-   ======================================== */
+======================================== */
 
 .tarjeta,
 .tarjeta-animal {
@@ -72,7 +55,7 @@ body {
 .info-animal {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--espaciado-sm);
     min-width: 0;
     text-align: left;
 }
@@ -80,7 +63,7 @@ body {
 .nombre,
 .nombre-animal {
     color: var(--color-titulo);
-    font-family: var(--fuente-principal);
+    font-family: var(--fuente-titulos);
     font-weight: 700;
 }
 
@@ -90,8 +73,8 @@ body {
 }
 
 .nombre-animal {
-    font-family: var(--fuente-h1);
     font-size: 1.8rem;
+    line-height: 1.2;
     overflow-wrap: anywhere;
 }
 
@@ -103,7 +86,7 @@ body {
 
 /* ========================================
    FORMULARIOS
-   ======================================== */
+======================================== */
 
 .formulario {
     display: flex;
@@ -138,7 +121,7 @@ body {
     font-size: 0.875rem;
 }
 
-/* Campos */
+/* CAMPOS */
 
 .input,
 .select,
@@ -158,7 +141,7 @@ body {
 }
 
 .textarea {
-    min-height: 120px;
+    min-height: 7.5rem;
     resize: vertical;
 }
 
@@ -167,7 +150,7 @@ body {
 .textarea:focus {
     outline: none;
     border-color: var(--color-primario);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 0.1875rem rgba(37, 99, 235, 0.15);
 }
 
 .input:focus-visible,
@@ -185,7 +168,7 @@ body {
     cursor: not-allowed;
 }
 
-/* Subida de archivos */
+/* SUBIDA DE ARCHIVOS */
 
 .input[type="file"] {
     padding: 0.7rem;
@@ -208,14 +191,14 @@ body {
 
 /* ========================================
    BOTONES
-   ======================================== */
+======================================== */
 
 .boton {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 50px;
+    min-height: 3.125rem;
     padding: 0.75rem 1rem;
     border: none;
     border-radius: var(--radio-pequeno);
@@ -232,7 +215,7 @@ body {
 }
 
 .boton:hover {
-    transform: translateY(-2px);
+    transform: translateY(-0.125rem);
 }
 
 .boton-primario {
@@ -270,7 +253,7 @@ body {
 
 /* ========================================
    ERRORES Y MENSAJES
-   ======================================== */
+======================================== */
 
 .contenedor-errores {
     width: 100%;
@@ -297,43 +280,40 @@ body {
 }
 
 /* ========================================
-   IMÁGENES
-   ======================================== */
+   IMÁGENES ESPECÍFICAS
+======================================== */
 
 .imagen-cuadrada {
-    width: 180px;
-    height: 180px;
+    width: 11.25rem;
+    height: 11.25rem;
     overflow: hidden;
     border-radius: var(--radio-mediano);
 }
 
 .imagen-cuadrada img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
 .imagen-animal-contenedor {
-    flex: 0 0 220px;
-    width: 220px;
-    height: 220px;
+    flex: 0 0 13.75rem;
+    width: 13.75rem;
+    height: 13.75rem;
     overflow: hidden;
 }
 
 .imagen-animal {
-    display: block;
     width: 100%;
     height: 100%;
     border: 1px solid var(--color-borde-suave);
-    border-radius: 18px;
+    border-radius: var(--radio-mediano);
     object-fit: cover;
 }
 
 .imagen-formulario {
-    display: block;
-    width: min(100%, 220px);
-    max-height: 220px;
+    width: min(100%, 13.75rem);
+    max-height: 13.75rem;
     margin: 0 auto;
     border-radius: var(--radio-mediano);
     object-fit: cover;
@@ -341,7 +321,7 @@ body {
 
 /* ========================================
    CAMPOS CONDICIONALES
-   ======================================== */
+======================================== */
 
 .campo-oculto {
     display: none;
@@ -349,11 +329,11 @@ body {
 
 /* ========================================
    DISEÑO RESPONSIVE
-   ======================================== */
+======================================== */
 
-@media (max-width: 768px) {
-    .contenedor{
-        padding: 1rem 12px 4rem;
+@media (max-width: 48rem) {
+    .contenedor {
+        padding: 1rem 0.75rem 4rem;
     }
 
     .titulo-pagina {
@@ -368,18 +348,18 @@ body {
     .input,
     .select,
     .textarea {
-        font-size: 16px;
+        font-size: 1rem;
     }
 
     .imagen-cuadrada {
-        width: 140px;
-        height: 140px;
+        width: 8.75rem;
+        height: 8.75rem;
     }
 
     .imagen-animal-contenedor {
-        flex-basis: 180px;
-        width: 180px;
-        height: 180px;
+        flex-basis: 11.25rem;
+        width: 11.25rem;
+        height: 11.25rem;
     }
 
     .tarjeta-animal {
@@ -397,10 +377,10 @@ body {
     }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 26.25rem) {
     .contenedor {
-        padding-right: 8px;
-        padding-left: 8px;
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
     }
 
     .formulario {
@@ -408,6 +388,7 @@ body {
     }
 
     .boton {
-        min-height: 46px;
+        min-height: 2.875rem;
     }
 }
+

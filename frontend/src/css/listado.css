@@ -1,22 +1,13 @@
 
+
 /* ================================
    CONFIGURACIÓN GENERAL DEL LISTADO
 ================================ */
 
-body {
-    width: min(1200px, 95%);
-    margin: 0 auto;
-    padding-bottom: 150px;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-    line-height: 1.5;
-}
-
 .listado {
-    width: min(1200px, 95%);
+    width: min(75rem, 95%);
     margin: 0 auto;
     padding: var(--espaciado-lg) var(--espaciado-sm) var(--padding-footer);
-    box-sizing: border-box;
 }
 
 .cabecera-listado {
@@ -30,13 +21,12 @@ body {
 .titulo-pagina {
     margin: 0;
     color: var(--color-titulo);
+    font-family: var(--fuente-titulos);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 800;
+    line-height: 1.2;
     text-align: center;
-}
-
-p {
-    font-weight: 500px;
+    overflow-wrap: anywhere;
 }
 
 /* ================================
@@ -56,7 +46,7 @@ p {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    min-width: 150px;
+    min-width: 9.375rem;
 }
 
 .formulario-filtros label {
@@ -67,36 +57,36 @@ p {
 
 .formulario-filtros input,
 .formulario-filtros select {
-    box-sizing: border-box;
     width: 100%;
+    min-width: 0;
     padding: 0.65rem 0.8rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #fff;
-    color: #333;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pequeno);
+    background-color: var(--color-tarjeta);
+    color: var(--color-texto);
     font: inherit;
 }
 
-.formulario-filtros input:focus,
-.formulario-filtros select:focus {
-    outline: 2px solid var(--color-principal, #3498db);
+.formulario-filtros input:focus-visible,
+.formulario-filtros select:focus-visible {
+    outline: 2px solid var(--color-primario);
     outline-offset: 2px;
 }
 
 .formulario-filtros button {
     padding: 0.7rem 1.2rem;
     border: none;
-    border-radius: 8px;
-    background-color: var(--color-principal, #3498db);
-    color: #fff;
+    border-radius: var(--radio-pequeno);
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background var(--transicion-rapida);
 }
 
 .formulario-filtros button:hover {
-    filter: brightness(0.9);
+    background-color: var(--color-primario-hover);
 }
 
 /* ================================
@@ -105,13 +95,13 @@ p {
 
 .grid-listado {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
     gap: 1.5rem;
 }
 
 .tarjetas-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 260px);
+    grid-template-columns: repeat(auto-fit, 16.25rem);
     justify-content: center;
     align-items: stretch;
     gap: 1.5rem;
@@ -124,27 +114,27 @@ p {
 .tarjeta-listado {
     display: flex;
     flex-direction: column;
-    width: 260px;
-    min-height: 250px;
+    width: 16.25rem;
+    min-width: 0;
+    min-height: 15.625rem;
     height: auto;
     overflow: hidden;
-    box-sizing: border-box;
-    border-radius: 12px;
+    border-radius: var(--radio-formulario);
     background-color: var(--color-tarjeta);
-    box-shadow: 0 3px 10px rgb(0 0 0 / 10%);
+    box-shadow: var(--sombra-media);
     cursor: pointer;
     transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        transform var(--transicion-rapida),
+        box-shadow var(--transicion-rapida);
 }
 
 .tarjeta-listado:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 7px 18px rgb(0 0 0 / 15%);
+    transform: translateY(-0.25rem);
+    box-shadow: var(--sombra-fuerte);
 }
 
 .tarjeta-listado:focus-within {
-    outline: 2px solid var(--color-principal, #3498db);
+    outline: 2px solid var(--color-primario);
     outline-offset: 3px;
 }
 
@@ -154,44 +144,45 @@ p {
 
 .imagen-contenedor {
     width: 100%;
-    height: 220px;
+    height: 13.75rem;
     overflow: hidden;
     flex-shrink: 0;
 }
 
 .imagen-contenedor img {
-    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.tarjeta-listado .nombre,
-.nombre {
+.tarjeta-listado .nombre {
     margin: 0.8rem 1rem 0.4rem;
     color: var(--color-texto);
+    font-family: var(--fuente-titulos);
     font-size: 1.3rem;
     font-weight: 700;
+    line-height: 1.3;
     overflow-wrap: anywhere;
 }
 
-.detalle,
-.detalle-secundario {
+.tarjeta-listado .detalle,
+.tarjeta-listado .detalle-secundario {
     margin: 0.25rem 1rem;
-    color: var(--color-texto-secundario, #666);
+    color: var(--color-texto-secundario);
+    font-family: var(--fuente-principal);
     font-size: 0.95rem;
     overflow-wrap: anywhere;
 }
 
-.detalle:last-child,
-.detalle-secundario:last-child {
+.tarjeta-listado .detalle:last-child,
+.tarjeta-listado .detalle-secundario:last-child {
     margin-bottom: 1rem;
 }
 
-/* Enlaces dentro de los listados */
+/* ENLACES DENTRO DE LOS LISTADOS */
 
 .listado p a {
-    color: var(--color-principal, #3498db);
+    color: var(--color-primario);
     text-decoration: none;
 }
 
@@ -212,24 +203,23 @@ p {
 .boton-ver,
 .boton-mensaje {
     display: inline-block;
-    box-sizing: border-box;
     padding: 0.7rem 1.2rem;
     border: none;
-    border-radius: 8px;
-    background-color: var(--color-principal, #3498db);
-    color: #fff;
+    border-radius: var(--radio-pequeno);
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
     font: inherit;
     font-weight: 600;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: filter 0.2s ease;
+    transition: background var(--transicion-rapida);
 }
 
 .enlaces a:hover,
 .boton-ver:hover,
 .boton-mensaje:hover {
-    filter: brightness(0.9);
+    background-color: var(--color-primario-hover);
 }
 
 /* ================================
@@ -248,15 +238,15 @@ p {
 .formulario-accion button {
     padding: 0.6rem 0.9rem;
     border: none;
-    border-radius: 8px;
-    background-color: var(--color-principal, #3498db);
-    color: #fff;
+    border-radius: var(--radio-pequeno);
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
     font: inherit;
     cursor: pointer;
 }
 
 .formulario-accion button:hover {
-    filter: brightness(0.9);
+    background-color: var(--color-primario-hover);
 }
 
 /* ================================
@@ -273,7 +263,7 @@ p {
 .tarjetas-mensajes .tarjeta-listado {
     width: 100%;
     max-width: none;
-    min-height: auto;
+    min-height: 0;
     height: auto;
     padding: 1rem;
     overflow-wrap: anywhere;
@@ -301,20 +291,20 @@ p {
 
 .tarjetas-usuarios {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 260px);
+    grid-template-columns: repeat(auto-fit, 16.25rem);
     justify-content: center;
     align-items: stretch;
     gap: 1.5rem;
 }
 
 .tarjetas-usuarios .tarjeta-listado {
-    width: 260px;
-    min-height: 420px;
-    height: 500px;
+    width: 16.25rem;
+    min-height: 26.25rem;
+    height: 31.25rem;
 }
 
 .tarjetas-usuarios .imagen-contenedor {
-    height: 220px;
+    height: 13.75rem;
 }
 
 .tarjetas-usuarios .nombre {
@@ -343,16 +333,16 @@ p {
 .acciones-usuario a {
     display: block;
     padding: 0.65rem 0.8rem;
-    border-radius: 8px;
-    background-color: var(--color-principal, #3498db);
-    color: #fff;
+    border-radius: var(--radio-pequeno);
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
     font-weight: 600;
     text-align: center;
     text-decoration: none;
 }
 
 .acciones-usuario a:hover {
-    filter: brightness(0.9);
+    background-color: var(--color-primario-hover);
 }
 
 /* ================================
@@ -362,20 +352,19 @@ p {
 .mensaje-vacio,
 .sin-resultados {
     width: 100%;
-    box-sizing: border-box;
     padding: 1.5rem;
-    border-radius: 10px;
-    background-color: #fff;
+    border-radius: var(--radio-formulario);
+    background-color: var(--color-tarjeta);
     color: var(--color-texto);
     text-align: center;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+    box-shadow: var(--sombra-media);
 }
 
 /* ================================
    RESPONSIVE
 ================================ */
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     .listado {
         padding-right: 0.5rem;
         padding-left: 0.5rem;
@@ -393,7 +382,7 @@ p {
 
     .tarjetas-grid,
     .tarjetas-usuarios {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 260px));
+        grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 16.25rem));
     }
 
     .tarjeta-listado,
@@ -402,7 +391,7 @@ p {
     }
 
     .tarjeta-listado .imagen-contenedor {
-        height: 200px;
+        height: 12.5rem;
     }
 
     .tarjetas-mensajes .tarjeta-listado {
@@ -415,11 +404,11 @@ p {
 
     .enlaces a {
         width: 100%;
-        max-width: 320px;
+        max-width: 20rem;
     }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 25rem) {
     .tarjetas-grid,
     .tarjetas-usuarios {
         grid-template-columns: minmax(0, 1fr);
@@ -432,6 +421,6 @@ p {
 
     .tarjetas-usuarios .tarjeta-listado {
         height: auto;
-        min-height: 420px;
+        min-height: 26.25rem;
     }
 }

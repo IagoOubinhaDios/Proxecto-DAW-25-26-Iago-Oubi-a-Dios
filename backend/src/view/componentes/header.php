@@ -2,10 +2,7 @@
 
     <div class="branding" onclick="window.location.href='/animales'">
 
-        <img
-            class="logo"
-            src="/assets/img/LogoPawtnersFurever.png"
-            alt="Logo PawtnersFurever">
+        <img class="logo" src="/assets/img/LogoPawtnersFurever.png" alt="Logo PawtnersFurever">
 
         <div class="titulo-app">
             PawtnersFurever
@@ -15,23 +12,15 @@
 
     <div class="menu-usuario">
 
-        <button
-            type="button"
-            class="boton-usuario"
-            id="botonUsuario">
+        <button type="button" class="boton-usuario" id="botonUsuario">
 
-            <img
-                class="icono-usuario"
-                src="<?= !empty($_SESSION['usuario']['fotografia'])
-                    ? '/uploads/' . $_SESSION['usuario']['fotografia']
-                    : '/assets/img/UsuarioGenerico.png' ?>"
-                alt="Usuario">
+            <img class="icono-usuario" src="<?= !empty($_SESSION['usuario']['fotografia'])
+                ? '/uploads/' . $_SESSION['usuario']['fotografia']
+                : '/assets/img/UsuarioGenerico.png' ?>" alt="Usuario">
 
         </button>
 
-        <div
-            class="dropdown-usuario"
-            id="dropdownUsuario">
+        <div class="dropdown-usuario" id="dropdownUsuario">
 
             <div class="usuario-info">
 
@@ -109,20 +98,15 @@
 
                 <?php endif; ?>
 
-                <form
-                    method="POST"
-                    action="/logout"
-                    class="form-logout">
-
-                    <button
-                        type="submit"
-                        class="cerrar-sesion">
-                        Cerrar sesión
-                    </button>
-
-                </form>
-
             <?php endif; ?>
+
+            <form method="POST" action="/logout" class="form-logout">
+
+                <button type="submit" class="cerrar-sesion">
+                    Cerrar sesión
+                </button>
+
+            </form>
 
         </div>
 

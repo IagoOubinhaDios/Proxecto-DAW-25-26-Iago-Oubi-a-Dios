@@ -11,24 +11,26 @@ if (isset($_SESSION['usuario'])) {
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
-    <link rel="stylesheet" href="/css/login.css">
-    <link rel="stylesheet" href="/css/layout.css">
-    <link rel="stylesheet" href="/css/informacion.css">
+    <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <link rel="stylesheet" href="/css/mensajes.css">
+    <link rel="stylesheet" href="/css/informacion.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
+
     <header class="cabecera"></header>
     <main class="login">
 
         <!-- CABECERA -->
 
         <div class="cabecera-login">
-            <img class="vector" src="view/img/LogoPawtnersFurever3.png" />
+            <img class="vector" src="assets/img/LogoPawtnersFurever3.png" />
 
             <div class="nombre_aplicacion">
                 <p>Pawtners</p>

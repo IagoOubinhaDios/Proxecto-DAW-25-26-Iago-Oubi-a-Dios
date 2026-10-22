@@ -588,16 +588,16 @@ $boton = $data['boton'] ?? $boton;
         <?= $esc($titulo) ?>
     </title>
 
+    <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/variables.css">
-    <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/mensajes.css">
     <link rel="stylesheet" href="/css/formulario.css">
     <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
@@ -780,12 +780,13 @@ $boton = $data['boton'] ?? $boton;
         <?php endif; ?>
     </form>
 
-    <?php include __DIR__ . '/componentes/footer.php'; ?>
-
     <?php if ($tipo === 'usuario'): ?>
         <script src="/js/usuario.js"></script>
     <?php endif; ?>
 
     </main>
+
+    <?php include __DIR__ . '/componentes/footer.php'; ?>
+    
 </body>
 </html>

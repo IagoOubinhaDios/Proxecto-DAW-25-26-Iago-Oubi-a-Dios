@@ -1,22 +1,3 @@
-/* RESET */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-/* BODY */
-
-body {
-    background: #434343;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    min-height: 100vh;
-    margin-bottom: 50px;
-}
-
 
 /* CONTENEDOR PRINCIPAL */
 
@@ -31,8 +12,8 @@ body {
 
 .cabecera {
     width: 100%;
-    background: #164730;
-    padding: 20px;
+    padding: 1.25rem;
+    background-color: var(--color-header);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -43,21 +24,22 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 1.25rem;
 }
 
 .vector {
-    width: 100px;
-    margin-bottom: 5px;
+    width: 6.25rem;
+    max-width: 100%;
+    margin-bottom: 0.3125rem;
 }
-
 
 .nombre_aplicacion {
     text-align: center;
-    font-size: 40px;
-    font-family: "JacquesFrancois-Regular", serif;
+    font-size: 2.5rem;
+    font-family: var(--fuente-marca);
     line-height: 1.1;
 }
+
 
 
 /* CONTENEDOR LOGIN */
@@ -65,12 +47,12 @@ body {
 .login-box {
     margin-top: 25%;
     width: 100%;
-    max-width: 420px;
-    margin: 50px auto;
+    max-width: 26.25rem;
+    margin: 3.125rem auto;
     background: #ffffff;
-    border-radius: 25px;
-    border: 2px solid #227cd0;
-    padding: 40px 30px;
+    border-radius: 1.5625rem;
+    border: 0.125rem solid #227cd0;
+    padding: 2.5rem 1.875rem;
     display: flex;
     flex-direction: column;
 }
@@ -80,8 +62,8 @@ body {
 
 .login-box h2 {
     text-align: center;
-    margin-bottom: 30px;
-    font-size: 30px;
+    margin-bottom: 1.875rem;
+    font-size: 1.875rem;
 }
 
 
@@ -90,14 +72,14 @@ body {
 .login-box form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 0.9375rem;
 }
 
 
 /* LABELS */
 
 .login-box label {
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: bold;
 }
 
@@ -107,9 +89,9 @@ body {
 .login-box input {
     background: #d9d9d9;
     border: none;
-    border-radius: 15px;
-    padding: 15px;
-    font-size: 16px;
+    border-radius: 0.9375rem;
+    padding: 0.9375rem;
+    font-size: 1rem;
     outline: none;
 }
 
@@ -117,13 +99,13 @@ body {
 /* BOTON */
 
 .login-box button {
-    margin-top: 15px;
+    margin-top: 0.9375rem;
     background: #227cd0;
     border: none;
-    border-radius: 15px;
-    padding: 16px;
+    border-radius: 0.9375rem;
+    padding: 1rem;
     color: white;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
@@ -138,13 +120,13 @@ body {
 /* LINK COMO BOTON */
 
 .login-box .btn-register {
-    margin-top: 5px;
+    margin-top: 0.3125rem;
     background: #227cd0;
     border: none;
-    border-radius: 15px;
-    padding: 16px;
+    border-radius: 0.9375rem;
+    padding: 1rem;
     color: white;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
@@ -162,10 +144,10 @@ body {
 /* ERROR */
 
 .error {
-    margin-top: 20px;
+    margin-top: 1.25rem;
     background: #d64545;
-    padding: 14px;
-    border-radius: 12px;
+    padding: 0.875rem;
+    border-radius: 0.75rem;
     text-align: center;
     font-weight: bold;
 }
@@ -176,8 +158,8 @@ body {
 .logos-twitter,
 .ic-outline-email,
 .group {
-    width: 42px;
-    height: 42px;
+    width: 2.625rem;
+    height: 2.625rem;
 }
 
 
@@ -186,16 +168,16 @@ body {
 @media (max-width: 600px) {
 
     .nombre_aplicacion {
-        font-size: 30px;
+        font-size: 1.875rem;
     }
 
     .login-box {
-        margin: 30px 20px;
-        padding: 30px 20px;
+        margin: 1.875rem 1.25rem;
+        padding: 1.875rem 1.25rem;
     }
 
     .login-box h2 {
-        font-size: 26px;
+        font-size: 1.625rem;
     }
 
 }

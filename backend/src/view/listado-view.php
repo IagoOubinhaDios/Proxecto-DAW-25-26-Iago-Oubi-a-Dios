@@ -122,16 +122,16 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
         <?= $esc($titulo) ?>
     </title>
 
+    <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/variables.css">
     <link rel="stylesheet" href="/css/layout.css">
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/listado.css">
+    <link rel="stylesheet" href="/css/mensajes.css">
     <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
