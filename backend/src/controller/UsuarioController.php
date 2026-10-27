@@ -82,7 +82,7 @@ class UsuarioController extends Controller
                 );
                 return;
             }
-            $this->vista->showView("detalle", [ 'tipo' => 'usuario', 'usuario' => $usuario]);
+            $this->vista->showView("detalle", ['tipo' => 'usuario', 'usuario' => $usuario]);
         } catch (\Throwable $th) {
             error_log("UsuarioController->show() " . $th->getMessage());
             $this->vista->showView(
@@ -122,7 +122,6 @@ class UsuarioController extends Controller
         $telefono = trim($_POST['telefono'] ?? '');
         $localizacion = trim($_POST['ubicacion'] ?? '');
         $id_tipo = (int) ($_POST['id_tipo'] ?? 0);
-        $fotografia = null;
         $id_refugio = empty($_POST['id_refugio']) ? null : (int) $_POST['id_refugio'];
         if ($nombre_usuario === '') {
             $errores[] = "Nombre usuario vacío";
@@ -136,20 +135,42 @@ class UsuarioController extends Controller
         if ($id_tipo <= 0) {
             $errores[] = "Tipo usuario inválido";
         }
-        if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] === UPLOAD_ERR_OK) {
+
+
+        $fotografia = null;
+
+        if (
+            isset($_FILES['fotografia']) &&
+            $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+        ) {
             $nombreTmp = $_FILES['fotografia']['tmp_name'];
-            $nombreArchivo = time() . "_" . basename($_FILES['fotografia']['name']);
-            $rutaDestino = __DIR__ . "/../uploads/usuarios/" . $nombreArchivo;
+
+            $nombreArchivo =
+                time() . "_" .
+                basename($_FILES['fotografia']['name']);
+
+            // Ruta física: backend/uploads/usuarios/
+            $directorio =
+                dirname(__DIR__, 2) . "/uploads/usuarios/";
+
+            if (!is_dir($directorio)) {
+                mkdir($directorio, 0755, true);
+            }
+
+            $rutaDestino = $directorio . $nombreArchivo;
+
             if (move_uploaded_file($nombreTmp, $rutaDestino)) {
-                $fotografia = "usuarios/" . $nombreArchivo;
+                $fotografia = $nombreArchivo;
             }
         }
+
         if (!empty($errores)) {
             $refugios = RefugioModel::getRefugiosSinCuenta();
             $this->vista->showView("formulario", ['tipo' => 'usuario', "errores" => $errores, "refugios" => $refugios]);
             return;
         }
-        $usuario = new UsuarioVo(null, $nombre_usuario, $nombre, $apellidos, $email, $contrasena, $telefono, $localizacion, $id_tipo, 'Activo', $fotografia, date('Y-m-d H:i:s'), false, $id_refugio);
+        $usuario = new UsuarioVo(null, $nombre_usuario, $nombre, $apellidos, $email, $contrasena, $telefono, $localizacion, $id_tipo, 'Activo', date('Y-m-d H:i:s'), false, $id_refugio);
+        $usuario->setFotografia($fotografia);
         if (!UsuarioModel::add($usuario)) {
             $this->vista->showView(
                 "formulario",
@@ -192,12 +213,29 @@ class UsuarioController extends Controller
             }
 
             $fotografia = $usuarioActual->getFotografia();
-            if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] === UPLOAD_ERR_OK) {
+
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
                 $nombreTmp = $_FILES['fotografia']['tmp_name'];
-                $nombreArchivo = time() . "_" . basename($_FILES['fotografia']['name']);
-                $rutaDestino = __DIR__ . "/../uploads/usuarios/" . $nombreArchivo;
+
+                $nombreArchivo =
+                    time() . "_" .
+                    basename($_FILES['fotografia']['name']);
+
+                // Ruta física: backend/uploads/usuarios/
+                $directorio =
+                    dirname(__DIR__, 2) . "/uploads/usuarios/";
+
+                if (!is_dir($directorio)) {
+                    mkdir($directorio, 0755, true);
+                }
+
+                $rutaDestino = $directorio . $nombreArchivo;
+
                 if (move_uploaded_file($nombreTmp, $rutaDestino)) {
-                    $fotografia = "usuarios/" . $nombreArchivo;
+                    $fotografia = $nombreArchivo;
                 }
             }
 

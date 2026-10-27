@@ -13,7 +13,6 @@
 .titulo-pagina {
     margin: 2rem 0;
     color: var(--color-titulo);
-    font-family: var(--fuente-titulos);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     line-height: 1.2;
@@ -63,7 +62,6 @@
 .nombre,
 .nombre-animal {
     color: var(--color-titulo);
-    font-family: var(--fuente-titulos);
     font-weight: 700;
 }
 
@@ -111,7 +109,6 @@
 
 .grupo-formulario label {
     color: var(--color-texto);
-    font-family: var(--fuente-principal);
     font-weight: 600;
 }
 
@@ -133,7 +130,6 @@
     color: var(--color-texto);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-pequeno);
-    font-family: var(--fuente-principal);
     font-size: 1rem;
     transition:
         border-color var(--transicion-rapida),
@@ -202,7 +198,6 @@
     padding: 0.75rem 1rem;
     border: none;
     border-radius: var(--radio-pequeno);
-    font-family: var(--fuente-principal);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
@@ -266,7 +261,6 @@
 .texto-error {
     margin: 0.3rem 0;
     color: var(--color-error-texto);
-    font-family: var(--fuente-principal);
     font-weight: 500;
     overflow-wrap: anywhere;
 }

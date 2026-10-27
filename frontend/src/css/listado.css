@@ -8,6 +8,7 @@
     width: min(75rem, 95%);
     margin: 0 auto;
     padding: var(--espaciado-lg) var(--espaciado-sm) var(--padding-footer);
+    
 }
 
 .cabecera-listado {
@@ -142,6 +143,23 @@
     padding: 1.2rem;
 }
 
+.imagen-animal-comentarios {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.imagen-animal-comentarios img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
 .imagen-contenedor {
     width: 100%;
     height: 13.75rem;
@@ -152,7 +170,6 @@
 .imagen-contenedor img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
 }
 
 .tarjeta-listado .nombre {
@@ -169,7 +186,6 @@
 .tarjeta-listado .detalle-secundario {
     margin: 0.25rem 1rem;
     color: var(--color-texto-secundario);
-    font-family: var(--fuente-principal);
     font-size: 0.95rem;
     overflow-wrap: anywhere;
 }

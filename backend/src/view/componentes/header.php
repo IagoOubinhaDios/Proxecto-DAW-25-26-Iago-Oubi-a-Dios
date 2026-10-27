@@ -15,7 +15,7 @@
         <button type="button" class="boton-usuario" id="botonUsuario">
 
             <img class="icono-usuario" src="<?= !empty($_SESSION['usuario']['fotografia'])
-                ? '/uploads/' . $_SESSION['usuario']['fotografia']
+                ? '/uploads/usuarios/' . $_SESSION['usuario']['fotografia']
                 : '/assets/img/UsuarioGenerico.png' ?>" alt="Usuario">
 
         </button>

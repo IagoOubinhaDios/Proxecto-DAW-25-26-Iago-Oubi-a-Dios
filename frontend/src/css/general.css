@@ -17,14 +17,21 @@ html {
     scroll-behavior: smooth;
 }
 
+html,
+body {
+    min-height: 100%;
+}
+
 body {
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background-color: var(--color-fondo);
     color: var(--color-texto);
-    font-family: var(--fuente-principal);
     font-size: 1rem;
     line-height: 1.6;
 }
+
 
 /* =========================
    TITULOS

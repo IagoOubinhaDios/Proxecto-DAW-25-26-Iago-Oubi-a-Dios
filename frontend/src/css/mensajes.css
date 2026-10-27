@@ -14,8 +14,7 @@
     padding: var(--espaciado-md);
 
     border-radius: 0.75rem;
-
-    font-family: var(--fuente-principal);
+    
     line-height: 1.5;
 }
 

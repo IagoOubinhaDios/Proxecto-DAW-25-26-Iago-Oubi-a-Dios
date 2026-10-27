@@ -413,9 +413,8 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                 <?php if (is_object($animal)): ?>
 
-                    <div style="text-align: center; margin-bottom: 2rem;">
-                        <img src="<?= $esc($foto($animal->getFotografia(), 'animales')) ?>" alt="<?= $esc($animal->getNombre()) ?>"
-                            style="width: 100%; max-width: 260px; max-height: 220px; object-fit: cover; border-radius: 12px;">
+                    <div class="imagen-animal-comentarios">
+                        <img src="<?= $esc($foto($animal->getFotografia(), 'animales')) ?>" alt="<?= $esc($animal->getNombre()) ?>">
                     </div>
 
                 <?php endif; ?>
@@ -974,7 +973,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                                 ? (
                                     str_starts_with((string) $fotografia, '/')
                                     ? $fotografia
-                                    : '/uploads/' . ltrim((string) $fotografia, '/')
+                                    : '/uploads/usuarios/' . ltrim((string) $fotografia, '/')
                                 )
                                 : '/assets/img/UsuarioGenerico.png';
                             ?>
