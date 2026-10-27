@@ -138,9 +138,9 @@
     resize: vertical;
 }
 
-.detalle-input:focus,
-.detalle-textarea:focus,
-.detalle-select:focus {
+.detalle-input:focus-visible,
+.detalle-textarea:focus-visible,
+.detalle-select:focus-visible {
     outline: none;
     border-color: var(--color-primario);
     box-shadow: 0 0 0 0.1875rem rgba(37, 99, 235, 0.15);
@@ -358,4 +358,6 @@
         gap: var(--espaciado-md);
     }
 }
+
+
 

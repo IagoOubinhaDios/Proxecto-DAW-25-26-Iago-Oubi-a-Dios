@@ -10,7 +10,7 @@
 
 /* CABECERA */
 
-.cabecera {
+.login .cabecera {
     width: 100%;
     padding: 1.25rem;
     background-color: var(--color-header);
@@ -45,7 +45,6 @@
 /* CONTENEDOR LOGIN */
 
 .login-box {
-    margin-top: 25%;
     width: 100%;
     max-width: 26.25rem;
     margin: 3.125rem auto;

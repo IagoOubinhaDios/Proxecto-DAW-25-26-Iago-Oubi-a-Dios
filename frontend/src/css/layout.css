@@ -110,7 +110,7 @@
 
 /* INFO */
 
-.usuario-info {
+.dropdown-usuario .usuario-info {
     padding: var(--espaciado-md);
 
     background: var(--color-dropdown-info);
