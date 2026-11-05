@@ -874,7 +874,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             case 'usuarios':
                 ?>
 
-                <form action="/usuarios" method="GET" class="formulario-filtros">
+                <form action="/usuarios" method="GET" class="formulario-filtros" id="filtros-usuarios">
 
                     <div class="campo-filtro">
                         <label for="nombre">Nombre</label>
@@ -897,23 +897,18 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     </div>
 
                     <div class="campo-filtro">
-                        <label for="localidad">Localidad</label>
-                        <input type="text" id="localidad" name="localidad" value="<?= $esc($_GET['localidad'] ?? '') ?>">
+                        <label for="localizacion">Localidad</label>
+                        <input type="text" id="localizacion" name="localizacion"
+                            value="<?= $esc($_GET['localizacion'] ?? '') ?>">
                     </div>
 
                     <div class="campo-filtro">
-                        <label for="tipo">Tipo de usuario</label>
-                        <select id="tipo" name="tipo">
+                        <label for="id_tipo">Tipo de usuario</label>
+                        <select id="id_tipo" name="id_tipo">
                             <option value="">Todos</option>
-                            <option value="1" <?= (string) ($_GET['tipo'] ?? '') === '1' ? 'selected' : '' ?>>
-                                Administrador
-                            </option>
-                            <option value="2" <?= (string) ($_GET['tipo'] ?? '') === '2' ? 'selected' : '' ?>>
-                                Usuario
-                            </option>
-                            <option value="3" <?= (string) ($_GET['tipo'] ?? '') === '3' ? 'selected' : '' ?>>
-                                Refugio
-                            </option>
+                            <option value="1">Administrador</option>
+                            <option value="2">Usuario</option>
+                            <option value="3">Refugio</option>
                         </select>
                     </div>
 
@@ -921,117 +916,116 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                         <label for="estado">Estado</label>
                         <select id="estado" name="estado">
                             <option value="">Todos</option>
-                            <option value="activo" <?= ($_GET['estado'] ?? '') === 'activo' ? 'selected' : '' ?>>
-                                Activo
-                            </option>
-                            <option value="inactivo" <?= ($_GET['estado'] ?? '') === 'inactivo' ? 'selected' : '' ?>>
-                                Inactivo
-                            </option>
-                            <option value="bloqueado" <?= ($_GET['estado'] ?? '') === 'bloqueado' ? 'selected' : '' ?>>
-                                Bloqueado
-                            </option>
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                            <option value="bloqueado">Bloqueado</option>
                         </select>
                     </div>
 
                     <button type="submit">Filtrar</button>
 
+                    <button type="reset">Limpiar</button>
+
                 </form>
 
-                <?php if (empty($usuarios)): ?>
+                <div id="resultados-usuarios" data-id-sesion="<?= (int) ($_SESSION['usuario']['id'] ?? 0) ?>">
 
-                    <p class="sin-resultados">
-                        No hay usuarios.
-                    </p>
+                    <?php if (empty($usuarios)): ?>
 
-                <?php else: ?>
+                        <p class="sin-resultados">
+                            No se encontraron usuarios.
+                        </p>
 
-                    <div class="tarjetas-usuarios">
+                    <?php else: ?>
 
-                        <?php foreach ($usuarios as $row): ?>
+                        <div class="tarjetas-usuarios">
 
-                            <?php
-                            $idUsuario = (int) $campoUsuario(
-                                $row,
-                                'id_usuario',
-                                'getIdUsuario',
-                                $campoUsuario($row, 'id', 'getId', 0)
-                            );
+                            <?php foreach ($usuarios as $row): ?>
 
-                            $nombreUsuario = $campoUsuario(
-                                $row,
-                                'nombre_usuario',
-                                'getNombreUsuario',
-                                ''
-                            );
+                                <?php
+                                $idUsuario = (int) $campoUsuario(
+                                    $row,
+                                    'id_usuario',
+                                    'getIdUsuario',
+                                    $campoUsuario($row, 'id', 'getId', 0)
+                                );
 
-                            $nombre = $campoUsuario($row, 'nombre', 'getNombre', '');
-                            $apellidos = $campoUsuario($row, 'apellidos', 'getApellidos', '');
-                            $email = $campoUsuario($row, 'email', 'getEmail', '');
-                            $fotografia = $campoUsuario($row, 'fotografia', 'getFotografia', '');
+                                $nombreUsuario = $campoUsuario(
+                                    $row,
+                                    'nombre_usuario',
+                                    'getNombreUsuario',
+                                    ''
+                                );
 
-                            $fotoUsuario = $fotografia
-                                ? (
-                                    str_starts_with((string) $fotografia, '/')
-                                    ? $fotografia
-                                    : '/uploads/usuarios/' . ltrim((string) $fotografia, '/')
-                                )
-                                : '/assets/img/UsuarioGenerico.png';
-                            ?>
+                                $nombre = $campoUsuario($row, 'nombre', 'getNombre', '');
+                                $apellidos = $campoUsuario($row, 'apellidos', 'getApellidos', '');
+                                $email = $campoUsuario($row, 'email', 'getEmail', '');
+                                $fotografia = $campoUsuario($row, 'fotografia', 'getFotografia', '');
 
-                            <article class="tarjeta-listado">
+                                $fotoUsuario = $fotografia
+                                    ? (
+                                        str_starts_with((string) $fotografia, '/')
+                                        ? $fotografia
+                                        : '/uploads/usuarios/' . ltrim((string) $fotografia, '/')
+                                    )
+                                    : '/assets/img/UsuarioGenerico.png';
+                                ?>
 
-                                <div class="imagen-contenedor">
-                                    <img src="<?= $esc($fotoUsuario) ?>" alt="<?= $esc($nombreUsuario) ?>">
-                                </div>
+                                <article class="tarjeta-listado">
 
-                                <h2 class="nombre">
-                                    <?= $esc($nombreUsuario) ?>
-                                </h2>
+                                    <div class="imagen-contenedor">
+                                        <img src="<?= $esc($fotoUsuario) ?>" alt="<?= $esc($nombreUsuario) ?>">
+                                    </div>
 
-                                <div class="usuario-info">
+                                    <h2 class="nombre">
+                                        <?= $esc($nombreUsuario) ?>
+                                    </h2>
 
-                                    <p>
-                                        <strong>Nombre:</strong>
-                                        <?= $esc($nombre) ?>
-                                    </p>
+                                    <div class="usuario-info">
 
-                                    <p>
-                                        <strong>Apellidos:</strong>
-                                        <?= $esc($apellidos) ?>
-                                    </p>
+                                        <p>
+                                            <strong>Nombre:</strong>
+                                            <?= $esc($nombre) ?>
+                                        </p>
 
-                                    <p>
-                                        <strong>Email:</strong>
-                                        <?= $esc($email) ?>
-                                    </p>
+                                        <p>
+                                            <strong>Apellidos:</strong>
+                                            <?= $esc($apellidos) ?>
+                                        </p>
 
-                                </div>
+                                        <p>
+                                            <strong>Email:</strong>
+                                            <?= $esc($email) ?>
+                                        </p>
 
-                                <div class="acciones-usuario">
+                                    </div>
 
-                                    <a href="/usuarios/<?= $idUsuario ?>">
-                                        Ver perfil
-                                    </a>
+                                    <div class="acciones-usuario">
 
-                                    <?php
-                                    $idSesion = (int) ($_SESSION['usuario']['id'] ?? 0);
-                                    ?>
-
-                                    <?php if ($idSesion !== $idUsuario): ?>
-                                        <a href="/usuarios/<?= $idUsuario ?>/mensajes/add">
-                                            Mensaje
+                                        <a href="/usuarios/<?= $idUsuario ?>">
+                                            Ver perfil
                                         </a>
-                                    <?php endif; ?>
 
-                                </div>
+                                        <?php
+                                        $idSesion = (int) ($_SESSION['usuario']['id'] ?? 0);
+                                        ?>
 
-                            </article>
+                                        <?php if ($idSesion !== $idUsuario): ?>
+                                            <a href="/usuarios/<?= $idUsuario ?>/mensajes/add">
+                                                Mensaje
+                                            </a>
+                                        <?php endif; ?>
 
-                        <?php endforeach; ?>
+                                    </div>
 
-                    </div>
+                                </article>
 
-                <?php endif; ?>
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+                </div>
 
                 <?php
                 break;
@@ -1053,5 +1047,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
     <?php include __DIR__ . '/componentes/footer.php'; ?>
 
 </body>
+
+<script src="/js/usuarios.js" defer></script>
 
 </html>

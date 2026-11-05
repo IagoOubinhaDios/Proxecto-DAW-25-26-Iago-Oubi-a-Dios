@@ -781,7 +781,7 @@ $boton = $data['boton'] ?? $boton;
     </form>
 
     <?php if ($tipo === 'usuario'): ?>
-        <script src="/js/usuario.js"></script>
+        <script src="/js/usuarios.js"></script>
     <?php endif; ?>
 
     </main>

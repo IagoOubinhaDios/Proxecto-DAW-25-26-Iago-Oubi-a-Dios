@@ -210,8 +210,6 @@ $titulo = match ($tipo) {
                            <?= $permisoModificar ? 'disabled' : '' ?>>
                 </div>
 
-                <?php include __DIR__ . '/componentes/informacion.php'; ?>
-
                 <div class="detalle-grupo-doble">
                     <div class="detalle-grupo">
                         <label class="detalle-label">Especie</label>
@@ -330,6 +328,8 @@ $titulo = match ($tipo) {
                         <button type="submit" class="detalle-boton">Modificar</button>
                     </div>
                 <?php endif; ?>
+
+                <?php include __DIR__ . '/componentes/informacion.php'; ?>
             </form>
 
             <div class="detalle-acciones">
@@ -392,8 +392,6 @@ $titulo = match ($tipo) {
             <section class="detalle-tarjeta">
                 <h1 class="detalle-titulo">Detalles de la adopción</h1>
 
-                <?php include __DIR__ . '/componentes/informacion.php'; ?>
-
                 <div class="detalle-info">
                     <p><strong>Animal:</strong> <?= htmlspecialchars($animal->getNombre()) ?></p>
                     <p><strong>Refugio:</strong> <?= htmlspecialchars($refugio->getNombre()) ?></p>
@@ -410,6 +408,8 @@ $titulo = match ($tipo) {
                 </div>
 
                 <div class="detalle-acciones">
+
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
                     <?php if ($adopcion->getIdEstado() == 1): ?>
                         <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>/estado/2">
                             <input type="hidden" name="_method" value="PATCH">
@@ -444,6 +444,7 @@ $titulo = match ($tipo) {
                                 Eliminar adopción
                             </button>
                         </form>
+                        
                     <?php endif; ?>
 
                     <a class="detalle-boton detalle-boton-secundario"
@@ -465,8 +466,6 @@ $titulo = match ($tipo) {
                 <h1 class="detalle-titulo">
                     Comentario de <?= htmlspecialchars($usuario->getNombreUsuario()) ?>
                 </h1>
-
-                <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                 <div class="detalle-tarjeta detalle-animal-comentario">
                     <img class="detalle-imagen imagen-animal-comentario"
@@ -500,6 +499,8 @@ $titulo = match ($tipo) {
                             <button type="submit" class="detalle-boton">Modificar</button>
                         </div>
                     <?php endif; ?>
+
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
                 </form>
 
                 <div class="detalle-acciones">
@@ -537,8 +538,6 @@ $titulo = match ($tipo) {
                                <?= !$permisoModificar ? 'disabled' : '' ?>>
                     </div>
 
-                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
-
                     <div class="detalle-grupo">
                         <label class="detalle-label">Descripción</label>
                         <textarea class="detalle-textarea" name="descripcion"
@@ -565,6 +564,8 @@ $titulo = match ($tipo) {
                             <button type="submit" class="detalle-boton">Modificar</button>
                         </div>
                     <?php endif; ?>
+
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
                 </form>
 
                 <div class="detalle-acciones">
@@ -666,8 +667,6 @@ $titulo = match ($tipo) {
                                <?= $permisoModificar ? 'disabled' : '' ?>>
                     </div>
 
-                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
-
                     <div class="detalle-grupo">
                         <label class="detalle-label" for="ciudad">Ciudad</label>
                         <input class="detalle-input" id="ciudad" name="ciudad" type="text"
@@ -732,6 +731,8 @@ $titulo = match ($tipo) {
                             <button class="detalle-boton" type="submit">Modificar</button>
                         </div>
                     <?php endif; ?>
+
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
                 </form>
 
                 <div class="detalle-acciones">
@@ -793,8 +794,6 @@ $titulo = match ($tipo) {
                              onerror="this.onerror=null;this.src='/assets/img/UsuarioGenerico.png'"
                              alt="Foto de usuario">
                     </div>
-
-                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                     <div class="detalle-info usuario-info">
                         <h1 class="detalle-titulo"><?= htmlspecialchars($usuario->getNombreUsuario()) ?></h1>
@@ -894,6 +893,8 @@ $titulo = match ($tipo) {
                                 <button class="detalle-boton" type="submit">Modificar</button>
                             </div>
                         <?php endif; ?>
+
+                        <?php include __DIR__ . '/componentes/informacion.php'; ?>
                     </div>
                 </form>
 
@@ -930,6 +931,7 @@ $titulo = match ($tipo) {
 
 <?php include __DIR__ . '/componentes/footer.php'; ?>
 </body>
+<script src="/js/usuarios.js" defer></script>
 </html>
 
 
