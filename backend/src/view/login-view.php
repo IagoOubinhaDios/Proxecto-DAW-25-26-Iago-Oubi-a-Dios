@@ -1,8 +1,10 @@
 <?php
+
 if (isset($_SESSION['usuario'])) {
     header("Location: /animales");
     exit;
 }
+
 ?>
 
 <!DOCTYPE html>

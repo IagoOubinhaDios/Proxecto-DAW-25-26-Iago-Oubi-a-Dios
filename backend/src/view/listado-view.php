@@ -247,7 +247,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             case 'animales':
                 ?>
 
-                <form action="/animales" method="GET" class="formulario-filtros">
+                <form action="/animales" method="GET" class="formulario-filtros" id="filtros-animales">
 
                     <div class="campo-filtro">
                         <label for="nombre">Nombre</label>
@@ -341,63 +341,69 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                     <button type="submit">Filtrar</button>
 
+                    <button type="reset">Limpiar</button>
+
                 </form>
 
-                <?php if (empty($animales)): ?>
+                <div id="resultados-animales">
 
-                    <p class="mensaje-vacio">
-                        No hay animales con esos filtros.
-                    </p>
+                    <?php if (empty($animales)): ?>
 
-                <?php else: ?>
+                        <p class="mensaje-vacio">
+                            No hay animales con esos filtros.
+                        </p>
 
-                    <div class="tarjetas-grid">
+                    <?php else: ?>
 
-                        <?php foreach ($animales as $row): ?>
+                        <div class="tarjetas-grid">
 
-                            <article class="tarjeta-listado"
-                                onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>'">
+                            <?php foreach ($animales as $row): ?>
 
-                                <div class="imagen-contenedor">
-                                    <img src="<?= $esc($foto($row->getFotografia(), 'animales')) ?>"
-                                        alt="<?= $esc($row->getNombre()) ?>">
-                                </div>
+                                <article class="tarjeta-listado"
+                                    onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>'">
 
-                                <h2 class="nombre">
-                                    <?= $esc($row->getNombre()) ?>
-                                </h2>
+                                    <div class="imagen-contenedor">
+                                        <img src="<?= $esc($foto($row->getFotografia(), 'animales')) ?>"
+                                            alt="<?= $esc($row->getNombre()) ?>">
+                                    </div>
 
-                                <p class="detalle">
-                                    <?= $esc($row->getEspecie()) ?>
-                                    <?php if ($row->getRaza()): ?>
-                                        -
-                                        <?= $esc($row->getRaza()) ?>
-                                    <?php endif; ?>
-                                </p>
+                                    <h2 class="nombre">
+                                        <?= $esc($row->getNombre()) ?>
+                                    </h2>
 
-                                <p class="detalle">
-                                    Edad:
-                                    <?= $esc($row->getEdad()) ?>
-                                </p>
+                                    <p class="detalle">
+                                        <?= $esc($row->getEspecie()) ?>
+                                        <?php if ($row->getRaza()): ?>
+                                            -
+                                            <?= $esc($row->getRaza()) ?>
+                                        <?php endif; ?>
+                                    </p>
 
-                                <p class="detalle">
-                                    Sexo:
-                                    <?= $esc($row->getSexo()) ?>
-                                </p>
+                                    <p class="detalle">
+                                        Edad:
+                                        <?= $esc($row->getEdad()) ?>
+                                    </p>
 
-                            </article>
+                                    <p class="detalle">
+                                        Sexo:
+                                        <?= $esc($row->getSexo()) ?>
+                                    </p>
 
-                        <?php endforeach; ?>
+                                </article>
 
-                    </div>
+                            <?php endforeach; ?>
 
-                <?php endif; ?>
+                        </div>
 
-                <?php if (in_array($tipoUsuario, [1, 3], true)): ?>
-                    <div class="enlaces">
-                        <a href="/animales/add">Añadir animal</a>
-                    </div>
-                <?php endif; ?>
+                    <?php endif; ?>
+
+                    <?php if (in_array($tipoUsuario, [1, 3], true)): ?>
+                        <div class="enlaces">
+                            <a href="/animales/add">Añadir animal</a>
+                        </div>
+                    <?php endif; ?>
+
+                </div>
 
                 <?php
                 break;
@@ -593,6 +599,8 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     </div>
 
                     <button type="submit">Filtrar</button>
+
+                    <button type="reset">Limpiar</button>
 
                 </form>
 
@@ -804,6 +812,8 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     </div>
 
                     <button type="submit">Filtrar</button>
+
+                    <button type="reset">Limpiar</button>
 
                 </form>
 
@@ -1049,5 +1059,6 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 </body>
 
 <script src="/js/usuarios.js" defer></script>
+<script src="/js/animales.js" defer></script>
 
 </html>

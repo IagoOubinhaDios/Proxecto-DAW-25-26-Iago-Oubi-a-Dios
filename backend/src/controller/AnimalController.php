@@ -1,4 +1,5 @@
 <?php
+
 namespace controller;
 
 use core\Request;
@@ -21,7 +22,7 @@ class AnimalController extends Controller
         $this->request = new Request();
     }
 
-    public function index()
+    public function index(): void
     {
         try {
 
@@ -38,36 +39,83 @@ class AnimalController extends Controller
                 'id_estado' => $_GET['id_estado'] ?? null,
                 'id_refugio' => $_GET['id_refugio'] ?? null,
                 'especie' => $_GET['especie'] ?? null,
-                'sexo' => $_GET['sexo'] ?? null,
+                'sexo' => $_GET['sexo'] ?? null
             ];
 
             $animales = AnimalModel::getFilter($filters);
 
-            $refugios = RefugioModel::getFilter();
+            // Petición AJAX
+            if (($_GET['ajax'] ?? '') === '1') {
 
-            $estados = EstadosAnimalModel::get();
+                header('Content-Type: application/json; charset=utf-8');
 
+                if ($animales === null) {
+
+                    http_response_code(500);
+
+                    echo json_encode([
+                        'error' => 'No se pudieron obtener los animales'
+                    ]);
+
+                    return;
+                }
+
+                $datos = [];
+
+                foreach ($animales as $animal) {
+
+                    $datos[] = [
+                        'id_animal' => $animal->getIdAnimal(),
+                        'nombre' => $animal->getNombre(),
+                        'especie' => $animal->getEspecie(),
+                        'raza' => $animal->getRaza(),
+                        'edad' => $animal->getEdad(),
+                        'sexo' => $animal->getSexo(),
+                        'fotografia' => $animal->getFotografia()
+                    ];
+
+                }
+
+                echo json_encode($datos, JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
+
+            // Navegación normal
             $this->vista->showView(
-                "listado",
+                'listado',
                 [
                     'tipo' => 'animales',
-                    'animales' => $animales,
-                    'refugios' => $refugios,
-                    'estados' => $estados
+                    'animales' => $animales ?? [],
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get()
                 ]
             );
 
         } catch (\Throwable $th) {
 
-            error_log("AnimalController->index() " . $th->getMessage());
+            error_log('AnimalController->index() ' . $th->getMessage());
+
+            if (($_GET['ajax'] ?? '') === '1') {
+
+                http_response_code(500);
+
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'error' => 'Error al cargar los animales'
+                ]);
+
+                return;
+            }
 
             $this->vista->showView(
-                "listado",
+                'listado',
                 [
                     'tipo' => 'animales',
                     'animales' => [],
-                    'refugios' => [],
-                    'estados' => [],
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
                     'errores' => [
                         'Error al mostrar animales'
                     ]
@@ -94,12 +142,12 @@ class AnimalController extends Controller
             if (!$animal) {
 
                 $this->vista->showView(
-                    "listado",
+                    'listado',
                     [
                         'tipo' => 'animales',
                         'animales' => AnimalModel::getFilter(),
-                        'refugios' => RefugioModel::getFilter(),
-                        'estados' => EstadosAnimalModel::get(),
+                        'refugios' => $refugios,
+                        'estados' => $estados,
                         'errores' => [
                             'Animal no encontrado'
                         ]
@@ -110,7 +158,7 @@ class AnimalController extends Controller
             }
 
             $this->vista->showView(
-                "detalle",
+                'detalle',
                 [
                     'tipo' => 'animal',
                     'animal' => $animal,
@@ -123,17 +171,18 @@ class AnimalController extends Controller
 
         } catch (\Throwable $th) {
 
-            error_log("AnimalController->show() " . $th->getMessage());
+            error_log('AnimalController->show() ' . $th->getMessage());
 
             $this->vista->showView(
-                "detalle",
+                'detalle',
                 [
                     'tipo' => 'animal',
                     'animal' => AnimalModel::getById($idAnimal),
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
-                    'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
+                    'enfermedades_animal' =>
+                        AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
                     'errores' => [
                         $th->getMessage()
                     ]
@@ -147,7 +196,7 @@ class AnimalController extends Controller
         try {
 
             $this->vista->showView(
-                "formulario",
+                'formulario',
                 [
                     'tipo' => 'animal',
                     'refugios' => RefugioModel::getFilter(),
@@ -157,13 +206,10 @@ class AnimalController extends Controller
 
         } catch (\Throwable $th) {
 
-            error_log(
-                "AnimalController->create(): "
-                . $th->getMessage()
-            );
+            error_log('AnimalController->create(): ' . $th->getMessage());
 
             $this->vista->showView(
-                "formulario",
+                'formulario',
                 [
                     'tipo' => 'animal',
                     'refugios' => RefugioModel::getFilter(),
@@ -176,52 +222,27 @@ class AnimalController extends Controller
         }
     }
 
-    public function store()
+    public function store(): void
     {
+        $esAjax = ($_POST['ajax'] ?? '') === '1';
+
         $errores = [];
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        try {
 
-            /*
-            |--------------------------------------------------------------------------
-            | FOTO
-            |--------------------------------------------------------------------------
-            */
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
+                $this->vista->showView(
+                    'formulario',
+                    [
+                        'tipo' => 'animal',
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get()
+                    ]
+                );
 
-            $fotografia = null;
-
-            if (
-                isset($_FILES['fotografia']) &&
-                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
-            ) {
-                $nombreTmp = $_FILES['fotografia']['tmp_name'];
-
-                $nombreArchivo =
-                    time() . "_" .
-                    basename($_FILES['fotografia']['name']);
-
-                // Ruta física: backend/uploads/animales/
-                $directorio =
-                    dirname(__DIR__, 2) . "/uploads/animales/";
-
-                if (!is_dir($directorio)) {
-                    mkdir($directorio, 0755, true);
-                }
-
-                $rutaDestino = $directorio . $nombreArchivo;
-
-                if (
-                    move_uploaded_file(
-                        $nombreTmp,
-                        $rutaDestino
-                    )
-                ) {
-                    // Ruta relativa que se guarda en la base de datos
-                    $fotografia = "animales/" . $nombreArchivo;
-                }
+                return;
             }
-
 
             /*
             |--------------------------------------------------------------------------
@@ -230,27 +251,23 @@ class AnimalController extends Controller
             */
 
             $nombre = trim($_POST['nombre'] ?? '');
-
             $especie = trim($_POST['especie'] ?? '');
-
             $raza = trim($_POST['raza'] ?? '');
-
             $sexo = trim($_POST['sexo'] ?? '');
-
             $edad = (int) ($_POST['edad'] ?? 0);
-
             $tamano = trim($_POST['tamano'] ?? '');
-
             $peso = (float) ($_POST['peso'] ?? 0);
-
             $descripcion = trim($_POST['descripcion'] ?? '');
-
             $id_estado = (int) ($_POST['id_estado'] ?? 0);
 
-            if ($_SESSION['usuario']['tipo'] === 3) {
+            if ((int) ($_SESSION['usuario']['tipo'] ?? 0) === 3) {
+
                 $id_refugio = (int) $_SESSION['usuario']['id_refugio'];
+
             } else {
+
                 $id_refugio = (int) ($_POST['id_refugio'] ?? 0);
+
             }
 
             /*
@@ -259,37 +276,60 @@ class AnimalController extends Controller
             |--------------------------------------------------------------------------
             */
 
-            if ($nombre === '')
+            if ($nombre === '') {
                 $errores[] = 'Nombre vacío';
+            }
 
-            if ($especie === '')
+            if ($especie === '') {
                 $errores[] = 'Especie vacía';
+            }
 
-            if ($raza === '')
+            if ($raza === '') {
                 $errores[] = 'Raza vacía';
+            }
 
-            if ($sexo === '')
+            if ($sexo === '') {
                 $errores[] = 'Sexo vacío';
+            }
 
-            if ($edad <= 0)
+            if ($edad <= 0) {
                 $errores[] = 'Edad inválida';
+            }
 
-            if ($tamano === '')
+            if ($tamano === '') {
                 $errores[] = 'Tamaño vacío';
+            }
 
-            if ($peso <= 0)
+            if ($peso <= 0) {
                 $errores[] = 'Peso inválido';
+            }
 
-            if ($id_estado <= 0)
+            if ($id_estado <= 0) {
                 $errores[] = 'Estado inválido';
+            }
 
-            if ($id_refugio <= 0)
+            if ($id_refugio <= 0) {
                 $errores[] = 'Refugio inválido';
+            }
 
             if (!empty($errores)) {
 
+                if ($esAjax) {
+
+                    http_response_code(422);
+
+                    header('Content-Type: application/json; charset=utf-8');
+
+                    echo json_encode([
+                        'success' => false,
+                        'errors' => $errores
+                    ], JSON_UNESCAPED_UNICODE);
+
+                    return;
+                }
+
                 $this->vista->showView(
-                    "formulario",
+                    'formulario',
                     [
                         'tipo' => 'animal',
                         'errores' => $errores,
@@ -299,6 +339,47 @@ class AnimalController extends Controller
                 );
 
                 return;
+            }
+
+            /*
+            |--------------------------------------------------------------------------
+            | FOTOGRAFÍA
+            |--------------------------------------------------------------------------
+            */
+
+            $fotografia = null;
+
+            if (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
+            ) {
+
+                $nombreTmp = $_FILES['fotografia']['tmp_name'];
+
+                $nombreArchivo = time() . '_' .
+                    basename($_FILES['fotografia']['name']);
+
+                $directorio = dirname(__DIR__, 2) . '/uploads/animales/';
+
+                if (!is_dir($directorio)) {
+                    mkdir($directorio, 0755, true);
+                }
+
+                $rutaDestino = $directorio . $nombreArchivo;
+
+                if (move_uploaded_file($nombreTmp, $rutaDestino)) {
+
+                    $fotografia = 'animales/' . $nombreArchivo;
+
+                }
+
+            } elseif (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] !== UPLOAD_ERR_NO_FILE
+            ) {
+
+                throw new Exception('No se pudo subir la fotografía');
+
             }
 
             /*
@@ -331,29 +412,88 @@ class AnimalController extends Controller
 
             if (!AnimalModel::add($animal)) {
 
-                $this->vista->showView("formulario", ['tipo' => 'animal', 'errores' => ['Error al añadir animal']]);
+                if ($esAjax) {
 
-            } else {
+                    http_response_code(500);
+
+                    header('Content-Type: application/json; charset=utf-8');
+
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'No se pudo crear el animal'
+                    ], JSON_UNESCAPED_UNICODE);
+
+                    return;
+                }
+
                 $this->vista->showView(
-                    "listado",
+                    'formulario',
                     [
-                        'tipo' => 'animales',
-                        'animales' => AnimalModel::getFilter(),
+                        'tipo' => 'animal',
                         'refugios' => RefugioModel::getFilter(),
                         'estados' => EstadosAnimalModel::get(),
-                        'success' => 'Animal ' . $animal->getNombre() . ' insertado correctamente'
+                        'errores' => [
+                            'No se pudo crear el animal'
+                        ]
                     ]
                 );
+
+                return;
             }
 
-        } else {
+            $_SESSION['flash_success'] =
+                'Animal ' . $animal->getNombre() . ' insertado correctamente';
+
+            if ($esAjax) {
+
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'success' => true,
+                    'redirect' => '/animales'
+                ], JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
 
             $this->vista->showView(
-                "formulario",
+                'listado',
+                [
+                    'tipo' => 'animales',
+                    'animales' => AnimalModel::getFilter(),
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'success' => $_SESSION['flash_success']
+                ]
+            );
+
+        } catch (\Throwable $th) {
+
+            error_log('AnimalController->store() ' . $th->getMessage());
+
+            if ($esAjax) {
+
+                http_response_code(500);
+
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Error al crear el animal'
+                ], JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
+
+            $this->vista->showView(
+                'formulario',
                 [
                     'tipo' => 'animal',
                     'refugios' => RefugioModel::getFilter(),
-                    'estados' => EstadosAnimalModel::get()
+                    'estados' => EstadosAnimalModel::get(),
+                    'errores' => [
+                        'Error al crear el animal'
+                    ]
                 ]
             );
         }
@@ -361,181 +501,301 @@ class AnimalController extends Controller
 
     public function update(int $idAnimal)
     {
-        try {
+        $animalActual = null;
+        $esAjax = ($_POST['ajax'] ?? '') === '1';
 
+        try {
             $animalActual = AnimalModel::getById($idAnimal);
+
+            if (!$animalActual) {
+
+                if ($esAjax) {
+                    http_response_code(404);
+                    header('Content-Type: application/json; charset=utf-8');
+
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'Animal no encontrado'
+                    ], JSON_UNESCAPED_UNICODE);
+
+                    return;
+                }
+
+                $this->vista->showView('listado', [
+                    'tipo' => 'animales',
+                    'animales' => AnimalModel::getFilter(),
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
+                    'errores' => ['Animal no encontrado']
+                ]);
+
+                return;
+            }
+
+            // Conservar la fotografía actual si no se selecciona otra
             $fotografia = $animalActual->getFotografia();
 
             if (
                 isset($_FILES['fotografia']) &&
                 $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
-            )
-                if (
-                    isset($_FILES['fotografia']) &&
-                    $_FILES['fotografia']['error'] === UPLOAD_ERR_OK
-                ) {
-                    $nombreTmp = $_FILES['fotografia']['tmp_name'];
+            ) {
+                $nombreTmp = $_FILES['fotografia']['tmp_name'];
 
-                    $nombreArchivo =
-                        time() . "_" .
-                        basename($_FILES['fotografia']['name']);
+                $nombreArchivo = time() . '_' .
+                    basename($_FILES['fotografia']['name']);
 
-                    // Ruta física: backend/uploads/animales/
-                    $directorio =
-                        dirname(__DIR__, 2) . "/uploads/animales/";
+                $directorio = dirname(__DIR__, 2) . '/uploads/animales/';
 
-                    if (!is_dir($directorio)) {
-                        mkdir($directorio, 0755, true);
-                    }
-
-                    $rutaDestino = $directorio . $nombreArchivo;
-
-                    if (move_uploaded_file($nombreTmp, $rutaDestino)) {
-                        $fotografia = $nombreArchivo;
-                    }
+                if (!is_dir($directorio)) {
+                    mkdir($directorio, 0755, true);
                 }
 
+                $rutaDestino = $directorio . $nombreArchivo;
 
+                if (move_uploaded_file($nombreTmp, $rutaDestino)) {
+                    $fotografia = 'animales/' . $nombreArchivo;
+                }
+
+            } elseif (
+                isset($_FILES['fotografia']) &&
+                $_FILES['fotografia']['error'] !== UPLOAD_ERR_NO_FILE
+            ) {
+                throw new Exception('No se pudo subir la fotografía');
+            }
+
+            // Crear el animal actualizado
             $animal = new AnimalVo();
 
             $animal
                 ->setIdAnimal($idAnimal)
-                ->setNombre(trim($_POST['nombre']))
-                ->setEspecie(trim($_POST['especie']))
-                ->setRaza(trim($_POST['raza']))
-                ->setSexo(trim($_POST['sexo']))
-                ->setEdad((int) $_POST['edad'])
-                ->setTamano((float) $_POST['tamano'])
-                ->setPeso((float) $_POST['peso'])
-                ->setDescripcion(trim($_POST['descripcion']))
-                ->setIdEstado((int) $_POST['id_estado'])
-                ->setFechaPublicacion(date('Y-m-d H:i:s'))
+                ->setNombre(trim($_POST['nombre'] ?? ''))
+                ->setEspecie(trim($_POST['especie'] ?? ''))
+                ->setRaza(trim($_POST['raza'] ?? ''))
+                ->setSexo(trim($_POST['sexo'] ?? ''))
+                ->setEdad((int) ($_POST['edad'] ?? 0))
+                ->setTamano(trim($_POST['tamano'] ?? ''))
+                ->setPeso((float) ($_POST['peso'] ?? 0))
+                ->setDescripcion(trim($_POST['descripcion'] ?? ''))
+                ->setIdEstado((int) ($_POST['id_estado'] ?? 0))
+                ->setFechaPublicacion($animalActual->getFechaPublicacion())
                 ->setFotografia($fotografia)
-                ->setIdRefugio((int) $_POST['id_refugio']);
+                ->setIdRefugio($animalActual->getIdRefugio());
 
-            $ok = AnimalModel::update($animal);
+            // Actualizar en la base de datos
+            if (!AnimalModel::update($animal)) {
 
-            if ($ok) {
+                if ($esAjax) {
+                    http_response_code(500);
+                    header('Content-Type: application/json; charset=utf-8');
 
-                $this->vista->showView(
-                    "detalle",
-                    [
-                        'tipo' => 'animal',
-                        'animal' => AnimalModel::getById($idAnimal),
-                        'refugios' => RefugioModel::getFilter(),
-                        'estados' => EstadosAnimalModel::get(),
-                        'enfermedades' => EnfermedadModel::getFilter(),
-                        'enfermedades_animal' =>
-                            AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
-                        'success' => 'Animal modificado correctamente'
-                    ]
-                );
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'No se pudo actualizar el animal'
+                    ], JSON_UNESCAPED_UNICODE);
 
-                exit;
-            }
+                    return;
+                }
 
-            $this->vista->showView("detalle", ['tipo' => 'animal', 'errores' => ['No se pudo modificar el animal']]);
-
-        } catch (\Throwable $th) {
-
-            error_log(
-                "AnimalController->update(): " .
-                $th->getMessage()
-            );
-
-            $this->vista->showView(
-                "detalle",
-                [
+                $this->vista->showView('detalle', [
                     'tipo' => 'animal',
-                    'animal' => AnimalModel::getById($idAnimal),
+                    'animal' => $animalActual,
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
                     'enfermedades_animal' =>
                         AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
-                    'errores' => [
-                        $th->getMessage()
-                    ]
-                ]
-            );
+                    'errores' => ['No se pudo modificar el animal']
+                ]);
+
+                return;
+            }
+
+            // Respuesta AJAX
+            if ($esAjax) {
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Animal modificado correctamente',
+                    'nombre' => $animal->getNombre(),
+                    'fotografia' => $animal->getFotografia()
+                ], JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
+
+            // Navegación normal
+            $this->vista->showView('detalle', [
+                'tipo' => 'animal',
+                'animal' => AnimalModel::getById($idAnimal),
+                'refugios' => RefugioModel::getFilter(),
+                'estados' => EstadosAnimalModel::get(),
+                'enfermedades' => EnfermedadModel::getFilter(),
+                'enfermedades_animal' =>
+                    AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
+                'success' => 'Animal modificado correctamente'
+            ]);
+
+        } catch (\Throwable $th) {
+            error_log('AnimalController->update() ' . $th->getMessage());
+
+            if ($esAjax) {
+                http_response_code(500);
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Error al actualizar el animal'
+                ], JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
+
+            $this->vista->showView('detalle', [
+                'tipo' => 'animal',
+                'animal' => $animalActual,
+                'refugios' => RefugioModel::getFilter(),
+                'estados' => EstadosAnimalModel::get(),
+                'enfermedades' => EnfermedadModel::getFilter(),
+                'enfermedades_animal' =>
+                    AnimalEnfermedadModel::getEnfermedadesByAnimal($idAnimal),
+                'errores' => ['Error al modificar el animal']
+            ]);
         }
     }
 
-    public function destroy(int $id)
+    public function destroy(int $id): void
     {
-        try {
+        $esAjax = ($_GET['ajax'] ?? '') === '1';
 
-            $errores = [];
+        try {
 
             if ($id <= 0) {
 
-                $errores[] = "ID de animal inválido";
+                if ($esAjax) {
+
+                    http_response_code(400);
+
+                    header('Content-Type: application/json; charset=utf-8');
+
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'ID de animal inválido'
+                    ]);
+
+                    return;
+                }
 
                 $this->vista->showView(
-                    "listado",
+                    'listado',
                     [
                         'tipo' => 'animales',
                         'animales' => AnimalModel::getFilter(),
                         'refugios' => RefugioModel::getFilter(),
                         'estados' => EstadosAnimalModel::get(),
-                        'errores' => $errores
+                        'errores' => [
+                            'ID de animal inválido'
+                        ]
                     ]
                 );
 
                 return;
             }
 
-            if (AnimalModel::delete($id)) {
+            if (!AnimalModel::delete($id)) {
+
+                if ($esAjax) {
+
+                    http_response_code(500);
+
+                    header('Content-Type: application/json; charset=utf-8');
+
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'No se pudo eliminar el animal'
+                    ]);
+
+                    return;
+                }
+
+                $animal = AnimalModel::getById($id);
 
                 $this->vista->showView(
-                    "listado",
+                    'detalle',
                     [
-                        'tipo' => 'animales',
-                        'animales' => AnimalModel::getFilter(),
+                        'tipo' => 'animal',
+                        'animal' => $animal,
                         'refugios' => RefugioModel::getFilter(),
                         'estados' => EstadosAnimalModel::get(),
-                        'success' => 'Animal eliminado correctamente'
+                        'enfermedades' => EnfermedadModel::getFilter(),
+                        'enfermedades_animal' =>
+                            AnimalEnfermedadModel::getEnfermedadesByAnimal($id),
+                        'errores' => [
+                            'No se pudo eliminar el animal'
+                        ]
                     ]
                 );
 
                 return;
             }
 
-            $errores[] = "No se pudo eliminar el animal";
+            // Mensaje para el listado
+            $_SESSION['flash_success'] = 'Animal eliminado correctamente';
 
-            $animal = AnimalModel::getById($id);
+            if ($esAjax) {
 
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'success' => true,
+                    'redirect' => '/animales'
+                ], JSON_UNESCAPED_UNICODE);
+
+                return;
+            }
+
+            // Navegación normal
             $this->vista->showView(
-                "detalle",
+                'listado',
                 [
-                    'tipo' => 'animal',
-                    'animal' => $animal,
+                    'tipo' => 'animales',
+                    'animales' => AnimalModel::getFilter(),
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
-                    'enfermedades' => EnfermedadModel::getFilter(),
-                    'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($id),
-                    'errores' => $errores
+                    'success' => 'Animal eliminado correctamente'
                 ]
             );
 
         } catch (\Throwable $th) {
 
-            error_log(
-                "AnimalController->destroy(): " .
-                $th->getMessage()
-            );
+            error_log('AnimalController->destroy() ' . $th->getMessage());
+
+            if ($esAjax) {
+
+                http_response_code(500);
+
+                header('Content-Type: application/json; charset=utf-8');
+
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Error al eliminar el animal'
+                ]);
+
+                return;
+            }
 
             $animal = AnimalModel::getById($id);
 
             $this->vista->showView(
-                "detalle",
+                'detalle',
                 [
                     'tipo' => 'animal',
                     'animal' => $animal,
                     'refugios' => RefugioModel::getFilter(),
                     'estados' => EstadosAnimalModel::get(),
                     'enfermedades' => EnfermedadModel::getFilter(),
-                    'enfermedades_animal' => AnimalEnfermedadModel::getEnfermedadesByAnimal($id),
+                    'enfermedades_animal' =>
+                        AnimalEnfermedadModel::getEnfermedadesByAnimal($id),
                     'errores' => [
                         $th->getMessage()
                     ]

@@ -198,7 +198,7 @@ $titulo = match ($tipo) {
                  onerror="this.onerror=null;this.src='/assets/img/LogoPawtnersFurever2.png'"
                  alt="Fotografía del animal">
 
-            <form class="detalle-formulario" method="POST"
+            <form class="detalle-formulario animal-card" method="POST"
                   action="/animales/<?= $animal->getIdAnimal() ?>"
                   enctype="multipart/form-data">
 
@@ -374,10 +374,14 @@ $titulo = match ($tipo) {
                 <a class="detalle-boton detalle-boton-secundario" href="/animales">Volver</a>
 
                 <?php if ($tipoSesion == 1): ?>
-                    <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>">
+                    <form
+                        id="formulario-eliminar-animal"
+                        method="POST"
+                        action="/animales/<?= $animal->getIdAnimal() ?>"
+                    >
                         <input type="hidden" name="_method" value="DELETE">
                         <button type="submit" class="detalle-boton detalle-boton-peligro">
-                            Borrar animal
+                            Eliminar animal
                         </button>
                     </form>
                 <?php endif; ?>
@@ -781,7 +785,7 @@ $titulo = match ($tipo) {
                 <div class="detalle-vacio">Usuario no encontrado</div>
             <?php else: ?>
 
-                <form class="detalle-tarjeta detalle-formulario usuario-card"
+                <form class="detalle-formulario usuario-card"
                       method="POST" action="/usuarios/<?= $usuario->getIdUsuario() ?>"
                       enctype="multipart/form-data">
                     <input type="hidden" name="_method" value="PUT">
@@ -910,12 +914,14 @@ $titulo = match ($tipo) {
                         $usuarioSesion['id'] == $usuario->getIdUsuario()
                         || $tipoSesion == 1
                     ): ?>
-                        <form method="POST" action="/usuarios/<?= $usuario->getIdUsuario() ?>"
-                              onsubmit="return confirm('¿Eliminar usuario?')">
+                        <form
+                            id="formulario-eliminar-usuario"
+                            method="POST"
+                            action="/usuarios/<?= $usuario->getIdUsuario() ?>"
+                        >
                             <input type="hidden" name="_method" value="DELETE">
-                            <button class="detalle-boton detalle-boton-peligro" type="submit">
-                                Eliminar cuenta
-                            </button>
+
+                            <button class="detalle-boton detalle-boton-peligro" type="submit">Eliminar cuenta</button>
                         </form>
                     <?php endif; ?>
 
@@ -931,7 +937,11 @@ $titulo = match ($tipo) {
 
 <?php include __DIR__ . '/componentes/footer.php'; ?>
 </body>
-<script src="/js/usuarios.js" defer></script>
+<?php if ($tipo === 'usuario'): ?>
+    <script src="/js/usuarios.js" defer></script>
+<?php elseif ($tipo === 'animal'): ?>
+    <script src="/js/animales.js" defer></script>
+<?php endif; ?>
 </html>
 
 

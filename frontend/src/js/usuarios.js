@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Modificación AJAX del perfil de usuario
+    // Modificación de usuario
     const formularioUsuario = document.querySelector('form.usuario-card');
 
     if (formularioUsuario) {
@@ -237,6 +237,135 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (boton) {
                     boton.disabled = false;
                     boton.textContent = 'Modificar';
+                }
+            }
+        });
+    }
+
+    // Crear usuario
+    const formularioCrear = document.getElementById('formulario-crear-usuario');
+
+    if (formularioCrear) {
+        formularioCrear.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const boton = formularioCrear.querySelector('button[type="submit"]');
+            const datos = new FormData(formularioCrear);
+
+            datos.append('ajax', '1');
+
+            if (boton) {
+                boton.disabled = true;
+                boton.textContent = 'Creando...';
+            }
+
+            try {
+                const respuesta = await fetch(formularioCrear.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    body: datos
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok || !resultado.success) {
+                    const errores = resultado.errors || [
+                        resultado.error || 'No se pudo crear el usuario'
+                    ];
+
+                    throw new Error(errores.join('\n'));
+                }
+
+                // Ir a la página indicada por el controlador
+                window.location.assign(resultado.redirect);
+
+            } catch (error) {
+                console.error(error);
+
+                let mensaje = formularioCrear.querySelector('.errores-ajax');
+
+                if (!mensaje) {
+                    mensaje = document.createElement('div');
+                    mensaje.classList.add('contenedor-errores', 'errores-ajax');
+                    mensaje.setAttribute('role', 'alert');
+
+                    formularioCrear.prepend(mensaje);
+                }
+
+                mensaje.textContent = error.message;
+
+            } finally {
+                if (boton) {
+                    boton.disabled = false;
+                    boton.textContent = 'Guardar usuario';
+                }
+            }
+        });
+    }
+
+
+    //Eliminar usuario
+    const formularioEliminar = document.getElementById('formulario-eliminar-usuario');
+
+    if (formularioEliminar) {
+        formularioEliminar.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const confirmar = confirm('¿Estás seguro de que quieres eliminar este usuario?');
+
+            if (!confirmar) {
+                return;
+            }
+
+            const boton = formularioEliminar.querySelector('button[type="submit"]');
+
+            if (boton) {
+                boton.disabled = true;
+                boton.textContent = 'Eliminando...';
+            }
+
+            try {
+                const url = new URL(formularioEliminar.action, window.location.origin);
+                url.searchParams.set('ajax', '1');
+
+                const respuesta = await fetch(url, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok || !resultado.success) {
+                    throw new Error(
+                        resultado.error || 'No se pudo eliminar el usuario'
+                    );
+                }
+
+                // Redirigir a /usuarios o /login según la respuesta
+                window.location.assign(resultado.redirect);
+
+            } catch (error) {
+                console.error(error);
+
+                let mensaje = formularioEliminar.querySelector('.errores-ajax');
+
+                if (!mensaje) {
+                    mensaje = document.createElement('p');
+                    mensaje.classList.add('errores-ajax');
+                    mensaje.setAttribute('role', 'alert');
+
+                    formularioEliminar.appendChild(mensaje);
+                }
+
+                mensaje.textContent = error.message;
+
+                if (boton) {
+                    boton.disabled = false;
+                    boton.textContent = 'Eliminar cuenta';
                 }
             }
         });

@@ -666,11 +666,13 @@ $boton = $data['boton'] ?? $boton;
     <?php endif; ?>
 
     <form
+        id="formulario-crear-<?= $tipo ?>"
         class="formulario"
         action="<?= $esc($action) ?>"
         method="POST"
         enctype="multipart/form-data"
     >
+    
         <?php foreach ($campos as $campo): ?>
             <?php
             if (!is_array($campo) || empty($campo['name'])) {
@@ -781,7 +783,9 @@ $boton = $data['boton'] ?? $boton;
     </form>
 
     <?php if ($tipo === 'usuario'): ?>
-        <script src="/js/usuarios.js"></script>
+        <script src="/js/usuarios.js" defer></script>
+    <?php elseif ($tipo === 'animal'): ?>
+        <script src="/js/animales.js" defer></script>
     <?php endif; ?>
 
     </main>
