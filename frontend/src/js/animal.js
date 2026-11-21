@@ -1,12 +1,42 @@
+
 document.addEventListener('DOMContentLoaded', () => {
 
-    // Filtros AJAX de animales
+    // --------------------------------------------------
+    // MOSTRAR MENSAJES
+    // --------------------------------------------------
+
+
+    function mostrarMensaje(tipo, texto) {
+
+        const contenedor = document.getElementById('mensajes-pagina');
+
+        if (!contenedor) {
+            console.error('No se encontró el contenedor de mensajes');
+            return;
+        }
+
+        contenedor.innerHTML = '';
+
+        const mensaje = document.createElement('div');
+        mensaje.classList.add(tipo);
+        mensaje.setAttribute('aria-live', 'polite');
+        mensaje.textContent = texto;
+
+        contenedor.appendChild(mensaje);
+    }
+
+
+    // --------------------------------------------------
+    // FILTROS DE ANIMALES
+    // --------------------------------------------------
+
     const formulario = document.getElementById('filtros-animales');
     const resultados = document.getElementById('resultados-animales');
 
     if (formulario && resultados) {
 
         formulario.addEventListener('submit', async (event) => {
+
             event.preventDefault();
 
             const parametros = new URLSearchParams(
@@ -16,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
             parametros.append('ajax', '1');
 
             try {
+
                 const respuesta = await fetch('/animales?' + parametros.toString(), {
                     headers: {
                         'Accept': 'application/json'
@@ -31,8 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 resultados.innerHTML = '<div class="tarjetas-grid"></div>';
 
                 if (animales.length === 0) {
+
                     resultados.innerHTML =
                         '<p class="mensaje-vacio">No hay animales con esos filtros.</p>';
+
                     return;
                 }
 
@@ -46,10 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
 
                     // Fotografía
+
                     const imagenContenedor = document.createElement('div');
                     imagenContenedor.classList.add('imagen-contenedor');
 
                     const imagen = document.createElement('img');
+
                     const fotografia = (animal.fotografia || '').trim();
 
                     const fotoAnimal = fotografia
@@ -72,11 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     imagenContenedor.appendChild(imagen);
 
                     // Nombre
+
                     const titulo = document.createElement('h2');
                     titulo.classList.add('nombre');
                     titulo.textContent = animal.nombre;
 
                     // Información
+
                     const informacion = document.createElement('div');
 
                     const especie = document.createElement('p');
@@ -105,22 +142,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     resultados.querySelector('.tarjetas-grid')
                         .appendChild(tarjeta);
+
                 });
 
             } catch (error) {
+
                 console.error(error);
-                resultados.textContent = 'No se pudieron cargar los animales.';
+                mostrarMensaje('errors', 'No se pudieron cargar los animales.');
+
             }
+
         });
+
     }
 
 
-    // Modificación de animal
+    // --------------------------------------------------
+    // MODIFICAR ANIMAL
+    // --------------------------------------------------
+
     const formularioAnimal = document.querySelector('form.animal-card');
 
     if (formularioAnimal) {
 
         formularioAnimal.addEventListener('submit', async (event) => {
+
             event.preventDefault();
 
             const parametros = new FormData(formularioAnimal);
@@ -134,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
+
                 const respuesta = await fetch(formularioAnimal.action, {
                     method: 'POST',
                     headers: {
@@ -151,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // Actualizar el nombre del animal
+
                 const titulo = formularioAnimal.querySelector('.detalle-nombre');
 
                 if (titulo) {
@@ -158,14 +206,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // Actualizar la fotografía
+
                 const imagen = formularioAnimal.querySelector('.imagen-animal');
 
                 if (imagen) {
+
                     imagen.src = resultado.fotografia
                         ? (
                             resultado.fotografia.startsWith('/')
                                 ? resultado.fotografia
-                                : '/uploads/animales/' + resultado.fotografia.replace(/^animales\//, '')
+                                : '/uploads/animales/' +
+                                resultado.fotografia.replace(/^\/+/, '')
                         )
                         : '/assets/img/LogoPawtnersFurever2.png';
 
@@ -173,55 +224,50 @@ document.addEventListener('DOMContentLoaded', () => {
                         imagen.onerror = null;
                         imagen.src = '/assets/img/LogoPawtnersFurever2.png';
                     };
+
                 }
 
                 // Mostrar confirmación
-                let mensaje = formularioAnimal.querySelector('.success');
 
-                if (!mensaje) {
-                    mensaje = document.createElement('p');
-                    mensaje.classList.add('success');
-                    mensaje.setAttribute('aria-live', 'polite');
-                    boton.parentElement.insertBefore(mensaje, boton);
-                }
-
-                mensaje.textContent = resultado.message;
+                mostrarMensaje(
+                    'success',
+                    resultado.message || 'Animal actualizado correctamente'
+                );
 
             } catch (error) {
+
                 console.error(error);
-
-                let mensaje = formularioAnimal.querySelector('.errors');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('p');
-                    mensaje.classList.add('errors');
-                    mensaje.setAttribute('aria-live', 'polite');
-                    formularioAnimal.prepend(mensaje);
-                }
-
-                mensaje.textContent = error.message;
+                mostrarMensaje('errors', error.message);
 
             } finally {
+
                 if (boton) {
                     boton.disabled = false;
                     boton.textContent = 'Modificar';
                 }
+
             }
+
         });
+
     }
 
 
-    // Crear animal
+    // --------------------------------------------------
+    // CREAR ANIMAL
+    // --------------------------------------------------
+
     const formularioCrear = document.getElementById('formulario-crear-animal');
 
     if (formularioCrear) {
 
         formularioCrear.addEventListener('submit', async (event) => {
+
             event.preventDefault();
 
             const boton = formularioCrear.querySelector('button[type="submit"]');
-            const datos = new FormData(formularioCrear);
 
+            const datos = new FormData(formularioCrear);
             datos.append('ajax', '1');
 
             if (boton) {
@@ -230,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
+
                 const respuesta = await fetch(formularioCrear.action, {
                     method: 'POST',
                     headers: {
@@ -241,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const resultado = await respuesta.json();
 
                 if (!respuesta.ok || !resultado.success) {
+
                     const errores = resultado.errors || [
                         resultado.error || 'No se pudo crear el animal'
                     ];
@@ -251,35 +299,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.assign(resultado.redirect);
 
             } catch (error) {
+
                 console.error(error);
-
-                let mensaje = formularioCrear.querySelector('.errores-ajax');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('div');
-                    mensaje.classList.add('contenedor-errores', 'errores-ajax');
-                    mensaje.setAttribute('role', 'alert');
-                    formularioCrear.prepend(mensaje);
-                }
-
-                mensaje.textContent = error.message;
+                mostrarMensaje('errors', error.message);
 
             } finally {
+
                 if (boton) {
                     boton.disabled = false;
                     boton.textContent = 'Guardar animal';
                 }
+
             }
+
         });
+
     }
 
 
-    // Eliminar animal
+    // --------------------------------------------------
+    // ELIMINAR ANIMAL
+    // --------------------------------------------------
+
     const formularioEliminar = document.getElementById('formulario-eliminar-animal');
 
     if (formularioEliminar) {
 
         formularioEliminar.addEventListener('submit', async (event) => {
+
             event.preventDefault();
 
             const confirmar = confirm(
@@ -298,6 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
+
                 const url = new URL(
                     formularioEliminar.action,
                     window.location.origin
@@ -323,25 +371,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.location.assign(resultado.redirect);
 
             } catch (error) {
+
                 console.error(error);
-
-                let mensaje = formularioEliminar.querySelector('.errores-ajax');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('p');
-                    mensaje.classList.add('errores-ajax');
-                    mensaje.setAttribute('role', 'alert');
-                    formularioEliminar.appendChild(mensaje);
-                }
-
-                mensaje.textContent = error.message;
+                mostrarMensaje('errors', error.message);
 
                 if (boton) {
                     boton.disabled = false;
                     boton.textContent = 'Eliminar animal';
                 }
+
             }
+
         });
+
     }
 
 });
+

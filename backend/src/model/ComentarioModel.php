@@ -76,6 +76,79 @@ class ComentarioModel extends Model
         }
     }
 
+    public static function getFilter(
+        int $idAnimal,
+        array $filters = []
+    ): array {
+        $sql = 'SELECT c.*
+            FROM COMENTARIOS c
+            WHERE c.id_animal = :id_animal';
+
+        $params = [
+            ':id_animal' => $idAnimal
+        ];
+
+        if (!empty($filters['usuario'])) {
+            $sql .= ' AND EXISTS (
+                    SELECT 1
+                    FROM USUARIOS u
+                    WHERE u.id_usuario = c.id_usuario
+                    AND u.nombre_usuario LIKE :usuario
+                  )';
+
+            $params[':usuario'] = '%' . $filters['usuario'] . '%';
+        }
+
+        if (!empty($filters['contenido'])) {
+            $sql .= ' AND c.contenido LIKE :contenido';
+            $params[':contenido'] = '%' . $filters['contenido'] . '%';
+        }
+
+        if (
+            isset($filters['puntuacion']) &&
+            $filters['puntuacion'] !== ''
+        ) {
+            $sql .= ' AND c.puntuacion = :puntuacion';
+            $params[':puntuacion'] = (int) $filters['puntuacion'];
+        }
+
+        $sql .= ' ORDER BY c.fecha DESC';
+
+        $db = null;
+        $results = [];
+
+        try {
+            $db = self::getConnection();
+            $stmt = $db->prepare($sql);
+
+            foreach ($params as $key => $value) {
+                $tipo = $key === ':id_animal' || $key === ':puntuacion'
+                    ? PDO::PARAM_INT
+                    : PDO::PARAM_STR;
+
+                $stmt->bindValue($key, $value, $tipo);
+            }
+
+            $stmt->execute();
+
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $results[] = ComentarioVo::fromArray($row);
+            }
+
+            return $results;
+
+        } catch (PDOException $e) {
+            error_log(
+                'ComentarioModel::getFilter() -> ' . $e->getMessage()
+            );
+
+            return [];
+
+        } finally {
+            $db = null;
+        }
+    }
+
     public static function update(
         ComentarioVo $comentario
     ): bool {

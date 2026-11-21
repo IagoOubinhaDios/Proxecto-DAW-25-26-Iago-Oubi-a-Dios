@@ -1,6 +1,29 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --------------------------------------------------
+    // GESTIÓN DE MENSAJES
+    // --------------------------------------------------
+
+    function mostrarMensaje(tipo, texto) {
+        const contenedor = document.getElementById('mensajes-pagina');
+
+        if (!contenedor) {
+            console.error('No se encontró el contenedor de mensajes');
+            return;
+        }
+
+        contenedor.innerHTML = '';
+
+        const mensaje = document.createElement('div');
+        mensaje.classList.add(tipo);
+        mensaje.setAttribute('aria-live', 'polite');
+        mensaje.textContent = texto;
+
+        contenedor.appendChild(mensaje);
+    }
+
+
     // Mostrar/ocultar el campo refugio en el formulario de usuario
     const tipoUsuario = document.getElementById('id_tipo');
     const campoRefugio = document.getElementById('campo-refugio');
@@ -17,7 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // Filtros AJAX de usuarios
+    // --------------------------------------------------
+    // FILTROS AJAX DE USUARIOS
+    // --------------------------------------------------
+
     const formulario = document.getElementById('filtros-usuarios');
     const resultados = document.getElementById('resultados-usuarios');
 
@@ -141,13 +167,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             } catch (error) {
                 console.error(error);
-                resultados.textContent = 'No se pudieron cargar los usuarios.';
+                mostrarMensaje('errors', 'No se pudieron cargar los usuarios.');
             }
         });
     }
 
 
-    // Modificación de usuario
+    // --------------------------------------------------
+    // MODIFICACIÓN DE USUARIO
+    // --------------------------------------------------
+
     const formularioUsuario = document.querySelector('form.usuario-card');
 
     if (formularioUsuario) {
@@ -208,30 +237,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // Mostrar confirmación
-                let mensaje = formularioUsuario.querySelector('.success');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('p');
-                    mensaje.classList.add('success');
-                    mensaje.setAttribute('aria-live', 'polite');
-                    boton.parentElement.insertBefore(mensaje, boton);
-                }
-
-                mensaje.textContent = resultado.message;
+                mostrarMensaje(
+                    'success',
+                    resultado.message || 'Usuario actualizado correctamente'
+                );
 
             } catch (error) {
                 console.error(error);
-
-                let mensaje = formularioUsuario.querySelector('.errors');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('p');
-                    mensaje.classList.add('errors');
-                    mensaje.setAttribute('aria-live', 'polite');
-                    formularioUsuario.prepend(mensaje);
-                }
-
-                mensaje.textContent = error.message;
+                mostrarMensaje('errors', error.message);
 
             } finally {
                 if (boton) {
@@ -242,7 +255,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Crear usuario
+
+    // --------------------------------------------------
+    // CREAR USUARIO
+    // --------------------------------------------------
+
     const formularioCrear = document.getElementById('formulario-crear-usuario');
 
     if (formularioCrear) {
@@ -283,18 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             } catch (error) {
                 console.error(error);
-
-                let mensaje = formularioCrear.querySelector('.errores-ajax');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('div');
-                    mensaje.classList.add('contenedor-errores', 'errores-ajax');
-                    mensaje.setAttribute('role', 'alert');
-
-                    formularioCrear.prepend(mensaje);
-                }
-
-                mensaje.textContent = error.message;
+                mostrarMensaje('errors', error.message);
 
             } finally {
                 if (boton) {
@@ -306,14 +312,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    //Eliminar usuario
+    // --------------------------------------------------
+    // ELIMINAR USUARIO
+    // --------------------------------------------------
+
     const formularioEliminar = document.getElementById('formulario-eliminar-usuario');
 
     if (formularioEliminar) {
         formularioEliminar.addEventListener('submit', async (event) => {
             event.preventDefault();
 
-            const confirmar = confirm('¿Estás seguro de que quieres eliminar este usuario?');
+            const confirmar = confirm(
+                '¿Estás seguro de que quieres eliminar este usuario?'
+            );
 
             if (!confirmar) {
                 return;
@@ -350,18 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             } catch (error) {
                 console.error(error);
-
-                let mensaje = formularioEliminar.querySelector('.errores-ajax');
-
-                if (!mensaje) {
-                    mensaje = document.createElement('p');
-                    mensaje.classList.add('errores-ajax');
-                    mensaje.setAttribute('role', 'alert');
-
-                    formularioEliminar.appendChild(mensaje);
-                }
-
-                mensaje.textContent = error.message;
+                mostrarMensaje('errors', error.message);
 
                 if (boton) {
                     boton.disabled = false;
@@ -372,6 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
 
 
 

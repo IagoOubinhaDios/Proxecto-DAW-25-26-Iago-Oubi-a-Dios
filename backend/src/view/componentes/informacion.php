@@ -1,24 +1,29 @@
+
 <?php
 $mensajeFlash = $_SESSION['flash_success'] ?? null;
 unset($_SESSION['flash_success']);
 ?>
 
-<?php if (!empty($data['success']) || $mensajeFlash): ?>
+<div id="mensajes-pagina">
 
-    <div class="success">
-        <?= htmlspecialchars($data['success'] ?? $mensajeFlash, ENT_QUOTES, 'UTF-8') ?>
-    </div>
+    <?php if (!empty($data['success']) || $mensajeFlash): ?>
 
-<?php endif; ?>
-
-<?php if (!empty($data['errores'])): ?>
-
-    <?php foreach ($data['errores'] as $error): ?>
-
-        <div class="errors">
-            <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+        <div class="success">
+            <?= htmlspecialchars($data['success'] ?? $mensajeFlash, ENT_QUOTES, 'UTF-8') ?>
         </div>
 
-    <?php endforeach; ?>
+    <?php endif; ?>
 
-<?php endif; ?>
+    <?php if (!empty($data['errores'])): ?>
+
+        <?php foreach ($data['errores'] as $error): ?>
+
+            <div class="errors">
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+
+        <?php endforeach; ?>
+
+    <?php endif; ?>
+
+</div>

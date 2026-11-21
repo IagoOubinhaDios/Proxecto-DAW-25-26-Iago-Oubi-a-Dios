@@ -397,13 +397,13 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                     <?php endif; ?>
 
-                    <?php if (in_array($tipoUsuario, [1, 3], true)): ?>
-                        <div class="enlaces">
-                            <a href="/animales/add">Añadir animal</a>
-                        </div>
-                    <?php endif; ?>
-
                 </div>
+
+                <?php if (in_array($tipoUsuario, [1, 3], true)): ?>
+                    <div class="enlaces">
+                        <a href="/animales/add">Añadir animal</a>
+                    </div>
+                <?php endif; ?>
 
                 <?php
                 break;
@@ -423,54 +423,90 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                         <img src="<?= $esc($foto($animal->getFotografia(), 'animales')) ?>" alt="<?= $esc($animal->getNombre()) ?>">
                     </div>
 
-                <?php endif; ?>
+                    <form action="/animales/<?= (int) $animal->getIdAnimal() ?>/comentarios" method="GET" class="formulario-filtros"
+                        id="filtros-comentarios" data-base-url="/animales/<?= (int) $animal->getIdAnimal() ?>/comentarios">
 
-                <?php if (empty($comentarios)): ?>
+                        <div class="campo-filtro">
+                            <label for="usuario">Usuario</label>
+                            <input type="text" id="usuario" name="usuario" value="<?= $esc($_GET['usuario'] ?? '') ?>">
+                        </div>
 
-                    <p class="mensaje-vacio">
-                        No hay comentarios registrados.
-                    </p>
+                        <div class="campo-filtro">
+                            <label for="contenido">Contenido</label>
+                            <input type="text" id="contenido" name="contenido" value="<?= $esc($_GET['contenido'] ?? '') ?>">
+                        </div>
 
-                <?php else: ?>
+                        <div class="campo-filtro">
+                            <label for="puntuacion">Puntuación</label>
+                            <select id="puntuacion" name="puntuacion">
+                                <option value="">Todas</option>
 
-                    <div class="tarjetas-grid tarjetas-mensajes">
+                                <?php for ($i = 1; $i <= 5; $i++): ?>
+                                    <option value="<?= $i ?>" <?= ($_GET['puntuacion'] ?? '') === (string) $i ? 'selected' : '' ?>>
+                                        <?= $i ?>
+                                    </option>
+                                <?php endfor; ?>
 
-                        <?php foreach ($comentarios as $row): ?>
+                            </select>
+                        </div>
 
-                            <?php
-                            $usuarioComentario = UsuarioModel::getById(
-                                (int) $row->getIdUsuario()
-                            );
+                        <button type="submit">Filtrar</button>
+                        <button type="reset">Limpiar</button>
 
-                            $nombreUsuario = $usuarioComentario
-                                ? $usuarioComentario->getNombreUsuario()
-                                : 'Usuario desconocido';
-                            ?>
-
-                            <article class="tarjeta-listado"
-                                onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>/comentarios/<?= (int) $row->getIdComentario() ?>'">
-
-                                <p class="detalle">
-                                    <strong>Usuario:</strong>
-                                    <?= $esc($nombreUsuario) ?>
-                                </p>
-
-                                <p class="detalle">
-                                    <strong>Puntuación:</strong>
-                                    <?= $esc($row->getPuntuacion() ?? 'Sin puntuación') ?>
-                                </p>
-
-                                <p class="detalle">
-                                    <?= nl2br($esc($row->getContenido())) ?>
-                                </p>
-
-                            </article>
-
-                        <?php endforeach; ?>
-
-                    </div>
+                    </form>
 
                 <?php endif; ?>
+
+                <div id="resultados-comentarios">
+
+                    <?php if (empty($comentarios)): ?>
+
+                        <p class="mensaje-vacio">
+                            No hay comentarios registrados.
+                        </p>
+
+                    <?php else: ?>
+
+                        <div class="tarjetas-grid tarjetas-mensajes">
+
+                            <?php foreach ($comentarios as $row): ?>
+
+                                <?php
+                                $usuarioComentario = UsuarioModel::getById(
+                                    (int) $row->getIdUsuario()
+                                );
+
+                                $nombreUsuario = $usuarioComentario
+                                    ? $usuarioComentario->getNombreUsuario()
+                                    : 'Usuario desconocido';
+                                ?>
+
+                                <article class="tarjeta-listado"
+                                    onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>/comentarios/<?= (int) $row->getIdComentario() ?>'">
+
+                                    <p class="detalle">
+                                        <strong>Usuario:</strong>
+                                        <?= $esc($nombreUsuario) ?>
+                                    </p>
+
+                                    <p class="detalle">
+                                        <strong>Puntuación:</strong>
+                                        <?= $esc($row->getPuntuacion() ?? 'Sin puntuación') ?>
+                                    </p>
+
+                                    <p class="detalle">
+                                        <?= nl2br($esc($row->getContenido())) ?>
+                                    </p>
+
+                                </article>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
 
                 <div class="enlaces">
 
@@ -570,7 +606,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             case 'enfermedades':
                 ?>
 
-                <form action="/enfermedades" method="GET" class="formulario-filtros">
+                <form action="/enfermedades" method="GET" class="formulario-filtros" id="filtros-enfermedades">
 
                     <input type="hidden" name="controller" value="EnfermedadController">
                     <input type="hidden" name="action" value="index">
@@ -604,46 +640,50 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                 </form>
 
-                <?php if (empty($enfermedades)): ?>
+                <div id="resultados-enfermedades">
 
-                    <p class="mensaje-vacio">
-                        No hay enfermedades con esos filtros.
-                    </p>
+                    <?php if (empty($enfermedades)): ?>
 
-                <?php else: ?>
+                        <p class="mensaje-vacio">
+                            No hay enfermedades con esos filtros.
+                        </p>
 
-                    <div class="tarjetas-grid">
+                    <?php else: ?>
 
-                        <?php foreach ($enfermedades as $row): ?>
+                        <div class="tarjetas-grid">
 
-                            <article class="tarjeta-listado sin-imagen"
-                                onclick="window.location.href='/enfermedades/<?= (int) $row->getIdEnfermedad() ?>'">
+                            <?php foreach ($enfermedades as $row): ?>
 
-                                <h2 class="nombre">
-                                    <?= $esc($row->getNombre()) ?>
-                                </h2>
+                                <article class="tarjeta-listado sin-imagen"
+                                    onclick="window.location.href='/enfermedades/<?= (int) $row->getIdEnfermedad() ?>'">
 
-                                <p class="detalle">
-                                    <?= $esc($row->getDescripcion()) ?>
-                                </p>
+                                    <h2 class="nombre">
+                                        <?= $esc($row->getNombre()) ?>
+                                    </h2>
 
-                                <p class="detalle">
-                                    <strong>Tratamiento:</strong>
-                                    <?= $esc($row->getTratamiento() ?: 'Sin tratamiento') ?>
-                                </p>
+                                    <p class="detalle">
+                                        <?= $esc($row->getDescripcion()) ?>
+                                    </p>
 
-                                <p class="detalle">
-                                    <strong>Contagiosa:</strong>
-                                    <?= $row->isContagiosa() ? 'Sí' : 'No' ?>
-                                </p>
+                                    <p class="detalle">
+                                        <strong>Tratamiento:</strong>
+                                        <?= $esc($row->getTratamiento() ?: 'Sin tratamiento') ?>
+                                    </p>
 
-                            </article>
+                                    <p class="detalle">
+                                        <strong>Contagiosa:</strong>
+                                        <?= $row->isContagiosa() ? 'Sí' : 'No' ?>
+                                    </p>
 
-                        <?php endforeach; ?>
+                                </article>
 
-                    </div>
+                            <?php endforeach; ?>
 
-                <?php endif; ?>
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
 
                 <div class="enlaces">
                     <a href="/enfermedades/add">Añadir enfermedad</a>
@@ -658,68 +698,75 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             |--------------------------------------------------------------------------
             */
 
-            case 'favoritos':
-                ?>
 
-                <?php if (empty($animales)): ?>
+            case 'favoritos': ?>
 
-                    <p class="mensaje-vacio">
-                        No tienes animales favoritos todavía.
-                    </p>
+                <div id="resultados-favoritos">
 
-                <?php else: ?>
+                    <?php if (empty($animales)): ?>
 
-                    <div class="tarjetas-grid">
+                        <p class="mensaje-vacio">
+                            No tienes animales favoritos todavía.
+                        </p>
 
-                        <?php foreach ($animales as $row): ?>
+                    <?php else: ?>
 
-                            <article class="tarjeta-listado"
-                                onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>'">
+                        <div class="tarjetas-grid">
 
-                                <div class="imagen-contenedor">
-                                    <img src="<?= $esc($foto($row->getFotografia(), 'animales')) ?>"
-                                        alt="<?= $esc($row->getNombre()) ?>">
-                                </div>
+                            <?php foreach ($animales as $row): ?>
 
-                                <h2 class="nombre">
-                                    <?= $esc($row->getNombre()) ?>
-                                </h2>
+                                <article class="tarjeta-listado" data-id-animal="<?= (int) $row->getIdAnimal() ?>"
+                                    onclick="window.location.href='/animales/<?= (int) $row->getIdAnimal() ?>'">
 
-                                <p class="detalle">
-                                    <?= $esc($row->getEspecie()) ?>
-                                    <?php if ($row->getRaza()): ?>
-                                        -
-                                        <?= $esc($row->getRaza()) ?>
-                                    <?php endif; ?>
-                                </p>
+                                    <div class="imagen-contenedor">
+                                        <img src="<?= $esc($foto($row->getFotografia(), 'animales')) ?>"
+                                            alt="<?= $esc($row->getNombre()) ?>">
+                                    </div>
 
-                                <p class="detalle">
-                                    <strong>Edad:</strong>
-                                    <?= $esc($row->getEdad()) ?>
-                                </p>
+                                    <h2 class="nombre">
+                                        <?= $esc($row->getNombre()) ?>
+                                    </h2>
 
-                                <p class="detalle">
-                                    <strong>Sexo:</strong>
-                                    <?= $esc($row->getSexo()) ?>
-                                </p>
+                                    <p class="detalle">
+                                        <?= $esc($row->getEspecie()) ?>
 
-                                <form action="/animales/<?= (int) $row->getIdAnimal() ?>/favorito" method="POST"
-                                    class="formulario-accion" onclick="event.stopPropagation()"
-                                    onsubmit="return confirm('¿Quitar de favoritos?')">
-                                    <input type="hidden" name="_method" value="DELETE">
-                                    <button type="submit">Quitar de favoritos</button>
-                                </form>
+                                        <?php if ($row->getRaza()): ?>
+                                            -
+                                            <?= $esc($row->getRaza()) ?>
+                                        <?php endif; ?>
+                                    </p>
 
-                            </article>
+                                    <p class="detalle">
+                                        <strong>Edad:</strong>
+                                        <?= $esc($row->getEdad()) ?>
+                                    </p>
 
-                        <?php endforeach; ?>
+                                    <p class="detalle">
+                                        <strong>Sexo:</strong>
+                                        <?= $esc($row->getSexo()) ?>
+                                    </p>
 
-                    </div>
+                                    <form action="/animales/<?= (int) $row->getIdAnimal() ?>/favorito" method="POST"
+                                        class="formulario-accion formulario-favorito" onclick="event.stopPropagation()">
+                                        <input type="hidden" name="_method" value="DELETE">
 
-                <?php endif; ?>
+                                        <button type="submit">
+                                            Quitar de favoritos
+                                        </button>
+                                    </form>
 
-                <?php
-                break;
+                                </article>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
+
+                <?php break;
+
 
             /*
             |--------------------------------------------------------------------------
@@ -789,7 +836,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             case 'refugios':
                 ?>
 
-                <form action="/refugios" method="GET" class="formulario-filtros">
+                <form action="/refugios" method="GET" class="formulario-filtros" id="filtros-refugios">
 
                     <div class="campo-filtro">
                         <label for="nombre">Nombre</label>
@@ -817,54 +864,60 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                 </form>
 
-                <?php if (empty($refugios)): ?>
+                <div id="resultados-refugios">
 
-                    <p class="mensaje-vacio">
-                        No hay refugios registrados.
-                    </p>
+                    <?php if (empty($refugios)): ?>
 
-                <?php else: ?>
+                        <p class="mensaje-vacio">
+                            No hay refugios registrados.
+                        </p>
 
-                    <div class="tarjetas-grid">
+                    <?php else: ?>
 
-                        <?php foreach ($refugios as $row): ?>
+                        <div class="tarjetas-grid">
 
-                            <article class="tarjeta-listado"
-                                onclick="window.location.href='/refugios/<?= (int) $row->getIdRefugio() ?>'">
+                            <?php foreach ($refugios as $row): ?>
 
-                                <div class="imagen-contenedor">
-                                    <img src="<?= $esc($foto($row->getFotografia(), 'refugios')) ?>"
-                                        alt="<?= $esc($row->getNombre()) ?>">
-                                </div>
+                                <article class="tarjeta-listado"
+                                    onclick="window.location.href='/refugios/<?= (int) $row->getIdRefugio() ?>'">
 
-                                <h2 class="nombre">
-                                    <?= $esc($row->getNombre()) ?>
-                                </h2>
+                                    <div class="imagen-contenedor">
+                                        <img src="<?= $esc($foto($row->getFotografia(), 'refugios')) ?>"
+                                            alt="<?= $esc($row->getNombre()) ?>">
+                                    </div>
 
-                                <p class="detalle">
-                                    <?= $esc($row->getCiudad()) ?>
-                                    <?php if ($row->getProvincia()): ?>
-                                        (<?= $esc($row->getProvincia()) ?>) - <?= $esc($row->getComunidad()) ?>
-                                    <?php endif; ?>
-                                </p>
+                                    <h2 class="nombre">
+                                        <?= $esc($row->getNombre()) ?>
+                                    </h2>
 
-                                <p class="detalle">
-                                    <strong>Teléfono:</strong>
-                                    <?= $esc($row->getTelefono() ?: 'No disponible') ?>
-                                </p>
+                                    <p class="detalle">
+                                        <?= $esc($row->getCiudad()) ?>
+                                        <?php if ($row->getProvincia()): ?>
+                                            (
+                                            <?= $esc($row->getProvincia()) ?>) -
+                                            <?= $esc($row->getComunidad()) ?>
+                                        <?php endif; ?>
+                                    </p>
 
-                                <p class="detalle">
-                                    <strong>Email:</strong>
-                                    <?= $esc($row->getEmail()) ?>
-                                </p>
+                                    <p class="detalle">
+                                        <strong>Teléfono:</strong>
+                                        <?= $esc($row->getTelefono() ?: 'No disponible') ?>
+                                    </p>
 
-                            </article>
+                                    <p class="detalle">
+                                        <strong>Email:</strong>
+                                        <?= $esc($row->getEmail()) ?>
+                                    </p>
 
-                        <?php endforeach; ?>
+                                </article>
 
-                    </div>
+                            <?php endforeach; ?>
 
-                <?php endif; ?>
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
 
                 <?php if ($tipoUsuario === 1): ?>
                     <div class="enlaces">
@@ -1058,7 +1111,11 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
 </body>
 
-<script src="/js/usuarios.js" defer></script>
-<script src="/js/animales.js" defer></script>
+<script src="/js/usuario.js" defer></script>
+<script src="/js/animal.js" defer></script>
+<script src="/js/refugio.js" defer></script>
+<script src="/js/enfermedad.js" defer></script>
+<script src="/js/comentario.js" defer></script>
+<script src="/js/favorito.js" defer></script>
 
 </html>

@@ -1,8 +1,8 @@
 <?php
+
 namespace controller;
 
 use core\Request;
-use core\Response;
 use model\EnfermedadModel;
 use model\vo\EnfermedadVo;
 
@@ -16,6 +16,25 @@ class EnfermedadController extends Controller
         $this->request = new Request();
     }
 
+    /**
+     * Envía una respuesta JSON y termina la ejecución.
+     */
+    private function responderJson(array $datos, int $codigo = 200): void
+    {
+        http_response_code($codigo);
+        header('Content-Type: application/json; charset=utf-8');
+
+        echo json_encode(
+            $datos,
+            JSON_UNESCAPED_UNICODE
+        );
+
+        exit;
+    }
+
+    /**
+     * Listado y filtrado de enfermedades.
+     */
     public function index()
     {
         try {
@@ -26,8 +45,30 @@ class EnfermedadController extends Controller
                 'contagiosa' => $_GET['contagiosa'] ?? null
             ];
 
-            $enfermedades =
-                EnfermedadModel::getFilter($filters);
+            $enfermedades = EnfermedadModel::getFilter($filters);
+
+            if ($enfermedades === null) {
+                $enfermedades = [];
+            }
+
+            // Respuesta AJAX
+            if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+
+                $resultado = [];
+
+                foreach ($enfermedades as $enfermedad) {
+
+                    $resultado[] = [
+                        'id_enfermedad' => $enfermedad->getIdEnfermedad(),
+                        'nombre' => $enfermedad->getNombre(),
+                        'descripcion' => $enfermedad->getDescripcion(),
+                        'tratamiento' => $enfermedad->getTratamiento(),
+                        'contagiosa' => $enfermedad->isContagiosa()
+                    ];
+                }
+
+                $this->responderJson($resultado);
+            }
 
             $this->vista->showView(
                 "listado",
@@ -40,9 +81,15 @@ class EnfermedadController extends Controller
         } catch (\Throwable $th) {
 
             error_log(
-                "EnfermedadController->index() "
+                "EnfermedadController->index(): "
                 . $th->getMessage()
             );
+
+            if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+                $this->responderJson([
+                    'error' => 'Error al cargar las enfermedades'
+                ], 500);
+            }
 
             $this->vista->showView(
                 "listado",
@@ -57,42 +104,88 @@ class EnfermedadController extends Controller
         }
     }
 
+    /**
+     * Mostrar formulario de creación.
+     */
     public function addEnfermedad()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $this->store();
+            return;
+        }
+
+        $this->vista->showView(
+            "formulario",
+            [
+                'tipo' => 'enfermedad'
+            ]
+        );
+    }
+
+    /**
+     * Crear enfermedad.
+     */
+    public function store()
     {
         $errores = [];
 
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $nombre = trim($_POST['nombre'] ?? '');
+        $descripcion = trim($_POST['descripcion'] ?? '');
+        $tratamiento = trim($_POST['tratamiento'] ?? '');
 
-            $nombre = trim($_POST['nombre'] ?? '');
-            $descripcion = trim($_POST['descripcion'] ?? '');
-            $tratamiento = trim($_POST['tratamiento'] ?? '');
-            $contagiosa = isset($_POST['contagiosa']) ? (int) $_POST['contagiosa'] : null;
+        $contagiosa = isset($_POST['contagiosa'])
+            ? (string) $_POST['contagiosa']
+            : null;
 
-            if ($nombre === '') {
-                $errores[] = 'Nombre vacío';
+        if ($nombre === '') {
+            $errores[] = 'Nombre obligatorio';
+        }
+
+        if ($contagiosa !== '0' && $contagiosa !== '1') {
+            $errores[] = 'Valor de contagiosidad inválido';
+        }
+
+        // Errores de validación
+        if (!empty($errores)) {
+
+            if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => false,
+                    'errors' => $errores
+                ], 422);
             }
 
-            if ($contagiosa === null || ($contagiosa !== 0 && $contagiosa !== 1)) {
-                $errores[] = 'Valor de contagiosidad inválido';
-            }
-
-            if (!empty($errores)) {
-                $this->vista->showView("formulario", [
+            $this->vista->showView(
+                "formulario",
+                [
                     'tipo' => 'enfermedad',
                     'errores' => $errores
-                ]);
-                return;
-            }
-
-            $enfermedad = new EnfermedadVo(
-                null,
-                $nombre,
-                $descripcion,
-                $tratamiento,
-                $contagiosa
+                ]
             );
 
-            if (!EnfermedadModel::add($enfermedad)) {
+            return;
+        }
+
+        $enfermedad = new EnfermedadVo(
+            null,
+            $nombre,
+            $descripcion,
+            $tratamiento,
+            (int) $contagiosa
+        );
+
+        try {
+
+            $resultado = EnfermedadModel::add($enfermedad);
+
+            if (!$resultado) {
+
+                if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                    $this->responderJson([
+                        'success' => false,
+                        'error' => 'No se pudo añadir la enfermedad'
+                    ], 500);
+                }
 
                 $this->vista->showView(
                     "formulario",
@@ -105,93 +198,59 @@ class EnfermedadController extends Controller
                 );
 
                 return;
-            } else {
-                $this->vista->showView(
-                    "listado",
-                    [
-                        'tipo' => 'enfermedades',
-                        'enfermedades' =>
-                            EnfermedadModel::getFilter(),
-                        'success' =>
-                            'Enfermedad añadida correctamente'
-                    ]
-                );
             }
 
-        } else {
-            $this->vista->showView("formulario", ['tipo' => 'enfermedad']);
-        }
-    }
+            if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => true,
+                    'message' => 'Enfermedad añadida correctamente',
+                    'redirect' => '/enfermedades'
+                ]);
+            }
 
-    public function store()
-    {
-        $errores = [];
+            $this->vista->showView(
+                "listado",
+                [
+                    'tipo' => 'enfermedades',
+                    'enfermedades' => EnfermedadModel::getFilter(),
+                    'success' => 'Enfermedad añadida correctamente'
+                ]
+            );
 
-        $nombre = trim($_POST['nombre'] ?? '');
-        $descripcion = trim($_POST['descripcion'] ?? '');
-        $tratamiento = trim($_POST['tratamiento'] ?? '');
-        $contagiosa = isset($_POST['contagiosa'])
-            ? (int) $_POST['contagiosa']
-            : null;
+        } catch (\Throwable $th) {
 
-        if ($nombre === '') {
-            $errores[] = 'Nombre obligatorio';
-        }
+            error_log(
+                "EnfermedadController->store(): "
+                . $th->getMessage()
+            );
 
-        if ($contagiosa !== 0 && $contagiosa !== 1) {
-            $errores[] = 'Contagiosa inválida';
-        }
-
-        if (!empty($errores)) {
-            $this->vista->showView("formulario", [
-                'tipo' => 'enfermedad',
-                'errores' => $errores
-            ]);
-
-            return;
-        }
-
-        $enfermedad = new EnfermedadVo(
-            null,
-            $nombre,
-            $descripcion,
-            $tratamiento,
-            $contagiosa
-        );
-
-        if (!EnfermedadModel::add($enfermedad)) {
+            if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => false,
+                    'error' => 'Error al crear la enfermedad'
+                ], 500);
+            }
 
             $this->vista->showView(
                 "formulario",
                 [
                     'tipo' => 'enfermedad',
                     'errores' => [
-                        'No se pudo añadir la enfermedad'
+                        'Error al crear la enfermedad'
                     ]
                 ]
             );
-
-            return;
         }
-
-        $this->vista->showView(
-            "listado",
-            [
-                'tipo' => 'enfermedades',
-                'enfermedades' =>
-                    EnfermedadModel::getFilter(),
-                'success' =>
-                    'Enfermedad añadida correctamente'
-            ]
-        );
     }
 
+    /**
+     * Mostrar detalle de una enfermedad.
+     */
     public function show(int $id)
     {
         try {
 
-            $enfermedad =
-                EnfermedadModel::getById($id);
+            $enfermedad = EnfermedadModel::getById($id);
 
             if (!$enfermedad) {
 
@@ -199,8 +258,7 @@ class EnfermedadController extends Controller
                     "listado",
                     [
                         'tipo' => 'enfermedades',
-                        'enfermedades' =>
-                            EnfermedadModel::getFilter(),
+                        'enfermedades' => EnfermedadModel::getFilter(),
                         'errores' => [
                             'Enfermedad no encontrada'
                         ]
@@ -221,7 +279,7 @@ class EnfermedadController extends Controller
         } catch (\Throwable $th) {
 
             error_log(
-                "EnfermedadController->show() "
+                "EnfermedadController->show(): "
                 . $th->getMessage()
             );
 
@@ -229,8 +287,7 @@ class EnfermedadController extends Controller
                 "listado",
                 [
                     'tipo' => 'enfermedades',
-                    'enfermedades' =>
-                        EnfermedadModel::getFilter(),
+                    'enfermedades' => EnfermedadModel::getFilter(),
                     'errores' => [
                         'Error al mostrar enfermedad'
                     ]
@@ -239,25 +296,82 @@ class EnfermedadController extends Controller
         }
     }
 
+    /**
+     * Modificar enfermedad.
+     */
     public function update(int $id)
     {
+        $enfermedad = null;
+
         try {
 
             $enfermedad = EnfermedadModel::getById($id);
 
-            $data = $_POST;
+            if (!$enfermedad) {
 
-            $nombre = trim($data['nombre'] ?? '');
-            $descripcion = trim($data['descripcion'] ?? '');
-            $tratamiento = trim($data['tratamiento'] ?? '');
-            $contagiosa = (int) ($data['contagiosa'] ?? 0);
+                if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                    $this->responderJson([
+                        'success' => false,
+                        'error' => 'Enfermedad no encontrada'
+                    ], 404);
+                }
+
+                return;
+            }
+
+            $nombre = trim($_POST['nombre'] ?? '');
+            $descripcion = trim($_POST['descripcion'] ?? '');
+            $tratamiento = trim($_POST['tratamiento'] ?? '');
+
+            $contagiosa = isset($_POST['contagiosa'])
+                ? (string) $_POST['contagiosa']
+                : null;
+
+            $errores = [];
+
+            if ($nombre === '') {
+                $errores[] = 'Nombre obligatorio';
+            }
+
+            if ($contagiosa !== '0' && $contagiosa !== '1') {
+                $errores[] = 'Valor de contagiosidad inválido';
+            }
+
+            if (!empty($errores)) {
+
+                if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                    $this->responderJson([
+                        'success' => false,
+                        'errors' => $errores
+                    ], 422);
+                }
+
+                $this->vista->showView(
+                    "detalle",
+                    [
+                        'tipo' => 'enfermedad',
+                        'enfermedad' => $enfermedad,
+                        'errores' => $errores
+                    ]
+                );
+
+                return;
+            }
 
             $enfermedad->setNombre($nombre);
             $enfermedad->setDescripcion($descripcion);
             $enfermedad->setTratamiento($tratamiento);
-            $enfermedad->setContagiosa($contagiosa);
+            $enfermedad->setContagiosa((int) $contagiosa);
 
             if (!EnfermedadModel::update($enfermedad)) {
+
+                if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                    $this->responderJson([
+                        'success' => false,
+                        'error' => 'No se pudo modificar la enfermedad'
+                    ], 500);
+                }
+
                 $this->vista->showView(
                     "detalle",
                     [
@@ -268,26 +382,45 @@ class EnfermedadController extends Controller
                         ]
                     ]
                 );
+
                 return;
+            }
+
+            $enfermedadActualizada = EnfermedadModel::getById($id);
+
+            if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => true,
+                    'message' => 'Enfermedad modificada correctamente',
+                    'nombre' => $enfermedadActualizada->getNombre(),
+                    'descripcion' => $enfermedadActualizada->getDescripcion(),
+                    'tratamiento' => $enfermedadActualizada->getTratamiento(),
+                    'contagiosa' => (int) $enfermedadActualizada->isContagiosa()
+                ]);
             }
 
             $this->vista->showView(
                 "detalle",
                 [
                     'tipo' => 'enfermedad',
-                    'enfermedad' =>
-                        EnfermedadModel::getById($id),
-                    'success' =>
-                        'Enfermedad modificada correctamente'
+                    'enfermedad' => $enfermedadActualizada,
+                    'success' => 'Enfermedad modificada correctamente'
                 ]
             );
 
         } catch (\Throwable $th) {
 
             error_log(
-                "EnfermedadController->update() "
+                "EnfermedadController->update(): "
                 . $th->getMessage()
             );
+
+            if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => false,
+                    'error' => 'Error al modificar la enfermedad'
+                ], 500);
+            }
 
             $this->vista->showView(
                 "detalle",
@@ -302,18 +435,41 @@ class EnfermedadController extends Controller
         }
     }
 
+    /**
+     * Eliminar enfermedad.
+     */
     public function destroy(int $id)
     {
         try {
 
+            $enfermedad = EnfermedadModel::getById($id);
+
+            if (!$enfermedad) {
+
+                if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+                    $this->responderJson([
+                        'success' => false,
+                        'error' => 'Enfermedad no encontrada'
+                    ], 404);
+                }
+
+                return;
+            }
+
             if (!EnfermedadModel::delete($id)) {
+
+                if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+                    $this->responderJson([
+                        'success' => false,
+                        'error' => 'No se pudo eliminar la enfermedad'
+                    ], 500);
+                }
 
                 $this->vista->showView(
                     "detalle",
                     [
                         'tipo' => 'enfermedad',
-                        'enfermedad' =>
-                            EnfermedadModel::getById($id),
+                        'enfermedad' => $enfermedad,
                         'errores' => [
                             'No se pudo eliminar la enfermedad'
                         ]
@@ -323,32 +479,43 @@ class EnfermedadController extends Controller
                 return;
             }
 
+            if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => true,
+                    'redirect' => '/enfermedades'
+                ]);
+            }
+
             $this->vista->showView(
                 "listado",
                 [
                     'tipo' => 'enfermedades',
-                    'enfermedades' =>
-                        EnfermedadModel::getFilter(),
-                    'success' =>
-                        'Enfermedad eliminada correctamente'
+                    'enfermedades' => EnfermedadModel::getFilter(),
+                    'success' => 'Enfermedad eliminada correctamente'
                 ]
             );
 
         } catch (\Throwable $th) {
 
             error_log(
-                "EnfermedadController->destroy() "
+                "EnfermedadController->destroy(): "
                 . $th->getMessage()
             );
+
+            if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+                $this->responderJson([
+                    'success' => false,
+                    'error' => 'Error al eliminar la enfermedad'
+                ], 500);
+            }
 
             $this->vista->showView(
                 "detalle",
                 [
                     'tipo' => 'enfermedad',
-                    'enfermedad' =>
-                        EnfermedadModel::getById($id),
+                    'enfermedad' => EnfermedadModel::getById($id),
                     'errores' => [
-                        'Error al eliminar enfermedad'
+                        'Error al eliminar la enfermedad'
                     ]
                 ]
             );

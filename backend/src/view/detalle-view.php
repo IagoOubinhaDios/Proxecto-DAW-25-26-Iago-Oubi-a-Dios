@@ -7,6 +7,12 @@ use model\RefugioModel;
 
 $tipo = $data['tipo'] ?? null;
 
+$esc = static fn($valor) => htmlspecialchars(
+    (string) $valor,
+    ENT_QUOTES,
+    'UTF-8'
+);
+
 $animal = $data['animal'] ?? null;
 $refugio = $data['refugio'] ?? null;
 $usuario = $data['usuario'] ?? null;
@@ -329,8 +335,9 @@ $titulo = match ($tipo) {
                     </div>
                 <?php endif; ?>
 
-                <?php include __DIR__ . '/componentes/informacion.php'; ?>
             </form>
+
+            <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
             <div class="detalle-acciones">
                 <?php if ($usuarioLogueado): ?>
@@ -360,7 +367,7 @@ $titulo = match ($tipo) {
                     <?php endif; ?>
 
                     <?php if ($tipoSesion != 3): ?>
-                        <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito">
+                        <form method="POST" action="/animales/<?= $animal->getIdAnimal() ?>/favorito" class="formulario-favorito">
                             <?php if ($esFavorito): ?>
                                 <input type="hidden" name="_method" value="DELETE">
                             <?php endif; ?>
@@ -481,7 +488,7 @@ $titulo = match ($tipo) {
                     <p><?= htmlspecialchars($animal->getNombre()) ?></p>
                 </div>
 
-                <form class="detalle-formulario" method="POST"
+                <form class="detalle-formulario comentario-card" method="POST"
                       action="/animales/<?= $comentario->getIdAnimal() ?>/comentarios/<?= $comentario->getIdComentario() ?>">
                     <input type="hidden" name="_method" value="PUT">
 
@@ -509,9 +516,11 @@ $titulo = match ($tipo) {
 
                 <div class="detalle-acciones">
                     <?php if ($permisoModificar): ?>
-                        <form method="POST"
-                              action="/animales/<?= $comentario->getIdAnimal() ?>/comentarios/<?= $comentario->getIdComentario() ?>">
+                        <form id="formulario-eliminar-comentario"
+                            method="POST"
+                            action="/animales/<?= $comentario->getIdAnimal() ?>/comentarios/<?= $comentario->getIdComentario() ?>">
                             <input type="hidden" name="_method" value="DELETE">
+
                             <button type="submit" class="detalle-boton detalle-boton-peligro">
                                 Eliminar comentario
                             </button>
@@ -530,7 +539,7 @@ $titulo = match ($tipo) {
 
         <main class="detalle">
             <section class="detalle-tarjeta">
-                <form class="detalle-formulario" method="POST"
+                <form class="detalle-formulario enfermedad-card" method="POST"
                       action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>">
                     <input type="hidden" name="_method" value="PATCH">
                     <input type="hidden" name="id_enfermedad"
@@ -569,16 +578,19 @@ $titulo = match ($tipo) {
                         </div>
                     <?php endif; ?>
 
-                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
                 </form>
+
+                <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                 <div class="detalle-acciones">
                     <?php if ($tipoSesion == 1): ?>
-                        <form method="POST" action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>"
-                              onsubmit="return confirm('¿Eliminar enfermedad?')">
+                        <form id="formulario-eliminar-enfermedad"
+                            method="POST"
+                            action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>"
+                            onsubmit="return confirm('¿Eliminar enfermedad?')">
                             <input type="hidden" name="_method" value="DELETE">
                             <button type="submit" class="detalle-boton detalle-boton-peligro">
-                                Eliminar
+                                Eliminar enfermedad
                             </button>
                         </form>
                     <?php endif; ?>
@@ -629,7 +641,7 @@ $titulo = match ($tipo) {
                                   onsubmit="return confirm('¿Eliminar mensaje?')">
                                 <input type="hidden" name="_method" value="DELETE">
                                 <button type="submit" class="detalle-boton detalle-boton-peligro">
-                                    Eliminar
+                                    Eliminar mensaje
                                 </button>
                             </form>
                         <?php endif; ?>
@@ -660,7 +672,7 @@ $titulo = match ($tipo) {
                      onerror="this.onerror=null;this.src='/assets/img/Refugio.png'"
                      alt="Fotografía del refugio">
 
-                <form class="detalle-formulario" method="POST"
+                <form class="detalle-formulario refugio-card" method="POST"
                       action="/refugios/<?= $refugio->getIdRefugio() ?>"
                       enctype="multipart/form-data">
                     <input type="hidden" name="_method" value="PUT">
@@ -736,8 +748,9 @@ $titulo = match ($tipo) {
                         </div>
                     <?php endif; ?>
 
-                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
                 </form>
+
+                <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
                 <div class="detalle-acciones">
                     <a class="detalle-boton detalle-boton-secundario"
@@ -747,11 +760,12 @@ $titulo = match ($tipo) {
                     <a class="detalle-boton detalle-boton-secundario" href="/refugios">Volver</a>
 
                     <?php if ($tipoSesion == 1): ?>
-                        <form method="POST" action="/refugios/<?= $refugio->getIdRefugio() ?>">
-                            <input type="hidden" name="_method" value="DELETE">
-                            <button class="detalle-boton detalle-boton-peligro" type="submit">
-                                Borrar refugio
-                            </button>
+                        <form
+                            id="formulario-eliminar-refugio"
+                            method="POST"
+                            action="/refugios/<?= $refugio->getIdRefugio() ?>"
+                        >
+                            <button class="detalle-boton detalle-boton-peligro" type="submit">Eliminar refugio</button>
                         </form>
                     <?php endif; ?>
 
@@ -937,11 +951,12 @@ $titulo = match ($tipo) {
 
 <?php include __DIR__ . '/componentes/footer.php'; ?>
 </body>
-<?php if ($tipo === 'usuario'): ?>
-    <script src="/js/usuarios.js" defer></script>
-<?php elseif ($tipo === 'animal'): ?>
-    <script src="/js/animales.js" defer></script>
+
+<script src="/js/<?= $esc($tipo) ?>.js" defer></script>
+<?php if ($tipo === 'animal'): ?>
+    <script src="/js/favorito.js" defer></script>
 <?php endif; ?>
+
 </html>
 
 

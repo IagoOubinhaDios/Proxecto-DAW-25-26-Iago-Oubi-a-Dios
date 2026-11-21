@@ -346,7 +346,7 @@ switch ($tipo) {
         $titulo = 'Añadir enfermedad';
         $action = '/enfermedades';
         $boton = 'Guardar enfermedad';
-        $volver = '/login';
+        $volver = '/enfermedades';
 
         $campos = [
             [
@@ -782,11 +782,7 @@ $boton = $data['boton'] ?? $boton;
         <?php endif; ?>
     </form>
 
-    <?php if ($tipo === 'usuario'): ?>
-        <script src="/js/usuarios.js" defer></script>
-    <?php elseif ($tipo === 'animal'): ?>
-        <script src="/js/animales.js" defer></script>
-    <?php endif; ?>
+    <script src="/js/<?= $esc($tipo) ?>.js" defer></script>
 
     </main>
 
