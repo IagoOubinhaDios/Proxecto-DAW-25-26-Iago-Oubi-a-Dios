@@ -167,76 +167,100 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
             case 'adopciones':
                 ?>
+                <form action="/adopciones" method="GET" class="formulario-filtros" id="filtros-adopciones">
 
-                <?php if (empty($adopciones)): ?>
-
-                    <p class="mensaje-vacio">
-                        No hay solicitudes de adopción registradas.
-                    </p>
-
-                <?php else: ?>
-
-                    <div class="tarjetas-grid">
-
-                        <?php foreach ($adopciones as $row): ?>
-
-                            <article class="tarjeta-listado"
-                                onclick="window.location.href='/adopciones/<?= (int) $row['id_adopcion'] ?>'">
-
-                                <div class="imagen-contenedor">
-                                    <img src="<?= $esc($foto($row['fotografia'] ?? null, 'animales')) ?>"
-                                        alt="<?= $esc($row['animal_nombre'] ?? 'Animal') ?>">
-                                </div>
-
-                                <h2 class="nombre">
-                                    <?= $esc($row['animal_nombre'] ?? 'Animal') ?>
-                                </h2>
-
-                                <p class="detalle">
-                                    <?= $esc($row['especie'] ?? '') ?>
-                                    <?php if (!empty($row['raza'])): ?>
-                                        -
-                                        <?= $esc($row['raza']) ?>
-                                    <?php endif; ?>
-                                </p>
-
-                                <p class="detalle">
-                                    <strong>Solicitante:</strong>
-                                    <?= $esc($row['nombre'] ?? '') ?>
-                                    <?= $esc($row['apellidos'] ?? '') ?>
-                                </p>
-
-                                <p class="detalle">
-                                    <strong>Estado:</strong>
-                                    <?php
-                                    $idEstado = (int) ($row['id_estado'] ?? 0);
-                                    $indiceEstado = $idEstado - 1;
-
-                                    if (
-                                        $idEstado > 0
-                                        && isset($estados[$indiceEstado])
-                                    ) {
-                                        echo $esc($estados[$indiceEstado]->getNombre());
-                                    } else {
-                                        echo 'Ver detalles';
-                                    }
-                                    ?>
-                                </p>
-
-                            </article>
-
-                        <?php endforeach; ?>
-
+                    <div class="campo-filtro">
+                        <input type="text" name="busqueda" placeholder="Nombre animal o usuario"
+                            aria-label="Buscar por animal o solicitante">
                     </div>
 
-                <?php endif; ?>
+                    <div class="campo-filtro">
+                        <select name="id_estado">
+                            <option value="">Todos los estados</option>
+
+                            <?php foreach ($estados as $estado): ?>
+                                <option value="<?= (int) $estado->getIdEstado() ?>">
+                                    <?= $esc($estado->getNombre()) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="boton boton-primario">
+                        Filtrar
+                    </button>
+
+                    <button type="reset" class="boton boton-secundario">
+                        Limpiar
+                    </button>
+
+                </form>
+
+                <div id="resultados-adopciones">
+
+                    <?php if (empty($adopciones)): ?>
+                        <p class="mensaje-vacio">
+                            No hay solicitudes de adopción registradas.
+                        </p>
+                    <?php else: ?>
+                        <div class="tarjetas-grid">
+                            <?php foreach ($adopciones as $row): ?>
+                                <article class="tarjeta-listado tarjeta-adopcion" data-animal="<?= $esc($row['animal_nombre'] ?? '') ?>"
+                                    data-solicitante="<?= $esc(($row['nombre'] ?? '') . ' ' . ($row['apellidos'] ?? '')) ?>"
+                                    onclick="window.location.href='/adopciones/<?= (int) $row['id_adopcion'] ?>'">
+
+                                    <div class="imagen-contenedor">
+                                        <img src="<?= $esc($foto($row['fotografia'] ?? null, 'animales')) ?>"
+                                            alt="<?= $esc($row['animal_nombre'] ?? 'Animal') ?>">
+                                    </div>
+
+                                    <h2 class="nombre">
+                                        <?= $esc($row['animal_nombre'] ?? 'Animal') ?>
+                                    </h2>
+
+                                    <p class="detalle">
+                                        <?= $esc($row['especie'] ?? '') ?>
+                                        <?php if (!empty($row['raza'])): ?>
+                                            -
+                                            <?= $esc($row['raza']) ?>
+                                        <?php endif; ?>
+                                    </p>
+
+                                    <p class="detalle">
+                                        <strong>Solicitante:</strong>
+                                        <?= $esc($row['nombre'] ?? '') ?>
+                                        <?= $esc($row['apellidos'] ?? '') ?>
+                                    </p>
+
+                                    <p class="detalle">
+                                        <strong>Estado:</strong>
+                                        <?php
+                                        $idEstado = (int) ($row['id_estado'] ?? 0);
+                                        $indiceEstado = $idEstado - 1;
+
+                                        if ($idEstado > 0 && isset($estados[$indiceEstado])) {
+                                            echo $esc($estados[$indiceEstado]->getNombre());
+                                        } else {
+                                            echo 'Ver detalles';
+                                        }
+                                        ?>
+                                    </p>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
+
+                        <p id="mensaje-sin-resultados-adopciones" class="mensaje-vacio" hidden>
+                            No se encontraron solicitudes que coincidan con la búsqueda.
+                        </p>
+                    <?php endif; ?>
+
+                </div>
 
                 <div class="enlaces">
                     <a href="/animales">Volver a animales</a>
                 </div>
 
-                <?php
-                break;
+                <?php break;
 
             /*
             |--------------------------------------------------------------------------
@@ -547,7 +571,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                         <?php foreach ($enfermedades as $row): ?>
 
-                            <article class="tarjeta-listado sin-imagen">
+                            <article class="tarjeta-listado sin-imagen tarjeta-enfermedad-animal">
 
                                 <h2 class="nombre">
                                     <?= $esc($row->getNombre()) ?>
@@ -569,7 +593,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                                 <form
                                     action="/animales/<?= (int) $animal->getIdAnimal() ?>/enfermedades/<?= (int) $row->getIdEnfermedad() ?>"
-                                    method="POST" class="formulario-accion" onsubmit="return confirm('¿Quitar enfermedad?')">
+                                    method="POST" class="formulario-accion formulario-quitar-enfermedad">
                                     <input type="hidden" name="_method" value="DELETE">
                                     <button type="submit" class="boton-ver">
                                         Quitar
@@ -1117,5 +1141,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 <script src="/js/enfermedad.js" defer></script>
 <script src="/js/comentario.js" defer></script>
 <script src="/js/favorito.js" defer></script>
+<script src="/js/enfermedades_animal.js" defer></script>
+<script src="/js/adopcion.js" defer></script>
 
 </html>

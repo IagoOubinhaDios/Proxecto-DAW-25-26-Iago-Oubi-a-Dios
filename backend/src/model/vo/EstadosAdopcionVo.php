@@ -1,25 +1,26 @@
 <?php
+
 namespace model\vo;
 
 class EstadosAdopcionVo implements Vo
 {
-    private ?int $idAnimal;
+    private ?int $idEstado;
     private ?string $nombre;
 
-    public function __construct(?int $idAnimal = null, ?string $nombre = null)
+    public function __construct(?int $idEstado = null, ?string $nombre = null)
     {
-        $this->idAnimal = $idAnimal;
+        $this->idEstado = $idEstado;
         $this->nombre = $nombre;
     }
 
-    public function getIdAnimal(): ?int
+    public function getIdEstado(): ?int
     {
-        return $this->idAnimal;
+        return $this->idEstado;
     }
 
-    public function setIdAnimal(?int $idAnimal): void
+    public function setIdEstado(?int $idEstado): void
     {
-        $this->idAnimal = $idAnimal;
+        $this->idEstado = $idEstado;
     }
 
     public function getNombre(): ?string
@@ -35,7 +36,7 @@ class EstadosAdopcionVo implements Vo
     public function toArray(): array
     {
         return [
-            'id_animal' => $this->idAnimal,
+            'id_estado' => $this->idEstado,
             'nombre' => $this->nombre
         ];
     }
@@ -43,15 +44,18 @@ class EstadosAdopcionVo implements Vo
     public static function fromArray(array $data): EstadosAdopcionVo
     {
         return new EstadosAdopcionVo(
-            isset($data['id_animal']) ? (int)$data['id_animal'] : null,
+            isset($data['id_estado']) ? (int)$data['id_estado'] : null,
             $data['nombre'] ?? null
         );
     }
 
     public function updateVoParams(Vo $vo): void
     {
-        if (!$vo instanceof EstadosAdopcionVo) return;
-        $this->idAnimal = $vo->idAnimal;
+        if (!$vo instanceof EstadosAdopcionVo) {
+            return;
+        }
+
+        $this->idEstado = $vo->idEstado;
         $this->nombre = $vo->nombre;
     }
 }

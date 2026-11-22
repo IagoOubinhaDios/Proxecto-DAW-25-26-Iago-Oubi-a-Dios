@@ -42,7 +42,8 @@ class AdopcionModel extends Model
                 FROM ADOPCIONES A
                 INNER JOIN ANIMALES AN ON A.id_animal = AN.id_animal
                 INNER JOIN ESTADOS_ADOPCION EA ON A.id_estado = EA.id_estado
-                WHERE AN.id_refugio = :id_refugio";
+                WHERE AN.id_refugio = :id_refugio
+                ORDER BY A.fecha DESC";
 
         $db = null;
 
@@ -95,12 +96,16 @@ class AdopcionModel extends Model
         }
     }
 
+
     public static function getFilter(array $filters = []): ?array
     {
-        $sql = "SELECT AD.*, A.id_refugio, A.nombre AS animal_nombre, A.especie, A.raza, A.sexo, A.edad, A.fotografia
-                FROM ADOPCIONES AD
-                INNER JOIN ANIMALES A ON AD.id_animal = A.id_animal
-                WHERE 1=1";
+        $sql = "SELECT AD.*, A.id_refugio, A.nombre AS animal_nombre,
+                   A.especie, A.raza, A.sexo, A.edad, A.fotografia,
+                   EA.nombre AS estado_nombre
+            FROM ADOPCIONES AD
+            INNER JOIN ANIMALES A ON AD.id_animal = A.id_animal
+            INNER JOIN ESTADOS_ADOPCION EA ON AD.id_estado = EA.id_estado
+            WHERE 1=1";
 
         $params = [];
 
@@ -124,7 +129,24 @@ class AdopcionModel extends Model
             $params[':id_estado'] = $filters['id_estado'];
         }
 
+        if (!empty($filters['busqueda'])) {
+            $sql .= " AND (
+                    A.nombre LIKE :busqueda_animal
+                    OR CONCAT(AD.nombre, ' ', AD.apellidos) LIKE :busqueda_solicitante
+                    OR AD.nombre LIKE :busqueda_nombre
+                    OR AD.apellidos LIKE :busqueda_apellidos
+                  )";
+
+            $busqueda = '%' . trim($filters['busqueda']) . '%';
+
+            $params[':busqueda_animal'] = $busqueda;
+            $params[':busqueda_solicitante'] = $busqueda;
+            $params[':busqueda_nombre'] = $busqueda;
+            $params[':busqueda_apellidos'] = $busqueda;
+        }
+
         $sql .= " ORDER BY AD.fecha DESC";
+
         $db = null;
 
         try {
@@ -136,15 +158,17 @@ class AdopcionModel extends Model
             }
 
             $stmt->execute();
+
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         } catch (PDOException $e) {
-            error_log($e->getMessage());
+            error_log("AdopcionModel::getFilter() " . $e->getMessage());
             return null;
         } finally {
             $db = null;
         }
     }
+
 
     public static function add(AdopcionVo $adopcion): ?AdopcionVo
     {

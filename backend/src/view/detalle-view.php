@@ -448,9 +448,12 @@ $titulo = match ($tipo) {
                             && $adopcion->getIdEstado() == 4
                         )
                     ): ?>
-                        <form method="POST" action="/adopciones/<?= $adopcion->getIdAdopcion() ?>"
-                              onsubmit="return confirm('¿Eliminar adopción?')">
+                        <form method="POST"
+                            action="/adopciones/<?= $adopcion->getIdAdopcion() ?>"
+                            class="formulario-eliminar-adopcion">
+
                             <input type="hidden" name="_method" value="DELETE">
+
                             <button class="detalle-boton detalle-boton-peligro" type="submit">
                                 Eliminar adopción
                             </button>
@@ -461,7 +464,7 @@ $titulo = match ($tipo) {
                     <a class="detalle-boton detalle-boton-secundario"
                        href="<?= !empty($usuarioSesion['id_refugio'])
                            ? '/refugios/' . $usuarioSesion['id_refugio'] . '/adopciones'
-                           : '/animales' ?>">
+                           : '/adopciones' ?>">
                         Volver
                     </a>
                 </div>
@@ -952,7 +955,9 @@ $titulo = match ($tipo) {
 <?php include __DIR__ . '/componentes/footer.php'; ?>
 </body>
 
-<script src="/js/<?= $esc($tipo) ?>.js" defer></script>
+<?php if ($tipo !== 'mensaje'): ?>
+    <script src="/js/<?= $esc($tipo) ?>.js" defer></script>
+<?php endif; ?>
 <?php if ($tipo === 'animal'): ?>
     <script src="/js/favorito.js" defer></script>
 <?php endif; ?>

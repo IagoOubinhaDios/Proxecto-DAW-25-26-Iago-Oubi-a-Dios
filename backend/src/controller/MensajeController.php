@@ -33,12 +33,12 @@ class MensajeController extends Controller
     {
         try {
 
-            $registros =
-                MensajeModel::getByUsuarioRecibe(
-                    $id_usuario
-                );
+            $registros = MensajeModel::getByUsuarioRecibe($id_usuario);
 
-            if ($_SESSION['usuario']['tipo'] !== 1 && $_SESSION['usuario']['id'] !== $id_usuario) {
+            if (
+                $_SESSION['usuario']['tipo'] !== 1 &&
+                $_SESSION['usuario']['id'] !== $id_usuario
+            ) {
                 $this->vista->showView(
                     'listado',
                     [
@@ -66,8 +66,7 @@ class MensajeController extends Controller
         } catch (\Throwable $th) {
 
             error_log(
-                "MensajeController->index() "
-                . $th->getMessage()
+                "MensajeController->index() " . $th->getMessage()
             );
 
             $this->vista->showView(
@@ -101,10 +100,9 @@ class MensajeController extends Controller
                     'listado',
                     [
                         'tipo' => 'mensajes',
-                        'mensajes' =>
-                            MensajeModel::getByUsuarioRecibe(
-                                $_SESSION['usuario']['id']
-                            ),
+                        'mensajes' => MensajeModel::getByUsuarioRecibe(
+                            $_SESSION['usuario']['id']
+                        ),
                         'errores' => [
                             'Mensaje no encontrado'
                         ]
@@ -114,28 +112,18 @@ class MensajeController extends Controller
                 return;
             }
 
-            /*
-            |----------------------------------------------------------
-            | Usuario que manda
-            |----------------------------------------------------------
-            */
-
+            // Usuario que manda
             $usuarioManda = UsuarioModel::get(
                 $mensaje->getIdUsuarioManda()
             );
 
-            /*
-            |----------------------------------------------------------
-            | Usuario que recibe
-            |----------------------------------------------------------
-            */
-
+            // Usuario que recibe
             $usuarioRecibe = UsuarioModel::get(
                 $mensaje->getIdUsuarioRecibe()
             );
 
             $this->vista->showView(
-                "detalle",
+                'detalle',
                 [
                     'tipo' => 'mensaje',
                     'mensaje' => $mensaje,
@@ -147,18 +135,16 @@ class MensajeController extends Controller
         } catch (\Throwable $th) {
 
             error_log(
-                "MensajeController->show() "
-                . $th->getMessage()
+                "MensajeController->show() " . $th->getMessage()
             );
 
             $this->vista->showView(
                 'listado',
                 [
                     'tipo' => 'mensajes',
-                    'mensajes' =>
-                        MensajeModel::getByUsuarioRecibe(
-                            $_SESSION['usuario']['id']
-                        ),
+                    'mensajes' => MensajeModel::getByUsuarioRecibe(
+                        $_SESSION['usuario']['id']
+                    ),
                     'errores' => [
                         'Error al mostrar mensaje'
                     ]
@@ -168,10 +154,10 @@ class MensajeController extends Controller
     }
 
     /*
-|--------------------------------------------------------------------------
-| STORE API
-|--------------------------------------------------------------------------
-*/
+    |--------------------------------------------------------------------------
+    | STORE API
+    |--------------------------------------------------------------------------
+    */
 
     public function store()
     {
@@ -192,7 +178,7 @@ class MensajeController extends Controller
             $idUsuarioManda = (int) $_SESSION['usuario']['id_usuario'];
             $idUsuarioRecibe = (int) $data['id_usuario_recibe'];
 
-            // VALIDACIÓN
+            // Validación
             if ($idUsuarioManda === $idUsuarioRecibe) {
 
                 Response::json([
@@ -213,10 +199,7 @@ class MensajeController extends Controller
             $mensaje = MensajeModel::add($mensaje);
 
             if (!$mensaje) {
-
-                throw new Exception(
-                    "Error al enviar mensaje"
-                );
+                throw new Exception("Error al enviar mensaje");
             }
 
             Response::json(
@@ -227,8 +210,7 @@ class MensajeController extends Controller
         } catch (\Throwable $th) {
 
             error_log(
-                "MensajeController->store() "
-                . $th->getMessage()
+                "MensajeController->store() " . $th->getMessage()
             );
 
             Response::serverError();
@@ -251,13 +233,12 @@ class MensajeController extends Controller
         if (!$usuarioRecibe) {
 
             $this->vista->showView(
-                "listado",
+                'listado',
                 [
-                    'tipo' => 'mensajes',
-                    'mensajes' =>
-                        MensajeModel::getByUsuarioRecibe(
-                            $idUsuarioManda
-                        ),
+                    'tipo' => 'animales',
+                    'animales' => AnimalModel::getFilter(),
+                    'refugios' => RefugioModel::getFilter(),
+                    'estados' => EstadosAnimalModel::get(),
                     'errores' => [
                         'Usuario no encontrado'
                     ]
@@ -267,21 +248,17 @@ class MensajeController extends Controller
             return;
         }
 
-        // VALIDACIÓN
+        // Validación
         if ($idUsuarioManda === (int) $id_usuario) {
 
-            $errores[] =
-                'No puedes enviarte mensajes a ti mismo';
+            $errores[] = 'No puedes enviarte mensajes a ti mismo';
 
             $this->vista->showView(
-                "formulario",
+                'formulario',
                 [
                     'tipo' => 'mensaje',
-                    'usuario_recibe' =>
-                        $usuarioRecibe,
-
-                    'errores' =>
-                        $errores
+                    'usuario_recibe' => $usuarioRecibe,
+                    'errores' => $errores
                 ]
             );
 
@@ -290,27 +267,20 @@ class MensajeController extends Controller
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-            $contenido = trim(
-                $_POST['contenido'] ?? ''
-            );
+            $contenido = trim($_POST['contenido'] ?? '');
 
             if ($contenido === '') {
-
-                $errores[] =
-                    'Contenido vacío';
+                $errores[] = 'Contenido vacío';
             }
 
             if (!empty($errores)) {
 
                 $this->vista->showView(
-                    "formulario",
+                    'formulario',
                     [
                         'tipo' => 'mensaje',
-                        'usuario_recibe' =>
-                            $usuarioRecibe,
-
-                        'errores' =>
-                            $errores
+                        'usuario_recibe' => $usuarioRecibe,
+                        'errores' => $errores
                     ]
                 );
 
@@ -328,11 +298,10 @@ class MensajeController extends Controller
             if (!MensajeModel::add($mensaje)) {
 
                 $this->vista->showView(
-                    "formulario",
+                    'formulario',
                     [
                         'tipo' => 'mensaje',
-                        'usuario_recibe' =>
-                            $usuarioRecibe,
+                        'usuario_recibe' => $usuarioRecibe,
                         'errores' => [
                             'No se pudo enviar el mensaje'
                         ]
@@ -344,16 +313,13 @@ class MensajeController extends Controller
             } else {
 
                 $this->vista->showView(
-                    "listado",
+                    'listado',
                     [
-                        'tipo' => 'mensajes',
-                        'mensajes' =>
-                            MensajeModel::getByUsuarioRecibe(
-                                $idUsuarioManda
-                            ),
-                        'success' =>
-                            'Mensaje enviado correctamente'
-
+                        'tipo' => 'animales',
+                        'animales' => AnimalModel::getFilter(),
+                        'refugios' => RefugioModel::getFilter(),
+                        'estados' => EstadosAnimalModel::get(),
+                        'success' => 'Mensaje enviado correctamente'
                     ]
                 );
             }
@@ -361,11 +327,10 @@ class MensajeController extends Controller
         } else {
 
             $this->vista->showView(
-                "formulario",
+                'formulario',
                 [
                     'tipo' => 'mensaje',
-                    'usuario_recibe' =>
-                        $usuarioRecibe
+                    'usuario_recibe' => $usuarioRecibe
                 ]
             );
         }
@@ -379,25 +344,43 @@ class MensajeController extends Controller
 
     public function destroy(int $id)
     {
+        $mensaje = null;
+
         try {
 
             $mensaje = MensajeModel::get($id);
 
+            if (!$mensaje) {
+
+                $this->vista->showView(
+                    'listado',
+                    [
+                        'tipo' => 'mensajes',
+                        'mensajes' => MensajeModel::getByUsuarioRecibe(
+                            $_SESSION['usuario']['id']
+                        ),
+                        'errores' => [
+                            'Mensaje no encontrado'
+                        ]
+                    ]
+                );
+
+                return;
+            }
+
             if (!MensajeModel::delete($id)) {
 
                 $this->vista->showView(
-                    "detalle",
+                    'detalle',
                     [
                         'tipo' => 'mensaje',
                         'mensaje' => $mensaje,
-                        'usuario_manda' =>
-                            UsuarioModel::get(
-                                $mensaje->getIdUsuarioManda()
-                            ),
-                        'usuario_recibe' =>
-                            UsuarioModel::get(
-                                $mensaje->getIdUsuarioRecibe()
-                            ),
+                        'usuario_manda' => UsuarioModel::get(
+                            $mensaje->getIdUsuarioManda()
+                        ),
+                        'usuario_recibe' => UsuarioModel::get(
+                            $mensaje->getIdUsuarioRecibe()
+                        ),
                         'errores' => [
                             'No se pudo eliminar el mensaje'
                         ]
@@ -405,18 +388,17 @@ class MensajeController extends Controller
                 );
 
                 return;
+
             } else {
+
                 $this->vista->showView(
                     'listado',
                     [
                         'tipo' => 'mensajes',
-                        'mensajes' =>
-                            MensajeModel::getByUsuarioRecibe(
-                                $_SESSION['usuario']['id']
-                            ),
-                        'success' =>
-                            'Mensaje eliminado correctamente'
-
+                        'mensajes' => MensajeModel::getByUsuarioRecibe(
+                            $_SESSION['usuario']['id']
+                        ),
+                        'success' => 'Mensaje eliminado correctamente'
                     ]
                 );
             }
@@ -424,8 +406,7 @@ class MensajeController extends Controller
         } catch (\Throwable $th) {
 
             error_log(
-                "MensajeController->destroy() "
-                . $th->getMessage()
+                "MensajeController->destroy() " . $th->getMessage()
             );
 
             $datos = [
@@ -439,19 +420,17 @@ class MensajeController extends Controller
 
                 $datos['mensaje'] = $mensaje;
 
-                $datos['usuario_manda'] =
-                    UsuarioModel::get(
-                        $mensaje->getIdUsuarioManda()
-                    );
+                $datos['usuario_manda'] = UsuarioModel::get(
+                    $mensaje->getIdUsuarioManda()
+                );
 
-                $datos['usuario_recibe'] =
-                    UsuarioModel::get(
-                        $mensaje->getIdUsuarioRecibe()
-                    );
+                $datos['usuario_recibe'] = UsuarioModel::get(
+                    $mensaje->getIdUsuarioRecibe()
+                );
             }
 
             $this->vista->showView(
-                "detalle",
+                'detalle',
                 $datos
             );
         }

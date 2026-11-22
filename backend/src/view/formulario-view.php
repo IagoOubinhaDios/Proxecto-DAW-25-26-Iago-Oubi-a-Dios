@@ -253,7 +253,7 @@ switch ($tipo) {
        AÑADIR ENFERMEDAD A UN ANIMAL
        ===================================== */
 
-    case 'animal_enfermedad':
+    case 'enfermedades_animal':
         $idAnimal = $data['id_animal'] ??
             $obtener($animal, ['getIdAnimal', 'getId']);
 
@@ -782,7 +782,9 @@ $boton = $data['boton'] ?? $boton;
         <?php endif; ?>
     </form>
 
-    <script src="/js/<?= $esc($tipo) ?>.js" defer></script>
+    <?php if ($tipo !== 'mensaje'): ?>
+        <script src="/js/<?= $esc($tipo) ?>.js" defer></script>
+    <?php endif; ?>
 
     </main>
 
