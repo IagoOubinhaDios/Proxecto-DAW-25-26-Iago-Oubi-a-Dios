@@ -589,8 +589,7 @@ $titulo = match ($tipo) {
                     <?php if ($tipoSesion == 1): ?>
                         <form id="formulario-eliminar-enfermedad"
                             method="POST"
-                            action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>"
-                            onsubmit="return confirm('¿Eliminar enfermedad?')">
+                            action="/enfermedades/<?= $enfermedad->getIdEnfermedad() ?>">
                             <input type="hidden" name="_method" value="DELETE">
                             <button type="submit" class="detalle-boton detalle-boton-peligro">
                                 Eliminar enfermedad

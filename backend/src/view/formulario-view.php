@@ -584,16 +584,14 @@ $boton = $data['boton'] ?? $boton;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        <?= $esc($titulo) ?>
-    </title>
+    <title><?= $esc($titulo) ?></title>
 
     <link rel="stylesheet" href="/css/fuentes.css">
     <link rel="stylesheet" href="/css/variables.css">
-    <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/layout.css">
-    <link rel="stylesheet" href="/css/mensajes.css">
+    <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/formulario.css">
+    <link rel="stylesheet" href="/css/mensajes.css">
     <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,186 +607,202 @@ $boton = $data['boton'] ?? $boton;
     <?php endif; ?>
 
     <main class="contenedor">
-    <h1 class="titulo-pagina">
-        <?= $esc($titulo) ?>
-    </h1>
 
-    
-    <?php if ($animal !== null): ?>
-        <?php
-        $nombreAnimal = $obtener(
-            $animal,
-            ['getNombre'],
-            'Animal'
-        );
-
-        $fotoAnimal = $obtener(
-            $animal,
-            ['getFotografia']
-        );
-
-        $rutaLogo = '/assets/img/LogoPawtnersFurever2.png';
-
-        $rutaImagen = !empty($fotoAnimal)
-            ? '/uploads/animales/' . basename((string) $fotoAnimal)
-            : $rutaLogo;
-        ?>
-
-        <section class="tarjeta-animal">
-            <div class="imagen-animal-contenedor">
-                <img
-                    class="imagen-animal"
-                    src="<?= $esc($rutaImagen) ?>"
-                    alt="<?= $esc($nombreAnimal) ?>"
-                    onerror="this.onerror=null; this.src='<?= $esc($rutaLogo) ?>';"
-                >
-            </div>
-
-            <div class="info-animal">
-                <h2 class="nombre-animal">
-                    <?= $esc($nombreAnimal) ?>
-                </h2>
-            </div>
-        </section>
-    <?php endif; ?>
-
-
-    <?php if (is_array($errores) && !empty($errores)): ?>
-        <div class="contenedor-errores" role="alert">
-            <?php foreach ($errores as $error): ?>
-                <?php if (is_string($error) || is_numeric($error)): ?>
-                    <p class="texto-error">
-                        <?= $esc($error) ?>
-                    </p>
-                <?php endif; ?>
-            <?php endforeach; ?>
+        <div class="cabecera-formulario">
+            <h1 class="titulo-pagina">
+                <?= $esc($titulo) ?>
+            </h1>
         </div>
-    <?php endif; ?>
 
-    <form
-        id="formulario-crear-<?= $tipo ?>"
-        class="formulario"
-        action="<?= $esc($action) ?>"
-        method="POST"
-        enctype="multipart/form-data"
-    >
-    
-        <?php foreach ($campos as $campo): ?>
+        <?php include __DIR__ . '/componentes/informacion.php'; ?>
+
+        <?php if ($animal !== null): ?>
+
             <?php
-            if (!is_array($campo) || empty($campo['name'])) {
-                continue;
-            }
+            $nombreAnimal = $obtener(
+                $animal,
+                ['getNombre'],
+                'Animal'
+            );
 
-            $nombre = $campo['name'];
-            $etiqueta = $campo['label'] ?? $nombre;
-            $tipoCampo = $campo['type'] ?? 'text';
-            $valor = $campo['value'] ?? '';
-            $obligatorio = !empty($campo['required']);
-            $opciones = $campo['options'] ?? [];
-            $id = $campo['id'] ?? $nombre;
+            $fotoAnimal = $obtener(
+                $animal,
+                ['getFotografia']
+            );
 
-            if ($tipoCampo === 'hidden') {
-                ?>
-                <input
-                    type="hidden"
-                    name="<?= $esc($nombre) ?>"
-                    value="<?= $esc($valor) ?>"
-                >
-                <?php
-                continue;
-            }
+            $rutaLogo = '/assets/img/LogoPawtnersFurever2.png';
+
+            $rutaImagen = !empty($fotoAnimal)
+                ? '/uploads/animales/' . basename((string) $fotoAnimal)
+                : $rutaLogo;
             ?>
 
-            <div class="grupo-formulario" 
-                <?php if (!empty($campo['container_id'])): ?> 
-                    id="<?= $esc($campo['container_id']) ?>"
-                    style="display: none;"
-                <?php endif; ?>
-            >
-                <label for="<?= $esc($id) ?>">
-                    <?= $esc($etiqueta) ?>
-                    <?php if ($obligatorio): ?>
-                        <span aria-hidden="true">*</span>
-                    <?php endif; ?>
-                </label>
+            <section class="tarjeta-animal">
 
-                <?php if ($tipoCampo === 'textarea'): ?>
-
-                    <textarea
-                        class="textarea"
-                        id="<?= $esc($id) ?>"
-                        name="<?= $esc($nombre) ?>"
-                        <?php if ($obligatorio): ?>required<?php endif; ?>
-                    ><?= $esc($valor) ?></textarea>
-
-                <?php elseif ($tipoCampo === 'select'): ?>
-
-                    <select
-                        class="select"
-                        id="<?= $esc($id) ?>"
-                        name="<?= $esc($nombre) ?>"
-                        <?php if ($obligatorio): ?>required<?php endif; ?>
+                <div class="imagen-animal-contenedor">
+                    <img
+                        class="imagen-animal"
+                        src="<?= $esc($rutaImagen) ?>"
+                        alt="<?= $esc($nombreAnimal) ?>"
+                        onerror="this.onerror=null; this.src='<?= $esc($rutaLogo) ?>';"
                     >
-                        <?php if (!empty($campo['placeholder'])): ?>
-                            <option value="">
-                                <?= $esc($campo['placeholder']) ?>
-                            </option>
-                        <?php endif; ?>
+                </div>
 
-                        <?php foreach ($opciones as $opcion): ?>
-                            <option value="<?= $esc($opcion['value'] ?? '') ?>" <?= (string) $valor === (string) ($opcion['value'] ?? '') ? 'selected' : '' ?>>
-                                <?= $esc($opcion['label'] ?? '') ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
+                <div class="info-animal">
+                    <h2 class="nombre-animal">
+                        <?= $esc($nombreAnimal) ?>
+                    </h2>
+                </div>
 
-                <?php else: ?>
+            </section>
+
+        <?php endif; ?>
+
+        <form
+            id="formulario-crear-<?= $esc($tipo) ?>"
+            class="formulario"
+            action="<?= $esc($action) ?>"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <?php foreach ($campos as $campo): ?>
+
+                <?php
+                if (!is_array($campo) || empty($campo['name'])) {
+                    continue;
+                }
+
+                $nombre = $campo['name'];
+                $etiqueta = $campo['label'] ?? $nombre;
+                $tipoCampo = $campo['type'] ?? 'text';
+                $valor = $campo['value'] ?? '';
+                $obligatorio = !empty($campo['required']);
+                $opciones = $campo['options'] ?? [];
+                $id = $campo['id'] ?? $nombre;
+
+                if ($tipoCampo === 'hidden'):
+                ?>
 
                     <input
-                        class="input"
-                        type="<?= $esc($tipoCampo) ?>"
-                        id="<?= $esc($id) ?>"
+                        type="hidden"
                         name="<?= $esc($nombre) ?>"
-                        <?php if ($tipoCampo !== 'file'): ?>
-                            value="<?= $esc($valor) ?>"
-                        <?php endif; ?>
-                        <?php if ($obligatorio): ?>required<?php endif; ?>
-                        <?php if (isset($campo['min'])): ?>
-                            min="<?= $esc($campo['min']) ?>"
-                        <?php endif; ?>
-                        <?php if (isset($campo['max'])): ?>
-                            max="<?= $esc($campo['max']) ?>"
-                        <?php endif; ?>
-                        <?php if (isset($campo['step'])): ?>
-                            step="<?= $esc($campo['step']) ?>"
-                        <?php endif; ?>
-                        <?php if (!empty($campo['accept'])): ?>
-                            accept="<?= $esc($campo['accept']) ?>"
-                        <?php endif; ?>
+                        value="<?= $esc($valor) ?>"
                     >
 
+                    <?php continue; ?>
+
                 <?php endif; ?>
+
+                <div
+                    class="grupo-formulario"
+                    <?php if (!empty($campo['container_id'])): ?>
+                        id="<?= $esc($campo['container_id']) ?>"
+                        style="display: none;"
+                    <?php endif; ?>
+                >
+
+                    <label for="<?= $esc($id) ?>">
+                        <?= $esc($etiqueta) ?>
+
+                        <?php if ($obligatorio): ?>
+                            <span aria-hidden="true">*</span>
+                        <?php endif; ?>
+                    </label>
+
+                    <?php if ($tipoCampo === 'textarea'): ?>
+
+                        <textarea
+                            class="textarea"
+                            id="<?= $esc($id) ?>"
+                            name="<?= $esc($nombre) ?>"
+                            <?php if ($obligatorio): ?>required<?php endif; ?>
+                        ><?= $esc($valor) ?></textarea>
+
+                    <?php elseif ($tipoCampo === 'select'): ?>
+
+                        <select
+                            class="select"
+                            id="<?= $esc($id) ?>"
+                            name="<?= $esc($nombre) ?>"
+                            <?php if ($obligatorio): ?>required<?php endif; ?>
+                        >
+
+                            <?php if (!empty($campo['placeholder'])): ?>
+                                <option value="">
+                                    <?= $esc($campo['placeholder']) ?>
+                                </option>
+                            <?php endif; ?>
+
+                            <?php foreach ($opciones as $opcion): ?>
+
+                                <option
+                                    value="<?= $esc($opcion['value'] ?? '') ?>"
+                                    <?= (string) $valor === (string) ($opcion['value'] ?? '') ? 'selected' : '' ?>
+                                >
+                                    <?= $esc($opcion['label'] ?? '') ?>
+                                </option>
+
+                            <?php endforeach; ?>
+
+                        </select>
+
+                    <?php else: ?>
+
+                        <input
+                            class="input"
+                            type="<?= $esc($tipoCampo) ?>"
+                            id="<?= $esc($id) ?>"
+                            name="<?= $esc($nombre) ?>"
+                            <?php if ($tipoCampo !== 'file'): ?>
+                                value="<?= $esc($valor) ?>"
+                            <?php endif; ?>
+                            <?php if ($obligatorio): ?>required<?php endif; ?>
+                            <?php if (isset($campo['min'])): ?>
+                                min="<?= $esc($campo['min']) ?>"
+                            <?php endif; ?>
+                            <?php if (isset($campo['max'])): ?>
+                                max="<?= $esc($campo['max']) ?>"
+                            <?php endif; ?>
+                            <?php if (isset($campo['step'])): ?>
+                                step="<?= $esc($campo['step']) ?>"
+                            <?php endif; ?>
+                            <?php if (!empty($campo['accept'])): ?>
+                                accept="<?= $esc($campo['accept']) ?>"
+                            <?php endif; ?>
+                        >
+
+                    <?php endif; ?>
+
+                </div>
+
+            <?php endforeach; ?>
+
+            <div class="contenedor-boton">
+
+                <button class="boton boton-primario" type="submit">
+                    <?= $esc($boton) ?>
+                </button>
+
             </div>
-        <?php endforeach; ?>
 
-        <div class="contenedor-boton">
-            <button class="boton boton-primario" type="submit">
-                <?= $esc($boton) ?>
-            </button>
-        </div>
+            <?php if (!empty($volver)): ?>
 
-        <?php if (!empty($volver)): ?>
-            <a href="<?= $esc($volver) ?>" class="boton boton-secundario">Volver</a>
-        <?php endif; ?>
-    </form>
+                <a href="<?= $esc($volver) ?>" class="boton boton-secundario">
+                    Volver
+                </a>
+
+            <?php endif; ?>
+
+        </form>
+
+    </main>
 
     <?php if ($tipo !== 'mensaje'): ?>
         <script src="/js/<?= $esc($tipo) ?>.js" defer></script>
     <?php endif; ?>
 
-    </main>
-
     <?php include __DIR__ . '/componentes/footer.php'; ?>
-    
+
 </body>
 </html>

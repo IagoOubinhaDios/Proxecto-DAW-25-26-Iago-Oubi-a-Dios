@@ -20,30 +20,6 @@ class AnimalEnfermedadController extends Controller
         $this->request = new Request();
     }
 
-    private function puedeGestionarAnimal($animal): bool
-    {
-        if (!$animal) {
-            return false;
-        }
-
-        $tipo = (int) ($_SESSION['usuario']['tipo'] ?? 0);
-
-        $idRefugioSesion = (int) (
-            $_SESSION['usuario']['id_refugio'] ?? 0
-        );
-
-        // El administrador puede gestionar cualquier animal.
-        if ($tipo === 1) {
-            return true;
-        }
-
-        // El refugio solamente puede gestionar sus propios animales.
-        return (
-            $tipo === 3 &&
-            $idRefugioSesion === (int) $animal->getIdRefugio()
-        );
-    }
-
     public function show_animal(int $idAnimal)
     {
         try {

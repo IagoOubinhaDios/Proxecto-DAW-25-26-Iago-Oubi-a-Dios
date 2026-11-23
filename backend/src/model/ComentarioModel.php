@@ -112,7 +112,13 @@ class ComentarioModel extends Model
             $params[':puntuacion'] = (int) $filters['puntuacion'];
         }
 
-        $sql .= ' ORDER BY c.fecha DESC';
+        $orden = match ($filters['orden'] ?? '') {
+            'puntuacion_desc' => 'c.puntuacion IS NULL ASC, c.puntuacion DESC',
+            'puntuacion_asc' => 'c.puntuacion IS NULL ASC, c.puntuacion ASC',
+            default => 'c.fecha DESC'
+        };
+
+        $sql .= ' ORDER BY ' . $orden . ', c.fecha DESC';
 
         $db = null;
         $results = [];

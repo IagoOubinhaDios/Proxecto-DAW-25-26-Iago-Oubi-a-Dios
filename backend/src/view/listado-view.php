@@ -156,8 +156,7 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
         <?php include __DIR__ . '/componentes/informacion.php'; ?>
 
-        <?php
-        switch ($tipo) {
+        <?php switch ($tipo) {
 
             /*
             |--------------------------------------------------------------------------
@@ -165,8 +164,8 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
             |--------------------------------------------------------------------------
             */
 
-            case 'adopciones':
-                ?>
+            case 'adopciones': ?>
+
                 <form action="/adopciones" method="GET" class="formulario-filtros" id="filtros-adopciones">
 
                     <div class="campo-filtro">
@@ -260,16 +259,15 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     <a href="/animales">Volver a animales</a>
                 </div>
 
-                <?php break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | ANIMALES
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | ANIMALES
+                |--------------------------------------------------------------------------
+                */
 
-            case 'animales':
-                ?>
+            <?php case 'animales': ?>
 
                 <form action="/animales" method="GET" class="formulario-filtros" id="filtros-animales">
 
@@ -429,17 +427,15 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     </div>
                 <?php endif; ?>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | COMENTARIOS DE UN ANIMAL
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | COMENTARIOS DE UN ANIMAL
+                |--------------------------------------------------------------------------
+                */
 
-            case 'comentarios':
-                ?>
+            <?php case 'comentarios': ?>
 
                 <?php if (is_object($animal)): ?>
 
@@ -471,6 +467,19 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                                     </option>
                                 <?php endfor; ?>
 
+                            </select>
+                        </div>
+
+                        <div class="campo-filtro">
+                            <label for="orden">Ordenar por puntuación</label>
+                            <select id="orden" name="orden">
+                                <option value="">Orden predeterminado</option>
+                                <option value="puntuacion_desc" <?= ($_GET['orden'] ?? '') === 'puntuacion_desc' ? 'selected' : '' ?>>
+                                    Mayor puntuación
+                                </option>
+                                <option value="puntuacion_asc" <?= ($_GET['orden'] ?? '') === 'puntuacion_asc' ? 'selected' : '' ?>>
+                                    Menor puntuación
+                                </option>
                             </select>
                         </div>
 
@@ -546,67 +555,73 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                 </div>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | ENFERMEDADES ASOCIADAS A UN ANIMAL
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | ENFERMEDADES ASOCIADAS A UN ANIMAL
+                |--------------------------------------------------------------------------
+                */
 
-            case 'enfermedades_animal':
-                ?>
 
-                <?php if (empty($enfermedades)): ?>
+            <?php case 'enfermedades_animal': ?>
 
-                    <p class="mensaje-vacio">
-                        <?= $esc(is_object($animal) ? $animal->getNombre() : 'Este animal') ?>
-                        no tiene enfermedades registradas ahora mismo.
-                    </p>
+                <div id="resultados-enfermedades-animal">
 
-                <?php else: ?>
+                    <?php if (empty($enfermedades)): ?>
 
-                    <div class="tarjetas-grid">
+                        <p class="mensaje-vacio">
+                            <?= $esc(is_object($animal) ? $animal->getNombre() : 'Este animal') ?>
+                            no tiene enfermedades registradas ahora mismo.
+                        </p>
 
-                        <?php foreach ($enfermedades as $row): ?>
+                    <?php else: ?>
 
-                            <article class="tarjeta-listado sin-imagen tarjeta-enfermedad-animal">
+                        <div class="tarjetas-grid">
 
-                                <h2 class="nombre">
-                                    <?= $esc($row->getNombre()) ?>
-                                </h2>
+                            <?php foreach ($enfermedades as $row): ?>
 
-                                <p class="detalle">
-                                    <?= $esc($row->getDescripcion()) ?>
-                                </p>
+                                <article class="tarjeta-listado sin-imagen tarjeta-enfermedad-animal">
 
-                                <p class="detalle">
-                                    <strong>Tratamiento:</strong>
-                                    <?= $esc($row->getTratamiento() ?: 'Sin tratamiento') ?>
-                                </p>
+                                    <h2 class="nombre">
+                                        <?= $esc($row->getNombre()) ?>
+                                    </h2>
 
-                                <p class="detalle">
-                                    <strong>Contagiosa:</strong>
-                                    <?= $row->isContagiosa() ? 'Sí' : 'No' ?>
-                                </p>
+                                    <p class="detalle">
+                                        <?= $esc($row->getDescripcion()) ?>
+                                    </p>
 
-                                <form
-                                    action="/animales/<?= (int) $animal->getIdAnimal() ?>/enfermedades/<?= (int) $row->getIdEnfermedad() ?>"
-                                    method="POST" class="formulario-accion formulario-quitar-enfermedad">
-                                    <input type="hidden" name="_method" value="DELETE">
-                                    <button type="submit" class="boton-ver">
-                                        Quitar
-                                    </button>
-                                </form>
+                                    <p class="detalle">
+                                        <strong>Tratamiento:</strong>
+                                        <?= $esc($row->getTratamiento() ?: 'Sin tratamiento') ?>
+                                    </p>
 
-                            </article>
+                                    <p class="detalle">
+                                        <strong>Contagiosa:</strong>
+                                        <?= $row->isContagiosa() ? 'Sí' : 'No' ?>
+                                    </p>
 
-                        <?php endforeach; ?>
+                                    <form
+                                        action="/animales/<?= (int) $animal->getIdAnimal() ?>/enfermedades/<?= (int) $row->getIdEnfermedad() ?>"
+                                        method="POST" class="formulario-accion formulario-quitar-enfermedad">
 
-                    </div>
+                                        <input type="hidden" name="_method" value="DELETE">
 
-                <?php endif; ?>
+                                        <button type="submit" class="boton-ver">
+                                            Quitar
+                                        </button>
+
+                                    </form>
+
+                                </article>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
 
                 <div class="enlaces">
                     <a href="/animales/<?= (int) $animal->getIdAnimal() ?>/enfermedades/add">
@@ -618,17 +633,16 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     </a>
                 </div>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | LISTADO GENERAL DE ENFERMEDADES
-            |--------------------------------------------------------------------------
-            */
 
-            case 'enfermedades':
-                ?>
+                /*
+                |--------------------------------------------------------------------------
+                | LISTADO GENERAL DE ENFERMEDADES
+                |--------------------------------------------------------------------------
+                */
+
+            <?php case 'enfermedades': ?>
 
                 <form action="/enfermedades" method="GET" class="formulario-filtros" id="filtros-enfermedades">
 
@@ -713,17 +727,16 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     <a href="/enfermedades/add">Añadir enfermedad</a>
                 </div>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | FAVORITOS
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | FAVORITOS
+                |--------------------------------------------------------------------------
+                */
 
 
-            case 'favoritos': ?>
+            <?php case 'favoritos': ?>
 
                 <div id="resultados-favoritos">
 
@@ -789,17 +802,16 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                 </div>
 
-                <?php break;
+                <?php break; ?>
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | MENSAJES RECIBIDOS
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | MENSAJES RECIBIDOS
+                |--------------------------------------------------------------------------
+                */
 
-            case 'mensajes':
-                ?>
+            <?php case 'mensajes': ?>
 
                 <?php if (empty($mensajes)): ?>
 
@@ -848,17 +860,15 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
 
                 <?php endif; ?>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | REFUGIOS
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | REFUGIOS
+                |--------------------------------------------------------------------------
+                */
 
-            case 'refugios':
-                ?>
+            <?php case 'refugios': ?>
 
                 <form action="/refugios" method="GET" class="formulario-filtros" id="filtros-refugios">
 
@@ -949,17 +959,15 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     </div>
                 <?php endif; ?>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            /*
-            |--------------------------------------------------------------------------
-            | USUARIOS
-            |--------------------------------------------------------------------------
-            */
+                /*
+                |--------------------------------------------------------------------------
+                | USUARIOS
+                |--------------------------------------------------------------------------
+                */
 
-            case 'usuarios':
-                ?>
+            <?php case 'usuarios': ?>
 
                 <form action="/usuarios" method="GET" class="formulario-filtros" id="filtros-usuarios">
 
@@ -1114,18 +1122,15 @@ $claseTarjetas = in_array($tipo, ['mensajes'], true)
                     <?php endif; ?>
                 </div>
 
-                <?php
-                break;
+                <?php break; ?>
 
-            default:
-                ?>
+            <?php default: ?>
 
                 <p class="mensaje-vacio">
                     El tipo de listado solicitado no existe.
                 </p>
 
-                <?php
-                break;
+                <?php break;
         }
         ?>
 

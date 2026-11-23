@@ -38,9 +38,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const boton = formulario.querySelector('button[type="submit"]');
         const tarjeta = formulario.closest('.tarjeta-enfermedad-animal');
+        const resultados = document.getElementById('resultados-enfermedades-animal');
 
-        if (!tarjeta) {
-            mostrarMensaje('errors', 'No se encontró la tarjeta de la enfermedad.');
+        if (!tarjeta || !resultados) {
+            mostrarMensaje('errors', 'No se encontró el contenedor de enfermedades.');
             return;
         }
 
@@ -75,14 +76,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // Eliminar tarjeta del DOM
             tarjeta.remove();
 
-            // Comprobar si quedan enfermedades
-            const tarjetasRestantes = document.querySelectorAll(
+            // Comprobar si quedan enfermedades dentro del contenedor
+            const tarjetasRestantes = resultados.querySelectorAll(
                 '.tarjeta-enfermedad-animal'
             );
 
             if (tarjetasRestantes.length === 0) {
 
-                const grid = document.querySelector('.tarjetas-grid');
+                const grid = resultados.querySelector('.tarjetas-grid');
 
                 if (grid) {
 
@@ -118,5 +119,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
-
-

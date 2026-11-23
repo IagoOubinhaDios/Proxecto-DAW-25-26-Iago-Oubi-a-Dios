@@ -80,7 +80,8 @@ class ComentarioController extends Controller
             $filters = [
                 'usuario' => $_GET['usuario'] ?? null,
                 'contenido' => $_GET['contenido'] ?? null,
-                'puntuacion' => $_GET['puntuacion'] ?? null
+                'puntuacion' => $_GET['puntuacion'] ?? null,
+                'orden' => $_GET['orden'] ?? ''
             ];
 
             $comentarios = ComentarioModel::getFilter(
@@ -180,8 +181,10 @@ class ComentarioController extends Controller
             $errores[] = 'Contenido obligatorio';
         }
 
-        if ($puntuacion === false || $puntuacion === null ||
-            $puntuacion < 1 || $puntuacion > 5) {
+        if (
+            $puntuacion === false || $puntuacion === null ||
+            $puntuacion < 1 || $puntuacion > 5
+        ) {
             $errores[] = 'La puntuación debe estar entre 1 y 5';
         }
 
@@ -232,6 +235,7 @@ class ComentarioController extends Controller
             if (!$resultado) {
 
                 if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+
                     $this->responderJson([
                         'success' => false,
                         'error' => 'No se pudo añadir el comentario'
@@ -251,9 +255,11 @@ class ComentarioController extends Controller
             }
 
             if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+
+                $_SESSION['flash_success'] = 'Comentario añadido correctamente';
+
                 $this->responderJson([
                     'success' => true,
-                    'message' => 'Comentario añadido correctamente',
                     'redirect' => '/animales/' . $idAnimal . '/comentarios'
                 ]);
             }
@@ -390,8 +396,10 @@ class ComentarioController extends Controller
                 $errores[] = 'Contenido obligatorio';
             }
 
-            if ($puntuacion === false || $puntuacion === null ||
-                $puntuacion < 1 || $puntuacion > 5) {
+            if (
+                $puntuacion === false || $puntuacion === null ||
+                $puntuacion < 1 || $puntuacion > 5
+            ) {
                 $errores[] = 'La puntuación debe estar entre 1 y 5';
             }
 
@@ -460,7 +468,6 @@ class ComentarioController extends Controller
             if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
                 $this->responderJson([
                     'success' => true,
-                    'message' => 'Comentario modificado correctamente',
                     'contenido' => $comentarioActualizado->getContenido(),
                     'puntuacion' => $comentarioActualizado->getPuntuacion()
                 ]);
@@ -558,6 +565,9 @@ class ComentarioController extends Controller
             }
 
             if (isset($_GET['ajax']) && $_GET['ajax'] === '1') {
+
+                $_SESSION['flash_success'] = 'Comentario eliminado correctamente';
+
                 $this->responderJson([
                     'success' => true,
                     'redirect' => '/animales/' . $idAnimal . '/comentarios'

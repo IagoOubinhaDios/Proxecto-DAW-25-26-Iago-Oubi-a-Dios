@@ -201,9 +201,11 @@ class EnfermedadController extends Controller
             }
 
             if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+
+                $_SESSION['flash_success'] = 'Enfermedad añadida correctamente';
+
                 $this->responderJson([
                     'success' => true,
-                    'message' => 'Enfermedad añadida correctamente',
                     'redirect' => '/enfermedades'
                 ]);
             }
@@ -389,9 +391,11 @@ class EnfermedadController extends Controller
             $enfermedadActualizada = EnfermedadModel::getById($id);
 
             if (isset($_POST['ajax']) && $_POST['ajax'] === '1') {
+
+                $_SESSION['flash_success'] = 'Enfermedad modificada correctamente';
+
                 $this->responderJson([
                     'success' => true,
-                    'message' => 'Enfermedad modificada correctamente',
                     'nombre' => $enfermedadActualizada->getNombre(),
                     'descripcion' => $enfermedadActualizada->getDescripcion(),
                     'tratamiento' => $enfermedadActualizada->getTratamiento(),

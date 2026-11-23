@@ -1,5 +1,8 @@
 
 <?php
+
+// Muestra los mensajes de éxito o error al realizar operaciones, como añadir, modificar o eliminar un animal, refugio o comentario
+
 $mensajeFlash = $_SESSION['flash_success'] ?? null;
 unset($_SESSION['flash_success']);
 ?>
