@@ -369,7 +369,7 @@ class AnimalController extends Controller
 
                 if (move_uploaded_file($nombreTmp, $rutaDestino)) {
 
-                    $fotografia = 'animales/' . $nombreArchivo;
+                    $fotografia = $nombreArchivo;
 
                 }
 
@@ -553,7 +553,7 @@ class AnimalController extends Controller
                 $rutaDestino = $directorio . $nombreArchivo;
 
                 if (move_uploaded_file($nombreTmp, $rutaDestino)) {
-                    $fotografia = 'animales/' . $nombreArchivo;
+                    $fotografia = $nombreArchivo;
                 }
 
             } elseif (

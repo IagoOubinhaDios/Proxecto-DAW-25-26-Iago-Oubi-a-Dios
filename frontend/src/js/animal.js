@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Actualizar la fotografía
 
-                const imagen = formularioAnimal.querySelector('.imagen-animal');
+                const imagen = formularioAnimal.querySelector('.detalle-imagen');
 
                 if (imagen) {
 

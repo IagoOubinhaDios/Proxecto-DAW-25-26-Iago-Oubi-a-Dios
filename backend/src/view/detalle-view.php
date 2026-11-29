@@ -197,7 +197,7 @@ $titulo = match ($tipo) {
 
         <main class="detalle detalle-animal">
 
-            <img class="detalle-imagen imagen-animal"
+            <img class="detalle-imagen"
                  src="<?= !empty($animal->getFotografia())
                      ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
                      : '/assets/img/LogoPawtnersFurever2.png' ?>"
@@ -481,14 +481,16 @@ $titulo = match ($tipo) {
                     Comentario de <?= htmlspecialchars($usuario->getNombreUsuario()) ?>
                 </h1>
 
-                <div class="detalle-tarjeta detalle-animal-comentario">
-                    <img class="detalle-imagen imagen-animal-comentario"
-                         src="<?= !empty($animal->getFotografia())
-                             ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
-                             : '/assets/img/LogoPawtnersFurever2.png' ?>"
-                         onerror="this.onerror=null;this.src='/assets/img/LogoPawtnersFurever2.png'"
-                         alt="Fotografía del animal">
-                    <p><?= htmlspecialchars($animal->getNombre()) ?></p>
+                <div class="detalle-tarjeta">
+                    <img class="detalle-imagen"
+                        src="<?= $animal->getFotografia()
+                         ? '/uploads/animales/' . htmlspecialchars($animal->getFotografia())
+                         : '/assets/img/LogoPawtnersFurever2.png' ?>"
+                        onerror="this.onerror=null;this.src='/assets/img/LogoPawtnersFurever2.png'"
+                        alt="<?= htmlspecialchars($animal->getFotografia(), ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="detalle-titulo">
+                        <p><?= htmlspecialchars($animal->getNombre()) ?></p>
+                    </div>
                 </div>
 
                 <form class="detalle-formulario comentario-card" method="POST"
@@ -667,7 +669,7 @@ $titulo = match ($tipo) {
 
         <main class="detalle detalle-refugio">
             <section class="detalle-tarjeta">
-                <img class="detalle-imagen imagen-refugio"
+                <img class="detalle-imagen"
                      src="<?= $refugio->getFotografia()
                          ? '/uploads/refugios/' . htmlspecialchars($refugio->getFotografia())
                          : '/assets/img/Refugio.png' ?>"

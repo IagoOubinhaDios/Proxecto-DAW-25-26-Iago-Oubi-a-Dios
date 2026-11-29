@@ -105,10 +105,6 @@ $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDe
     return $porDefecto;
 };
 
-$claseTarjetas = in_array($tipo, ['mensajes'], true)
-    ? 'tarjetas-grid tarjetas-mensajes'
-    : ($tipo === 'usuarios' ? 'tarjetas-usuarios' : 'tarjetas-grid');
-
 ?>
 
 <!DOCTYPE html>

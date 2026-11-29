@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Actualizar la fotografía.
 
-                const imagen = formularioRefugio.querySelector('.imagen-refugio');
+                const imagen = formularioRefugio.querySelector('.detalle-imagen');
 
                 if (imagen) {
 

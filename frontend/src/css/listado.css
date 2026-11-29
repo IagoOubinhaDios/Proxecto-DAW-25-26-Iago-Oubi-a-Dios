@@ -95,12 +95,6 @@
    CUADRÍCULAS DE TARJETAS
 ================================ */
 
-.grid-listado {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
-    gap: 1.5rem;
-}
-
 .tarjetas-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, 16.25rem);
@@ -184,16 +178,14 @@
     overflow-wrap: anywhere;
 }
 
-.tarjeta-listado .detalle,
-.tarjeta-listado .detalle-secundario {
+.tarjeta-listado .detalle {
     margin: 0.25rem 1rem;
     color: var(--color-texto-secundario);
     font-size: 0.95rem;
     overflow-wrap: anywhere;
 }
 
-.tarjeta-listado .detalle:last-child,
-.tarjeta-listado .detalle-secundario:last-child {
+.tarjeta-listado .detalle:last-child {
     margin-bottom: 1rem;
 }
 
@@ -218,8 +210,7 @@
 }
 
 .enlaces a,
-.boton-ver,
-.boton-mensaje {
+.boton-ver {
     display: inline-block;
     padding: 0.7rem 1.2rem;
     border: none;
@@ -235,8 +226,7 @@
 }
 
 .enlaces a:hover,
-.boton-ver:hover,
-.boton-mensaje:hover {
+.boton-ver:hover {
     background-color: var(--color-primario-hover);
 }
 
