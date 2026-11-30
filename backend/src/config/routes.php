@@ -246,7 +246,7 @@ $router->get(
     [JwtUserMiddleware::class]
 );
 
+$router->get('/', [AuthController::class, 'showLanding']);
 $router->get('/login', [AuthController::class, 'showLogin']);
 $router->post('/login', [AuthController::class, 'login']);
 $router->post('/logout', [AuthController::class, 'logout']);
-// $router->get('/autenticado', [AuthController::class, 'validateToken']);

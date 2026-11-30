@@ -23,6 +23,16 @@ class AuthController extends Controller
         $this->request = new Request();
     }
 
+    public function showLanding()
+    {
+        if (isset($_SESSION['usuario'])) {
+            header('Location: /animales');
+            exit;
+        }
+
+        $this->vista->showView("landing");
+    }
+
     public function showLogin()
     {
 
@@ -204,34 +214,9 @@ class AuthController extends Controller
             "/"
         );
 
-        $this->vista->showView(
-            "login",
-            [
-                'success' => 'Sesión cerrada correctamente'
-            ]
-        );
-
+        header('Location: /');
         exit;
     }
-
-    // public function validateToken()
-    // {
-    //     $token = $this->request->getHeader('Authorization');
-
-    //     if (!isset($token)) {
-    //         Response::json(["messaje" => "Usuario no autenticado."], 401);
-    //         return;
-    //     }
-
-    //     $token = str_replace('Bearer ', '', $token);
-
-    //     try {
-    //         $payload = JWT::decode($token, new Key($this->secretKey, 'HS256'));
-    //         Response::json(["messaje" => "Usuario con id $payload->sub e email $payload->email. Autenticado!!"], 200);
-    //     } catch (Exception $th) {
-    //         Response::json(["messaje" => "Usuario no autenticado."], 401);
-    //     }
-    // }
 
     private function createJwt(UsuarioVo $vo, $expireSeconds)
     {

@@ -124,7 +124,6 @@ $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDe
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/listado.css">
     <link rel="stylesheet" href="/css/mensajes.css">
-    <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

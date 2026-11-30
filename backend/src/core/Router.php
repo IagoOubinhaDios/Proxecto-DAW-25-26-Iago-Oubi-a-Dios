@@ -36,16 +36,8 @@ class Router
     {
         // Recorro todos los endpoints declarados
         foreach ($this->routes as $route) {
-            // Compruebo si el método coincide
             if ($route['method'] == $request->method()) {
-                // Creo el patron para ese endpoint concreto.
                 $patern = '#^' . preg_replace('#\{[\w]+\}#', '([\w :]+)', $route['uri']) . '$#';
-                // Para /municipios/{id}
-                //  $patern = '#^/municipios/([\w]+)$#'
-                // Para /municipios
-                //  $patern = '#^/municipios$#'
-                // Para /municipios/{id}/calles/4
-                //  $patern = '#^/municipios/([\w]+)/calles/([\w]+)$#'
 
                 // Compruebo si la uri encaja
                 if (preg_match($patern, $request->uri(), $matches)) {
@@ -65,7 +57,6 @@ class Router
 
         }
         http_response_code(404);
-        // echo json_encode(['error' => 'Endpoint no encontrado']);
-        header('Location: /login');
+        header('Location: /');
     }
 }

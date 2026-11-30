@@ -592,7 +592,6 @@ $boton = $data['boton'] ?? $boton;
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/formulario.css">
     <link rel="stylesheet" href="/css/mensajes.css">
-    <link rel="stylesheet" href="/css/informacion.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

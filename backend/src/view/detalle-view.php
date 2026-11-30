@@ -175,7 +175,6 @@ $titulo = match ($tipo) {
     <link rel="stylesheet" href="/css/variables.css">
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/layout.css">
-    <link rel="stylesheet" href="/css/informacion.css">
     <link rel="stylesheet" href="/css/mensajes.css">
     <link rel="stylesheet" href="/css/detalle.css">
 
