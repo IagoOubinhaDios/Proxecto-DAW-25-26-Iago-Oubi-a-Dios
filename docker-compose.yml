@@ -1,4 +1,3 @@
-
 services:
   web:
     build: .
@@ -17,6 +16,7 @@ services:
       MYSQL_DATABASE: pawtnersfurever
     volumes:
       - mariadb_data:/var/lib/mysql
+      - ./bd.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
   phpmyadmin:
     image: phpmyadmin:latest

@@ -1,7 +1,3 @@
-DROP DATABASE IF EXISTS pawtnersfurever;
-
-CREATE DATABASE pawtnersfurever;
-
 USE pawtnersfurever;
 
 -- =========================================================
@@ -333,6 +329,61 @@ VALUES
 ('Amigos Peludos', 'Refugio de animales domésticos.', 'info@amigospeludos.org', '600888888', 'Avenida Sur 11', 'Málaga', 'Málaga', 'Andalucía', 'peludos.jpg', NOW()),
 ('Refugio San Francisco', 'Asociación protectora local.', 'contacto@sanfrancisco.org', '600999999', 'Calle Real 18', 'Oviedo', 'Asturias', 'Asturias', 'sanfrancisco.jpg', NOW()),
 ('Huellas de Amor', 'Refugio con atención veterinaria.', 'info@huellas.org', '600101010', 'Calle Central 7', 'Barcelona', 'Barcelona', 'Cataluña', 'huellas.jpg', NOW());
+
+-- =========================================================
+-- USUARIOS DE PRUEBA
+-- =========================================================
+
+INSERT INTO USUARIOS
+(nombre_usuario, nombre, apellidos, email, contrasena,
+ telefono, localizacion, id_tipo, estado, fotografia,
+ fecha_registro, premium, id_refugio)
+VALUES
+(
+    'admin',
+    'Administrador',
+    'Sistema',
+    'admin@gmail.com',
+    '$2y$10$XAsXpriJUbTcKpzHj6yt6OgB9g2VihmVFqxPq5yNmTtFZ8U.2WvOe',
+    '600000001',
+    'Localización de prueba',
+    1,
+    'Activo',
+    NULL,
+    NOW(),
+    FALSE,
+    NULL
+),
+(
+    'ioubina',
+    'Usuario',
+    'Prueba',
+    'usuario@gmail.com',
+    '$2y$10$XAsXpriJUbTcKpzHj6yt6OgB9g2VihmVFqxPq5yNmTtFZ8U.2WvOe',
+    '600000002',
+    'Localización de prueba',
+    2,
+    'Activo',
+    NULL,
+    NOW(),
+    FALSE,
+    NULL
+),
+(
+    'pfelices',
+    '',
+    '',
+    'refugio@gmail.com',
+    '$2y$10$XAsXpriJUbTcKpzHj6yt6OgB9g2VihmVFqxPq5yNmTtFZ8U.2WvOe',
+    '600000003',
+    'Localización de prueba',
+    3,
+    'Activo',
+    NULL,
+    NOW(),
+    FALSE,
+    1
+);
 
 -- ANIMALES (5 por refugio)
 INSERT INTO ANIMALES
