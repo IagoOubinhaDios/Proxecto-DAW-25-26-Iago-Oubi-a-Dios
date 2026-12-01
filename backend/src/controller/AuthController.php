@@ -30,7 +30,15 @@ class AuthController extends Controller
             exit;
         }
 
-        $this->vista->showView("landing");
+        $animales = AnimalModel::getFilter([
+            'id_estado' => 1
+        ]);
+
+        $animales = array_slice($animales ?? [], 0, 4);
+
+        $this->vista->showView("landing", [
+            'animales' => $animales
+        ]);
     }
 
     public function showLogin()

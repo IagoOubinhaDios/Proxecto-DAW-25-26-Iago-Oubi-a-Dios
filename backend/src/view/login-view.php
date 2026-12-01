@@ -73,6 +73,8 @@ if (isset($_SESSION['usuario'])) {
 
                 <a class="btn-register" href="/usuarios/add">Registrarse</a>
 
+                <a class="btn-register" href="/">Volver</a>
+
             </form>
 
 
