@@ -345,7 +345,7 @@ $titulo = match ($tipo) {
 
                     <?php if ($tipoSesion != 3 && $animal->getIdEstado() === 1): ?>
                         <a class="detalle-boton detalle-boton-secundario"
-                           href="/adopciones/create/<?= $animal->getIdAnimal() ?>">Adoptar</a>
+                           href="/adopciones/add/<?= $animal->getIdAnimal() ?>">Adoptar</a>
                     <?php endif; ?>
 
                     <?php if (
@@ -775,8 +775,7 @@ $titulo = match ($tipo) {
                     <?php if (
                         $usuarioRefugio
                         && (
-                            $tipoSesion == 1
-                            || $tipoSesion == 2
+                            in_array($tipoSesion, [1, 2], true)
                             || (
                                 $tipoSesion == 3
                                 && !empty($usuarioSesion['premium'])
@@ -785,8 +784,8 @@ $titulo = match ($tipo) {
                         )
                     ): ?>
                         <a class="detalle-boton detalle-boton-secundario"
-                           href="/usuarios/<?= $usuarioRefugio->getIdUsuario() ?>/mensajes/add">
-                            Mandar mensaje
+                            href="/usuarios/<?= $usuarioRefugio->getIdUsuario() ?>/mensajes/add">
+                        Mandar mensaje
                         </a>
                     <?php endif; ?>
                 </div>
@@ -942,7 +941,11 @@ $titulo = match ($tipo) {
                         </form>
                     <?php endif; ?>
 
-                    <a class="detalle-boton detalle-boton-secundario" href="/usuarios">Volver</a>
+                    <?php if ($tipoSesion == 1): ?>
+                        <a class="detalle-boton detalle-boton-secundario" href="/usuarios">
+                            Volver
+                        </a>
+                    <?php endif; ?>
                 </div>
 
             <?php endif; ?>
