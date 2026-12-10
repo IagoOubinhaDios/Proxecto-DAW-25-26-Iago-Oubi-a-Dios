@@ -115,9 +115,9 @@ As ferramentas necesarias para executar a aplicación son:
 7. Configurar os parámetros de conexión á base de datos no ficheiro de configuración da aplicación:
    Host: localhost
    Usuario: root
-   Contrasinal:
+   Contrasinal: root
    Base de datos: pawtnersfurever
-8. Acceder á aplicación desde o navegador: http://localhost/pawtnersfurever
+8. Acceder á aplicación desde o navegador: http://localhost
 
 ### Usuarios da aplicación
 

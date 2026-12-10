@@ -416,11 +416,12 @@ $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDe
 
                 </div>
 
-                <?php if (in_array($tipoUsuario, [1, 3], true)): ?>
-                    <div class="enlaces">
+                <div class="enlaces">
+                    <a href="/refugios">Ver refugios</a>
+                    <?php if (in_array($tipoUsuario, [1, 3], true)): ?>
                         <a href="/animales/add">Añadir animal</a>
-                    </div>
-                <?php endif; ?>
+                    <?php endif; ?>
+                </div>
 
                 <?php break; ?>
 
@@ -953,11 +954,12 @@ $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDe
 
                 </div>
 
-                <?php if ($tipoUsuario === 1): ?>
-                    <div class="enlaces">
+                <div class="enlaces">
+                    <a href="/animales">Ver animales</a>
+                     <?php if ($tipoUsuario === 1): ?>
                         <a href="/refugios/add">Añadir refugio</a>
-                    </div>
-                <?php endif; ?>
+                    <?php endif; ?>
+                </div>
 
                 <?php break; ?>
 

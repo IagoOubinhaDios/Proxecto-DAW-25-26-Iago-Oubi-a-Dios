@@ -93,80 +93,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    document.addEventListener('submit', async function (event) {
-        const formulario = event.target.closest('.enfermedad-animal-card');
+    const formularioEnfermedadAnimal = document.querySelector('form.enfermedad-animal-card');
 
-        if (!formulario) {
-            return;
-        }
+    if (formularioEnfermedadAnimal) {
 
-        event.preventDefault();
+        formularioEnfermedadAnimal.addEventListener('submit', async (event) => {
 
-        const boton = formulario.querySelector('button[type="submit"]');
+            event.preventDefault();
 
-        try {
+            const parametros = new FormData(formularioEnfermedadAnimal);
+
+            const boton = formularioEnfermedadAnimal.querySelector(
+                'button[type="submit"]'
+            );
+
             if (boton) {
                 boton.disabled = true;
+                boton.textContent = 'Guardando...';
             }
 
-            const datos = new FormData(formulario);
+            try {
 
-            const resultado = await realizarPeticion(
-                formulario.action,
-                {
-                    method: 'POST',
-                    body: datos
-                }
-            );
-
-            if (!resultado.success) {
-                mostrarMensaje(
-                    'errors',
-                    resultado.error || 'No se pudo actualizar la enfermedad'
+                const resultado = await realizarPeticion(
+                    formularioEnfermedadAnimal.action,
+                    {
+                        method: 'POST',
+                        body: parametros
+                    }
                 );
-                return;
+
+                if (!resultado.success) {
+                    throw new Error(
+                        resultado.error || 'No se pudo actualizar la enfermedad'
+                    );
+                }
+
+                // Actualizar la URL con el nuevo ID de enfermedad
+
+                const nuevaUrl = new URL(
+                    formularioEnfermedadAnimal.action,
+                    window.location.origin
+                );
+
+                nuevaUrl.pathname = nuevaUrl.pathname.replace(
+                    /\/\d+$/,
+                    '/' + resultado.id_enfermedad
+                );
+
+                formularioEnfermedadAnimal.action = nuevaUrl.pathname;
+
+                window.history.replaceState(
+                    null,
+                    '',
+                    nuevaUrl.pathname
+                );
+
+                // Mostrar confirmación
+
+                mostrarMensaje(
+                    'success',
+                    resultado.message || 'Enfermedad actualizada correctamente'
+                );
+
+            } catch (error) {
+
+                console.error(error);
+                mostrarMensaje('errors', error.message);
+
+            } finally {
+
+                if (boton) {
+                    boton.disabled = false;
+                    boton.textContent = 'Modificar';
+                }
+
             }
 
-            // Obtenemos la nueva enfermedad seleccionada.
-            const idEnfermedadNueva = resultado.id_enfermedad;
+        });
 
-            // Actualizamos la URL del formulario y del navegador.
-            const nuevaUrl = new URL(
-                formulario.action,
-                window.location.origin
-            );
-
-            nuevaUrl.pathname = nuevaUrl.pathname.replace(
-                /\/\d+$/,
-                '/' + idEnfermedadNueva
-            );
-
-            formulario.action = nuevaUrl.pathname;
-
-            window.history.replaceState(
-                null,
-                '',
-                nuevaUrl.pathname
-            );
-
-            mostrarMensaje(
-                'success',
-                resultado.message || 'Enfermedad actualizada correctamente'
-            );
-
-        } catch (error) {
-            const mensaje = error.errors && error.errors.length
-                ? error.errors.join('. ')
-                : error.message;
-
-            mostrarMensaje('errors', mensaje);
-
-        } finally {
-            if (boton) {
-                boton.disabled = false;
-            }
-        }
-    });
+    }
 
 
 });
