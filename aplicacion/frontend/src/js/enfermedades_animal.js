@@ -92,4 +92,81 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+
+    document.addEventListener('submit', async function (event) {
+        const formulario = event.target.closest('.enfermedad-animal-card');
+
+        if (!formulario) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const boton = formulario.querySelector('button[type="submit"]');
+
+        try {
+            if (boton) {
+                boton.disabled = true;
+            }
+
+            const datos = new FormData(formulario);
+
+            const resultado = await realizarPeticion(
+                formulario.action,
+                {
+                    method: 'POST',
+                    body: datos
+                }
+            );
+
+            if (!resultado.success) {
+                mostrarMensaje(
+                    'errors',
+                    resultado.error || 'No se pudo actualizar la enfermedad'
+                );
+                return;
+            }
+
+            // Obtenemos la nueva enfermedad seleccionada.
+            const idEnfermedadNueva = resultado.id_enfermedad;
+
+            // Actualizamos la URL del formulario y del navegador.
+            const nuevaUrl = new URL(
+                formulario.action,
+                window.location.origin
+            );
+
+            nuevaUrl.pathname = nuevaUrl.pathname.replace(
+                /\/\d+$/,
+                '/' + idEnfermedadNueva
+            );
+
+            formulario.action = nuevaUrl.pathname;
+
+            window.history.replaceState(
+                null,
+                '',
+                nuevaUrl.pathname
+            );
+
+            mostrarMensaje(
+                'success',
+                resultado.message || 'Enfermedad actualizada correctamente'
+            );
+
+        } catch (error) {
+            const mensaje = error.errors && error.errors.length
+                ? error.errors.join('. ')
+                : error.message;
+
+            mostrarMensaje('errors', mensaje);
+
+        } finally {
+            if (boton) {
+                boton.disabled = false;
+            }
+        }
+    });
+
+
 });

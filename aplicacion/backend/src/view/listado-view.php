@@ -600,6 +600,11 @@ $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDe
                                         action="/animales/<?= (int) $animal->getIdAnimal() ?>/enfermedades/<?= (int) $row->getIdEnfermedad() ?>"
                                         method="POST" class="formulario-accion formulario-quitar-enfermedad">
 
+                                        <a href="/animales/<?= (int) $animal->getIdAnimal() ?>/enfermedades/<?= (int) $row->getIdEnfermedad() ?>"
+                                            class="boton-ver">
+                                            Modificar
+                                        </a>
+
                                         <input type="hidden" name="_method" value="DELETE">
 
                                         <button type="submit" class="boton-ver">
@@ -1138,7 +1143,7 @@ $campoUsuario = static function ($usuario, string $clave, string $metodo, $porDe
 <script src="/js/funciones.js"></script>
 
 <?php if ($tipo !== 'mensaje'): ?>
-    <script src="/js/<?= $esc($tipo)?>.js" ></script>
+    <script src="/js/<?= $esc($tipo) ?>.js"></script>
 <?php endif; ?>
 
 <?php if ($tipo === 'animal'): ?>

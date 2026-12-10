@@ -180,6 +180,12 @@ $router->get(
 );
 
 $router->get(
+    '/animales/{id_animal}/enfermedades/{id_enfermedad}',
+    [AnimalEnfermedadController::class, 'show'],
+    [JwtUserMiddleware::class]
+);
+
+$router->get(
     '/animales/{id_animal}/enfermedades/add',
     [AnimalEnfermedadController::class, 'add'],
     [JwtUserMiddleware::class]
@@ -188,6 +194,12 @@ $router->get(
 $router->post(
     '/animales/{id_animal}/enfermedades',
     [AnimalEnfermedadController::class, 'store'],
+    [JwtUserMiddleware::class]
+);
+
+$router->patch(
+    '/animales/{id_animal}/enfermedades/{id_enfermedad}',
+    [AnimalEnfermedadController::class, 'update'],
     [JwtUserMiddleware::class]
 );
 

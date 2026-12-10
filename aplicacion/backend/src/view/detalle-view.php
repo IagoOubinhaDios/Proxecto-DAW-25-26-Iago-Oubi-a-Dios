@@ -20,6 +20,7 @@ $adopcion = $data['adopcion'] ?? null;
 $estado = $data['estado'] ?? null;
 $comentario = $data['comentario'] ?? null;
 $enfermedad = $data['enfermedad'] ?? null;
+$enfermedadAnimal = $data['enfermedad_animal'] ?? null;
 $mensaje = $data['mensaje'] ?? null;
 
 $usuarioManda = $data['usuario_manda'] ?? null;
@@ -98,6 +99,11 @@ switch ($tipo) {
         $permisoModificar = $tipoSesion != 2;
         break;
 
+    case 'enfermedades_animal':
+
+        $permisoModificar = true;
+        break;
+
     case 'mensaje':
         if (
             !$sesionIniciada
@@ -156,6 +162,7 @@ $titulo = match ($tipo) {
     'enfermedad' => $enfermedad
         ? htmlspecialchars($enfermedad->getNombre())
         : 'Enfermedad',
+    'enfermedades_animal' => 'Enfermedad del animal',
     'mensaje' => 'Mensaje',
     'refugio' => 'Refugio',
     'usuario' => 'Perfil de usuario',
@@ -600,6 +607,100 @@ $titulo = match ($tipo) {
 
                     <a class="detalle-boton detalle-boton-secundario" href="/enfermedades">Volver</a>
                 </div>
+            </section>
+        </main>
+
+    <?php break; ?>
+
+    <?php case 'enfermedades_animal': ?>
+
+        <main class="detalle">
+            <section class="detalle-tarjeta">
+
+                <h1 class="detalle-titulo">
+                    Enfermedad de <?= $esc($animal->getNombre()) ?>
+                </h1>
+
+                <form
+                    class="detalle-formulario enfermedad-animal-card"
+                    method="POST"
+                    action="/animales/<?= $animal->getIdAnimal() ?>/enfermedades/<?= $enfermedadAnimal->getIdEnfermedad() ?>"
+                >
+
+                    <input type="hidden" name="_method" value="PATCH">
+
+                    <div class="detalle-grupo">
+                        <label class="detalle-label" for="id_enfermedad">
+                            Enfermedad
+                        </label>
+
+                        <select
+                            class="detalle-input"
+                            id="id_enfermedad"
+                            name="id_enfermedad"
+                            required>
+
+                            <?php foreach ($enfermedades as $opcion): ?>
+
+                                <option value="<?= (int) $opcion->getIdEnfermedad() ?>"
+                                    <?= (int) $opcion->getIdEnfermedad() === (int) $enfermedad->getIdEnfermedad()
+                                        ? 'selected'
+                                        : '' ?>>
+
+                                    <?= $esc($opcion->getNombre()) ?>
+
+                                </option>
+
+                            <?php endforeach; ?>
+
+                        </select>
+                    </div>
+
+                    <div class="detalle-grupo">
+                        <label class="detalle-label" for="estado">
+                            Estado
+                        </label>
+                        <input
+                            class="detalle-input"
+                            type="text"
+                            id="estado"
+                            name="estado"
+                            value="<?= $esc($enfermedadAnimal->getEstado()) ?>"
+                            required
+                        >
+                    </div>
+
+                    <div class="detalle-grupo">
+                        <label class="detalle-label" for="observaciones">
+                            Observaciones
+                        </label>
+                        <textarea
+                            class="detalle-textarea"
+                            id="observaciones"
+                            name="observaciones"
+                        ><?= $esc($enfermedadAnimal->getObservaciones()) ?></textarea>
+                    </div>
+
+                    <div class="detalle-acciones">
+                        <button
+                            type="submit"
+                            class="detalle-boton"
+                        >
+                            Modificar
+                        </button>
+
+                        <a
+                            class="detalle-boton detalle-boton-secundario"
+                            href="/animales/<?= $animal->getIdAnimal() ?>/enfermedades"
+                        >
+                            Volver
+                        </a>
+                    </div>
+
+                    <?php include __DIR__ . '/componentes/informacion.php'; ?>
+
+                </form>
+
             </section>
         </main>
 
